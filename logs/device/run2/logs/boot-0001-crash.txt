@@ -1,0 +1,159 @@
+goyalog: Windows boot 1, crash after 0 s, stop code 0x44415257
+boot log 4502 bytes, stop text 2140 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+ppaanniicc((ccppuu  00  ccaalllleerr  00xx88000022ff8844dd))::  //mmnntt//jj//eeddkk22--ggooyyaawwiiffii//iiooss--ppoorrtt//ssrrcc//xxnnuu--hhdd22//xxnnuu//oossffmmkk//aarrmm//ppmmaapp..cc::22886611  AAsssseerrttiioonn  ffaaiilleedd::  ppmmaapp__eexxttrraacctt((kkeerrnneell__ppmmaapp,,  IIOOSS77LLAABB__CCOOMMMMPPAAGGEE__AALLIIAASS))  ====  00
+
+Debugger called: <panic>
+Debugger called: <panic>
+BBaacckkttrraaccee  ((CCPPUU  00)),,  FFrraammee  ::  RReettuurrnn  AAddddrreessss
+
+00xxccdd2299bbff2200  ::  00xx88000022ff997711  mmaacchh__kkeerrnneell  ::  __ppaanniicc  ++  00xxffbb
+
+00xxccdd2299bbff33cc  ::  00xx88000022ff8844dd  mmaacchh__kkeerrnneell  ::  __AAsssseerrtt  ++  00xx66bb
+
+00xxccdd2299bbff6644  ::  00xx880011111144bbff  mmaacchh__kkeerrnneell  ::  __ppmmaapp__ccrreeaattee__sshhaarreeddppaaggee  ++  00xxff33
+
+00xxccdd2299bbff8800  ::  00xx8800111177bb77dd  mmaacchh__kkeerrnneell  ::  __ccoommmmppaaggee__ppooppuullaattee  ++  00xx2233
+
+00xxccdd2299bbff9988  ::  00xx880000eebb552299  mmaacchh__kkeerrnneell  ::  __vvmm__ccoommmmppaaggee__iinniitt  ++  00xx7711
+
+00xxccdd2299bbffaa44  ::  00xx88000044eedd55dd  mmaacchh__kkeerrnneell  ::  __kkeerrnneell__bboooottssttrraapp__tthhrreeaadd  ++  00xxdd77
+
+00xxccdd2299bbffbb44  ::  00xx8800111188cc66cc  mmaacchh__kkeerrnneell  ::  __CCaallll__ccoonnttiinnuuaattiioonn  ++  00xx11cc
+
+                  ccaann''tt  ppeerrffoorrmm  kkeexxtt  ssccaann::  nnoo  kkeexxtt  ssuummmmaarryy
+
+BBSSDD  pprroocceessss  nnaammee  ccoorrrreessppoonnddiinngg  ttoo  ccuurrrreenntt  tthhrreeaadd::  UUnnkknnoowwnn
+
+BBoooott  aarrggss::  --vv  ddeebbuugg==00xx1144ee  rrdd==mmdd00  ccppuuss==11
+
+
+
+MMaacc  OOSS  vveerrssiioonn::
+
+NNoott  yyeett  sseett
+
+
+
+KKeerrnneell  vveerrssiioonn::
+
+DDaarrwwiinn  KKeerrnneell  VVeerrssiioonn  1133..00..00::  MMoonn  NNoovv  3300  1188::2200::1133  CCEETT  22002266;;  jjaakkaaccoo::oobbjj//DDEEBBUUGG__AARRMM__PPXXAA998888
+
+KKeerrnneell  UUUUIIDD::  22AA119955EEBB99--EE11EE66--330099FF--882222CC--6677AA662255BBEE99BBAAFF
+
+SSyysstteemm  mmooddeell  nnaammee::  
+
+
+
+SSyysstteemm  uuppttiimmee  iinn  nnaannoosseeccoonnddss::  1144668899223366330077
+
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8154728 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B12E68 (entry 0x1741B8E0), ramdisk 0x17B13000, devicetree 0x19313000, boot_args 0x19314C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=md0 cpus=1"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+		bboooott__aarrggss::                              00xx8822001144cc0000
+
+		bboooott__aarrggss-->>vviirrttBBaassee::          00xx8800000000000000
+
+		bboooott__aarrggss-->>pphhyyssBBaassee::          00xx1177330000000000
+
+		bboooott__aarrggss-->>ttooppOOffKKeerrnneell::    00xx1199440000000000
+
+		bboooott__aarrggss-->>mmeemmSSiizzee::            00xx2288dd0000000000
+
+aarrmm__vvmm__iinniitt::  LL22  aaddddrreessss  ffoorr  iiddeennttiittyy  mmaappppiinnggss......
+
+		mmaappppiinngg  VVAA::  00xx8800000000000000
+
+		mmaappppiinngg  PPAA::  00xx1199440088000000
+
+aarrmm__vvmm__iinniitt::  LL22  aaddddrreessss  ffoorr  kkeerrnneell  mmaannaaggeedd  mmaappppiinnggss......
+
+		mmaappppiinngg  VVAA::  00xxcc00000000000000
+
+		mmaappppiinngg  PPAA::  00xx119944aabb440000
+
+aarrmm__vvmm__iinniitt::  ccoonnffiigguurriinngg  ttaabblleess  ffoorr  iiddeennttiittyy  mmaappppiinngg......
+
+aarrmm__vvmm__iinniitt::  ccrreeaattiinngg  mmaaiinn  iiddeennttiittyy  mmaappppiinngg  ((sseeccttiioonn  ooffffsseett  iiss  00xx00))..
+
+aarrmm__vvmm__iinniitt::  eexxcceeppttiioonn  vveeccttoorrss  aarree  aatt  00xx8800111199000000..
+
+aarrmm__vvmm__iinniitt::  sswwiittcchhiinngg  ttrraannssllaattiioonn--ttaabblleess  nnooww......
+
+aarrmm__vvmm__iinniitt::  sseettttiinngg  uupp  sseeggmmeenntt  iinnffoorrmmaattiioonn......
+
+npvhash=4095
+ppmmaapp__ssttaattiicc__iinniitt::  BBoooottssttrraappppiinngg  ppmmaapp
+
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware, no hang guard
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Mon Nov 30 18:20:13 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x8064f000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+PE_PXA988: timer interrupt seen, timebase 42566300
+rtclock_bus_configure: Configuring RTCLOCK...
+[RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+Initializing serial KDP
+Kernel boot args: '-v debug=0x14e rd=md0 cpus=1'
+iBoot version: 
+PE_init_iokit: starting IOKit now!
+[31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)

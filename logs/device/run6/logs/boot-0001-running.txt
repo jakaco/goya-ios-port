@@ -1,0 +1,89 @@
+goyalog: Windows boot 1, running after 0 s, stop code 0x00000000
+boot log 3558 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8158956 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B13EEC (entry 0x1741B8E0), ramdisk 0x17B14000, devicetree 0x19314000, boot_args 0x19315C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=md0 cpus=1 pxa_save_after=120"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82015c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x80119000.
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Mon Nov 30 21:51:01 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+abort #1 data pc 0x80117e84 far 0xc0489000 fsr 0x807 cpsr 0x200001d3
+Fatal exception: sleh_abort: kernel map is NULL, probably a fault before vm_bootstrap?
+ARM register state: (saved state 0x806700bc)
+  r0: 0xc0489000  r1: 0x8069b87c  r2: 0x0000002c  r3: 0x00000000
+  r4: 0x00000000  r5: 0x00000000  r6: 0x0000040e  r7: 0x80670118
+  r8: 0x3ff0040e  r9: 0x59414e41 r10: 0x80000000 r11: 0x17300000
+ r12: 0x00000000  sp: 0x8067010c  lr: 0x800d9639  pc: 0x80117e84
+cpsr: 0x200001d3 fsr: 0x00000807 far: 0xc0489000
+Current thread: 0x806b797c
+Control registers:
+  ttbcr: 0x00000002  ttbr0:  0x1940405b  ttbr1:  0x1940405b
+Debugger called: <fatal exception>
+Debugger called: <fatal exception>
+We are hanging here ...

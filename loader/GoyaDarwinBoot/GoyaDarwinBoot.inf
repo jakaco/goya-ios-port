@@ -1,0 +1,44 @@
+## @file
+#  GoyaDarwinBoot: loads an ARM XNU kernel (xnu-hd2, BOARD_CONFIG_PXA988), an
+#  optional HFS+ ramdisk and an Apple device tree from \darwin\ on the volume it
+#  was started from, and enters the kernel the way iBoot/GenericBooter do
+#  (boot_args in r0, MMU and caches off). Started from the UEFI Shell:
+#    fs0:\darwin\GoyaDarwinBoot.efi
+#
+#  Not part of the flash image; built as a standalone application.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = GoyaDarwinBoot
+  FILE_GUID                      = 084312a8-097d-4a79-942c-5d03c79b1819
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = GoyaDarwinBootMain
+
+[Sources]
+  GoyaDarwinBoot.c
+  DarwinJump.S
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  PrintLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+
+[Guids]
+  gEfiFileInfoGuid

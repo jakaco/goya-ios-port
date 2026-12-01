@@ -1,0 +1,21 @@
+#!/bin/sh
+# goyawifi (SM-T110) bring-up report, run by /etc/rc.boot before getty starts.
+# Output goes to the console (screen) and the goyalog RAM log.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+echo ""
+echo "==== goyawifi report ===="
+uname -a
+sw_vers 2>/dev/null
+sysctl hw.machine hw.model hw.ncpu hw.physmem hw.memsize hw.pagesize hw.cachelinesize kern.osversion 2>/dev/null
+uptime
+echo "---- mounts"
+mount
+df
+echo "---- processes"
+ps ax
+echo "---- IOKit"
+ioreg -w0 2>/dev/null
+echo "==== end of report ===="
+echo ""
+echo "Keys: Vol Up / Vol Down pick a command, Home = Enter. First pick is 'root' at login:."
+echo ""

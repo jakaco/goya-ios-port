@@ -1,0 +1,30 @@
+  592 |         ("kernel prepped at 0x%08x, transferring control out of booter now!\n",
+      |                               ~~~~
+  593 |          start_routine);
+      |          ^~~~~~~~~~~~~
+init/main.c:126:57: warning: format specifies type 'char *' but the argument has type 'const char **' [-Wformat]
+  118 |            ":: %s\n"
+      |                ~~
+  119 |            "::\n"
+  120 |            "::\tBUILD_TAG: %s\n"
+  121 |            "::\n"
+  122 |            "::\tBUILD_STYLE: %s\n"
+  123 |            "::\n"
+  124 |            "::\tCOMPILE_DATE: " __DATE__ " " __TIME__ "\n"
+  125 |            "::\n"
+  126 |            "=======================================\n", &_bl_title,
+      |                                                         ^~~~~~~~~~
+1 warning generated.
+11 warnings generated.
+  LD      init/built-in.o
+  LD      vmlinux
+  SYSMAP  System.map
+# Create image.
+Generating uImage...
+Image Name:   GenericBooter
+Created:      Mon Nov 30 17:37:42 2026
+Image Type:   ARM Linux Kernel Image (uncompressed)
+Data Size:    33520192 Bytes = 32734.56 KiB = 31.97 MiB
+Load Address: 84000040
+Entry Point:  84000040
+# rm -f vmlinux.raw

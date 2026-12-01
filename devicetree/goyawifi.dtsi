@@ -1,0 +1,176 @@
+/*
+ * Samsung Galaxy Tab 3 7.0 WiFi (SM-T110, "goyawifi"), Marvell PXA986 (PXA988 family).
+ *
+ * Apple-format device tree for xnu-hd2 BOARD_CONFIG_PXA988. Built with
+ * scripts/build-devicetree.sh; GoyaDarwinBoot.efi adds /chosen (memory-map with
+ * RAMDisk, boot identity) before it flattens the tree again for the kernel.
+ *
+ * Addresses: wt-rebase Silicon/Marvell/Pxa988Pkg/Include/Pxa988.h.
+ * Interrupts (GIC IDs = SPI + 32): the Windows RT DSDT (GoyaWifiAcpiDxe/Dsdt.asl).
+ *
+ * The kernel's PE drives the GIC, timer and framebuffer from fixed addresses; the
+ * nodes below describe the hardware for IOKit drivers that come later (SDHCI,
+ * I2C/touch, keys). Nothing here matches a built-in RealView/HD2 driver.
+ * The modem carve-out 0x06000000-0x080FFFFF is not memory XNU may touch and is not
+ * described.
+ */
+
+#include "Skeleton.dtsi"
+
+/ {
+    compatible = "samsung,goyawifi", "marvell,pxa988", "AppleARM";
+    model = "Samsung Galaxy Tab 3 7.0 WiFi (SM-T110)";
+    #address-cells = <1>;
+    #size-cells = <1>;
+    interrupt-parent = <&intc>;
+
+    /*
+     * Two Cortex-A9 cores; XNU here is uniprocessor and CPU1 stays parked by the
+     * firmware, so only cpu0 is described.
+     */
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        cpu0 {
+            device_type = "cpu";
+            compatible = "ARM,v7", "ARM,cortex-a9";
+            reg = <0>;
+            clock-frequency = <1200000000>;
+        };
+    };
+
+    arm-io {
+        device_type = "arm-io";
+        compatible = "arm-io,pxa988";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        /* GIC v1: distributor, CPU interface (0x100 into its page). */
+        intc: interrupt-controller {
+            compatible = "arm,cortex-a9-gic";
+            device_type = "interrupt-controller";
+            interrupt-controller;
+            reg = <0xD1DFF000 0x1000 0xD1DFE100 0x100>;
+            #interrupt-cells = <1>;
+        };
+
+        /* MMP APB timer 0: counter 0 = tick (match), counter 1 = timebase. */
+        timer0 {
+            compatible = "marvell,mmp-timer";
+            device_type = "timer";
+            reg = <0xD4014000 0x1000>;
+            clock-frequency = <3250000>;
+            AAPL,interrupts = <45>;
+        };
+
+        /* Legacy interrupt unit, outputs masked by the PE. */
+        icu {
+            compatible = "marvell,pxa988-icu";
+            reg = <0xD4282000 0x1000>;
+        };
+
+        /* UART1 (PXA 16550 + UUE). Nothing is connected on this tablet. */
+        uart1 {
+            compatible = "marvell,pxa-uart";
+            device_type = "uart";
+            reg = <0xD4017000 0x1000>;
+            baud-rate = <115200>;
+            AAPL,interrupts = <59>;
+            status = "disabled";
+        };
+
+        /* GPIO: 4 banks x 32 pins, one shared interrupt. Keys: vol+ 1, vol- 2, home 13. */
+        gpio0 {
+            device_type = "gpio";
+            compatible = "marvell,mmp-gpio";
+            reg = <0xD4019000 0x1000>;
+            gpio-controller;
+            #gpio-cells = <2>;
+            AAPL,interrupts = <81>;
+            volume-up-gpio = <1>;
+            volume-down-gpio = <2>;
+            home-gpio = <13>;
+        };
+
+        /* Pin multiplexer (MFPR). */
+        pinmux {
+            compatible = "marvell,pxa988-mfpr";
+            reg = <0xD401E000 0x1000>;
+        };
+
+        /*
+         * SD hosts (SDHCI, PXAv3 quirks), one shared interrupt (SPI 39).
+         * The firmware has powered the slots and enabled the clocks.
+         * clock-reg = APMU SDH clock control.
+         */
+        sdhci1 {
+            compatible = "marvell,pxav3-mmc";
+            device_type = "sdhci";
+            reg = <0xD4280000 0x800>;
+            clock-reg = <0xD4282854 0x8>;
+            AAPL,interrupts = <71>;
+            card-detect-gpio = <11>;            /* active low */
+            label = "microSD";
+        };
+
+        sdhci3 {
+            compatible = "marvell,pxav3-mmc";
+            device_type = "sdhci";
+            reg = <0xD4281000 0x800>;
+            AAPL,interrupts = <71>;
+            non-removable;
+            label = "eMMC";
+        };
+
+        /* TWSI1: Zinitix BT532 touchscreen at 0x20 (polled). clock-reg = APBC_TWSI1. */
+        i2c1 {
+            compatible = "marvell,mmp-twsi";
+            device_type = "i2c";
+            reg = <0xD4010800 0x1000>;
+            clock-reg = <0xD4015060 0x4>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            touchscreen {
+                compatible = "zinitix,bt532";
+                reg = <0x20>;
+                touch-width = <1024>;
+                touch-height = <600>;
+            };
+        };
+
+        /* TWSI2: the 88PM822 PMIC. Owned by the firmware's reset/power-off code. */
+        i2c2 {
+            compatible = "marvell,mmp-twsi";
+            device_type = "i2c";
+            reg = <0xD4037000 0x1000>;
+            clock-reg = <0xD403B028 0x4>;
+            status = "disabled";
+        };
+
+        /* Watchdog: the PE uses it for restart and for the reset after a panic. */
+        watchdog {
+            compatible = "marvell,mmp-wdt";
+            reg = <0xD4080000 0x1000>;
+        };
+
+        /*
+         * Display: the UEFI GOP framebuffer, already scanning out.
+         * 1024x600, 32 bpp BGRA, rowbytes 4096. boot_args->Video says the same.
+         */
+        lcd-controller {
+            device_type = "lcd-controller";
+            compatible = "uefi,gop-framebuffer";
+            reg = <0x17000000 0x300000>;
+            width = <1024>;
+            height = <600>;
+            row-bytes = <4096>;
+            depth = <32>;
+        };
+
+        lcd-panel {
+            device_type = "lcd-panel";
+            compatible = "lcd,generic";
+        };
+    };
+};

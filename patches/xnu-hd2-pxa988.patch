@@ -1,0 +1,1547 @@
+diff --git a/xnu/bsd/kern/kern_exec.c b/xnu/bsd/kern/kern_exec.c
+index fc71733..f2553e7 100644
+--- a/xnu/bsd/kern/kern_exec.c
++++ b/xnu/bsd/kern/kern_exec.c
+@@ -878,6 +878,9 @@ grade:
+ 	/*
+ 	 * Actually load the image file we previously decided to load.
+ 	 */
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: load_machfile\n");
++#endif
+ 	lret = load_machfile(imgp, mach_header, thread, map, &load_result);
+ 
+ 	if (lret != LOAD_SUCCESS) {
+@@ -1288,6 +1291,9 @@ exec_activate_image(struct image_params *imgp)
+ 	int iterlimit = EAI_ITERLIMIT;
+ 	proc_t p = vfs_context_proc(imgp->ip_vfs_context);
+ 
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: execargs_alloc\n");
++#endif
+ 	error = execargs_alloc(imgp);
+ 	if (error)
+ 		goto bad;
+@@ -1303,6 +1309,9 @@ exec_activate_image(struct image_params *imgp)
+ 	NDINIT(&nd, LOOKUP, OP_LOOKUP, FOLLOW | LOCKLEAF | AUDITVNPATH1,
+ 		   UIO_SYSSPACE, CAST_USER_ADDR_T(imgp->ip_strings), imgp->ip_vfs_context);
+ again:
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: namei\n");
++#endif
+ 	error = namei(&nd);
+ 	if (error)
+ 		goto bad_notrans;
+@@ -1326,6 +1335,9 @@ again:
+ 	if (error)
+ 		goto bad_notrans;
+ 
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: check_permissions\n");
++#endif
+ 	error = exec_check_permissions(imgp);
+ 	if (error)
+ 		goto bad;
+@@ -1336,6 +1348,9 @@ again:
+ 		*imgp->ip_origvattr = *imgp->ip_vattr;
+ 	}
+ 
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: read header\n");
++#endif
+ 	error = vn_rdwr(UIO_READ, imgp->ip_vp, imgp->ip_vdata, PAGE_SIZE, 0,
+ 			UIO_SYSSPACE, IO_NODELOCKED,
+ 			vfs_context_ucred(imgp->ip_vfs_context),
+@@ -1352,6 +1367,9 @@ encapsulated_binary:
+ 	error = -1;
+ 	for(i = 0; error == -1 && execsw[i].ex_imgact != NULL; i++) {
+ 
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: imgact\n");
++#endif
+ 		error = (*execsw[i].ex_imgact)(imgp);
+ 
+ 		switch (error) {
+@@ -2452,6 +2470,9 @@ __mac_execve(proc_t p, struct __mac_execve_args *uap, int32_t *retval)
+ 	}
+ #endif
+ 
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: exec_activate_image\n");
++#endif
+ 	error = exec_activate_image(imgp);
+ #if BOARD_CONFIG_ARMPBA8
+ 	if (ios7lab_exec_trace)
+@@ -3709,6 +3730,9 @@ load_init_program(proc_t p)
+ 
+     kprintf("attempting to start init of %s\n", init_program_name);
+ 
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: copyout name\n");
++#endif
+ 	(void) copyout((caddr_t) init_program_name, CAST_USER_ADDR_T(init_addr),
+ 			(unsigned) sizeof(init_program_name)+1);
+ 
+@@ -3740,6 +3764,9 @@ load_init_program(proc_t p)
+ 	/*
+ 	 * Copy out the argument list.
+ 	 */
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: copyout argv\n");
++#endif
+ 	(void) copyout((caddr_t) argv, CAST_USER_ADDR_T(init_addr),
+ 			(unsigned) sizeof(argv));
+ 
+@@ -3758,6 +3785,9 @@ load_init_program(proc_t p)
+ 
+ #if defined(BOARD_CONFIG_QSD8250_LEO)
+     printf("Leo boot: init execve begin path=%s\n", init_program_name);
++#endif
++#if BOARD_CONFIG_PXA988
++	kprintf("exectrace: execve\n");
+ #endif
+ 	error = execve(p,&init_exec_args,retval);
+ #if defined(BOARD_CONFIG_QSD8250_LEO)
+diff --git a/xnu/bsd/kern/kern_exit.c b/xnu/bsd/kern/kern_exit.c
+index 595c477..bf40048 100644
+--- a/xnu/bsd/kern/kern_exit.c
++++ b/xnu/bsd/kern/kern_exit.c
+@@ -284,6 +284,11 @@ exit1_internal(proc_t p, int rv, int *retval, boolean_t thread_can_terminate, bo
+ 	struct task *task = p->task;
+ 	struct uthread *ut;
+ 	int error = 0;
++#if BOARD_CONFIG_PXA988
++	/* Bring-up: every process exit with its wait status (signal in the low 7 bits). */
++	kprintf("procexit: pid %d (%s) status 0x%x%s\n", p->p_pid, p->p_comm, rv,
++	        WIFSIGNALED(rv) ? " (signal)" : "");
++#endif
+ #if BOARD_CONFIG_ARMPBA8
+     int lab_preferences_exit_target = ios7lab_preferences_lifecycle_target(p);
+     int lab_preferences_exit_pid = p->p_pid;
+diff --git a/xnu/bsd/kern/pthread_synch.c b/xnu/bsd/kern/pthread_synch.c
+index 0c27a22..283b1a7 100644
+--- a/xnu/bsd/kern/pthread_synch.c
++++ b/xnu/bsd/kern/pthread_synch.c
+@@ -225,7 +225,7 @@ bsdthread_create(__unused struct proc *p, struct bsdthread_create_args  *uap, us
+ #if defined(__i386__) || defined(__x86_64__)
+ 	stackaddr = 0xB0000000;
+ #elif defined(__arm__)
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     stackaddr = 0x20000000;
+ #else
+     stackaddr = 0x2FD00000;
+@@ -357,7 +357,7 @@ bsdthread_create(__unused struct proc *p, struct bsdthread_create_args  *uap, us
+ 		/* Set up ARM registers... */
+ 		arm_thread_state_t state;
+ 		arm_thread_state_t *ts = &state;
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+         bzero(ts, sizeof(*ts));
+         ts->cpsr = 0x10U | (((uint32_t)p->p_threadstart & 1U) ? 0x20U : 0);
+ #endif
+@@ -367,7 +367,7 @@ bsdthread_create(__unused struct proc *p, struct bsdthread_create_args  *uap, us
+ 		ts->r[7] = 0;
+ 
+ 		ts->pc = (uint32_t)p->p_threadstart;
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+         ts->pc &= ~1U;
+ #endif
+ 		ts->sp = (int)((vm_offset_t)(th_stack-C_32_STK_ALIGN));
+@@ -1079,7 +1079,7 @@ workqueue_addnewthread(struct workqueue *wq, boolean_t oc_thread)
+ #if defined(__i386__) || defined(__x86_64__)
+ 	stackaddr = 0xB0000000;
+ #elif defined(__arm__)
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     stackaddr = 0x20000000;
+ #else
+     stackaddr = 0x2FE00000;
+@@ -2305,7 +2305,7 @@ setup_wqthread(proc_t p, thread_t th, boolean_t overcommit, uint32_t priority, i
+      * Set up ARM registers and call.
+      */
+     {
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+         arm_thread_state_t state;
+         arm_thread_state_t *ts = &state;
+         uint32_t pthread_addr = (uint32_t)(tl->th_stackaddr +
+diff --git a/xnu/machine_configuration b/xnu/machine_configuration
+index 20e71bb..0e7e2af 100644
+--- a/xnu/machine_configuration
++++ b/xnu/machine_configuration
+@@ -19,3 +19,6 @@ release arm s5l8930x
+ release arm s5l8920x
+ release arm s5l8922x
+ release arm omap3430_rx51
++debug arm pxa988
++development arm pxa988
++release arm pxa988
+diff --git a/xnu/makedefs/MakeInc.def b/xnu/makedefs/MakeInc.def
+index d083793..469fbb0 100644
+--- a/xnu/makedefs/MakeInc.def
++++ b/xnu/makedefs/MakeInc.def
+@@ -121,7 +121,7 @@ endif
+ export SUPPORTED_I386_MACHINE_CONFIGS := DEFAULT
+ export SUPPORTED_X86_64_MACHINE_CONFIGS := DEFAULT
+ export SUPPORTED_ARM_MACHINE_CONFIGS := S5L8920X S5L8922X S5L8930X ARMPBA8 SUN4I OMAP3530 OMAP335X RASPBERRYPI \
+-					OMAP3430_RX51 ARM_RVEB_V6 S5L8720X S5L8900XRB MSM8960_TOUCHPAD IMX53 QSD8250_LEO
++					OMAP3430_RX51 ARM_RVEB_V6 S5L8720X S5L8900XRB MSM8960_TOUCHPAD IMX53 QSD8250_LEO PXA988
+ export SUPPORTED_ARM64_MACHINE_CONFIGS := DEFAULT VEXPRESS 
+ 
+ #
+@@ -321,6 +321,7 @@ ARCH_FLAGS_ARM_OMAP3430_RX51 = -arch armv7
+ ARCH_FLAGS_ARM_OMAP335X	= -arch armv7
+ ARCH_FLAGS_ARM_ARMPBA8	= -arch armv7
+ ARCH_FLAGS_ARM_QSD8250_LEO = -arch armv7
++ARCH_FLAGS_ARM_PXA988 = -arch armv7
+ ARCH_FLAGS_ARM_MSM8960_TOUCHPAD	= -arch armv7
+ ARCH_FLAGS_ARM_RASPBERRYPI	= -arch armv6
+ ARCH_FLAGS_ARM_ARM_RVEB_V6	= -arch armv6
+diff --git a/xnu/osfmk/arm/PlatformConfigs.h b/xnu/osfmk/arm/PlatformConfigs.h
+index 9536b3f..ef30450 100644
+--- a/xnu/osfmk/arm/PlatformConfigs.h
++++ b/xnu/osfmk/arm/PlatformConfigs.h
+@@ -37,6 +37,11 @@
+ #define __ARM_PROCESSOR_CLASS_QUALCOMM_A9__		1
+ #endif
+ 
++/* Marvell PXA988/PXA986 (Samsung SM-T110): 2x Cortex-A9 MPCore, booted uniprocessor. */
++#ifdef BOARD_CONFIG_PXA988
++#define __ARM_PROCESSOR_CLASS_CORTEX_A9__		1
++#endif
++
+ /* ARMv7 Cortex-A8-compatible architectural path; Scorpion is not Cortex-A8 hardware. */
+ #ifdef BOARD_CONFIG_QSD8250_LEO
+ #define __ARM_PROCESSOR_CLASS_CORTEX_A8__ 1
+diff --git a/xnu/osfmk/arm/arm_vm_init.c b/xnu/osfmk/arm/arm_vm_init.c
+index 94e02ae..41a2af0 100644
+--- a/xnu/osfmk/arm/arm_vm_init.c
++++ b/xnu/osfmk/arm/arm_vm_init.c
+@@ -349,6 +349,15 @@ void arm_vm_init(uint32_t mem_limit, boot_args * args)
+      */
+     first_avail = managedCachePA + l2_size(0x40000000);
+ 
++    /*
++     * Zero every page table stolen here: the identity and managed L2 tables and the
++     * high-vector L2 table taken from first_avail below. Only some of their entries are
++     * written here; pmap treats the rest as existing mappings. Emulators hand out zeroed
++     * RAM, real boards (PXA988 with 652 MB: tables end ~1.7 MB past topOfKernelData) don't.
++     */
++    bzero((void *)phys_to_virt(identityCachePA),
++          (first_avail + L1_SIZE) - identityCachePA);
++
+     /*
+      * Configure tables for identity mapping.. 
+      */
+@@ -401,6 +410,23 @@ void arm_vm_init(uint32_t mem_limit, boot_args * args)
+ #endif
+     avail_end = gPhysBase + gMemSize;
+ 
++#if BOARD_CONFIG_PXA988
++    /*
++     * Bring-up: start with zeroed RAM, as QEMU does. Some early structures are used
++     * without being fully initialized (a vm_object lock read 0xffffffff on the tablet).
++     * pxa_zero_ram=0 skips this. Runs through the boot section map, caches still off.
++     */
++    {
++        extern boolean_t PE_parse_boot_argn(const char *arg_string, void *arg_ptr, int max_arg);
++        unsigned int zero_ram = 1;
++        (void) PE_parse_boot_argn("pxa_zero_ram", &zero_ram, sizeof(zero_ram));
++        if (zero_ram) {
++            kdb_printf("arm_vm_init: zeroing free RAM 0x%08x-0x%08x\n", first_avail, avail_end);
++            bzero((void *)phys_to_virt(first_avail), avail_end - first_avail);
++        }
++    }
++#endif
++
+     /*
+      * Clean caches and flush TLBs.. 
+      */
+diff --git a/xnu/osfmk/arm/armv/cpufunc-v7.s b/xnu/osfmk/arm/armv/cpufunc-v7.s
+index c7f423b..c400de5 100644
+--- a/xnu/osfmk/arm/armv/cpufunc-v7.s
++++ b/xnu/osfmk/arm/armv/cpufunc-v7.s
+@@ -48,10 +48,16 @@ END(arm_wait)
+ 
+ ENTRY(arm_context_switch)
+ 	dsb				@ data synchronization barrier
++#if BOARD_CONFIG_PXA988
++	/* Same walk attributes as the kernel tables (set_mmu_ttb): page tables are
++	 * written through write-through mappings; keep all walks alike. */
++	orr	r0, r0, #0x18
++#else
+ 	mrc	p15, 0, r2, c0, c0, 5	@ get MPIDR
+ 	cmp	r2, #0
+ 	orrlt	r0, r0, #0x5b		@ MP, cachable (Normal WB)
+ 	orrge	r0, r0, #0x1b		@ Non-MP, cacheable, normal WB
++#endif
+ 	mcr	p15, 0, r0, c2, c0, 0 	@ set the new TTB
+ #ifdef MULTIPROCESSOR
+ 	mcr	p15, 0, r0, c8, c3, 0	@ flush the I+D
+diff --git a/xnu/osfmk/arm/commpage/commpage.c b/xnu/osfmk/arm/commpage/commpage.c
+index e9c81c8..c5019eb 100644
+--- a/xnu/osfmk/arm/commpage/commpage.c
++++ b/xnu/osfmk/arm/commpage/commpage.c
+@@ -54,7 +54,7 @@ void commpage_update_active_cpus(void)
+ 
+     /* Lock the lock and update the global page value */
+     simple_lock(&commpage_active_cpus_lock);
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     /* Original iOS7 libdispatch sizes its heap from LOGICAL_CPUS at +0x36.
+      * This reference machine runs exactly one present/active physical CPU. */
+     assert(processor_avail_count == 1);
+@@ -96,12 +96,14 @@ void commpage_populate(void)
+     /* Update CPU count */
+     simple_lock_init(&commpage_active_cpus_lock, 0);
+     commpage_update_active_cpus();
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+ #if BOARD_CONFIG_QSD8250_LEO
+     ml_cpu_info_t cpu_info;
+     ml_cpu_get_info(&cpu_info);
+     assert(cpu_info.cache_line_size > 0 && cpu_info.cache_line_size <= UINT16_MAX);
+     *(uint16_t*)(_COMM_PAGE_BASE_ADDRESS + 0x26) = (uint16_t)cpu_info.cache_line_size;
++#elif BOARD_CONFIG_PXA988
++    *(uint16_t*)(_COMM_PAGE_BASE_ADDRESS + 0x26) = 32; /* Cortex-A9 cache-line bytes. */
+ #else
+     *(uint16_t*)(_COMM_PAGE_BASE_ADDRESS + 0x26) = 64; /* Cortex-A8 cache-line bytes. */
+ #endif
+diff --git a/xnu/osfmk/arm/etimer.c b/xnu/osfmk/arm/etimer.c
+index 8c5f665..517721a 100644
+--- a/xnu/osfmk/arm/etimer.c
++++ b/xnu/osfmk/arm/etimer.c
+@@ -55,7 +55,7 @@
+  */
+ uint64_t timer_grab(timer_t timer)
+ {
+-#if defined(BOARD_CONFIG_QSD8250_LEO)
++#if defined(BOARD_CONFIG_QSD8250_LEO) || defined(BOARD_CONFIG_PXA988)
+     /* The shared accumulator follows tstamp. A stable high/check pair
+      * protects a carry publication; low-only updates are atomic32 stores. */
+     volatile struct timer *value = timer;
+@@ -81,7 +81,7 @@ uint64_t timer_grab(timer_t timer)
+  */
+ void timer_update(timer_t timer, uint32_t new_high, uint32_t new_low)
+ {
+-#if defined(BOARD_CONFIG_QSD8250_LEO)
++#if defined(BOARD_CONFIG_QSD8250_LEO) || defined(BOARD_CONFIG_PXA988)
+     /* Shared callers serialize writes with scheduler IRQ exclusion; private
+      * idle snapshots need no new lock. Publish check, low, then high, matching
+      * kern/timer.h and its original 32-bit hardware-interface protocol. */
+diff --git a/xnu/osfmk/arm/hw_lock.s b/xnu/osfmk/arm/hw_lock.s
+index 1ad87db..85c8976 100644
+--- a/xnu/osfmk/arm/hw_lock.s
++++ b/xnu/osfmk/arm/hw_lock.s
+@@ -454,7 +454,7 @@ mlckslow:
+     str     r3, [r0]
+     b       __enable_preemption
+ mlckwait:
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     /* lock_wait requires the interlock; unlock needs bit 1 to wake waiters. */
+     orr     r3, r3, #3
+ #else
+diff --git a/xnu/osfmk/arm/ios7_compat.h b/xnu/osfmk/arm/ios7_compat.h
+index 3fd735c..e626041 100644
+--- a/xnu/osfmk/arm/ios7_compat.h
++++ b/xnu/osfmk/arm/ios7_compat.h
+@@ -2,9 +2,9 @@
+ #define _ARM_IOS7_COMPAT_H_
+ 
+ /* Selected software ABI adapters only. This never changes board identity. */
+-#define IOS7_COMPAT_PLATFORM (BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO)
++#define IOS7_COMPAT_PLATFORM (BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988)
+ 
+-#if BOARD_CONFIG_ARMPBA8
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_PXA988
+ #include <pexpert/pexpert.h>
+ #endif
+ 
+@@ -12,7 +12,7 @@ static inline int ios7_compat_vmabi_enabled(void)
+ {
+ #if BOARD_CONFIG_QSD8250_LEO
+     return 1;
+-#elif BOARD_CONFIG_ARMPBA8
++#elif BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_PXA988
+     int enabled = 0;
+     return PE_parse_boot_argn("ios7lab_vmabi", &enabled, sizeof(enabled)) && enabled == 1;
+ #else
+diff --git a/xnu/osfmk/arm/locore.s b/xnu/osfmk/arm/locore.s
+index 73afd65..e282d52 100644
+--- a/xnu/osfmk/arm/locore.s
++++ b/xnu/osfmk/arm/locore.s
+@@ -226,8 +226,9 @@ mmu_initialized:
+      */
+     mov     r7, #0
+ 
+-#if __ARM_PROCESSOR_CLASS_CORTEX_A9__
+-    /* Enable automatic-clock gating. */
++#if __ARM_PROCESSOR_CLASS_CORTEX_A9__ && !BOARD_CONFIG_PXA988
++    /* Enable automatic-clock gating. (Not on PXA988: the UEFI may leave us in the
++     * non-secure state, where this CP15 c15 write is undefined.) */
+     mrc     p15, 0, r4, c15, c0, 0
+     orr     r4, r4, #1
+     mcr     p15, 0, r4, c15, c0, 0
+diff --git a/xnu/osfmk/arm/model_dep.c b/xnu/osfmk/arm/model_dep.c
+index c7e98bf..8e175bc 100644
+--- a/xnu/osfmk/arm/model_dep.c
++++ b/xnu/osfmk/arm/model_dep.c
+@@ -405,6 +405,13 @@ Debugger(
+ 
+         /* Draw panic dialog if needed */
+         draw_panic_dialog();
++#if BOARD_CONFIG_PXA988
++        {
++            /* Mark the RAM log, keep the screen up, then watchdog reset. */
++            extern void pxa988_panic_finish(void);
++            pxa988_panic_finish();
++        }
++#endif
+     }
+ 
+     /* Enter KDP if necessary. */
+diff --git a/xnu/osfmk/arm/pmap.c b/xnu/osfmk/arm/pmap.c
+index 34f49e5..0d42606 100644
+--- a/xnu/osfmk/arm/pmap.c
++++ b/xnu/osfmk/arm/pmap.c
+@@ -202,7 +202,7 @@ uint32_t virt_begin, virt_end;  /* Virtual Address Space. */
+ uint32_t avail_start, vm_first_phys;
+ vm_page_t commpage;
+ 
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+ /* PC lab compatibility alias for original iOS 7 ARMv7 userspace. */
+ #define IOS7LAB_COMMPAGE_ALIAS 0xFFFF4000U
+ #endif
+@@ -1311,6 +1311,15 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
+      * Do this now to overlap with other processors responding.
+      */
+     if (flush_self) {
++#if BOARD_CONFIG_PXA988
++        /* User PTEs are entered without nG, so their TLB entries are global and a
++         * per-ASID flush misses them: a copy-on-write upgrade then never took effect
++         * (dyld refaulted on the same write forever). Flush everything. */
++        if (pmap_asid_ncpus)
++            pmap_asid_validate_cpu(pmap, my_cpu);
++        __asm__ volatile("dsb" ::: "memory");   /* PTE stores complete before the TLBI */
++        arm_tlb_flushID();
++#else
+         if (pmap_asid_ncpus) {
+             pmap_asid_validate_cpu(pmap, my_cpu);
+             if (pmap_is_shared)
+@@ -1320,6 +1329,7 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
+         }
+         else
+             arm_tlb_flushID();
++#endif
+     }
+ 
+     if (__improbable((pmap == kernel_pmap) && (flush_self != TRUE))) {
+@@ -2660,7 +2670,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
+     /*
+      * Make sure we don't go to the ARM Vector Table.
+      */
++#if BOARD_CONFIG_PXA988
++    /* Keep kmem out of the whole high-vector window 0xFFFF0000-0xFFFFFFFF (vectors,
++     * lowGlo, the iOS 7 commpage alias at 0xFFFF4000). With 652 MB of RAM the zone
++     * and kernel maps grow far enough that kmem handed out 0xFFFF4000. */
++    virt_end = vm_last_addr = 0xFFFEFFFF;
++#else
+     virt_end = vm_last_addr = 0xFFFFEFFF;
++#endif
+ 
+     /*
+      * Set the available page amount. 
+@@ -2845,7 +2862,7 @@ void pmap_create_sharedpage(void)
+      * Memset it.
+      */
+     memset((void *) _COMM_PAGE_BASE_ADDRESS, 0x00, PAGE_SIZE);
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     /* Retain the control ABI at 0x40000000 and expose the same data read-only
+      * at the address used by the original iOS 7 dyld. Offset 0x90 remains
+      * zero: Cortex-A8 must take mach_absolute_time's syscall fallback,
+@@ -3239,7 +3256,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+ 
+         if (va == _COMM_PAGE_BASE_ADDRESS)
+             template_pte |= L2_ACCESS_USER;
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+         if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
+             template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
+ #endif
+@@ -3431,7 +3448,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+      */
+     if (va == _COMM_PAGE_BASE_ADDRESS)
+         template_pte |= L2_ACCESS_USER;
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
+         template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
+ #endif
+diff --git a/xnu/osfmk/arm/rtclock.c b/xnu/osfmk/arm/rtclock.c
+index ce5bd91..9e6d28c 100644
+--- a/xnu/osfmk/arm/rtclock.c
++++ b/xnu/osfmk/arm/rtclock.c
+@@ -88,7 +88,12 @@ uint64_t rtclock_timer_scale_convert(void)
+     if(!tscFreq)
+         return 0;
+ 
++#if BOARD_CONFIG_PXA988
++    /* 3.25 MHz: nsecs * 1e9 would overflow 64 bits after ~95 minutes. */
++    ticks = (nsecs / tscFreq) * NSEC_PER_SEC + ((nsecs % tscFreq) * NSEC_PER_SEC) / tscFreq;
++#else
+     ticks = (nsecs * NSEC_PER_SEC / tscFreq);
++#endif
+     return ticks;
+ }
+ 
+@@ -257,8 +262,8 @@ nanoseconds_to_absolutetime(uint64_t nanoseconds, uint64_t* result)
+ 
+ void clock_get_system_nanotime(clock_sec_t * secs, clock_nsec_t * nanosecs)
+ {
+-#ifdef BOARD_CONFIG_QSD8250_LEO
+-    /* The hardware provider returns32768Hz GPT ticks; absolute time is ns. */
++#if defined(BOARD_CONFIG_QSD8250_LEO) || defined(BOARD_CONFIG_PXA988)
++    /* The hardware provider returns timer ticks (32768 Hz GPT, 3.25 MHz MMP); absolute time is ns. */
+     uint64_t now = mach_absolute_time();
+ #else
+     uint64_t now = pe_arm_get_timebase(NULL);
+diff --git a/xnu/osfmk/arm/trap.c b/xnu/osfmk/arm/trap.c
+index 503e14e..bfb943f 100644
+--- a/xnu/osfmk/arm/trap.c
++++ b/xnu/osfmk/arm/trap.c
+@@ -321,6 +321,17 @@ void sleh_abort(void *context, int reason)
+         sleh_fatal_exception(arm_ctx, "sleh_abort: weird abort");
+     }
+ 
++#if BOARD_CONFIG_PXA988
++    {
++        /* Bring-up: the first aborts and every 4096th, so a fault loop shows in the RAM log. */
++        static uint32_t pxa_aborts;
++        pxa_aborts++;
++        if (pxa_aborts <= 16 || (pxa_aborts & 0xFFF) == 0)
++            kprintf("abort #%u %s pc 0x%x far 0x%x fsr 0x%x cpsr 0x%x\n", pxa_aborts,
++                    reason == SLEH_ABORT_TYPE_DATA_ABORT ? "data" : "prefetch",
++                    arm_ctx->pc, arm_ctx->far, arm_ctx->fsr, arm_ctx->cpsr);
++    }
++#endif
+     /*
+      * We do not want anything entering sleh_abort recursively.
+      */
+diff --git a/xnu/osfmk/arm/traps_lo.s b/xnu/osfmk/arm/traps_lo.s
+index a26efe8..70eeab4 100644
+--- a/xnu/osfmk/arm/traps_lo.s
++++ b/xnu/osfmk/arm/traps_lo.s
+@@ -113,7 +113,7 @@ undef_from_kernel:
+  * Call the software interrupt handler.
+  */
+ EnterARM(fleh_swi)
+-#if !(BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO)
++#if !(BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988)
+     cmn     r12, #3
+     beq     swi_trap_tb
+ #endif
+@@ -159,7 +159,7 @@ leo_frontier_entry_skip:
+     ldmfd   sp!, {r0,r1}
+ leo_frontier_entry_done:
+ #endif
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+     /* Original iOS ARMv7's -3 fallback returns the actual 64-bit clock.
+      * Use the normal saved-state/kernel-stack path and restore through
+      * swi_exit64, preserving both r0 and r1. */
+@@ -261,7 +261,7 @@ swi_trap_tb:
+     /* Fast return */
+     movs    pc, lr
+ 
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+ ios7lab_timebase:
+     blx     _mach_absolute_time
+     b       swi_exit64
+diff --git a/xnu/osfmk/console/arm/serial_console.c b/xnu/osfmk/console/arm/serial_console.c
+index a8e5b12..91595ea 100644
+--- a/xnu/osfmk/console/arm/serial_console.c
++++ b/xnu/osfmk/console/arm/serial_console.c
+@@ -191,6 +191,14 @@ _cnputc(char c)
+ #if BOARD_CONFIG_QSD8250_LEO
+ 	extern void ios7leo_log_putc(char);
+ 	ios7leo_log_putc(c); /* try-only RAM producer, no SD or scheduling */
++#endif
++#if BOARD_CONFIG_PXA988
++	/* printf/console text into the goyalog RAM log. The serial console already
++	 * ends in the PE uart_putc (the same RAM log), so only tap the video console. */
++	if (cons_ops_index != SERIAL_CONS_OPS) {
++		extern void pxa988_debug_putc(char);
++		pxa988_debug_putc(c);
++	}
+ #endif
+ 	/* The console device output routines are assumed to be
+ 	 * non-reentrant.
+diff --git a/xnu/osfmk/kern/printf.c b/xnu/osfmk/kern/printf.c
+index a3afa74..67554fc 100644
+--- a/xnu/osfmk/kern/printf.c
++++ b/xnu/osfmk/kern/printf.c
+@@ -802,9 +802,11 @@ consdebug_putc(char c)
+ 
+ 	debug_putc(c);
+ 
++#if !BOARD_CONFIG_PXA988	/* PXA988: PE_kputc is the goyalog RAM log, which _cnputc already feeds */
+ 	if (!console_is_serial())
+ 		if (!disable_serial_output)
+ 			PE_kputc(c);
++#endif
+ }
+ 
+ void
+@@ -815,9 +817,11 @@ consdebug_putc_unbuffered(char c)
+ 
+ 	debug_putc(c);
+ 
++#if !BOARD_CONFIG_PXA988	/* PXA988: PE_kputc is the goyalog RAM log, which _cnputc already feeds */
+ 	if (!console_is_serial())
+ 		if (!disable_serial_output)
+ 			PE_kputc(c);
++#endif
+ }
+ 
+ void
+diff --git a/xnu/osfmk/mach/arm/vm_param.h b/xnu/osfmk/mach/arm/vm_param.h
+index 6cfd45a..b6fc29d 100644
+--- a/xnu/osfmk/mach/arm/vm_param.h
++++ b/xnu/osfmk/mach/arm/vm_param.h
+@@ -60,7 +60,7 @@
+ #if defined (__arm__)
+ 
+ #define VM_MIN_ADDRESS		((vm_address_t) 0x00000000)
+-#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
++#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
+ /* This ARM pmap uses a 1 GiB TTBR0 split. Ordinary user allocations must
+  * stay below the kernel-owned commpage at 0x40000000. */
+ #define VM_MAX_ADDRESS		((vm_address_t) 0x40000000)
+diff --git a/xnu/pexpert/arm/common/pe_bringup.c b/xnu/pexpert/arm/common/pe_bringup.c
+index 56bb735..3c1daee 100644
+--- a/xnu/pexpert/arm/common/pe_bringup.c
++++ b/xnu/pexpert/arm/common/pe_bringup.c
+@@ -50,6 +50,9 @@ void PE_early_puts(char *s)
+ #ifdef BOARD_CONFIG_QSD8250_LEO
+         extern void ios7leo_debug_putc(char);
+         ios7leo_debug_putc(*s); /* boundedRAM debug text, no monitor/UART/video */
++#elif defined(BOARD_CONFIG_PXA988)
++        extern void pxa988_debug_putc(char);
++        pxa988_debug_putc(*s); /* RAM log; no UART cable, no semihosting */
+ #else
+         PE_semihost_write_char(*s);
+ #endif
+diff --git a/xnu/pexpert/arm/common/pe_kprintf.c b/xnu/pexpert/arm/common/pe_kprintf.c
+index 1ee23a9..a39ad6e 100644
+--- a/xnu/pexpert/arm/common/pe_kprintf.c
++++ b/xnu/pexpert/arm/common/pe_kprintf.c
+@@ -82,6 +82,9 @@ void PE_init_kprintf(boolean_t vm_initialized)
+ #ifdef BOARD_CONFIG_QSD8250_LEO
+         extern void ios7leo_debug_putc(char);
+         PE_kputc=ios7leo_debug_putc;
++#elif defined(BOARD_CONFIG_PXA988)
++        extern void pxa988_debug_putc(char);
++        PE_kputc = pxa988_debug_putc;
+ #else
+         if (!new_disable_serial_output && (!disable_serial_output || pal_serial_init()))
+             PE_kputc = PE_semihost_write_char;
+diff --git a/xnu/pexpert/arm/pe_pxa988.c b/xnu/pexpert/arm/pe_pxa988.c
+new file mode 100644
+index 0000000..239d780
+--- /dev/null
++++ b/xnu/pexpert/arm/pe_pxa988.c
+@@ -0,0 +1,876 @@
++/*
++ * Copyright 2013, winocm. <winocm@icloud.com>
++ * Copyright 2026, the goyawifi iOS port contributors.
++ * All rights reserved.
++ *
++ * Redistribution and use in source and binary forms, with or without modification,
++ * are permitted provided that the following conditions are met:
++ *
++ *   Redistributions of source code must retain the above copyright notice, this
++ *   list of conditions and the following disclaimer.
++ *
++ *   Redistributions in binary form must reproduce the above copyright notice, this
++ *   list of conditions and the following disclaimer in the documentation and/or
++ *   other materials provided with the distribution.
++ *
++ *   If you are going to use this software in any form that does not involve
++ *   releasing the source to this project or improving it, let me know beforehand.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
++ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
++ * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
++ * ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++ * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++/*
++ * Marvell PXA988/PXA986 platform expert (Samsung Galaxy Tab 3 7.0 WiFi, SM-T110,
++ * "goyawifi"). Entered from GoyaDarwinBoot.efi with the MMU off, CPU1 parked by
++ * the firmware.
++ *
++ * There is no UART cable on this tablet, so there is no serial console:
++ *   - kprintf, printf and panic text go to the goyalog RAM log at 0x08100000
++ *     (same layout as WinRT/drivers/common/goyalog.h). DRAM keeps it across a
++ *     watchdog reset; the firmware then saves it to \goya\logs on the card and
++ *     restarts into TWRP so it can be pulled with adb.
++ *   - printf also goes to the video console on the UEFI GOP framebuffer.
++ *   - Before the VM is up, text goes to a buffer in the kernel image and is
++ *     copied into the RAM log once it is mapped.
++ *   - A panic marks the log "crash", waits pxa_panic_wait seconds (default 20,
++ *     0 = forever) so the screen can be read, then resets through the watchdog.
++ *   - The firmware arms the watchdog at ExitBootServices; the PE feeds it once a
++ *     second from the timer (30 s window), so a hang becomes a reset with a saved
++ *     log. pxa_wdt=0 turns it off.
++ *
++ * Interrupts: GIC v1 (distributor 0xD1DFF000, CPU interface 0xD1DFE100), the
++ * legacy ICU outputs masked. Timer: MMP APB timer 0 at 3.25 MHz, counter 1 free
++ * running (timebase), counter 0 match interrupt (GIC 45) for the periodic tick.
++ * The register sequences are the ones tested in WinRT/HalExtMmpTimer.
++ */
++
++#if defined(BOARD_CONFIG_PXA988)
++
++#include <mach/mach_types.h>
++
++#include <pexpert/pexpert.h>
++#include <pexpert/arm/protos.h>
++#include <pexpert/arm/boot.h>
++
++#include <machine/machine_routines.h>
++#include <kern/debug.h>
++
++#include <vm/pmap.h>
++#include <arm/pmap.h>
++
++#define KPRINTF_PREFIX          "PE_PXA988: "
++
++#define PXA_REG(base, off)      (*(volatile uint32_t *)((base) + (off)))
++
++/* GIC v1 (Cortex-A9 MPCore private region). */
++#define GIC_DIST_PHYS           0xD1DFF000
++#define GIC_CPU_PAGE_PHYS       0xD1DFE000
++#define GIC_CPU_OFFSET          0x100
++#define GICD_CTLR               0x000
++#define GICD_TYPER              0x004
++#define GICD_ISENABLER(n)       (0x100 + ((n) << 2))
++#define GICD_ICENABLER(n)       (0x180 + ((n) << 2))
++#define GICD_ICPENDR(n)         (0x280 + ((n) << 2))
++#define GICD_IPRIORITYR(n)      (0x400 + ((n) << 2))
++#define GICD_ITARGETSR(n)       (0x800 + ((n) << 2))
++#define GICC_CTLR               0x00
++#define GICC_PMR                0x04
++#define GICC_IAR                0x0C
++#define GICC_EOIR               0x10
++#define GIC_SPURIOUS            1022
++
++/* Legacy ICU: mask its IRQ/FIQ outputs to both cores, the GIC routes everything. */
++#define ICU_PHYS                0xD4282000
++#define ICU_A9C0_GBL_INT_MSK    0x114
++#define ICU_A9C1_GBL_INT_MSK    0x144
++
++/* MMP APB timer 0. */
++#define MMP_TIMER_PHYS          0xD4014000
++#define MMP_TMR_CCR             0x00
++#define MMP_TMR_TN_MM(n, m)     (0x04 + ((n) << 3) + (((n) + (m)) << 2))
++#define MMP_TMR_PLCR(n)         (0x58 + ((n) << 2))
++#define MMP_TMR_IER(n)          (0x40 + ((n) << 2))
++#define MMP_TMR_ICR(n)          (0x74 + ((n) << 2))
++#define MMP_TMR_CER             0x84
++#define MMP_TMR_CMR             0x88
++#define MMP_TMR_CVWR(n)         (0xA4 + ((n) << 2))
++#define MMP_EVENT_COUNTER       0
++#define MMP_FREE_COUNTER        1
++#define MMP_COUNTER_READ_SPINS  12
++#define MMP_TIMER_HZ            3250000ULL
++#define MMP_TIMER_IRQ           45
++#define PXA988_TICK_HZ          100
++
++/* Watchdog reset (Pxa988ResetSystemLib). */
++#define MPMU_PHYS               0xD4050000
++#define MPMU_MAP_SIZE           0x2000
++#define MPMU_CPRR               0x0020
++#define MPMU_WDTPCR             0x0200
++#define MPMU_APRR               0x1020
++#define MPMU_APRR_CPR           (1 << 0)
++#define MPMU_APRR_WDTR          (1 << 4)
++#define WDT_PHYS                0xD4080000
++#define WDT_WMER                0x64
++#define WDT_WMR                 0x68
++#define WDT_WVR                 0x6C
++#define WDT_WSR                 0x70
++#define WDT_WFAR                0x9C
++#define WDT_WSAR                0xA0
++
++/* goyalog RAM log (keep in sync with WinRT/drivers/common/goyalog.h). */
++#define GOYALOG_PHYS            0x08100000
++#define GOYALOG_SIZE            0x00080000
++#define GOYALOG_MAGIC0          0x41594F47      /* "GOYA" */
++#define GOYALOG_MAGIC1          0x31474F4C      /* "LOG1" */
++#define GOYALOG_TEXT_OFF        0x00000100
++#define GOYALOG_CRASH_OFF       0x00070000
++#define GOYALOG_TEXT_MAX        (GOYALOG_CRASH_OFF - GOYALOG_TEXT_OFF)
++#define GOYALOG_CRASH_MAX       (GOYALOG_SIZE - GOYALOG_CRASH_OFF)
++#define GOYALOG_SAVED           0
++#define GOYALOG_RUNNING         1
++#define GOYALOG_CRASHED         2
++#define GOYALOG_SHUTDOWN        3
++#define GOYALOG_STOP_DARWIN_PANIC 0x44415257    /* "DARW" */
++
++typedef struct {
++    uint32_t Site, Count, ExcCode, ExcInfo;
++} goyalog_slot_t;
++
++typedef struct {
++    uint32_t Magic0, Magic1;
++    uint32_t State;
++    uint32_t Boot;
++    uint32_t Used;
++    uint32_t Uptime;
++    uint32_t CrashUsed;
++    uint32_t StopCode;
++    goyalog_slot_t Slot[8];
++} goyalog_hdr_t;
++
++extern void rtclock_intr(arm_saved_state_t * regs);
++extern void rtc_configure(uint64_t hz);
++extern int (*PE_halt_restart)(unsigned int type);
++extern const char *panicstr;            /* kern/debug.h, not visible to pexpert */
++
++/* IOKit/IOPlatformExpert.h (C++ only): kPEHaltCPU 0, kPERestartCPU 1, kPEPanicRestartCPU 4. */
++#define PXA988_PE_RESTART_CPU   1
++#define PXA988_PE_PANIC_RESTART 4
++extern void vcputc(int l, int u, int c);
++
++uint64_t clock_decrementer = 0;
++
++static vm_offset_t gPxaGicDist;
++static vm_offset_t gPxaGicCpu;
++static vm_offset_t gPxaIcu;
++static vm_offset_t gPxaTimer;
++static vm_offset_t gPxaMpmu;
++static vm_offset_t gPxaWdt;
++
++static volatile goyalog_hdr_t *gPxaLog;
++static volatile char *gPxaLogText;
++static volatile char *gPxaLogCrash;
++
++/* Text written before the RAM log is mapped (no VM yet). */
++static char pxa_early_buf[16384];
++static uint32_t pxa_early_used;
++
++static boolean_t clock_initialized = FALSE;
++static volatile boolean_t clock_had_irq = FALSE;
++static uint32_t clock_last_raw;
++static uint64_t clock_high;
++static uint32_t clock_base_raw;     /* counter at timebase init: the firmware ran it since power-on */
++static uint32_t clock_ticks;
++static uint32_t pxa_unexpected_irqs;
++
++/*
++ * Watchdog hang guard. Pxa988SmpDxe arms the WDT at ExitBootServices (up to
++ * 240 s; Windows' goyabug disarms it). The PE keeps it armed and feeds it from
++ * the 1 Hz uptime tick, so a hang (no timer interrupts) still ends in a
++ * watchdog reset, and the firmware saves the RAM log and starts TWRP.
++ * pxa_wdt=0 turns it off.
++ */
++#define PXA_WDT_SECONDS         30
++static uint32_t pxa_wdt_window;         /* WDT ticks; 0 = not feeding */
++static uint32_t pxa_wdt_first;
++static uint32_t pxa_wdt_feeds;
++static boolean_t pxa_wdt_self_armed;
++/* pxa_save_after=<s>: after that many seconds, mark the log (stop code TIME) and
++ * reset, so the firmware saves the whole RAM log even if nothing went wrong. */
++static uint32_t pxa_save_after;
++#define GOYALOG_STOP_SAVE_AFTER 0x54494D45      /* "TIME" */
++
++/* ---- RAM log --------------------------------------------------------------- */
++
++static void pxa988_log_store(char c)
++{
++    if (panicstr && gPxaLogCrash) {
++        if (gPxaLog->CrashUsed < GOYALOG_CRASH_MAX)
++            gPxaLogCrash[gPxaLog->CrashUsed++] = c;
++        return;
++    }
++    if (gPxaLogText) {
++        if (gPxaLog->Used < GOYALOG_TEXT_MAX)
++            gPxaLogText[gPxaLog->Used++] = c;
++        return;
++    }
++    if (pxa_early_used < sizeof(pxa_early_buf))
++        pxa_early_buf[pxa_early_used++] = c;
++}
++
++/* PE_kputc / PE_early_puts / console tap. Never blocks, never takes a lock. */
++void pxa988_debug_putc(char c)
++{
++    static boolean_t at_line_start = TRUE;
++
++    if (c == '\r' || c == '\0')
++        return;
++    /* "[s.cc] " at the start of each line once the 100 Hz tick runs, so the log
++     * shows when the tick stops. */
++    if (at_line_start && gPxaLog && clock_initialized && !panicstr) {
++        char ts[16];
++        uint32_t s = gPxaLog->Uptime, cs = clock_ticks, n = 0, i;
++        char digits[10];
++        ts[n++] = '[';
++        i = 0;
++        do { digits[i++] = '0' + (s % 10); s /= 10; } while (s && i < sizeof(digits));
++        while (i) ts[n++] = digits[--i];
++        ts[n++] = '.';
++        ts[n++] = '0' + (cs / 10) % 10;
++        ts[n++] = '0' + cs % 10;
++        ts[n++] = ']';
++        ts[n++] = ' ';
++        for (i = 0; i < n; i++)
++            pxa988_log_store(ts[i]);
++    }
++    at_line_start = (c == '\n');
++    pxa988_log_store(c);
++}
++
++void pxa988_log_puts(const char *s)
++{
++    while (*s)
++        pxa988_debug_putc(*s++);
++}
++
++static void pxa988_log_init(void)
++{
++    volatile goyalog_hdr_t *h;
++    uint32_t i;
++
++    h = (volatile goyalog_hdr_t *) ml_io_map(GOYALOG_PHYS, GOYALOG_SIZE);
++    if (!h)
++        return;
++
++    /*
++     * GoyaDarwinBoot.efi starts the log (State = RUNNING, its own lines). Keep
++     * those and append. Otherwise start a new log with the next boot number.
++     */
++    if (h->Magic0 == GOYALOG_MAGIC0 && h->Magic1 == GOYALOG_MAGIC1 &&
++        h->State == GOYALOG_RUNNING && h->Used <= GOYALOG_TEXT_MAX &&
++        h->CrashUsed <= GOYALOG_CRASH_MAX) {
++        /* continue */
++    } else {
++        uint32_t boot = (h->Magic0 == GOYALOG_MAGIC0 && h->Magic1 == GOYALOG_MAGIC1) ? h->Boot + 1 : 1;
++        h->Magic0 = 0;
++        h->State = GOYALOG_RUNNING;
++        h->Boot = boot;
++        h->Used = 0;
++        h->Uptime = 0;
++        h->CrashUsed = 0;
++        h->StopCode = 0;
++        for (i = 0; i < 8; i++) {
++            h->Slot[i].Site = h->Slot[i].Count = 0;
++            h->Slot[i].ExcCode = h->Slot[i].ExcInfo = 0;
++        }
++        h->Magic1 = GOYALOG_MAGIC1;
++        h->Magic0 = GOYALOG_MAGIC0;
++    }
++
++    gPxaLogCrash = (volatile char *) h + GOYALOG_CRASH_OFF;
++    gPxaLog = h;
++    gPxaLogText = (volatile char *) h + GOYALOG_TEXT_OFF;
++
++    pxa988_log_puts("--- xnu (PXA988) ---\n");
++    for (i = 0; i < pxa_early_used; i++)
++        pxa988_log_store(pxa_early_buf[i]);
++    if (pxa_early_used >= sizeof(pxa_early_buf))
++        pxa988_log_puts("[early buffer full, text lost]\n");
++    pxa_early_used = 0;
++}
++
++/* ---- Watchdog reset -------------------------------------------------------- */
++
++static void pxa988_watchdog_reset(void)
++{
++    uint32_t val;
++
++    if (!gPxaMpmu || !gPxaWdt)
++        goto spin;
++
++    /* Hold the CP and reset the MSA so they cannot cancel the WDT reset. */
++    PXA_REG(gPxaMpmu, MPMU_APRR) |= MPMU_APRR_CPR;
++    PXA_REG(gPxaMpmu, MPMU_CPRR) |= (1 << 2) | (1 << 3);
++
++    PXA_REG(gPxaMpmu, MPMU_WDTPCR) = 0x7;
++    (void) PXA_REG(gPxaMpmu, MPMU_WDTPCR);
++    PXA_REG(gPxaMpmu, MPMU_WDTPCR) = 0x3;
++    (void) PXA_REG(gPxaMpmu, MPMU_WDTPCR);
++
++    PXA_REG(gPxaWdt, WDT_WFAR) = 0xBABA;
++    PXA_REG(gPxaWdt, WDT_WSAR) = 0xEB10;
++    PXA_REG(gPxaWdt, WDT_WMER) = 0x3;
++
++    PXA_REG(gPxaMpmu, MPMU_APRR) |= MPMU_APRR_WDTR;
++
++    PXA_REG(gPxaWdt, WDT_WFAR) = 0xBABA;
++    PXA_REG(gPxaWdt, WDT_WSAR) = 0xEB10;
++    PXA_REG(gPxaWdt, WDT_WSR) = 0;
++
++    val = PXA_REG(gPxaWdt, WDT_WVR);
++    PXA_REG(gPxaWdt, WDT_WFAR) = 0xBABA;
++    PXA_REG(gPxaWdt, WDT_WSAR) = 0xEB10;
++    PXA_REG(gPxaWdt, WDT_WMR) = (val + 0x20) & 0xFFFF;
++
++spin:
++    for (;;)
++        __asm__ volatile("wfi");
++}
++
++static void pxa988_wdt_write(uint32_t off, uint32_t value)
++{
++    PXA_REG(gPxaWdt, WDT_WFAR) = 0xBABA;
++    PXA_REG(gPxaWdt, WDT_WSAR) = 0xEB10;
++    PXA_REG(gPxaWdt, off) = value;
++}
++
++static void pxa988_wdt_disable(void)
++{
++    if (gPxaWdt)
++        pxa988_wdt_write(WDT_WMER, 0);
++    pxa_wdt_window = 0;
++}
++
++static void pxa988_wdt_init(void)
++{
++    unsigned int arg = 1;
++
++    if (!gPxaWdt)
++        return;
++    (void) PE_parse_boot_argn("pxa_save_after", &pxa_save_after, sizeof(pxa_save_after));
++    if (PE_parse_boot_argn("pxa_wdt", &arg, sizeof(arg)) && arg == 0) {
++        pxa988_wdt_disable();
++        kprintf(KPRINTF_PREFIX "watchdog disabled (pxa_wdt=0)\n");
++        return;
++    }
++    if ((PXA_REG(gPxaWdt, WDT_WMER) & 3) != 3) {
++        /*
++         * The firmware measures the WDT before its clock is on (0 ticks/s) and
++         * leaves it off. Turn the clock on as the reset path does (WDTPCR), let a
++         * WDT expiry reset the chip (APRR.WDTR), and arm it with the longest
++         * window; the first feeds measure the rate and shorten it to 30 s. If the
++         * counter does not move, pxa988_wdt_feed turns it off again.
++         */
++        uint32_t now;
++
++        PXA_REG(gPxaMpmu, MPMU_WDTPCR) = 0x7;
++        (void) PXA_REG(gPxaMpmu, MPMU_WDTPCR);
++        PXA_REG(gPxaMpmu, MPMU_WDTPCR) = 0x3;
++        (void) PXA_REG(gPxaMpmu, MPMU_WDTPCR);
++        PXA_REG(gPxaMpmu, MPMU_APRR) |= MPMU_APRR_WDTR;
++        pxa988_wdt_write(WDT_WSR, 0);
++        now = PXA_REG(gPxaWdt, WDT_WVR) & 0xFFFF;
++        pxa988_wdt_write(WDT_WMR, (now + 0xFF00) & 0xFFFF);
++        pxa988_wdt_write(WDT_WMER, 0x3);
++        pxa_wdt_window = 0xFF00;
++        pxa_wdt_self_armed = TRUE;
++        kprintf(KPRINTF_PREFIX "watchdog not armed by the firmware; armed it (WVR 0x%x)\n", now);
++        return;
++    }
++    /* Keep the firmware's remaining window until the tick rate is known. */
++    pxa_wdt_window = (PXA_REG(gPxaWdt, WDT_WMR) - PXA_REG(gPxaWdt, WDT_WVR)) & 0xFFFF;
++    kprintf(KPRINTF_PREFIX "watchdog armed by the firmware, %u ticks left; fed from the timer\n",
++            pxa_wdt_window);
++}
++
++/* From the timer interrupt, once a second. */
++static void pxa988_wdt_feed(void)
++{
++    uint32_t now, rate;
++
++    if (!pxa_wdt_window)
++        return;
++    now = PXA_REG(gPxaWdt, WDT_WVR) & 0xFFFF;
++    if (pxa_wdt_feeds == 0) {
++        pxa_wdt_first = now;
++    } else if (pxa_wdt_feeds == 1) {
++        rate = (now - pxa_wdt_first) & 0xFFFF;          /* ticks in one second */
++        kprintf(KPRINTF_PREFIX "watchdog runs at %u ticks/s\n", rate);
++        if (!rate && pxa_wdt_self_armed) {
++            pxa988_wdt_disable();
++            kprintf(KPRINTF_PREFIX "watchdog counter does not run, no hang guard\n");
++            return;
++        }
++        if (rate && rate * PXA_WDT_SECONDS < 0xFF00)
++            pxa_wdt_window = rate * PXA_WDT_SECONDS;
++    }
++    pxa_wdt_feeds++;
++    pxa988_wdt_write(WDT_WMR, (now + pxa_wdt_window) & 0xFFFF);
++}
++
++/* ---- MMP timer ------------------------------------------------------------- */
++
++/* Latch-safe read of counter n: latch, wait, then read until two reads agree. */
++static uint32_t pxa988_counter_read(int n)
++{
++    uint32_t value = 0, again;
++    int i;
++
++    PXA_REG(gPxaTimer, MMP_TMR_CVWR(n)) = 1;
++    for (i = 0; i < MMP_COUNTER_READ_SPINS; i++)
++        value = PXA_REG(gPxaTimer, MMP_TMR_CVWR(n));
++    for (i = 0; i < 16; i++) {
++        again = PXA_REG(gPxaTimer, MMP_TMR_CVWR(n));
++        if (again == value)
++            break;
++        value = again;
++    }
++    return value;
++}
++
++/* 64-bit timebase in 3.25 MHz ticks from the 32-bit free-running counter. */
++uint64_t PXA988_get_timebase(void)
++{
++    boolean_t istate;
++    uint32_t raw;
++    uint64_t now;
++
++    if (!clock_initialized)
++        return 0;
++
++    istate = ml_set_interrupts_enabled(FALSE);
++    raw = pxa988_counter_read(MMP_FREE_COUNTER);
++    /* A value slightly behind the last one is a bad latch, not a wrap. */
++    if ((int32_t)(raw - clock_last_raw) < 0 && (clock_last_raw - raw) < 0x40000000U)
++        raw = clock_last_raw;
++    if (raw < clock_last_raw)
++        clock_high += 0x100000000ULL;
++    clock_last_raw = raw;
++    /* Start the timebase at 0 here, as on QEMU, not at the firmware's
++     * power-on count, so mach_absolute_time and uptime are kernel time. */
++    now = (clock_high | raw) - clock_base_raw;
++    ml_set_interrupts_enabled(istate);
++    return now;
++}
++
++uint64_t PXA988_timer_value(void)
++{
++    return clock_decrementer;
++}
++
++static void pxa988_event_stop(void)
++{
++    PXA_REG(gPxaTimer, MMP_TMR_CER) &= ~(1U << MMP_EVENT_COUNTER);
++}
++
++static void pxa988_event_program(uint32_t ticks)
++{
++    pxa988_event_stop();
++    PXA_REG(gPxaTimer, MMP_TMR_ICR(MMP_EVENT_COUNTER)) = 0x1;
++    PXA_REG(gPxaTimer, MMP_TMR_IER(MMP_EVENT_COUNTER)) = 0x1;
++    PXA_REG(gPxaTimer, MMP_TMR_TN_MM(MMP_EVENT_COUNTER, 0)) = ticks - 1;
++    PXA_REG(gPxaTimer, MMP_TMR_CER) |= (1U << MMP_EVENT_COUNTER);
++}
++
++void PXA988_timer_enabled(int enable)
++{
++    if (!gPxaTimer)
++        return;
++    if (enable) {
++        uint64_t ticks = clock_decrementer;
++        if (ticks < 2)
++            ticks = 2;
++        if (ticks > 0xFFFFFFFFULL)
++            ticks = 0xFFFFFFFFULL;
++        pxa988_event_program((uint32_t) ticks);
++    } else {
++        PXA_REG(gPxaTimer, MMP_TMR_IER(MMP_EVENT_COUNTER)) = 0;
++        pxa988_event_stop();
++        PXA_REG(gPxaTimer, MMP_TMR_ICR(MMP_EVENT_COUNTER)) = 0x1;
++    }
++}
++
++static void pxa988_timer_hw_init(void)
++{
++    uint32_t cer = PXA_REG(gPxaTimer, MMP_TMR_CER);
++
++    /* Counter 0: match interrupt, fast clock, periodic reload from 0. */
++    PXA_REG(gPxaTimer, MMP_TMR_CER) = cer & ~(1U << MMP_EVENT_COUNTER);
++    PXA_REG(gPxaTimer, MMP_TMR_CCR) &= ~(3U << 0);
++    PXA_REG(gPxaTimer, MMP_TMR_CMR) |= (1U << MMP_EVENT_COUNTER);
++    PXA_REG(gPxaTimer, MMP_TMR_PLCR(MMP_EVENT_COUNTER)) = 1;
++    PXA_REG(gPxaTimer, MMP_TMR_ICR(MMP_EVENT_COUNTER)) = 0x7;
++    PXA_REG(gPxaTimer, MMP_TMR_IER(MMP_EVENT_COUNTER)) = 0;
++
++    /* Counter 1: fast clock, free running, no interrupt (already running from UEFI). */
++    PXA_REG(gPxaTimer, MMP_TMR_CCR) &= ~(3U << 2);
++    PXA_REG(gPxaTimer, MMP_TMR_CMR) |= (1U << MMP_FREE_COUNTER);
++    PXA_REG(gPxaTimer, MMP_TMR_PLCR(MMP_FREE_COUNTER)) = 0;
++    PXA_REG(gPxaTimer, MMP_TMR_ICR(MMP_FREE_COUNTER)) = 0x7;
++    PXA_REG(gPxaTimer, MMP_TMR_IER(MMP_FREE_COUNTER)) = 0;
++    PXA_REG(gPxaTimer, MMP_TMR_CER) |= (1U << MMP_FREE_COUNTER);
++}
++
++void PXA988_timebase_init(void)
++{
++    assert(gPxaTimer);
++
++    gPEClockFrequencyInfo.timebase_frequency_hz = MMP_TIMER_HZ;
++    clock_decrementer = MMP_TIMER_HZ / PXA988_TICK_HZ;
++    rtc_configure(MMP_TIMER_HZ);
++    kprintf(KPRINTF_PREFIX "MMP timer %llu Hz, tick every %llu counts\n",
++            MMP_TIMER_HZ, clock_decrementer);
++
++    PXA988_timer_enabled(FALSE);
++    pxa988_timer_hw_init();
++    clock_last_raw = clock_base_raw = pxa988_counter_read(MMP_FREE_COUNTER);
++    clock_high = 0;
++    clock_initialized = TRUE;
++
++    ml_set_interrupts_enabled(TRUE);
++    PXA988_timer_enabled(TRUE);
++
++    while (!clock_had_irq)
++        barrier();
++
++    kprintf(KPRINTF_PREFIX "timer interrupt seen, timebase %llu\n", PXA988_get_timebase());
++}
++
++/* ---- GIC ------------------------------------------------------------------- */
++
++void PXA988_interrupt_init(void)
++{
++    uint32_t lines, i;
++
++    /* Legacy ICU off: no IRQ/FIQ from it to either core. */
++    PXA_REG(gPxaIcu, ICU_A9C0_GBL_INT_MSK) = 0x3;
++    PXA_REG(gPxaIcu, ICU_A9C1_GBL_INT_MSK) = 0x3;
++
++    PXA_REG(gPxaGicDist, GICD_CTLR) = 0;
++    lines = ((PXA_REG(gPxaGicDist, GICD_TYPER) & 0x1F) + 1) * 32;
++    kprintf(KPRINTF_PREFIX "GIC distributor 0x%08x, cpu interface 0x%08x, %u lines\n",
++            GIC_DIST_PHYS, GIC_CPU_PAGE_PHYS + GIC_CPU_OFFSET, lines);
++
++    /* Everything off and not pending (the UEFI timer used the same counter). */
++    for (i = 0; i < lines / 32; i++) {
++        PXA_REG(gPxaGicDist, GICD_ICENABLER(i)) = 0xFFFFFFFF;
++        PXA_REG(gPxaGicDist, GICD_ICPENDR(i)) = 0xFFFFFFFF;
++    }
++    for (i = 0; i < lines / 4; i++)
++        PXA_REG(gPxaGicDist, GICD_IPRIORITYR(i)) = 0xA0A0A0A0;
++    /* SPIs to CPU0 (the first 8 words are banked SGIs/PPIs, read-only targets). */
++    for (i = 8; i < lines / 4; i++)
++        PXA_REG(gPxaGicDist, GICD_ITARGETSR(i)) = 0x01010101;
++
++    /* Only the tick for now; drivers enable their own lines later. */
++    PXA_REG(gPxaGicDist, GICD_ISENABLER(MMP_TIMER_IRQ / 32)) = 1U << (MMP_TIMER_IRQ % 32);
++    PXA_REG(gPxaGicDist, GICD_CTLR) = 1;
++
++    PXA_REG(gPxaGicCpu, GICC_PMR) = 0xF0;
++    PXA_REG(gPxaGicCpu, GICC_CTLR) = 1;
++}
++
++void PXA988_handle_interrupt(void *context)
++{
++    uint32_t ack = PXA_REG(gPxaGicCpu, GICC_IAR);
++    uint32_t irq = ack & 0x3FF;
++
++    if (irq >= GIC_SPURIOUS)
++        return;
++
++    if (irq == MMP_TIMER_IRQ) {
++        /* As the vendor kernel: clear, stop after each match, re-arm. */
++        PXA_REG(gPxaTimer, MMP_TMR_ICR(MMP_EVENT_COUNTER)) = 0x1;
++        pxa988_event_stop();
++        PXA988_timer_enabled(TRUE);
++
++        if (gPxaLog && ++clock_ticks >= PXA988_TICK_HZ) {
++            clock_ticks = 0;
++            gPxaLog->Uptime++;
++            pxa988_wdt_feed();
++            if (gPxaLog->Uptime <= 30 && context) {
++                /* Bring-up PC sampler: where the CPU was when the tick came in
++                 * (arm_saved_state_t: r0-r12, sp, lr, pc, cpsr). */
++                uint32_t *ss = (uint32_t *) context;
++                kprintf("pcsample: pc 0x%08x lr 0x%08x sp 0x%08x cpsr 0x%08x r0 0x%08x r7 0x%08x r12 0x%08x\n",
++                        ss[15], ss[14], ss[13], ss[16], ss[0], ss[7], ss[12]);
++            }
++            if (pxa_save_after && gPxaLog->Uptime >= pxa_save_after) {
++                pxa988_log_puts("\nPE_PXA988: pxa_save_after reached, saving the log and resetting\n");
++                gPxaLog->StopCode = GOYALOG_STOP_SAVE_AFTER;
++                gPxaLog->State = GOYALOG_CRASHED;
++                pxa988_watchdog_reset();
++            }
++        }
++        clock_had_irq = TRUE;
++        PXA_REG(gPxaGicCpu, GICC_EOIR) = ack;
++        rtclock_intr((arm_saved_state_t *) context);
++        return;
++    }
++
++    /* Nobody owns this line yet: turn it off so it cannot storm. */
++    PXA_REG(gPxaGicDist, GICD_ICENABLER(irq / 32)) = 1U << (irq % 32);
++    PXA_REG(gPxaGicCpu, GICC_EOIR) = ack;
++    if (pxa_unexpected_irqs++ < 16)
++        kprintf(KPRINTF_PREFIX "unexpected interrupt %u, masked\n", irq);
++}
++
++/* ---- UART (none connected) ------------------------------------------------- */
++
++/*
++ * ---- Keys as console input ---------------------------------------------------
++ * No UART cable and no keyboard: the side keys type preset lines. With serial=2
++ * the kernel polls uart_getc every 16 ms (serial_keyboard_poll) and feeds the
++ * console tty. Keys are active-low GPIOs in bank 0, pins already set up by the
++ * firmware: Volume Up = GPIO 1, Volume Down = GPIO 2, Home = GPIO 13.
++ *   Vol Up / Vol Down  next / previous preset: ^U (kill line), then its text
++ *   Home               Enter
++ * pxa_keys=0 turns this off.
++ */
++#define GPIO_PHYS               0xD4019000
++#define GPIO_GPLR               0x00
++#define KEY_VOLUP               (1U << 1)
++#define KEY_VOLDOWN             (1U << 2)
++#define KEY_HOME                (1U << 13)
++#define KEY_MASK                (KEY_VOLUP | KEY_VOLDOWN | KEY_HOME)
++
++static const char *const pxa_key_presets[] = {
++    "root",                     /* at login: (no password on the debug ramdisk) */
++    "uname -a",
++    "ls -l /",
++    "ps ax",
++    "df",
++    "mount",
++    "uptime",
++    "sysctl hw",
++    "ioreg -w0",
++    "sh /etc/rc.goya",
++    "clear",
++    "exit",
++};
++#define PXA_KEY_PRESETS (sizeof(pxa_key_presets) / sizeof(pxa_key_presets[0]))
++
++static vm_offset_t gPxaGpio;
++static uint32_t pxa_keys_down;          /* debounced: bit set = pressed */
++static uint32_t pxa_keys_last_raw;
++static int pxa_key_preset = -1;
++static char pxa_key_queue[96];
++static uint32_t pxa_key_head, pxa_key_tail;
++static boolean_t pxa_keys_off;
++
++/* pxa_autotype=<s> (bring-up, for unattended runs): from uptime <s>, type the
++ * presets root, uname -a, ps ax and sh /etc/rc.goya, each with Enter, 4 s apart,
++ * through the same queue the keys use. */
++static uint32_t pxa_autotype;
++static uint32_t pxa_autotype_step;
++static const int pxa_autotype_presets[] = { 0, 1, 3, 9 };
++
++static void pxa_key_push(char c)
++{
++    uint32_t next = (pxa_key_head + 1) % sizeof(pxa_key_queue);
++    if (next != pxa_key_tail) {
++        pxa_key_queue[pxa_key_head] = c;
++        pxa_key_head = next;
++    }
++}
++
++static void pxa_key_type_preset(int step)
++{
++    const char *s;
++
++    pxa_key_preset += step;
++    if (pxa_key_preset < 0)
++        pxa_key_preset = PXA_KEY_PRESETS - 1;
++    if (pxa_key_preset >= (int) PXA_KEY_PRESETS)
++        pxa_key_preset = 0;
++    pxa_key_push(0x15);                 /* ^U: kill the line typed so far */
++    for (s = pxa_key_presets[pxa_key_preset]; *s; s++)
++        pxa_key_push(*s);
++}
++
++static void pxa988_keys_poll(void)
++{
++    uint32_t raw, pressed;
++
++    if (pxa_keys_off)
++        return;
++    if (!gPxaGpio) {
++        unsigned int arg = 1;
++        if (PE_parse_boot_argn("pxa_keys", &arg, sizeof(arg)) && arg == 0) {
++            pxa_keys_off = TRUE;
++            return;
++        }
++        (void) PE_parse_boot_argn("pxa_autotype", &pxa_autotype, sizeof(pxa_autotype));
++        gPxaGpio = ml_io_map(GPIO_PHYS, PAGE_SIZE);
++        if (!gPxaGpio) {
++            pxa_keys_off = TRUE;
++            return;
++        }
++        /* Keys held at boot don't count. */
++        pxa_keys_last_raw = pxa_keys_down = ~PXA_REG(gPxaGpio, GPIO_GPLR) & KEY_MASK;
++        kprintf(KPRINTF_PREFIX "keys: Vol Up/Down pick a command, Home = Enter\n");
++        return;
++    }
++
++    if (pxa_autotype && gPxaLog &&
++        pxa_autotype_step < sizeof(pxa_autotype_presets) / sizeof(pxa_autotype_presets[0]) &&
++        gPxaLog->Uptime >= pxa_autotype + 4 * pxa_autotype_step) {
++        pxa_key_preset = pxa_autotype_presets[pxa_autotype_step++];
++        pxa_key_type_preset(0);
++        pxa_key_push('\r');
++    }
++
++    /* Debounce: a level must be seen on two polls in a row (16 ms apart). */
++    raw = ~PXA_REG(gPxaGpio, GPIO_GPLR) & KEY_MASK;
++    if (raw != pxa_keys_last_raw) {
++        pxa_keys_last_raw = raw;
++        return;
++    }
++    pressed = raw & ~pxa_keys_down;
++    pxa_keys_down = raw;
++
++    if (pressed & KEY_VOLUP)
++        pxa_key_type_preset(+1);
++    if (pressed & KEY_VOLDOWN)
++        pxa_key_type_preset(-1);
++    if (pressed & KEY_HOME)
++        pxa_key_push('\r');
++}
++
++static int PXA988_getc(void)
++{
++    char c;
++
++    if (pxa_key_head == pxa_key_tail)
++        pxa988_keys_poll();
++    if (pxa_key_head == pxa_key_tail)
++        return -1;
++    c = pxa_key_queue[pxa_key_tail];
++    pxa_key_tail = (pxa_key_tail + 1) % sizeof(pxa_key_queue);
++    return (unsigned char) c;
++}
++
++static void PXA988_uart_init(void)
++{
++    gPxaGicDist = ml_io_map(GIC_DIST_PHYS, PAGE_SIZE);
++    gPxaGicCpu = ml_io_map(GIC_CPU_PAGE_PHYS, PAGE_SIZE) + GIC_CPU_OFFSET;
++    gPxaIcu = ml_io_map(ICU_PHYS, PAGE_SIZE);
++    gPxaTimer = ml_io_map(MMP_TIMER_PHYS, PAGE_SIZE);
++    gPxaMpmu = ml_io_map(MPMU_PHYS, MPMU_MAP_SIZE);
++    gPxaWdt = ml_io_map(WDT_PHYS, PAGE_SIZE);
++    pxa988_wdt_init();
++}
++
++/* ---- Framebuffer ----------------------------------------------------------- */
++
++void PXA988_framebuffer_init(void)
++{
++    PE_Video console_video;
++    char tempbuf[16];
++
++    if (!PE_state.video.v_baseAddr || PE_state.video.v_depth != 32) {
++        kprintf(KPRINTF_PREFIX "no 32 bpp framebuffer from the loader\n");
++        return;
++    }
++
++    /* The GOP framebuffer, 1024x600 BGRA, rowbytes 4096 on goyawifi. */
++    console_video = PE_state.video;
++    console_video.v_baseAddr = PE_state.video.v_baseAddr | 1;  /* b0: physical address */
++    console_video.v_baseAddrHigh = 0;
++    console_video.v_offset = 0;
++    console_video.v_length = PE_state.video.v_rowBytes * PE_state.video.v_height;
++    console_video.v_scale = kPEScaleFactor1x;
++
++    kprintf(KPRINTF_PREFIX "framebuffer 0x%08lx %lux%lu rowbytes %lu\n",
++            PE_state.video.v_baseAddr, PE_state.video.v_width,
++            PE_state.video.v_height, PE_state.video.v_rowBytes);
++
++    if (PE_parse_boot_argn("-graphics-mode", tempbuf, sizeof(tempbuf)))
++        initialize_screen((void *) &console_video, kPEGraphicsMode);
++    else
++        initialize_screen((void *) &console_video, kPETextMode);
++}
++
++/* ---- Halt, restart, panic -------------------------------------------------- */
++
++static int PXA988_halt_restart(unsigned int type)
++{
++    if (gPxaLog)
++        gPxaLog->State = GOYALOG_SHUTDOWN;
++    if (type == PXA988_PE_RESTART_CPU || type == PXA988_PE_PANIC_RESTART)
++        pxa988_watchdog_reset();
++    pxa988_wdt_disable();       /* halt: stay down, no hang-guard reset */
++    return 0;
++}
++
++/* Called from Debugger() after the panic text and backtrace. Does not return. */
++void pxa988_panic_finish(void)
++{
++    unsigned int wait = 20;
++    uint64_t start, limit;
++
++    (void) PE_parse_boot_argn("pxa_panic_wait", &wait, sizeof(wait));
++    if (gPxaLog) {
++        gPxaLog->StopCode = GOYALOG_STOP_DARWIN_PANIC;
++        gPxaLog->State = GOYALOG_CRASHED;
++    }
++    if (!wait) {
++        pxa988_wdt_disable();   /* keep the panic screen up */
++        for (;;)
++            __asm__ volatile("wfi");
++    }
++    if (!gPxaTimer || !clock_initialized)
++        pxa988_watchdog_reset();
++
++    /* Interrupts are off here; count the free-running counter directly. */
++    start = PXA988_get_timebase();
++    limit = (uint64_t) wait * MMP_TIMER_HZ;
++    while (PXA988_get_timebase() - start < limit)
++        barrier();
++    pxa988_watchdog_reset();
++}
++
++/* ---- Dispatch -------------------------------------------------------------- */
++
++void PE_init_SocSupport_stub(void)
++{
++    PE_early_puts("PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)\n");
++
++    pxa988_log_init();
++
++    gPESocDispatch.uart_getc = PXA988_getc;
++    gPESocDispatch.uart_putc = pxa988_debug_putc;
++    gPESocDispatch.uart_init = PXA988_uart_init;
++
++    gPESocDispatch.interrupt_init = PXA988_interrupt_init;
++    gPESocDispatch.timebase_init = PXA988_timebase_init;
++    gPESocDispatch.get_timebase = PXA988_get_timebase;
++    gPESocDispatch.handle_interrupt = PXA988_handle_interrupt;
++    gPESocDispatch.timer_value = PXA988_timer_value;
++    gPESocDispatch.timer_enabled = PXA988_timer_enabled;
++    gPESocDispatch.framebuffer_init = PXA988_framebuffer_init;
++
++    PE_halt_restart = PXA988_halt_restart;
++
++    PXA988_uart_init();
++    PXA988_framebuffer_init();
++}
++
++#endif /* BOARD_CONFIG_PXA988 */
+diff --git a/xnu/pexpert/conf/files.arm b/xnu/pexpert/conf/files.arm
+index 8cc0ba3..f18ad31 100644
+--- a/xnu/pexpert/conf/files.arm
++++ b/xnu/pexpert/conf/files.arm
+@@ -10,6 +10,7 @@ pexpert/arm/common/pe_identify_machine.c	standard
+ pexpert/arm/pe_realview.c		standard
+ pexpert/arm/pe_qsd8250_leo.c standard
+ pexpert/arm/leo_qsd8250_timer.c standard
++pexpert/arm/pe_pxa988.c		standard
+ pexpert/arm/pe_omap3430.c		standard
+ pexpert/arm/pe_omap3530.c		standard
+ pexpert/arm/pe_omap335x.c		standard

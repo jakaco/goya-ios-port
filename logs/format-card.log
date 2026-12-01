@@ -1,0 +1,7 @@
+card: 31166976 KiB, partition 1 = LBA 8192 + 62325760 (FAT32 LBA)
+J:/edk2-goyawifi/ios-port/build/card/darwin-mbr.bin: 1 file pushed, 0 skipped. 5.7 MB/s (512 bytes in 0.000s)
+ 179       72   31166976 mmcblk1
+ 179       73   31162880 mmcblk1p1
+mkfs.fat 3.0.28 (2015-05-16)
+/dev/block/mmcblk1p1     29.7G    144.0K     29.7G   0% /sdpe
+adb: error: cannot stat '/j/edk2-goyawifi/ios-port/build/card/darwin/GoyaDarwinBoot.efi': No such file or directory

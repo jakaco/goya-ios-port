@@ -1,0 +1,6 @@
+# Third-party clones, Apple-derived binaries (kernel, ramdisk, IPSW contents) and build output stay local.
+/build/
+/src/
+/toolchain/
+*.dmg
+*.ipsw

@@ -1,0 +1,445 @@
+goyalog: Windows boot 1, crash after 120 s, stop code 0x54494D45
+boot log 28652 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8158956 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B13EEC (entry 0x1741B8E0), ramdisk 0x17B14000, devicetree 0x19314000, boot_args 0x19315C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=md0 cpus=1 pxa_save_after=120"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82015c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x80119000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Mon Nov 30 22:02:18 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80650000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 48231204
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.02] Initializing serial KDP
+[0.02] Kernel boot args: '-v debug=0x14e rd=md0 cpus=1 pxa_save_after=120'
+[0.02] iBoot version: 
+[0.02] PE_init_iokit: starting IOKit now!
+[0.02] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.02] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.03] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[0.03] 	The Regents of the University of California. All rights reserved.
+[0.03] 
+[0.03] MAC Framework successfully initialized
+[0.03] using 3343 buffer headers and 3343 cluster IO buffer headers
+[0.04] AppleARMPE::start: Welcome to the NeXT generation.
+[0.07] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[0.07] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[0.07] AppleARMCPU::start: registered processor with Mach subsystem.
+[0.08] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[1.78] MAC Framework enabling singlelabel support:  ->  ()
+[1.78] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[1.78] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[1.78] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[1.78] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[1.78] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[1.78] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[1.78] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[1.78] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[1.78] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[1.78] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[1.78] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[1.78] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[1.78] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[1.78] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[1.78] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[1.78] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[1.78] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[1.78] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[1.78] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[1.78] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[1.78] mbinit: done [40 MB total pool size, (27/13) split]
+[1.78] Pthread support ABORTS when sync kernel primitives misused
+[1.78] bsd_autoconf: calling kminit
+[1.78] lo0: attached
+[1.78] lo0: attached v2 protocol 30
+[1.78] gif0: attached
+[1.78] stf0: attached
+[1.78] Added memory device md0/rmd0 (02000000/0D000000) at 0000000080814000 for 0000000001800000
+[1.78] BSD root: md0, major 2, minor 0
+[1.78] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[1.78] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[1.79] ml_static_mfree: Released 0x138 pages at VA 0x806dc000, size:0x137eec, last ppn: 0x17b13
+[1.79] abort #1 data pc 0x80117edc far 0x806dc000 fsr 0x807 cpsr 0x600001d3
+[1.79] abort #2 data pc 0x80117edc far 0x806dd000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #3 data pc 0x80117edc far 0x806de000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #4 data pc 0x80117edc far 0x806df000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #5 data pc 0x80117edc far 0x806e0000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #6 data pc 0x80117edc far 0x806e1000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #7 data pc 0x80117edc far 0x806e2000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #8 data pc 0x80117edc far 0x806e3000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #9 data pc 0x80117edc far 0x806e4000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #10 data pc 0x80117edc far 0x806e5000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #11 data pc 0x80117edc far 0x806e6000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #12 data pc 0x80117edc far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #13 data pc 0x80117edc far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #14 data pc 0x80117edc far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #15 data pc 0x80117edc far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[1.79] abort #16 data pc 0x80117edc far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[1.80] attempting to start init of /sbin/launchd
+[1.80] exectrace: copyout name
+[1.80] exectrace: copyout argv
+[1.80] exectrace: execve
+[1.80] exectrace: exec_activate_image
+[1.80] exectrace: execargs_alloc
+[1.80] exectrace: namei
+[1.80] exectrace: check_permissions
+[1.80] exectrace: read header
+[1.80] exectrace: imgact
+[1.80] exectrace: load_machfile
+[1.80] dyld_slide: 0x00042000
+[1.80] dyld_slide: 0x00042000
+[1.80] exec_mach_imgact: mach_header = 43000, sp 2fdbdf54
+[2.00] PE_PXA988: watchdog runs at 1733 ticks/s
+[2.45] abort #4096 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[2.89] abort #8192 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[3.32] abort #12288 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[3.75] abort #16384 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[4.19] abort #20480 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[4.62] abort #24576 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[5.05] abort #28672 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[5.49] abort #32768 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[5.92] abort #36864 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[6.35] abort #40960 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[6.78] abort #45056 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[7.22] abort #49152 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[7.65] abort #53248 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[8.08] abort #57344 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[8.52] abort #61440 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[8.95] abort #65536 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[9.38] abort #69632 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[9.82] abort #73728 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[10.25] abort #77824 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[10.68] abort #81920 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[11.11] abort #86016 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[11.55] abort #90112 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[11.98] abort #94208 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[12.41] abort #98304 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[12.85] abort #102400 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[13.28] abort #106496 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[13.71] abort #110592 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[14.15] abort #114688 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[14.58] abort #118784 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[15.01] abort #122880 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[15.45] abort #126976 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[15.88] abort #131072 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[16.31] abort #135168 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[16.75] abort #139264 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[17.18] abort #143360 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[17.62] abort #147456 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[18.05] abort #151552 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[18.48] abort #155648 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[18.91] abort #159744 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[19.35] abort #163840 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[19.78] abort #167936 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[20.21] abort #172032 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[20.64] abort #176128 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[21.08] abort #180224 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[21.51] abort #184320 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[21.94] abort #188416 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[22.38] abort #192512 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[22.81] abort #196608 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[23.24] abort #200704 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[23.67] abort #204800 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[24.11] abort #208896 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[24.54] abort #212992 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[24.97] abort #217088 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[25.40] abort #221184 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[25.84] abort #225280 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[26.27] abort #229376 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[26.70] abort #233472 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[27.14] abort #237568 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[27.57] abort #241664 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[28.00] abort #245760 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[28.44] abort #249856 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[28.87] abort #253952 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[29.30] abort #258048 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[29.73] abort #262144 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[30.17] abort #266240 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[30.60] abort #270336 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[31.03] abort #274432 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[31.47] abort #278528 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[31.90] abort #282624 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[32.33] abort #286720 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[32.77] abort #290816 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[33.20] abort #294912 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[33.63] abort #299008 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[34.07] abort #303104 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[34.50] abort #307200 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[34.93] abort #311296 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[35.36] abort #315392 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[35.80] abort #319488 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[36.23] abort #323584 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[36.66] abort #327680 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[37.10] abort #331776 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[37.53] abort #335872 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[37.96] abort #339968 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[38.40] abort #344064 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[38.83] abort #348160 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[39.26] abort #352256 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[39.70] abort #356352 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[40.13] abort #360448 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[40.56] abort #364544 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[40.99] abort #368640 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[41.43] abort #372736 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[41.86] abort #376832 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[42.29] abort #380928 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[42.73] abort #385024 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[43.16] abort #389120 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[43.59] abort #393216 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[44.03] abort #397312 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[44.46] abort #401408 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[44.89] abort #405504 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[45.32] abort #409600 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[45.76] abort #413696 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[46.19] abort #417792 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[46.63] abort #421888 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[47.06] abort #425984 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[47.49] abort #430080 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[47.92] abort #434176 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[48.36] abort #438272 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[48.79] abort #442368 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[49.22] abort #446464 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[49.66] abort #450560 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[50.09] abort #454656 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[50.52] abort #458752 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[50.95] abort #462848 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[51.39] abort #466944 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[51.82] abort #471040 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[52.25] abort #475136 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[52.69] abort #479232 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[53.12] abort #483328 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[53.55] abort #487424 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[53.99] abort #491520 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[54.42] abort #495616 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[54.85] abort #499712 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[55.28] abort #503808 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[55.72] abort #507904 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[56.15] abort #512000 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[56.58] abort #516096 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[57.02] abort #520192 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[57.45] abort #524288 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[57.88] abort #528384 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[58.32] abort #532480 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[58.75] abort #536576 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[59.18] abort #540672 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[59.62] abort #544768 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[60.05] abort #548864 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[60.48] abort #552960 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[60.91] abort #557056 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[61.35] abort #561152 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[61.78] abort #565248 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[62.21] abort #569344 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[62.65] abort #573440 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[63.08] abort #577536 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[63.51] abort #581632 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[63.95] abort #585728 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[64.38] abort #589824 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[64.81] abort #593920 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[65.24] abort #598016 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[65.68] abort #602112 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[66.11] abort #606208 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[66.54] abort #610304 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[66.98] abort #614400 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[67.41] abort #618496 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[67.84] abort #622592 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[68.27] abort #626688 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[68.71] abort #630784 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[69.14] abort #634880 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[69.58] abort #638976 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[70.01] abort #643072 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[70.44] abort #647168 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[70.88] abort #651264 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[71.31] abort #655360 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[71.74] abort #659456 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[72.18] abort #663552 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[72.61] abort #667648 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[73.04] abort #671744 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[73.48] abort #675840 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[73.91] abort #679936 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[74.34] abort #684032 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[74.77] abort #688128 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[75.21] abort #692224 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[75.64] abort #696320 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[76.07] abort #700416 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[76.51] abort #704512 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[76.94] abort #708608 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[77.37] abort #712704 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[77.81] abort #716800 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[78.24] abort #720896 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[78.67] abort #724992 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[79.10] abort #729088 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[79.54] abort #733184 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[79.97] abort #737280 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[80.40] abort #741376 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[80.84] abort #745472 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[81.27] abort #749568 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[81.70] abort #753664 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[82.14] abort #757760 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[82.57] abort #761856 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[83.00] abort #765952 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[83.43] abort #770048 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[83.87] abort #774144 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[84.30] abort #778240 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[84.73] abort #782336 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[85.17] abort #786432 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[85.60] abort #790528 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[86.03] abort #794624 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[86.47] abort #798720 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[86.90] abort #802816 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[87.33] abort #806912 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[87.76] abort #811008 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[88.20] abort #815104 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[88.63] abort #819200 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[89.06] abort #823296 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[89.50] abort #827392 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[89.93] abort #831488 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[90.36] abort #835584 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[90.79] abort #839680 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[91.23] abort #843776 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[91.66] abort #847872 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[92.10] abort #851968 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[92.53] abort #856064 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[92.96] abort #860160 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[93.40] abort #864256 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[93.83] abort #868352 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[94.26] abort #872448 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[94.70] abort #876544 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[95.13] abort #880640 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[95.56] abort #884736 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[96.00] abort #888832 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[96.43] abort #892928 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[96.86] abort #897024 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[97.29] abort #901120 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[97.73] abort #905216 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[98.16] abort #909312 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[98.59] abort #913408 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[99.03] abort #917504 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[99.46] abort #921600 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[99.89] abort #925696 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[100.33] abort #929792 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[100.76] abort #933888 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[101.19] abort #937984 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[101.63] abort #942080 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[102.06] abort #946176 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[102.49] abort #950272 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[102.93] abort #954368 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[103.36] abort #958464 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[103.79] abort #962560 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[104.23] abort #966656 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[104.66] abort #970752 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[105.09] abort #974848 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[105.53] abort #978944 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[105.96] abort #983040 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[106.39] abort #987136 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[106.83] abort #991232 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[107.26] abort #995328 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[107.69] abort #999424 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[108.13] abort #1003520 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[108.56] abort #1007616 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[108.99] abort #1011712 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[109.43] abort #1015808 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[109.86] abort #1019904 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[110.29] abort #1024000 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[110.73] abort #1028096 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[111.16] abort #1032192 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[111.59] abort #1036288 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[112.03] abort #1040384 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[112.46] abort #1044480 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[112.89] abort #1048576 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[113.32] abort #1052672 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[113.76] abort #1056768 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[114.19] abort #1060864 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[114.62] abort #1064960 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[115.06] abort #1069056 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[115.49] abort #1073152 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[115.92] abort #1077248 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[116.36] abort #1081344 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[116.79] abort #1085440 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[117.22] abort #1089536 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[117.66] abort #1093632 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[118.09] abort #1097728 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[118.52] abort #1101824 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[118.96] abort #1105920 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[119.39] abort #1110016 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[119.82] abort #1114112 data pc 0x2fe59fec far 0xf5040 fsr 0x80f cpsr 0x30
+[120.00] 
+[120.00] PE_PXA988: pxa_save_after reached, saving the log and resetting
