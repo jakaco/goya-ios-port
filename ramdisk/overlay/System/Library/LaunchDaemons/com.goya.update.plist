@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Flush the buffer cache every 30 s, as macOS's update(8) does: this launchd has no
+	     periodic sync, so writes to the card's root were lost on a reset (MILESTONE4.md). -->
+	<key>Label</key>
+	<string>com.goya.update</string>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>while :; do sleep 30; sync; done</string>
+	</array>
+</dict>
+</plist>

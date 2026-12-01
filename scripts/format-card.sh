@@ -8,7 +8,7 @@
 #   \EFI\Microsoft\Boot\BCD      placeholder: the firmware saves goyalog only to the volume that has it
 #   \goya\logs\                  where those logs land (boot-NNNN-<state>.txt)
 #   \darwin\...                  build/card/darwin (stage-card.sh)
-# and partition 2, type 0xAF (Apple_HFS), over the rest of the card: the root filesystem for
+# and partition 2, type 0xAF (Apple_HFS), ROOT_MB (default 1024, the size build-rootfs.sh makes) long: the root filesystem for
 # rd=disk0s2, written by push-root.sh.
 # Usage: format-card.sh --yes-wipe-the-card [--no-root]
 set -euo pipefail
@@ -26,7 +26,7 @@ START=8192
 if [ "${2:-}" = --no-root ]; then
   SIZE=$((SECTORS - START)); START2=0; SIZE2=0; TYPE2=00
 else
-  SIZE=$((2 * 1024 * 2048)); START2=$((START + SIZE)); SIZE2=$((SECTORS - START2)); TYPE2=af
+  SIZE=$((2 * 1024 * 2048)); START2=$((START + SIZE)); SIZE2=$((${ROOT_MB:-1024} * 2048)); TYPE2=af
 fi
 echo "card: $KB KiB, partition 1 = LBA $START + $SIZE (FAT32 LBA), partition 2 = LBA $START2 + $SIZE2 (type 0x$TYPE2)"
 

@@ -332,6 +332,14 @@ binary dies with an undefined-instruction exception, check what it needs before 
   (`rd=disk0s2`) instead of the ramdisk.
 - **Status: microSD done**, see `MILESTONE4.md` (`IOS7GoyaSDHC` on goyasdhc's sdcore, root from p2 with
   `rd=disk0s2`, writes persist). The eMMC is deliberately not touched yet (it holds the tablet's own system).
+  Follow-up fixes:
+  - log clock from the timebase;
+  - a periodic sync job;
+  - jump-scrolling console (boot to `login:` in about 59 s);
+  - p2 sized to the root volume;
+  - faster push-root.
+
+  Open: the fsck quick check exits 8, and the kernel's linear map may be effectively uncached.
 
 ### Milestone 5: SpringBoard
 - **Root filesystem:** decrypt the iPad 2 (iPad2,1) IPSW for the chosen iOS version and copy it to a microSD

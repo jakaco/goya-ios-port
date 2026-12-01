@@ -1,3 +1,37 @@
+diff --git a/xnu/bsd/dev/arm/unix_syscalls.c b/xnu/bsd/dev/arm/unix_syscalls.c
+index 72d840a..b50a273 100644
+--- a/xnu/bsd/dev/arm/unix_syscalls.c
++++ b/xnu/bsd/dev/arm/unix_syscalls.c
+@@ -439,6 +439,29 @@ void unix_syscall(arm_saved_state_t * state)
+         error = ios7lab_guarded_kqueue(p, (user_addr_t)state->r[first],
+                                       state->r[first + 1], &uthread->uu_rval[0]);
+     } else
++#endif
++#if BOARD_CONFIG_PXA988
++    /* Bring-up: a process sending itself a fatal signal (abort(), the soft-divide
++     * runtime's raise(SIGFPE), ...) logs its user backtrace: pc, lr, then the r7
++     * frame chain. Match the addresses against "exec_mach_imgact: mach_header = ..." */
++    if ((code == 37 /* kill */ && (int)uthread->uu_arg[0] == p->p_pid) || code == 328 /* __pthread_kill */) {
++        int sig = (int)uthread->uu_arg[1];
++        if (sig == SIGILL || sig == SIGTRAP || sig == SIGABRT || sig == SIGFPE || sig == SIGBUS || sig == SIGSEGV) {
++            uint32_t fp = state->r[7], frame[2];
++            int depth;
++            kprintf("selfsignal: pid %d (%s) sig %d pc 0x%08x lr 0x%08x sp 0x%08x bt:", p->p_pid, p->p_comm,
++                    sig, state->pc, state->lr, state->sp);
++            for (depth = 0; depth < 16 && fp && !(fp & 3); depth++) {
++                if (copyin((user_addr_t)fp, frame, sizeof(frame)))
++                    break;
++                kprintf(" 0x%08x", frame[1]);
++                if (frame[0] <= fp)
++                    break;
++                fp = frame[0];
++            }
++            kprintf("\n");
++        }
++    }
+ #endif
+     error = (*(callp->sy_call)) (p, (void *) uthread->uu_arg, &(uthread->uu_rval[0]));
+     AUDIT_SYSCALL_EXIT(code, p, uthread, error);
 diff --git a/xnu/bsd/kern/kern_exec.c b/xnu/bsd/kern/kern_exec.c
 index fc71733..f2553e7 100644
 --- a/xnu/bsd/kern/kern_exec.c
@@ -1788,7 +1822,7 @@ index c7e98bf..8e175bc 100644
  
      /* Enter KDP if necessary. */
 diff --git a/xnu/osfmk/arm/pmap.c b/xnu/osfmk/arm/pmap.c
-index 34f49e5..0d42606 100644
+index 34f49e5..9ff4e0f 100644
 --- a/xnu/osfmk/arm/pmap.c
 +++ b/xnu/osfmk/arm/pmap.c
 @@ -202,7 +202,7 @@ uint32_t virt_begin, virt_end;  /* Virtual Address Space. */
@@ -1824,7 +1858,35 @@ index 34f49e5..0d42606 100644
      }
  
      if (__improbable((pmap == kernel_pmap) && (flush_self != TRUE))) {
-@@ -2660,7 +2670,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
+@@ -2000,6 +2010,27 @@ vm_offset_t io_map(vm_offset_t phys_addr, vm_size_t size, unsigned int flags)
+         (void) kmem_alloc_pageable(kernel_map, &start, round_page(size));
+         (void) pmap_map(start, phys_addr, phys_addr + round_page(size), VM_PROT_READ | VM_PROT_WRITE, flags);
+     }
++#if BOARD_CONFIG_PXA988
++    /*
++     * Neither pmap_enter nor the bootstrap pmap_map_bd use the cache flags: their bits come
++     * from the page database, so unmanaged memory (the framebuffer below the kernel) was
++     * always strongly ordered. Honour write-combine as Normal non-cacheable (TEX 001,
++     * C=B=0) so framebuffer stores can be buffered. Device registers keep VM_WIMG_IO.
++     * (kprintf is defined away in this file, hence the parentheses.)
++     */
++    if (flags == VM_WIMG_WCOMB) {
++        vm_offset_t va;
++        for (va = start; va < start + round_page(size); va += PAGE_SIZE) {
++            pt_entry_t *pte = (pt_entry_t *) pmap_pte(kernel_pmap, va);
++            if (pte)
++                *pte = (*pte & cacheability_mask) | ARM_L2_4KB_TEX(ARM_L2_TEX_001);
++        }
++        __asm__ __volatile__("dsb" ::: "memory");
++        arm_tlb_flushID();
++        (kprintf)("io_map: 0x%08x (%u KB at phys 0x%08x) write-combined\n",
++            (unsigned) start, (unsigned) (round_page(size) >> 10), (unsigned) phys_addr);
++    }
++#endif
+ 
+     return (start);
+ }
+@@ -2660,7 +2691,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
      /*
       * Make sure we don't go to the ARM Vector Table.
       */
@@ -1839,7 +1901,7 @@ index 34f49e5..0d42606 100644
  
      /*
       * Set the available page amount. 
-@@ -2845,7 +2862,7 @@ void pmap_create_sharedpage(void)
+@@ -2845,7 +2883,7 @@ void pmap_create_sharedpage(void)
       * Memset it.
       */
      memset((void *) _COMM_PAGE_BASE_ADDRESS, 0x00, PAGE_SIZE);
@@ -1848,7 +1910,7 @@ index 34f49e5..0d42606 100644
      /* Retain the control ABI at 0x40000000 and expose the same data read-only
       * at the address used by the original iOS 7 dyld. Offset 0x90 remains
       * zero: Cortex-A8 must take mach_absolute_time's syscall fallback,
-@@ -3239,7 +3256,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -3239,7 +3277,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
  
          if (va == _COMM_PAGE_BASE_ADDRESS)
              template_pte |= L2_ACCESS_USER;
@@ -1857,7 +1919,7 @@ index 34f49e5..0d42606 100644
          if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
              template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
  #endif
-@@ -3431,7 +3448,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -3431,7 +3469,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
       */
      if (va == _COMM_PAGE_BASE_ADDRESS)
          template_pte |= L2_ACCESS_USER;
@@ -1966,6 +2028,83 @@ index a8e5b12..91595ea 100644
  #endif
  	/* The console device output routines are assumed to be
  	 * non-reentrant.
+diff --git a/xnu/osfmk/console/video_console.c b/xnu/osfmk/console/video_console.c
+index dbf42f0..e13f30e 100644
+--- a/xnu/osfmk/console/video_console.c
++++ b/xnu/osfmk/console/video_console.c
+@@ -267,6 +267,7 @@ static void gc_clear_line(unsigned int xx, unsigned int yy, int which);
+ static void gc_clear_screen(unsigned int xx, unsigned int yy, int top,
+ 		unsigned int bottom, int which);
+ static void gc_enable(boolean_t enable);
++static unsigned int gc_scroll_line(void);
+ static void gc_hide_cursor(unsigned int xx, unsigned int yy);
+ static void gc_initialize(struct vc_info * info);
+ static boolean_t gc_is_tab_stop(unsigned int column);
+@@ -911,8 +912,7 @@ gc_putc_normal(unsigned char ch)
+ 	case 0x0c:
+ 	case '\n':		/* Line feed		 */
+ 		if (gc_y >= gc_scrreg_bottom -1 ) {
+-			gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
+-			gc_y = gc_scrreg_bottom - 1;
++			gc_y = gc_scrreg_bottom - gc_scroll_line();
+ 		} else {
+ 			gc_y++;
+ 		}
+@@ -940,8 +940,7 @@ gc_putc_normal(unsigned char ch)
+ 			if (gc_hanging_cursor) {
+ 				gc_x = 0;
+ 				if (gc_y >= gc_scrreg_bottom -1 ) {
+-					gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
+-					gc_y = gc_scrreg_bottom - 1;
++					gc_y = gc_scrreg_bottom - gc_scroll_line();
+ 				} else {
+ 					gc_y++;
+ 				}
+@@ -1250,6 +1249,32 @@ gc_scroll_up(int num, unsigned int top, unsigned int bottom)
+ 	}
+ }
+ 
++/*
++ * Scroll for a line feed at the bottom of the screen; returns how many lines it scrolled.
++ * On PXA988 every scroll repaints the whole screen from the text buffer (~0.25 s), so
++ * when the scroll region is the full screen, jump by half a screen at a time like a
++ * jump-scrolling terminal. goya_jumpscroll=<lines> sets the jump (1 = normal scrolling).
++ * Scroll regions set by full-screen programs keep one-line scrolling.
++ */
++static unsigned int
++gc_scroll_line(void)
++{
++	unsigned int num = 1;
++#if BOARD_CONFIG_PXA988
++	static int jump = -1;
++	if (jump < 0) {
++		int arg;
++		jump = PE_parse_boot_argn("goya_jumpscroll", &arg, sizeof(arg)) ? arg : (int) (vinfo.v_rows / 2);
++		if (jump < 1)
++			jump = 1;
++	}
++	if (gc_scrreg_top == 0 && gc_scrreg_bottom == vinfo.v_rows && (unsigned int) jump < gc_scrreg_bottom)
++		num = (unsigned int) jump;
++#endif
++	gc_scroll_up(num, gc_scrreg_top, gc_scrreg_bottom);
++	return num;
++}
++
+ static void
+ gc_show_cursor(unsigned int xx, unsigned int yy)
+ {
+@@ -2646,7 +2671,11 @@ initialize_screen(PE_Video * boot_vinfo, unsigned int op)
+     
+ 		    if ((lastVideoPhys != new_vinfo.v_physaddr) || (fbsize > lastVideoSize))		/* Did framebuffer change location or get bigger? */
+ 		    {
++#if BOARD_CONFIG_PXA988
++			    unsigned int flags = VM_WIMG_WCOMB;	/* Normal non-cacheable: fast scrolling */
++#else
+ 			    unsigned int flags = VM_WIMG_IO;
++#endif
+ 			    newVideoVirt = io_map_spec((vm_map_offset_t)new_vinfo.v_physaddr, fbsize, flags);	/* Allocate address space for framebuffer */
+     		    }
+ 		}
 diff --git a/xnu/osfmk/kern/printf.c b/xnu/osfmk/kern/printf.c
 index a3afa74..67554fc 100644
 --- a/xnu/osfmk/kern/printf.c
@@ -2037,10 +2176,10 @@ index 1ee23a9..a39ad6e 100644
              PE_kputc = PE_semihost_write_char;
 diff --git a/xnu/pexpert/arm/pe_pxa988.c b/xnu/pexpert/arm/pe_pxa988.c
 new file mode 100644
-index 0000000..dedfc02
+index 0000000..07ff956
 --- /dev/null
 +++ b/xnu/pexpert/arm/pe_pxa988.c
-@@ -0,0 +1,877 @@
+@@ -0,0 +1,890 @@
 +/*
 + * Copyright 2013, winocm. <winocm@icloud.com>
 + * Copyright 2026, the goyawifi iOS port contributors.
@@ -2230,7 +2369,7 @@ index 0000000..dedfc02
 +static uint32_t clock_last_raw;
 +static uint64_t clock_high;
 +static uint32_t clock_base_raw;     /* counter at timebase init: the firmware ran it since power-on */
-+static uint32_t clock_ticks;
++uint64_t PXA988_get_timebase(void);
 +static uint32_t pxa_unexpected_irqs;
 +
 +/*
@@ -2243,6 +2382,7 @@ index 0000000..dedfc02
 +#define PXA_WDT_SECONDS         30
 +static uint32_t pxa_wdt_window;         /* WDT ticks; 0 = not feeding */
 +static uint32_t pxa_wdt_first;
++static uint64_t pxa_wdt_first_tb;
 +static uint32_t pxa_wdt_feeds;
 +static boolean_t pxa_wdt_self_armed;
 +/* pxa_save_after=<s>: after that many seconds, mark the log (stop code TIME) and
@@ -2275,11 +2415,15 @@ index 0000000..dedfc02
 +
 +    if (c == '\r' || c == '\0')
 +        return;
-+    /* "[s.cc] " at the start of each line once the 100 Hz tick runs, so the log
-+     * shows when the tick stops. */
++    /* "[s.cc] " at the start of each line once the timebase runs: kernel time from the
++     * free-running counter, the same clock as mach_absolute_time. (Counting tick
++     * interrupts instead ran slow: each tick is re-armed after its interrupt, so
++     * interrupt latency stretched every "second".) */
 +    if (at_line_start && gPxaLog && clock_initialized && !panicstr) {
 +        char ts[16];
-+        uint32_t s = gPxaLog->Uptime, cs = clock_ticks, n = 0, i;
++        uint64_t t = PXA988_get_timebase();
++        uint32_t s = (uint32_t)(t / MMP_TIMER_HZ);
++        uint32_t cs = (uint32_t)(((t % MMP_TIMER_HZ) * 100) / MMP_TIMER_HZ), n = 0, i;
 +        char digits[10];
 +        ts[n++] = '[';
 +        i = 0;
@@ -2451,11 +2595,18 @@ index 0000000..dedfc02
 +    if (!pxa_wdt_window)
 +        return;
 +    now = PXA_REG(gPxaWdt, WDT_WVR) & 0xFFFF;
-+    if (pxa_wdt_feeds == 0) {
++    /* Measure over 4 s, from the second feed on: right after the clock is switched
++     * on, one-second samples ranged from 163 to 3006 ticks/s between boots. */
++    if (pxa_wdt_feeds == 1) {
 +        pxa_wdt_first = now;
-+    } else if (pxa_wdt_feeds == 1) {
-+        rate = (now - pxa_wdt_first) & 0xFFFF;          /* ticks in one second */
-+        kprintf(KPRINTF_PREFIX "watchdog runs at %u ticks/s\n", rate);
++        pxa_wdt_first_tb = PXA988_get_timebase();
++    } else if (pxa_wdt_feeds == 5) {
++        /* ticks per second over the measured interval (nominally 4 s) */
++        uint64_t tb = PXA988_get_timebase() - pxa_wdt_first_tb;
++        uint32_t ticks = (now - pxa_wdt_first) & 0xFFFF;
++        rate = tb ? (uint32_t) (((uint64_t) ticks * MMP_TIMER_HZ) / tb) : 0;
++        kprintf(KPRINTF_PREFIX "watchdog runs at %u ticks/s (%u ticks in %u ms)\n", rate, ticks,
++                (uint32_t) ((tb * 1000) / MMP_TIMER_HZ));
 +        if (!rate && pxa_wdt_self_armed) {
 +            pxa988_wdt_disable();
 +            kprintf(KPRINTF_PREFIX "watchdog counter does not run, no hang guard\n");
@@ -2644,9 +2795,10 @@ index 0000000..dedfc02
 +        pxa988_event_stop();
 +        PXA988_timer_enabled(TRUE);
 +
-+        if (gPxaLog && ++clock_ticks >= PXA988_TICK_HZ) {
-+            clock_ticks = 0;
-+            gPxaLog->Uptime++;
++        /* Once per second of counter time (not per 100 interrupts, which ran slow). */
++        uint32_t sec = (uint32_t)(PXA988_get_timebase() / MMP_TIMER_HZ);
++        if (gPxaLog && sec != gPxaLog->Uptime) {
++            gPxaLog->Uptime = sec;
 +            pxa988_wdt_feed();
 +            if (gPxaLog->Uptime <= 30 && context) {
 +                /* Bring-up PC sampler: where the CPU was when the tick came in
@@ -2720,11 +2872,11 @@ index 0000000..dedfc02
 +static boolean_t pxa_keys_off;
 +
 +/* pxa_autotype=<s> (bring-up, for unattended runs): from uptime <s>, type the
-+ * presets root, uname -a, the boots.txt append and mount, each with Enter, 4 s apart,
++ * presets root, uname -a, ps ax and the boots.txt append, each with Enter, 4 s apart,
 + * through the same queue the keys use. */
 +static uint32_t pxa_autotype;
 +static uint32_t pxa_autotype_step;
-+static const int pxa_autotype_presets[] = { 0, 1, 10, 5 };
++static const int pxa_autotype_presets[] = { 0, 1, 3, 10 };
 +
 +static void pxa_key_push(char c)
 +{
