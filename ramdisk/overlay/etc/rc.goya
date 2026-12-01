@@ -11,6 +11,15 @@ uptime
 echo "---- mounts"
 mount
 df
+echo "---- storage"
+ls -l /dev/disk* /dev/rdisk* 2>/dev/null
+if [ -c /dev/rdisk0 ]; then
+    fdisk /dev/rdisk0 2>&1
+    echo "MBR partition table and signature:"
+    dd if=/dev/rdisk0 bs=512 count=1 2>/dev/null | xxd -s 446 -l 66
+    echo "raw read, 10 MiB:"
+    /bin/bash -c 'time dd if=/dev/rdisk0 of=/dev/null bs=65536 count=160' 2>&1
+fi
 echo "---- processes"
 ps ax
 echo "---- IOKit"

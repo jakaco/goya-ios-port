@@ -330,6 +330,8 @@ binary dies with an undefined-instruction exception, check what it needs before 
 - An IOKit SDHCI driver for SDH1 (microSD) and SDH3 (eMMC), ported from `goyasdhc` (PIO first, CMD23).
   `IOS7LeoSDCC2` is the IOKit shape to copy. Then boot the root filesystem from a microSD partition
   (`rd=disk0s2`) instead of the ramdisk.
+- **Status: microSD done**, see `MILESTONE4.md` (`IOS7GoyaSDHC` on goyasdhc's sdcore, root from p2 with
+  `rd=disk0s2`, writes persist). The eMMC is deliberately not touched yet (it holds the tablet's own system).
 
 ### Milestone 5: SpringBoard
 - **Root filesystem:** decrypt the iPad 2 (iPad2,1) IPSW for the chosen iOS version and copy it to a microSD
