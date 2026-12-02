@@ -326,3 +326,21 @@ sends of 16 KB or more; "pxaselect:" logs launchd select() calls that do not ret
 
 Run 117 (watched): stable for 300 s, no crashes. No passcode prompt, and touch works on the lock
 screen (confirmed on the device).
+
+## Speed (runs 118-121)
+
+Boot check (pe_pxa988.c pxa_perf_report): core 1204 MHz, L1 I/D caches and branch prediction on,
+memset 1.7 GB/s, about 120 ns per L1 miss: the PL310 L2 cache controller (0xD1DFB000, id 410000c9)
+is present but disabled (ctrl 0). One core only (cpus=1).
+The big cost was the framebuffer: it is outside managed RAM, so pmap gave every mapping of it,
+including backboardd's renderer mapping, no cache bits (strongly ordered), and iOS 6's software
+Core Animation ran at DRAM speed. pmap now honours the caller's cache mode for the framebuffer's
+pages (registered by the display driver; other unmanaged memory unchanged): the renderer's mapping is
+write-back cached and SwapEnd cleans the L1 data cache (goya_fb_cache=0: write-combined instead).
+Run 120: 26.9 swaps per second while the lock screen animates (3.3 before the UI was up); the display
+driver logs the swap rate every 5 s.
+The "freeze" after that was iOS putting the idle lock screen to sleep: the driver ignores display
+power, so the last frame stays, and touch does not wake an iPad (no button driver yet). The overlay now
+installs /Library/Managed Preferences/mobile/com.apple.springboard.plist with SBDisableIdleSleep,
+SBDontLockEver and SBDontDimOrLockOnAC. Run 121 (watched): usable for a CPU-rendered iOS.
+Next for speed: enable the L2 (needs L2 maintenance for SD DMA and page tables), then SMP.

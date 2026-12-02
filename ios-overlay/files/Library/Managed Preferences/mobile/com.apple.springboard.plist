@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- goya: no Home or power button driver yet, so never dim, sleep or auto-lock the screen
+	     (a sleeping display cannot be woken by touch). Managed preferences override the user's. -->
+	<key>SBDisableIdleSleep</key>
+	<true/>
+	<key>SBDontLockEver</key>
+	<true/>
+	<key>SBDontDimOrLockOnAC</key>
+	<true/>
+</dict>
+</plist>

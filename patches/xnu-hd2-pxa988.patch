@@ -1259,10 +1259,10 @@ index 0000000..2a76fa2
 +#endif /* BOARD_CONFIG_PXA988 */
 diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp
 new file mode 100644
-index 0000000..fc3d611
+index 0000000..459ac31
 --- /dev/null
 +++ b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp
-@@ -0,0 +1,802 @@
+@@ -0,0 +1,838 @@
 +/*
 + * PXA988 (SM-T110) display discovery service for the iOS 6 userland.
 + *
@@ -1325,6 +1325,14 @@ index 0000000..fc3d611
 +    return 0;
 +}
 +
++extern "C" {
++extern ppnum_t pmap_pxa_fb_first, pmap_pxa_fb_last;
++extern void arm_dcache_wbinv_all(void);
++}
++/* goya_fb_cache=1 (default): the renderer's framebuffer mapping is write-back cached and the
++ * L1 data cache is cleaned at each swap; 0: write-combined (Normal non-cacheable). */
++static uint32_t goya_fb_cache = 1;
++
 +static bool goya_surface_init_primary(void)
 +{
 +    uint32_t bytes = (uint32_t)(PE_state.video.v_rowBytes * PE_state.video.v_height);
@@ -1351,6 +1359,13 @@ index 0000000..fc3d611
 +    s->primary = true;
 +    s->pixels = pixels;
 +    s->control = control;
++    /* Let pmap honour the cache mode of user mappings of these pages (osfmk/arm/pmap.c). */
++    pmap_pxa_fb_first = (ppnum_t)(PE_state.video.v_baseAddr >> PAGE_SHIFT);
++    pmap_pxa_fb_last = (ppnum_t)((PE_state.video.v_baseAddr + bytes - 1) >> PAGE_SHIFT);
++    if (!PE_parse_boot_argn("goya_fb_cache", &goya_fb_cache, sizeof(goya_fb_cache)))
++        goya_fb_cache = 1;
++    IOLog("goyafb: framebuffer pages %x-%x, user mappings %s\n", pmap_pxa_fb_first, pmap_pxa_fb_last,
++          goya_fb_cache ? "write-back cached (cleaned at each swap)" : "write-combined");
 +    return true;
 +}
 +
@@ -1489,7 +1504,7 @@ index 0000000..fc3d611
 +    }
 +    if (!m->pixels)
 +        m->pixels = copy.pixels->createMappingInTask(ownerTask, 0, kIOMapAnywhere |
-+            (copy.primary ? kIOMapWriteCombineCache : kIOMapCopybackCache));
++            ((copy.primary && !goya_fb_cache) ? kIOMapWriteCombineCache : kIOMapCopybackCache));
 +    if (!m->control)
 +        m->control = copy.control->createMappingInTask(ownerTask, 0,
 +            kIOMapAnywhere | kIOMapCopybackCache);
@@ -1958,7 +1973,28 @@ index 0000000..fc3d611
 +        result = kIOReturnSuccess;
 +    } else if (selector == 5) {
 +        /* SwapEnd: 0xd8-byte swap record. Log the first ones to learn the layout. */
-+        static unsigned int swaps;
++        static unsigned int swaps, rateSwaps;
++        static uint64_t rateStart;
++        /* The renderer drew through a cached mapping: push the frame out to memory for the LCD
++         * controller. The L2 cache is off, so cleaning the 32 KB L1 is enough. */
++        if (goya_fb_cache)
++            arm_dcache_wbinv_all();
++        {
++            uint64_t now = mach_absolute_time(), ns, delta;
++            AbsoluteTime at;
++            if (!rateStart) rateStart = now;
++            ++rateSwaps;
++            delta = now - rateStart;
++            memcpy(&at, &delta, sizeof(at));
++            absolutetime_to_nanoseconds(at, &ns);
++            if (ns >= 5000000000ULL) {
++                IOLog("goyafb: %u swaps in %llu ms (%u.%u per second)\n", rateSwaps,
++                      ns / 1000000, (unsigned)(rateSwaps * 1000000000ULL / ns),
++                      (unsigned)((rateSwaps * 10000000000ULL / ns) % 10));
++                rateSwaps = 0;
++                rateStart = now;
++            }
++        }
 +        if (args->structureInput && swaps++ < 4) {
 +            const uint32_t *w = (const uint32_t *)args->structureInput;
 +            unsigned words = args->structureInputSize / 4;
@@ -4687,7 +4723,7 @@ index c7e98bf..66acebc 100644
      static unsigned int lab_time_logs = 0;
      if ((int32_t)state->r[12] == -3 && lab_time_logs++ < 6)
 diff --git a/xnu/osfmk/arm/pmap.c b/xnu/osfmk/arm/pmap.c
-index 34f49e5..391aa83 100644
+index 34f49e5..3fd5941 100644
 --- a/xnu/osfmk/arm/pmap.c
 +++ b/xnu/osfmk/arm/pmap.c
 @@ -202,9 +202,16 @@ uint32_t virt_begin, virt_end;  /* Virtual Address Space. */
@@ -4748,7 +4784,42 @@ index 34f49e5..391aa83 100644
      }
  
      if (__improbable((pmap == kernel_pmap) && (flush_self != TRUE))) {
-@@ -1641,7 +1665,7 @@ static pt_entry_t leo_pte_build(pmap_t map,vm_map_offset_t va,ppnum_t pn,vm_prot
+@@ -1335,6 +1359,34 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
+ 
+ static uint32_t cacheability_mask = ~((ARM_L2_TEX_011 << 2) | ARM_L2_4KB_TEX(ARM_L2_TEX_111));
+ 
++#if BOARD_CONFIG_PXA988
++/*
++ * The framebuffer is outside managed RAM, so pmap_get_cache_attributes() gives its pages no
++ * cache bits: every mapping of it, the renderer's included, was strongly ordered and
++ * iOS 6's software Core Animation ran at DRAM speed. The display driver registers the
++ * framebuffer's pages here; in that range the caller's cache mode is honoured: write-combine
++ * becomes Normal non-cacheable, copyback becomes write-back cached (the driver cleans the
++ * data cache at every swap). Other unmanaged memory (device registers) is unchanged.
++ */
++ppnum_t pmap_pxa_fb_first, pmap_pxa_fb_last;
++extern boolean_t pmap_valid_page(ppnum_t p);
++
++static uint32_t pmap_pxa_unmanaged_attr(ppnum_t pa, unsigned int flags, uint32_t pte)
++{
++    if (!pmap_pxa_fb_last || pa < pmap_pxa_fb_first || pa > pmap_pxa_fb_last || pmap_valid_page(pa))
++        return pte;
++    switch (flags & VM_WIMG_MASK) {
++    case VM_WIMG_WCOMB:
++        return (pte & cacheability_mask) | ARM_L2_4KB_TEX(ARM_L2_TEX_001);
++    case VM_WIMG_DEFAULT:   /* copyback */
++        return (pte & cacheability_mask) | (ARM_CACHEBIT_WB_WA_BUFFERED << 2) |
++            ARM_L2_4KB_TEX(ARM_L2_TEX_100 | ARM_CACHEBIT_WB_WA_BUFFERED) | L2_S_BIT;
++    default:
++        return pte;
++    }
++}
++#endif
++
+ void
+ pmap_update_cache_attributes_locked(ppnum_t pn, unsigned attributes) {
+     pv_rooted_entry_t pv_h, pv_e;
+@@ -1641,7 +1693,7 @@ static pt_entry_t leo_pte_build(pmap_t map,vm_map_offset_t va,ppnum_t pn,vm_prot
      pt_entry_t value=((pn<<PAGE_SHIFT)&L2_ADDR_MASK)|L2_SMALL_PAGE;
      value|=pmap_vm_prot_to_page_flags(map,prot,wired,0);
      if(va==_COMM_PAGE_BASE_ADDRESS)value|=L2_ACCESS_USER;
@@ -4757,7 +4828,7 @@ index 34f49e5..391aa83 100644
      return value|pmap_get_cache_attributes(pn);
  }
  void pmap_expand(pmap_t,vm_offset_t);
-@@ -1753,8 +1777,13 @@ void pmap_change_wiring(pmap_t map, vm_map_offset_t va, boolean_t wired)
+@@ -1753,8 +1805,13 @@ void pmap_change_wiring(pmap_t map, vm_map_offset_t va, boolean_t wired)
          /*
           * Unwiring the mapping.
           */
@@ -4771,7 +4842,7 @@ index 34f49e5..391aa83 100644
          phys_attribute_clear(pa >> PAGE_SHIFT, PMAP_OSPTE_TYPE_WIRED);
          pmap_ledger_debit(map, task_ledgers.wired_mem, PAGE_SIZE);
      }
-@@ -2000,6 +2029,27 @@ vm_offset_t io_map(vm_offset_t phys_addr, vm_size_t size, unsigned int flags)
+@@ -2000,6 +2057,27 @@ vm_offset_t io_map(vm_offset_t phys_addr, vm_size_t size, unsigned int flags)
          (void) kmem_alloc_pageable(kernel_map, &start, round_page(size));
          (void) pmap_map(start, phys_addr, phys_addr + round_page(size), VM_PROT_READ | VM_PROT_WRITE, flags);
      }
@@ -4799,7 +4870,7 @@ index 34f49e5..391aa83 100644
  
      return (start);
  }
-@@ -2248,7 +2298,7 @@ void pmap_copy_part_page(ppnum_t src, vm_offset_t src_offset, ppnum_t dst, vm_of
+@@ -2248,7 +2326,7 @@ void pmap_copy_part_page(ppnum_t src, vm_offset_t src_offset, ppnum_t dst, vm_of
      assert((((dst << PAGE_SHIFT) & PAGE_MASK) + dst_offset + len) <= PAGE_SIZE);
      assert((((src << PAGE_SHIFT) & PAGE_MASK) + src_offset + len) <= PAGE_SIZE);
  
@@ -4808,7 +4879,7 @@ index 34f49e5..391aa83 100644
  }
  
  /**
-@@ -2660,7 +2710,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
+@@ -2660,7 +2738,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
      /*
       * Make sure we don't go to the ARM Vector Table.
       */
@@ -4823,7 +4894,7 @@ index 34f49e5..391aa83 100644
  
      /*
       * Set the available page amount. 
-@@ -2845,7 +2902,7 @@ void pmap_create_sharedpage(void)
+@@ -2845,7 +2930,7 @@ void pmap_create_sharedpage(void)
       * Memset it.
       */
      memset((void *) _COMM_PAGE_BASE_ADDRESS, 0x00, PAGE_SIZE);
@@ -4832,7 +4903,7 @@ index 34f49e5..391aa83 100644
      /* Retain the control ABI at 0x40000000 and expose the same data read-only
       * at the address used by the original iOS 7 dyld. Offset 0x90 remains
       * zero: Cortex-A8 must take mach_absolute_time's syscall fallback,
-@@ -2860,6 +2917,16 @@ void pmap_create_sharedpage(void)
+@@ -2860,6 +2945,16 @@ void pmap_create_sharedpage(void)
      assert((lab_pte & (L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT)) ==
             (L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT));
      kprintf("IOS7LAB commpage alias 0xffff4000: same page, user read-only, XN\n");
@@ -4849,7 +4920,7 @@ index 34f49e5..391aa83 100644
  #endif
      return;
  }
-@@ -3160,8 +3227,31 @@ void pmap_expand(pmap_t map, vm_offset_t v)
+@@ -3160,8 +3255,31 @@ void pmap_expand(pmap_t map, vm_offset_t v)
   * Create a translation entry for a PA->VA mappings with additional options.
   * Called from vm_fault.
   */
@@ -4881,7 +4952,7 @@ index 34f49e5..391aa83 100644
  #if BOARD_CONFIG_QSD8250_LEO
      return leo_enter(pmap,va,pa,prot,wired);
  #else
-@@ -3239,8 +3329,8 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -3239,8 +3357,8 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
  
          if (va == _COMM_PAGE_BASE_ADDRESS)
              template_pte |= L2_ACCESS_USER;
@@ -4892,7 +4963,17 @@ index 34f49e5..391aa83 100644
              template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
  #endif
  
-@@ -3255,8 +3345,13 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -3248,6 +3366,9 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+          * Add cacheability attributes.
+          */
+         template_pte |= pmap_get_cache_attributes(pa);
++#if BOARD_CONFIG_PXA988
++        template_pte = pmap_pxa_unmanaged_attr(pa, flags, template_pte);
++#endif
+ 
+         if (wired) {
+             if (!phys_attribute_test(pa, PMAP_OSPTE_TYPE_WIRED)) {
+@@ -3255,8 +3376,13 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
                  phys_attribute_set(pa, PMAP_OSPTE_TYPE_WIRED);
                  pmap_ledger_credit(pmap, task_ledgers.wired_mem, PAGE_SIZE);
              } else {
@@ -4906,7 +4987,7 @@ index 34f49e5..391aa83 100644
                  pmap_ledger_debit(pmap, task_ledgers.wired_mem, PAGE_SIZE);
              }
          }
-@@ -3303,11 +3398,21 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -3303,11 +3429,21 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
                  OSAddAtomic(-1, &pmap->pm_stats.resident_count);
              }
  
@@ -4928,7 +5009,7 @@ index 34f49e5..391aa83 100644
  
              if (pv_h->pmap == PMAP_NULL) {
                  panic("pmap_enter_options: null pv_list\n");
-@@ -3431,8 +3536,8 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -3431,8 +3567,8 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
       */
      if (va == _COMM_PAGE_BASE_ADDRESS)
          template_pte |= L2_ACCESS_USER;
@@ -4939,7 +5020,17 @@ index 34f49e5..391aa83 100644
          template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
  #endif
  
-@@ -3777,6 +3882,19 @@ void pmap_remove_range(pmap_t pmap, vm_map_offset_t start_vaddr, pt_entry_t * sp
+@@ -3440,6 +3576,9 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+      * Add cacheability attributes.
+      */
+     template_pte |= pmap_get_cache_attributes(pa);
++#if BOARD_CONFIG_PXA988
++    template_pte = pmap_pxa_unmanaged_attr(pa, flags, template_pte);
++#endif
+ 
+     *(uint32_t *) pte = template_pte;
+ 
+@@ -3777,6 +3916,19 @@ void pmap_remove_range(pmap_t pmap, vm_map_offset_t start_vaddr, pt_entry_t * sp
      assert(pmap->pm_stats.resident_count >= num_removed);
      OSAddAtomic(-num_removed, &pmap->pm_stats.resident_count);
  
@@ -5704,10 +5795,10 @@ index 1ee23a9..a39ad6e 100644
              PE_kputc = PE_semihost_write_char;
 diff --git a/xnu/pexpert/arm/pe_pxa988.c b/xnu/pexpert/arm/pe_pxa988.c
 new file mode 100644
-index 0000000..07ff956
+index 0000000..8f30712
 --- /dev/null
 +++ b/xnu/pexpert/arm/pe_pxa988.c
-@@ -0,0 +1,890 @@
+@@ -0,0 +1,944 @@
 +/*
 + * Copyright 2013, winocm. <winocm@icloud.com>
 + * Copyright 2026, the goyawifi iOS port contributors.
@@ -6250,6 +6341,59 @@ index 0000000..07ff956
 +    PXA_REG(gPxaTimer, MMP_TMR_CER) |= (1U << MMP_FREE_COUNTER);
 +}
 +
++/* Speed check at boot: core clock (cycle counter against the 3.25 MHz timer), memory bandwidth,
++ * the cache control bits, and the PL310 L2 cache controller (SL2C at 0xD1DFB000). */
++#define PXA_SL2C_PHYS 0xD1DFB000
++static uint8_t pxa_bench_buf[1 << 20];
++
++static void pxa_perf_report(void)
++{
++    uint32_t sctlr, actlr, pmcr, c0, c1, i;
++    uint64_t t0, t1, ticks;
++    volatile uint32_t *l2;
++
++    __asm__ volatile("mrc p15, 0, %0, c1, c0, 0" : "=r"(sctlr));
++    __asm__ volatile("mrc p15, 0, %0, c1, c0, 1" : "=r"(actlr));
++    __asm__ volatile("mrc p15, 0, %0, c9, c12, 0" : "=r"(pmcr));
++    __asm__ volatile("mcr p15, 0, %0, c9, c12, 0" :: "r"((pmcr & ~8U) | 1U | 4U)); /* enable, reset CCNT, no /64 */
++    __asm__ volatile("mcr p15, 0, %0, c9, c12, 1" :: "r"(1U << 31));               /* count cycles */
++    __asm__ volatile("isb sy");
++    t0 = PXA988_get_timebase();
++    __asm__ volatile("mrc p15, 0, %0, c9, c13, 0" : "=r"(c0));
++    while (PXA988_get_timebase() - t0 < MMP_TIMER_HZ / 20)
++        ;
++    __asm__ volatile("mrc p15, 0, %0, c9, c13, 0" : "=r"(c1));
++    t1 = PXA988_get_timebase();
++    kprintf(KPRINTF_PREFIX "perf: core %u MHz (%u cycles in %llu timer counts), SCTLR %08x (C %u I %u Z %u) ACTLR %08x\n",
++            (uint32_t)((uint64_t)(c1 - c0) * MMP_TIMER_HZ / (t1 - t0) / 1000000), c1 - c0, t1 - t0,
++            sctlr, (sctlr >> 2) & 1, (sctlr >> 12) & 1, (sctlr >> 11) & 1, actlr);
++
++    /* memory: 16 x memset of 1 MB, then 16 x 1 MB reads */
++    t0 = PXA988_get_timebase();
++    for (i = 0; i < 16; i++)
++        memset(pxa_bench_buf, i, sizeof(pxa_bench_buf));
++    ticks = PXA988_get_timebase() - t0;
++    kprintf(KPRINTF_PREFIX "perf: memset 16 MB in %llu us = %llu MB/s\n",
++            ticks * 1000000 / MMP_TIMER_HZ, ticks ? 16ULL * MMP_TIMER_HZ / ticks : 0);
++    {
++        volatile uint32_t sum = 0;
++        const uint32_t *w = (const uint32_t *) pxa_bench_buf;
++        uint32_t k;
++        t0 = PXA988_get_timebase();
++        for (i = 0; i < 16; i++)
++            for (k = 0; k < sizeof(pxa_bench_buf) / 4; k += 8)
++                sum += w[k];
++        ticks = PXA988_get_timebase() - t0;
++        kprintf(KPRINTF_PREFIX "perf: read 16 MB (one word per 32 B line) in %llu us\n",
++                ticks * 1000000 / MMP_TIMER_HZ);
++    }
++
++    l2 = (volatile uint32_t *) ml_io_map(PXA_SL2C_PHYS, 0x1000);
++    if (l2)
++        kprintf(KPRINTF_PREFIX "perf: L2 id %08x type %08x ctrl %08x aux %08x prefetch %08x\n",
++                l2[0], l2[1], l2[0x100 / 4], l2[0x104 / 4], l2[0xF60 / 4]);
++}
++
 +void PXA988_timebase_init(void)
 +{
 +    assert(gPxaTimer);
@@ -6273,6 +6417,7 @@ index 0000000..07ff956
 +        barrier();
 +
 +    kprintf(KPRINTF_PREFIX "timer interrupt seen, timebase %llu\n", PXA988_get_timebase());
++    pxa_perf_report();
 +}
 +
 +/* ---- GIC ------------------------------------------------------------------- */
