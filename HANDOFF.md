@@ -342,6 +342,12 @@ binary dies with an undefined-instruction exception, check what it needs before 
   Open: the fsck quick check exits 8, and the kernel's linear map may be effectively uncached.
 
 ### Milestone 5: SpringBoard
+- **Status: iOS 6.1.3 (iPad2,1, 10B329) boots to a console `login:` in 23 s** from the card's p2 with its
+  own launchd, dyld and shared cache, and the stock system daemons running (syslogd, notifyd, configd,
+  UserEventAgent, mDNSResponder, fseventsd, lockdownd, powerd); see `MILESTONE5.md`. Needs
+  `ios7lab_vmabi=1`. backboardd stops at "No window server display found": the display service is next,
+  then graphics, touch and keys. Daemons and files are changed through the boot overlay on card p3
+  (`scripts/push-overlay.sh`), not by rebuilding the root.
 - **Root filesystem:** decrypt the iPad 2 (iPad2,1) IPSW for the chosen iOS version and copy it to a microSD
   HFS+ partition. Trim LaunchDaemons to what the hardware supports; no baseband, Bluetooth or camera.
 - **Display:** an `IOMobileFramebuffer`-compatible IOKit service on the 1024×600 framebuffer. The iPad 2

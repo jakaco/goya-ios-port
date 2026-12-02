@@ -1,0 +1,824 @@
+goyalog: Windows boot 1, crash after 30 s, stop code 0x54494D45
+boot log 56865 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8195344 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B1CD10 (entry 0x1741C8E0), ramdisk 0x17B1D000, devicetree 0x1931D000, boot_args 0x1931EC00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=30 pxa_systrace=1 pxa_systrace_max=40 sr_trace=4"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x8201ec00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011a000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Tue Dec  1 19:20:51 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80656000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32885
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.03] Initializing serial KDP
+[0.03] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=30 pxa_systrace=1 pxa_systrace_max=40 sr_trace=4'
+[0.05] iBoot version: 
+[0.05] PE_init_iokit: starting IOKit now!
+[0.05] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.06] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.95] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[0.99] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[1.01] 	The Regents of the University of California. All rights reserved.
+[1.04] 
+[1.05] MAC Framework successfully initialized
+[1.32] using 3343 buffer headers and 3343 cluster IO buffer headers
+[1.35] pcsample: pc 0x8011ece5 lr 0x80047ae1 sp 0xcd2c3f58 cpsr 0x60000153 r0 0x00000000 r7 0xcd2c3f70 r12 0xc1225d70
+[1.37] AppleARMPE::start: Welcome to the NeXT generation.
+[1.47] IOMemoryMap::getVirtualAddress(0x10cd293000) called on 64b map; use ::getAddress()
+[1.51] Backtrace 0x8057ee47 0x80580469 0x80563d9f 0x804e7805 0x804e72d7 0x804e8459 0x804e80bb
+[1.55]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd294000) called on 64b map; use ::getAddress()
+[1.61] Backtrace 0x8057ee57 0x80580469 0x80563d9f 0x804e7805 0x804e72d7 0x804e8459 0x804e80bb
+[1.65]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[1.70] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[1.79] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[1.82] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[1.85] AppleARMCPU::start: registered processor with Mach subsystem.
+[1.88] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[2.01] pcsample: pc 0x8011ece5 lr 0x8002cd75 sp 0xd656bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf94 r12 0xc125fd70
+[3.00] pcsample: pc 0x8011ec45 lr 0x80048a7d sp 0xd65dbe68 cpsr 0x20000113 r0 0x00000001 r7 0xd65dbec8 r12 0x00000001
+[3.38] MAC Framework enabling singlelabel support:  ->  ()
+[3.41] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[3.44] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[3.48] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[3.51] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[3.55] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[3.59] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[3.62] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[3.99] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[4.02] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[4.06] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[4.10] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[4.15] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[4.71] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[4.75] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[4.78] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.82] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.85] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[4.89] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.93] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.97] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[5.01] mbinit: done [40 MB total pool size, (27/13) split]
+[5.05] Pthread support ABORTS when sync kernel primitives misused
+[5.19] bsd_autoconf: calling kminit
+[5.24] lo0: attached
+[5.25] lo0: attached v2 protocol 30
+[5.27] gif0: attached
+[5.61] stf0: attached
+[5.62] Added memory device md0/rmd0 (02000000/0D000000) at 000000008081D000 for 0000000001800000
+[5.66] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[5.73] pcsample: pc 0x8011ece5 lr 0x80047ae1 sp 0xd32d3f58 cpsr 0x60000153 r0 0x00000000 r7 0xd32d3f70 r12 0xc126031c
+[5.78] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[5.84] BSD root: disk0s2, major 14, minor 2
+[5.87] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[5.99] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[6.02] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[6.08] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[6.12] pcsample: pc 0x8011ece5 lr 0x8002cd75 sp 0xd658bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd658bf94 r12 0xc126fe74
+[6.18] ml_static_mfree: Released 0x13a pages at VA 0x806e3000, size:0x139d10, last ppn: 0x17b1c
+[6.19] abort #1 data pc 0x801182cc far 0x806e3000 fsr 0x807 cpsr 0x600001d3
+[6.19] abort #2 data pc 0x801182cc far 0x806e4000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #3 data pc 0x801182cc far 0x806e5000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #4 data pc 0x801182cc far 0x806e6000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #5 data pc 0x801182cc far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #6 data pc 0x801182cc far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #7 data pc 0x801182cc far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #8 data pc 0x801182cc far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #9 data pc 0x801182cc far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #10 data pc 0x801182cc far 0x806ec000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #11 data pc 0x801182cc far 0x806ed000 fsr 0x807 cpsr 0x200001d3
+[6.19] abort #12 data pc 0x801182cc far 0x806ee000 fsr 0x807 cpsr 0x200001d3
+[6.20] abort #13 data pc 0x801182cc far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[6.20] abort #14 data pc 0x801182cc far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[6.20] abort #15 data pc 0x801182cc far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[6.20] abort #16 data pc 0x801182cc far 0x806f2000 fsr 0x807 cpsr 0x200001d3
+[6.31] Serial keyboard started
+[6.31] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[6.32] attempting to start init of /sbin/launchd
+[6.32] exectrace: copyout name
+[6.32] exectrace: copyout argv
+[6.32] exectrace: execve
+[6.32] exectrace: exec_activate_image
+[6.32] exectrace: execargs_alloc
+[6.33] exectrace: namei
+[6.35] exectrace: check_permissions
+[6.38] exectrace: read header
+[6.57] exectrace: imgact
+[6.57] exectrace: load_machfile
+[6.57] dyld_slide: 0x000fa000
+[6.83] dyld_slide: 0x000fa000
+[7.03] exec_mach_imgact: mach_header = fb000, sp 2fd05f54
+[7.19] PE_PXA988: watchdog runs at 256 ticks/s (1328 ticks in 5186 ms)
+[7.19] pcsample: pc 0x8011ece5 lr 0x8005cd3b sp 0xd656bf84 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf90 r12 0xc126f8c8
+[7.35] systrace: 1 issetugid(327) [0 0 0 0] = 0 (0)
+[7.35] systrace: 1 geteuid(25) [0 0 0 0] = 0 (0)
+[7.49] systrace: 1 shared_region_check_np(294) [2fd039c0 2ff1b0ec 0 0] = 12 (0)
+[7.49] systrace: 1 open path /System/Library/Caches/com.apple.dyld//dyld_shared_cache_armv7
+[7.54] systrace: 1 open(5) [2fd03434 0 70000000 5f646c79] = 0 (0)
+[7.55] systrace: 1 read(3) [0 2fd039cc 2000 5f646c79] = 0 (2000)
+[7.55] systrace: 1 fstat64(339) [0 2fd03954 0 5f646c79] = 0 (0)
+[7.55] systrace: 1 open path /dev/random
+[7.55] systrace: 1 open(5) [2ff19be4 0 0 0] = 0 (1)
+[7.56] systrace: 1 read(3) [1 2ff428fc 80 0] = 0 (80)
+[7.56] systrace: 1 close(6) [1 0 80 0] = 0 (0)
+[7.56] systrace: 1 open path /dev/random
+[7.56] systrace: 1 open(5) [2ff19be4 0 0 2ff446ec] = 0 (1)
+[7.56] systrace: 1 read(3) [1 2ff428fc 80 2ff446ec] = 0 (80)
+[7.56] systrace: 1 close(6) [1 0 80 2ff446ec] = 0 (0)
+[8.05] systrace: 1 fcntl(92) [0 3d 2fd0378c 2fd03774] = 0 (0)
+[8.05] pcsample: pc 0x2ff15ecc lr 0x2ff15bb3 sp 0x2fd03764 cpsr 0x00000010 r0 0x00000000 r7 0x2fd03768 r12 0x0000005c
+[8.05] shared_region_map_and_slide_np: pid 1 (launchd) fd 0 count 4 slide 0x65000: error 22
+[8.09]   mapping 0 (20 bytes): 30065000 00000000 09518000 00000000 00000000 00000000 00000005 00000005
+[8.14]   mapping 1 (20 bytes): 00000000 00000005 00000005 3957d000 00000000 01aa6000 00000000 09518000
+[8.18]   mapping 2 (20 bytes): 01aa6000 00000000 09518000 00000000 00000023 00000023 3b023000 00000000
+[8.23]   mapping 3 (20 bytes): 00000023 3b023000 00000000 01b48000 00000000 e0d33227 00000001 806a351c
+[8.27] systrace: 1 shared_region_map_and_slide_np(438) [0 4 2fd037c8 65000] = 22 (0)
+[8.28] systrace: 1 close(6) [0 ffffffff 2fd037c8 65000] = 0 (0)
+[8.28] systrace: 1 stat64 path /usr/lib/libbsm.0.dylib
+[8.28] systrace: 1 stat64(338) [fb58c 2fd048c0 2fd048bc 65000] = 2 (0)
+[8.28] systrace: 1 stat64 path /usr/local/lib/libbsm.0.dylib
+[8.28] systrace: 1 stat64(338) [2fd05154 2fd05098 2fd05094 65000] = 2 (0)
+[8.28] systrace: 1 stat64 path /usr/lib/libbsm.0.dylib
+[8.28] systrace: 1 stat64(338) [2fd05158 2fd0509c 2fd05098 65000] = 2 (0)
+[8.28] systrace: 1 write(4) [2 2fd05994 20 1010101] = 9 (0)
+[8.28] systrace: 1 write(4) [2 2fd05994 2 0] = 9 (0)
+[8.28] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[8.34] Thread has ARM register state:
+[8.71]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[8.74]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[8.78]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[8.81]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[8.84]   cpsr: 0x80000010
+[8.85] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[8.88] dyld error message: throwf, out of memory error
+[8.91] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[8.97] Thread has ARM register state:
+[8.98]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[9.01]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[9.05]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[9.08]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[9.11]   cpsr: 0x80000010
+[9.12] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[9.15] dyld error message: throwf, out of memory error
+[9.17] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[9.18] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[9.24] Thread has ARM register state:
+[9.56]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[9.59]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[9.62]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[9.65]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[9.68]   cpsr: 0x80000010
+[9.69] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[9.73] dyld error message: throwf, out of memory error
+[9.75] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[9.81] Thread has ARM register state:
+[9.82]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[9.86]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[9.89]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[9.92]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[9.95]   cpsr: 0x80000010
+[9.96] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[9.99] dyld error message: throwf, out of memory error
+[10.02] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[10.02] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[10.08] Thread has ARM register state:
+[10.23]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[10.26]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[10.29]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[10.32]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[10.35]   cpsr: 0x80000010
+[10.36] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[10.40] dyld error message: throwf, out of memory error
+[10.42] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[10.48] Thread has ARM register state:
+[10.49]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[10.53]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[10.56]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[10.59]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[10.62]   cpsr: 0x80000010
+[10.63] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[10.66] dyld error message: throwf, out of memory error
+[10.69] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[10.75] Thread has ARM register state:
+[10.89]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[10.93]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[10.96]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[10.99]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[11.02]   cpsr: 0x80000010
+[11.03] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[11.06] dyld error message: throwf, out of memory error
+[11.09] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[11.09] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[11.15] Thread has ARM register state:
+[11.16]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[11.20]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[11.23]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[11.26]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[11.29]   cpsr: 0x80000010
+[11.30] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[11.33] dyld error message: throwf, out of memory error
+[11.36] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[11.42] Thread has ARM register state:
+[11.56]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[11.60]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[11.63]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[11.66]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[11.69]   cpsr: 0x80000010
+[11.70] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[11.73] dyld error message: throwf, out of memory error
+[11.76] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[11.82] Thread has ARM register state:
+[11.83]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[11.86]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[11.90]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[11.93]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[11.96]   cpsr: 0x80000010
+[11.97] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[12.00] dyld error message: throwf, out of memory error
+[12.03] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[12.03] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[12.09] Thread has ARM register state:
+[12.23]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[12.27]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[12.30]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[12.33]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[12.36]   cpsr: 0x80000010
+[12.37] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[12.40] dyld error message: throwf, out of memory error
+[12.43] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[12.49] Thread has ARM register state:
+[12.50]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[12.53]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[12.57]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[12.60]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[12.63]   cpsr: 0x80000010
+[12.64] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[12.67] dyld error message: throwf, out of memory error
+[12.70] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[12.76] Thread has ARM register state:
+[12.90]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[12.93]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[12.97]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[13.00]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[13.03]   cpsr: 0x80000010
+[13.04] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[13.07] dyld error message: throwf, out of memory error
+[13.10] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[13.10] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[13.16] Thread has ARM register state:
+[13.17]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[13.20]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[13.23]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[13.27]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[13.30]   cpsr: 0x80000010
+[13.31] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[13.34] dyld error message: throwf, out of memory error
+[13.37] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[13.43] Thread has ARM register state:
+[13.57]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[13.60]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[13.64]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[13.67]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[13.70]   cpsr: 0x80000010
+[13.71] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[13.74] dyld error message: throwf, out of memory error
+[13.77] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[13.83] Thread has ARM register state:
+[13.84]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[13.87]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[13.90]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[13.94]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[13.97]   cpsr: 0x80000010
+[13.98] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[14.01] dyld error message: throwf, out of memory error
+[14.03] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[14.04] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[14.09] Thread has ARM register state:
+[14.24]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[14.27]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[14.30]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[14.34]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[14.37]   cpsr: 0x80000010
+[14.38] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[14.41] dyld error message: throwf, out of memory error
+[14.44] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[14.50] Thread has ARM register state:
+[14.51]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[14.54]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[14.57]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[14.60]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[14.64]   cpsr: 0x80000010
+[14.64] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[14.68] dyld error message: throwf, out of memory error
+[14.71] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[14.76] Thread has ARM register state:
+[14.91]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[14.94]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[14.97]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[15.00]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[15.04]   cpsr: 0x80000010
+[15.05] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[15.08] dyld error message: throwf, out of memory error
+[15.10] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[15.11] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[15.17] Thread has ARM register state:
+[15.18]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[15.21]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[15.24]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[15.27]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[15.31]   cpsr: 0x80000010
+[15.32] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[15.35] dyld error message: throwf, out of memory error
+[15.38] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[15.43] Thread has ARM register state:
+[15.58]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[15.61]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[15.64]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[15.67]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[15.71]   cpsr: 0x80000010
+[15.72] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[15.75] dyld error message: throwf, out of memory error
+[15.78] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[15.83] Thread has ARM register state:
+[15.85]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[15.88]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[15.91]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[15.94]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[15.97]   cpsr: 0x80000010
+[15.98] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[16.02] dyld error message: throwf, out of memory error
+[16.04] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[16.04] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[16.10] Thread has ARM register state:
+[16.25]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[16.28]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[16.31]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[16.34]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[16.38]   cpsr: 0x80000010
+[16.38] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[16.42] dyld error message: throwf, out of memory error
+[16.45] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[16.50] Thread has ARM register state:
+[16.52]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[16.55]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[16.58]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[16.61]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[16.64]   cpsr: 0x80000010
+[16.65] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[16.69] dyld error message: throwf, out of memory error
+[16.71] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[16.77] Thread has ARM register state:
+[16.92]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[16.95]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[16.98]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[17.01]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[17.04]   cpsr: 0x80000010
+[17.05] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[17.09] dyld error message: throwf, out of memory error
+[17.11] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[17.12] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[17.17] Thread has ARM register state:
+[17.19]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[17.22]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[17.25]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[17.28]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[17.31]   cpsr: 0x80000010
+[17.32] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[17.36] dyld error message: throwf, out of memory error
+[17.38] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[17.44] Thread has ARM register state:
+[17.59]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[17.62]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[17.65]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[17.68]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[17.71]   cpsr: 0x80000010
+[17.72] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[17.76] dyld error message: throwf, out of memory error
+[17.78] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[17.84] Thread has ARM register state:
+[17.86]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[17.89]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[17.92]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[17.95]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[17.98]   cpsr: 0x80000010
+[17.99] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[18.03] dyld error message: throwf, out of memory error
+[18.05] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[18.05] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[18.11] Thread has ARM register state:
+[18.26]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[18.29]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[18.32]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[18.35]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[18.38]   cpsr: 0x80000010
+[18.39] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[18.43] dyld error message: throwf, out of memory error
+[18.45] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[18.51] Thread has ARM register state:
+[18.53]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[18.56]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[18.59]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[18.62]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[18.65]   cpsr: 0x80000010
+[18.66] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[18.70] dyld error message: throwf, out of memory error
+[18.72] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[18.78] Thread has ARM register state:
+[18.93]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[18.96]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[18.99]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[19.02]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[19.05]   cpsr: 0x80000010
+[19.06] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[19.10] dyld error message: throwf, out of memory error
+[19.12] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[19.12] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[19.18] Thread has ARM register state:
+[19.20]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[19.23]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[19.26]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[19.29]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[19.32]   cpsr: 0x80000010
+[19.33] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[19.37] dyld error message: throwf, out of memory error
+[19.39] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[19.45] Thread has ARM register state:
+[19.60]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[19.63]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[19.66]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[19.69]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[19.72]   cpsr: 0x80000010
+[19.73] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[19.77] dyld error message: throwf, out of memory error
+[19.79] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[19.85] Thread has ARM register state:
+[19.86]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[19.90]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[19.93]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[19.96]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[19.99]   cpsr: 0x80000010
+[20.00] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[20.03] dyld error message: throwf, out of memory error
+[20.06] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[20.06] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[20.12] Thread has ARM register state:
+[20.27]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[20.30]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[20.33]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[20.36]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[20.39]   cpsr: 0x80000010
+[20.40] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[20.44] dyld error message: throwf, out of memory error
+[20.46] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[20.52] Thread has ARM register state:
+[20.53]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[20.57]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[20.60]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[20.63]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[20.66]   cpsr: 0x80000010
+[20.67] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[20.70] dyld error message: throwf, out of memory error
+[20.73] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[20.79] Thread has ARM register state:
+[20.93]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[20.97]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[21.00]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[21.03]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[21.06]   cpsr: 0x80000010
+[21.07] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[21.10] dyld error message: throwf, out of memory error
+[21.13] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[21.13] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[21.19] Thread has ARM register state:
+[21.20]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[21.24]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[21.27]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[21.30]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[21.33]   cpsr: 0x80000010
+[21.34] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[21.37] dyld error message: throwf, out of memory error
+[21.40] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[21.46] Thread has ARM register state:
+[21.60]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[21.64]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[21.67]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[21.70]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[21.73]   cpsr: 0x80000010
+[21.74] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[21.77] dyld error message: throwf, out of memory error
+[21.80] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[21.86] Thread has ARM register state:
+[21.87]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[21.90]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[21.94]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[21.97]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[22.00]   cpsr: 0x80000010
+[22.01] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[22.04] dyld error message: throwf, out of memory error
+[22.07] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[22.07] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[22.13] Thread has ARM register state:
+[22.27]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[22.31]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[22.34]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[22.37]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[22.40]   cpsr: 0x80000010
+[22.41] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[22.44] dyld error message: throwf, out of memory error
+[22.47] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[22.53] Thread has ARM register state:
+[22.54]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[22.57]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[22.61]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[22.64]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[22.67]   cpsr: 0x80000010
+[22.68] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[22.71] dyld error message: throwf, out of memory error
+[22.74] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[22.80] Thread has ARM register state:
+[22.94]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[22.97]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[23.01]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[23.04]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[23.07]   cpsr: 0x80000010
+[23.08] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[23.11] dyld error message: throwf, out of memory error
+[23.14] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[23.14] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[23.20] Thread has ARM register state:
+[23.21]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[23.24]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[23.27]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[23.31]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[23.34]   cpsr: 0x80000010
+[23.35] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[23.38] dyld error message: throwf, out of memory error
+[23.41] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[23.47] Thread has ARM register state:
+[23.61]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[23.64]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[23.67]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[23.71]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[23.74]   cpsr: 0x80000010
+[23.75] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[23.78] dyld error message: throwf, out of memory error
+[23.81] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[23.87] Thread has ARM register state:
+[23.88]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[23.91]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[23.94]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[23.97]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[24.01]   cpsr: 0x80000010
+[24.02] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[24.05] dyld error message: throwf, out of memory error
+[24.07] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[24.08] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[24.13] Thread has ARM register state:
+[24.28]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[24.31]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[24.34]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[24.38]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[24.41]   cpsr: 0x80000010
+[24.42] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[24.45] dyld error message: throwf, out of memory error
+[24.48] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[24.54] Thread has ARM register state:
+[24.55]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[24.58]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[24.61]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[24.64]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[24.68]   cpsr: 0x80000010
+[24.68] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[24.72] dyld error message: throwf, out of memory error
+[24.75] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[24.80] Thread has ARM register state:
+[24.95]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[24.98]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[25.01]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[25.04]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[25.08]   cpsr: 0x80000010
+[25.09] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[25.12] dyld error message: throwf, out of memory error
+[25.14] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[25.15] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[25.21] Thread has ARM register state:
+[25.22]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[25.25]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[25.28]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[25.31]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[25.34]   cpsr: 0x80000010
+[25.35] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[25.39] dyld error message: throwf, out of memory error
+[25.41] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[25.47] Thread has ARM register state:
+[25.62]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[25.65]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[25.68]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[25.71]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[25.74]   cpsr: 0x80000010
+[25.75] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[25.79] dyld error message: throwf, out of memory error
+[25.82] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[25.87] Thread has ARM register state:
+[25.89]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[25.92]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[25.95]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[25.98]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[26.01]   cpsr: 0x80000010
+[26.02] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[26.06] dyld error message: throwf, out of memory error
+[26.08] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[26.08] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[26.14] Thread has ARM register state:
+[26.29]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[26.32]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[26.35]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[26.38]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[26.41]   cpsr: 0x80000010
+[26.42] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[26.46] dyld error message: throwf, out of memory error
+[26.49] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[26.54] Thread has ARM register state:
+[26.56]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[26.59]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[26.62]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[26.65]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[26.68]   cpsr: 0x80000010
+[26.69] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[26.73] dyld error message: throwf, out of memory error
+[26.75] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[26.81] Thread has ARM register state:
+[26.96]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[26.99]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[27.02]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[27.05]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[27.08]   cpsr: 0x80000010
+[27.09] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[27.13] dyld error message: throwf, out of memory error
+[27.15] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[27.15] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[27.21] Thread has ARM register state:
+[27.23]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[27.26]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[27.29]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[27.32]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[27.35]   cpsr: 0x80000010
+[27.36] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[27.40] dyld error message: throwf, out of memory error
+[27.42] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[27.48] Thread has ARM register state:
+[27.63]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[27.66]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[27.69]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[27.72]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[27.75]   cpsr: 0x80000010
+[27.76] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[27.80] dyld error message: throwf, out of memory error
+[27.82] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[27.88] Thread has ARM register state:
+[27.90]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[27.93]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[27.96]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[27.99]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[28.02]   cpsr: 0x80000010
+[28.03] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[28.07] dyld error message: throwf, out of memory error
+[28.09] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[28.09] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[28.15] Thread has ARM register state:
+[28.30]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[28.33]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[28.36]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[28.39]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[28.42]   cpsr: 0x80000010
+[28.43] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[28.47] dyld error message: throwf, out of memory error
+[28.49] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[28.55] Thread has ARM register state:
+[28.57]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[28.60]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[28.63]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[28.66]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[28.69]   cpsr: 0x80000010
+[28.70] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[28.74] dyld error message: throwf, out of memory error
+[28.76] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[28.82] Thread has ARM register state:
+[28.97]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[29.00]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[29.03]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[29.06]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[29.09]   cpsr: 0x80000010
+[29.10] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[29.14] dyld error message: throwf, out of memory error
+[29.16] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[29.16] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[29.22] Thread has ARM register state:
+[29.23]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[29.27]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[29.30]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[29.33]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[29.36]   cpsr: 0x80000010
+[29.37] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[29.40] dyld error message: throwf, out of memory error
+[29.43] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[29.49] Thread has ARM register state:
+[29.63]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[29.67]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[29.70]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[29.73]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[29.76]   cpsr: 0x80000010
+[29.77] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[29.80] dyld error message: throwf, out of memory error
+[29.83] [31mlaunchd[1]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x2fefb0c4 in map 0xc02e2790 (pmap 0xc1250b60)[0m
+[29.89] Thread has ARM register state:
+[29.90]     r0: 0x2ff442d4  r1: 0x00000001  r2: 0x2ff1bbf0  r3: 0x00000000
+[29.94]     r4: 0x2ff442d4  r5: 0x2ff168db  r6: 0x00000002  r7: 0x2fd059e8
+[29.97]     r8: 0x2ff1e2ec  r9: 0x2ff16e5a r10: 0x2fd056ec r11: 0x2ff1d5cc
+[30.00]    r12: 0x00000000  sp: 0x2fd059e0  lr: 0x2fefbef3  pc: 0x2fefb0c4
+[30.03]   cpsr: 0x80000010
+[30.04] dyld_all_image_info_addr: 0x2ff1bbf0   dyld_all_image_info_size: 0x00000054
+[30.07] dyld error message: throwf, out of memory error
+[30.10] pcsample: pc 0x8011ece5 lr 0x8011731f sp 0xd656bef0 cpsr 0x60000053 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[30.10] 
+[30.10] PE_PXA988: pxa_save_after reached, saving the log and resetting

@@ -1,0 +1,30 @@
+=== firmware boot (new file)
+ACTLR=0x00000041 (SMP on, FW on)
+previous session: CPU1 state 3 (3 parked, 4 jumped to the OS), 9458 wake-ups, ProcessorId 0xFFFFFFFF, JumpAddress 0x0000000000000000, heartbeat 17
+previous session: CPU0 page ProcessorId 0xFFFFFFFF JumpAddress 0x00000000
+previous session: no timer breadcrumbs
+previous session: no Windows kernel image left in DRAM (0 other PE images)
+SCU ctrl=0x00000001 config=0x00000511
+CC2=0x00D00001 warm-reset vector=0x00000000, parking pages at 0x08180000
+CPU1 is up: MIDR=0x413FC090 MPIDR=0x80000001 SCTLR=0x00C52078 ACTLR=0x00000041
+CPU1 ping OK
+CPU1 heartbeat 10 -> 12
+CPU0 diagnostic register 0x00000000, SCU diagnostic 0x00000000, power 0x03030000
+CPU1 parked for the OS: page 0x08181000, ProcessorId 0xFFFFFFFF, GICC_CTLR 0x0
+watchdog: 0 ticks/s (WVR 0 -> 0 in 250 ms)
+watchdog: tick rate unusable, no hang guard
+=== firmware boot (appended)
+ACTLR=0x00000041 (SMP on, FW on)
+previous session: CPU1 state 3 (3 parked, 4 jumped to the OS), 65166 wake-ups, ProcessorId 0xFFFFFFFF, JumpAddress 0x0000000000000000, heartbeat 17
+previous session: CPU0 page ProcessorId 0xFFFFFFFF JumpAddress 0x00000000
+previous session: no timer breadcrumbs
+previous session: no Windows kernel image left in DRAM (0 other PE images)
+SCU ctrl=0x00000001 config=0x00000511
+CC2=0x00D00001 warm-reset vector=0x00000000, parking pages at 0x08180000
+CPU1 is up: MIDR=0x413FC090 MPIDR=0x80000001 SCTLR=0x00C52078 ACTLR=0x00000041
+CPU1 ping OK
+CPU1 heartbeat 11 -> 13
+CPU0 diagnostic register 0x00000000, SCU diagnostic 0x00000000, power 0x03030000
+CPU1 parked for the OS: page 0x08181000, ProcessorId 0xFFFFFFFF, GICC_CTLR 0x0
+watchdog: 0 ticks/s (WVR 0 -> 0 in 250 ms)
+watchdog: tick rate unusable, no hang guard

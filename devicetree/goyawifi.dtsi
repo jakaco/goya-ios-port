@@ -18,8 +18,14 @@
 #include "Skeleton.dtsi"
 
 / {
-    compatible = "samsung,goyawifi", "marvell,pxa988", "AppleARM";
-    model = "Samsung Galaxy Tab 3 7.0 WiFi (SM-T110)";
+    /*
+     * The iOS 6 userland is the iPad 2 (WiFi) one, and MobileGestalt takes the hardware model
+     * from compatible[0] (it loads SpringBoard.app/<model>.plist and maps the model to the device
+     * class; UIKit's ~ipad image lookup depends on that class). So the root says K93AP / iPad2,1
+     * first; the real board names follow. Nothing in the kernel or loader matches on these.
+     */
+    compatible = "K93AP", "iPad2,1", "samsung,goyawifi", "marvell,pxa988", "AppleARM";
+    model = "iPad2,1";
     #address-cells = <1>;
     #size-cells = <1>;
     interrupt-parent = <&intc>;

@@ -1,0 +1,63 @@
+diff --git a/dmg/filevault.c b/dmg/filevault.c
+index 3bda9a0..ea8397c 100644
+--- a/dmg/filevault.c
++++ b/dmg/filevault.c
+@@ -51,9 +51,9 @@ static void writeChunk(FileVaultInfo* info) {
+ 	myChunk = info->curChunk;
+ 
+ 	FLIPENDIAN(myChunk);
+-	HMAC_Init_ex(&(info->hmacCTX), NULL, 0, NULL, NULL);
+-	HMAC_Update(&(info->hmacCTX), (unsigned char *) &myChunk, sizeof(uint32_t));
+-	HMAC_Final(&(info->hmacCTX), msgDigest, &msgDigestLen);
++	HMAC_Init_ex(info->hmacCTX, NULL, 0, NULL, NULL);
++	HMAC_Update(info->hmacCTX, (unsigned char *) &myChunk, sizeof(uint32_t));
++	HMAC_Final(info->hmacCTX, msgDigest, &msgDigestLen);
+ 
+ 	AES_cbc_encrypt(info->chunk, buffer, info->blockSize, &(info->aesEncKey), msgDigest, AES_ENCRYPT);
+ 
+@@ -85,9 +85,9 @@ static void cacheChunk(FileVaultInfo* info, uint32_t chunk) {
+ 	info->curChunk = chunk;
+ 
+ 	FLIPENDIAN(chunk);
+-	HMAC_Init_ex(&(info->hmacCTX), NULL, 0, NULL, NULL);
+-	HMAC_Update(&(info->hmacCTX), (unsigned char *) &chunk, sizeof(uint32_t));
+-	HMAC_Final(&(info->hmacCTX), msgDigest, &msgDigestLen);
++	HMAC_Init_ex(info->hmacCTX, NULL, 0, NULL, NULL);
++	HMAC_Update(info->hmacCTX, (unsigned char *) &chunk, sizeof(uint32_t));
++	HMAC_Final(info->hmacCTX, msgDigest, &msgDigestLen);
+ 
+ 	AES_cbc_encrypt(buffer, info->chunk, info->blockSize, &(info->aesKey), msgDigest, AES_DECRYPT);
+ }
+@@ -177,7 +177,7 @@ void fvClose(AbstractFile* file) {
+ 		cacheChunk(info, 0);
+ 	}
+ 
+-	HMAC_CTX_cleanup(&(info->hmacCTX));
++	HMAC_CTX_free(info->hmacCTX);
+ 
+ 	if(info->headerDirty) {
+ 		if(info->version == 2) {
+@@ -234,8 +234,8 @@ AbstractFile* createAbstractFileFromFileVault(AbstractFile* file, const char* ke
+ 		hmacKey[i] = curByte;
+ 	}
+ 
+-	HMAC_CTX_init(&(info->hmacCTX));
+-	HMAC_Init_ex(&(info->hmacCTX), hmacKey, sizeof(hmacKey), EVP_sha1(), NULL);
++	info->hmacCTX = HMAC_CTX_new();
++	HMAC_Init_ex(info->hmacCTX, hmacKey, sizeof(hmacKey), EVP_sha1(), NULL);
+ 	AES_set_decrypt_key(aesKey, FILEVAULT_CIPHER_KEY_LENGTH * 8, &(info->aesKey));
+ 	AES_set_encrypt_key(aesKey, FILEVAULT_CIPHER_KEY_LENGTH * 8, &(info->aesEncKey));
+ 
+diff --git a/includes/dmg/filevault.h b/includes/dmg/filevault.h
+index 42cd0f4..5bf1387 100644
+--- a/includes/dmg/filevault.h
++++ b/includes/dmg/filevault.h
+@@ -79,7 +79,7 @@ typedef struct FileVaultInfo {
+ 
+ 	AbstractFile*	file;
+ 
+-	HMAC_CTX	hmacCTX;
++	HMAC_CTX	*hmacCTX;	/* OpenSSL 1.1+: opaque, HMAC_CTX_new() */
+ 	AES_KEY		aesKey;
+ 	AES_KEY		aesEncKey;
+ 

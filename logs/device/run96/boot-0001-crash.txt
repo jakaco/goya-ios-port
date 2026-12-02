@@ -1,0 +1,2102 @@
+goyalog: Windows boot 1, crash after 180 s, stop code 0x54494D45
+boot log 145772 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8265388 bytes, DeviceTree.bin 6816, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B2EEAC (entry 0x1741D8E0), ramdisk 0x17B2F000, devicetree 0x1932F000, boot_args 0x19330C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=180 ios7lab_vmabi=1 pxa_asl_name=*"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82030c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011b000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Wed Dec  2 15:55:37 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x8065e000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32648
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.01] Initializing serial KDP
+[0.01] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=180 ios7lab_vmabi=1 pxa_asl_name=*'
+[0.01] iBoot version: 
+[0.01] PE_init_iokit: starting IOKit now!
+[0.01] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.01] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.05] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[0.05] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[0.05] 	The Regents of the University of California. All rights reserved.
+[0.05] 
+[0.05] MAC Framework successfully initialized
+[0.09] using 3343 buffer headers and 3343 cluster IO buffer headers
+[0.09] AppleARMPE::start: Welcome to the NeXT generation.
+[0.09] goyasurf: IOCoreSurfaceRoot published, surface 1 = framebuffer
+[0.09] goyafb: AppleCLCD published 1024x600 rowbytes 4096 depth 32 base 17000000
+[0.10] goyaamfi: AppleMobileFileIntegrity published (entitlements from code signatures)
+[0.10] IOMemoryMap::getVirtualAddress(0x10cd294000) called on 64b map; use ::getAddress()
+[0.10] Backtrace 0x805806b7 0x80581cd9 0x8056561b 0x804e9075 0x804e8b47 0x804e9cc9 0x804e992b
+[0.10]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd295000) called on 64b map; use ::getAddress()
+[0.10] Backtrace 0x805806c7 0x80581cd9 0x8056561b 0x804e9075 0x804e8b47 0x804e9cc9 0x804e992b
+[0.11]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[0.13] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[0.13] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[0.14] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[0.14] AppleARMCPU::start: registered processor with Mach subsystem.
+[0.14] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[1.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd32d3e68 cpsr 0x20000113 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000000
+[2.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd32d3e68 cpsr 0x20000113 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000000
+[2.10] MAC Framework enabling singlelabel support:  ->  ()
+[2.10] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[2.10] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[2.10] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[2.10] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[2.11] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[2.11] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[2.12] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[2.12] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[2.12] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[2.12] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[2.12] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[2.12] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[2.16] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[2.16] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[2.16] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[2.16] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[2.16] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[2.16] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[2.16] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[2.17] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[2.17] mbinit: done [40 MB total pool size, (27/13) split]
+[2.17] Pthread support ABORTS when sync kernel primitives misused
+[2.18] bsd_autoconf: calling kminit
+[2.19] lo0: attached
+[2.19] lo0: attached v2 protocol 30
+[2.19] gif0: attached
+[2.19] stf0: attached
+[2.19] Added memory device md0/rmd0 (02000000/0D000000) at 000000008082F000 for 0000000001800000
+[2.19] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[2.20] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[2.20] BSD root: disk0s2, major 14, minor 2
+[2.20] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[2.21] jnl: unknown-dev: replay_journal: from: 5860352 to: 6227456 (joffset 0x14000)
+[2.29] goyasdhc: CMD23 accepted (card status 00000900): multi-block writes announce their length
+[2.37] jnl: unknown-dev: journal replay done.
+[2.39] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[2.39] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[2.39] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[2.40] ml_static_mfree: Released 0x141 pages at VA 0x806ee000, size:0x140eac, last ppn: 0x17b2e
+[2.40] abort #1 data pc 0x80119e6c far 0x806ee000 fsr 0x807 cpsr 0x600001d3
+[2.40] abort #2 data pc 0x80119e6c far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #3 data pc 0x80119e6c far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #4 data pc 0x80119e6c far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #5 data pc 0x80119e6c far 0x806f2000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #6 data pc 0x80119e6c far 0x806f3000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #7 data pc 0x80119e6c far 0x806f4000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #8 data pc 0x80119e6c far 0x806f5000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #9 data pc 0x80119e6c far 0x806f6000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #10 data pc 0x80119e6c far 0x806f7000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #11 data pc 0x80119e6c far 0x806f8000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #12 data pc 0x80119e6c far 0x806f9000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #13 data pc 0x80119e6c far 0x806fa000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #14 data pc 0x80119e6c far 0x806fb000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #15 data pc 0x80119e6c far 0x806fc000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #16 data pc 0x80119e6c far 0x806fd000 fsr 0x807 cpsr 0x200001d3
+[2.43] Serial keyboard started
+[2.43] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[2.43] attempting to start init of /sbin/launchd
+[2.43] exectrace: copyout name
+[2.43] exectrace: copyout argv
+[2.43] exectrace: execve
+[2.43] exectrace: exec_activate_image
+[2.43] exectrace: execargs_alloc
+[2.43] exectrace: namei
+[2.43] exectrace: check_permissions
+[2.44] exectrace: read header
+[2.46] exectrace: imgact
+[2.46] exectrace: load_machfile
+[2.46] dyld_slide: 0x00082000
+[2.49] dyld_slide: 0x00082000
+[2.52] exec_mach_imgact: mach_header = 83000, sp 2fd7df54
+[2.73] IOS7LAB cache mapping 0 va=302a1000 size=09518000 offset=00000000 max=5 init=5
+[2.73] IOS7LAB cache mapping 1 va=397b9000 size=01aa6000 offset=09518000 max=23 init=23
+[2.74] IOS7LAB cache mapping 2 va=3b25f000 size=01b48000 offset=0afbe000 max=1 init=1
+[2.74] IOS7LAB cache mapping 3 va=3cda7000 size=00125000 offset=0ea37000 max=1 init=1
+[2.89] Succesfully init slide_info with start_address: 0x9518000 region_size: 27942912 slide_header_size: 405504
+[3.00] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc12707c4
+[4.02] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc12707c4
+[5.01] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc12707c4
+[6.01] PE_PXA988: watchdog runs at 256 ticks/s (1027 ticks in 4011 ms)
+[6.01] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc12707c4
+[7.01] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc12707c4
+[8.01] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc12707c4
+[8.33] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.33] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.38] com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+[8.39] com.apple.launchd                1        com.apple.launchd                                                1         *** Verbose boot, will log to /dev/console. ***
+[8.41] exectrace: execargs_alloc
+[8.41] exectrace: namei
+[8.42] exectrace: check_permissions
+[8.42] exectrace: read header
+[8.43] exectrace: imgact
+[8.43] exectrace: load_machfile
+[8.43] dyld_slide: 0x00081000
+[8.43] dyld_slide: 0x00081000
+[8.45] exec_mach_imgact: mach_header = 82000, sp 2fd7ef0c
+[8.55] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.55] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.75] lo0: attached v2 protocol 2
+[8.75] lo0: attached v2 protocol 30
+[8.76] exectrace: exec_activate_image
+[8.76] exectrace: execargs_alloc
+[8.76] exectrace: namei
+[8.76] exectrace: exec_activate_image
+[8.76] exectrace: execargs_alloc
+[8.76] exectrace: namei
+[8.77] exectrace: exec_activate_image
+[8.77] exectrace: execargs_alloc
+[8.77] exectrace: namei
+[8.77] exectrace: exec_activate_image
+[8.77] exectrace: execargs_alloc
+[8.77] exectrace: namei
+[8.77] exectrace: check_permissions
+[8.77] exectrace: read header
+[8.78] exectrace: imgact
+[8.78] exectrace: load_machfile
+[8.78] dyld_slide: 0x000e4000
+[8.78] dyld_slide: 0x000e4000
+[8.78] exec_mach_imgact: mach_header = e5000, sp 2fd1bf14
+[8.80] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.80] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.82] exectrace: exec_activate_image
+[8.82] exectrace: execargs_alloc
+[8.82] exectrace: namei
+[8.82] exectrace: check_permissions
+[8.82] exectrace: read header
+[8.83] exectrace: imgact
+[8.83] exectrace: load_machfile
+[8.83] dyld_slide: 0x0009c000
+[8.85] dyld_slide: 0x0009c000
+[8.86] exec_mach_imgact: mach_header = 9d000, sp 2fd63ef8
+[8.89] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.89] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.93] ** /dev/rdisk0s2 (NO WRITE)
+[8.94] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[8.98] ** Root file system
+[8.98]    Executing fsck_hfs (version diskdev_cmds-558.1~378).
+[9.00] pcsample: pc 0x39757570 lr 0x000bc98d sp 0x2fd60e44 cpsr 0x40000010 r0 0x00008000 r7 0x2fd60e5c r12 0x00000003
+[9.01] abort #4096 prefetch pc 0x39759478 far 0x39759478 fsr 0x7 cpsr 0x80000030
+[9.01] procexit: pid 12 (fsck_hfs) status 0x0
+[9.03] procexit: pid 11 (fsck) status 0x0
+[9.06] exectrace: exec_activate_image
+[9.06] exectrace: execargs_alloc
+[9.06] exectrace: namei
+[9.06] exectrace: exec_activate_image
+[9.06] exectrace: execargs_alloc
+[9.06] exectrace: namei
+[9.06] exectrace: exec_activate_image
+[9.06] exectrace: execargs_alloc
+[9.06] exectrace: namei
+[9.06] exectrace: exec_activate_image
+[9.06] exectrace: execargs_alloc
+[9.06] exectrace: namei
+[9.06] exectrace: check_permissions
+[9.06] exectrace: read header
+[9.06] exectrace: imgact
+[9.07] exectrace: load_machfile
+[9.07] dyld_slide: 0x0007f000
+[9.07] dyld_slide: 0x0007f000
+[9.07] exec_mach_imgact: mach_header = 80000, sp 2fd80f08
+[9.09] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.09] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.10] exectrace: exec_activate_image
+[9.10] exectrace: execargs_alloc
+[9.10] exectrace: namei
+[9.10] exectrace: check_permissions
+[9.10] exectrace: read header
+[9.11] exectrace: imgact
+[9.11] exectrace: load_machfile
+[9.11] dyld_slide: 0x00015000
+[9.11] dyld_slide: 0x00015000
+[9.13] exec_mach_imgact: mach_header = 16000, sp 2fdeaed4
+[9.15] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.15] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.18] hfs: Removed 0 orphaned / unlinked files and 3 directories 
+[9.18] procexit: pid 15 (mount_hfs) status 0x0
+[9.20] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[9.20] procexit: pid 14 (mount) status 0x0
+[9.23] exectrace: exec_activate_image
+[9.23] exectrace: execargs_alloc
+[9.23] exectrace: namei
+[9.23] exectrace: check_permissions
+[9.23] exectrace: read header
+[9.24] exectrace: imgact
+[9.24] exectrace: load_machfile
+[9.24] dyld_slide: 0x000e0000
+[9.24] dyld_slide: 0x000e0000
+[9.24] exec_mach_imgact: mach_header = e1000, sp 2fd1fee0
+[9.26] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.27] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.27] procexit: pid 16 (FinishRestoreFro) status 0x0
+[9.29] exectrace: exec_activate_image
+[9.29] exectrace: execargs_alloc
+[9.29] exectrace: namei
+[9.29] exectrace: check_permissions
+[9.29] exectrace: read header
+[9.29] exectrace: imgact
+[9.29] exectrace: load_machfile
+[9.29] dyld_slide: 0x0005a000
+[9.29] dyld_slide: 0x0005a000
+[9.29] exec_mach_imgact: mach_header = 5b000, sp 2fda5ef0
+[9.32] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.32] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.39] FIPS User Space Integrity Check Success
+[10.00] pcsample: pc 0x39659be6 lr 0x00000013 sp 0x2fda2cf0 cpsr 0x20000030 r0 0x2fda2d5c r7 0x2fda2d00 r12 0x0000001f
+[10.02] procexit: pid 13 (fsck_hfs) status 0x0
+[10.46] FIPS USER Space POST Success!
+[10.46] procexit: pid 17 (cc_fips_test) status 0x0
+[10.49] exectrace: exec_activate_image
+[10.49] exectrace: execargs_alloc
+[10.49] exectrace: namei
+[10.49] exectrace: check_permissions
+[10.49] exectrace: read header
+[10.49] exectrace: imgact
+[10.49] exectrace: load_machfile
+[10.49] dyld_slide: 0x00063000
+[10.49] dyld_slide: 0x00063000
+[10.49] exec_mach_imgact: mach_header = 1000, sp 2fdffeec
+[10.50] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[10.50] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[10.51] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[10.57] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.57] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.69] exectrace: exec_activate_image
+[10.69] exectrace: execargs_alloc
+[10.69] exectrace: namei
+[10.69] exectrace: check_permissions
+[10.69] exectrace: read header
+[10.69] exectrace: imgact
+[10.69] exectrace: load_machfile
+[10.69] dyld_slide: 0x00098000
+[10.69] dyld_slide: 0x00098000
+[10.71] exec_mach_imgact: mach_header = 1000, sp 2fdffeb8
+[10.74] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.74] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.76] disk0s3: ioctl(_IOR,'d',80,8) is unsupported.
+[10.76] procexit: pid 20 (dd) status 0x0
+[10.78] procexit: pid 19 (bash) status 0x0
+[10.82] exectrace: exec_activate_image
+[10.82] exectrace: execargs_alloc
+[10.82] exectrace: namei
+[10.82] exectrace: check_permissions
+[10.82] exectrace: read header
+[10.82] exectrace: imgact
+[10.82] exectrace: load_machfile
+[10.82] dyld_slide: 0x0008e000
+[10.82] dyld_slide: 0x0008e000
+[10.84] exec_mach_imgact: mach_header = 1000, sp 2fdffe90
+[10.86] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.86] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.88] procexit: pid 21 (dd) status 0x0
+[10.91] exectrace: exec_activate_image
+[10.91] exectrace: execargs_alloc
+[10.91] exectrace: namei
+[10.91] exectrace: check_permissions
+[10.91] exectrace: read header
+[10.91] exectrace: imgact
+[10.91] exectrace: load_machfile
+[10.91] dyld_slide: 0x0004e000
+[10.91] dyld_slide: 0x0004e000
+[10.93] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[10.93] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[10.94] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[10.94] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[10.96] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.96] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.97] overlay: applying (2026-12-02 14:34)
+[10.98] exectrace: exec_activate_image
+[10.98] exectrace: execargs_alloc
+[10.98] exectrace: namei
+[10.98] exectrace: check_permissions
+[10.98] exectrace: read header
+[10.99] exectrace: imgact
+[10.99] exectrace: load_machfile
+[10.99] dyld_slide: 0x0006c000
+[10.99] dyld_slide: 0x0006c000
+[11.01] exec_mach_imgact: mach_header = 6d000, sp 2fd93ec4
+[11.01] pcsample: pc 0x2fe6d028 lr 0x00000000 sp 0x2fd93ec4 cpsr 0x00000010 r0 0x00000000 r7 0x00000000 r12 0x00000000
+[11.02] abort #8192 prefetch pc 0x397258f8 far 0x397258f8 fsr 0x7 cpsr 0x20000030
+[11.03] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.04] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.04] procexit: pid 23 (mkdir) status 0x0
+[11.07] exectrace: exec_activate_image
+[11.07] exectrace: execargs_alloc
+[11.07] exectrace: namei
+[11.07] exectrace: check_permissions
+[11.07] exectrace: read header
+[11.08] exectrace: imgact
+[11.08] exectrace: load_machfile
+[11.08] dyld_slide: 0x0009e000
+[11.08] dyld_slide: 0x0009e000
+[11.10] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[11.12] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.12] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.13] procexit: pid 24 (xxd) status 0x0
+[11.16] exectrace: exec_activate_image
+[11.16] exectrace: execargs_alloc
+[11.16] exectrace: namei
+[11.16] exectrace: check_permissions
+[11.16] exectrace: read header
+[11.17] exectrace: imgact
+[11.17] exectrace: load_machfile
+[11.17] dyld_slide: 0x0001c000
+[11.17] dyld_slide: 0x0001c000
+[11.19] exec_mach_imgact: mach_header = 1d000, sp 2fde3ea0
+[11.21] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.22] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.23] procexit: pid 25 (mv) status 0x0
+[11.26] exectrace: exec_activate_image
+[11.26] exectrace: execargs_alloc
+[11.26] exectrace: namei
+[11.26] exectrace: check_permissions
+[11.26] exectrace: read header
+[11.26] exectrace: imgact
+[11.26] exectrace: load_machfile
+[11.26] dyld_slide: 0x0000f000
+[11.26] dyld_slide: 0x0000f000
+[11.28] exec_mach_imgact: mach_header = 1000, sp 2fdffeb4
+[11.31] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.31] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.33] procexit: pid 26 (chmod) status 0x0
+[11.35] overlay: /private/etc/syslog.conf
+[11.36] exectrace: exec_activate_image
+[11.36] exectrace: execargs_alloc
+[11.36] exectrace: namei
+[11.36] exectrace: check_permissions
+[11.36] exectrace: read header
+[11.36] exectrace: imgact
+[11.36] exectrace: load_machfile
+[11.36] dyld_slide: 0x00075000
+[11.37] dyld_slide: 0x00075000
+[11.39] exec_mach_imgact: mach_header = 76000, sp 2fd8aa88
+[11.43] procexit: pid 27 (rm) status 0x0
+[11.46] exectrace: exec_activate_image
+[11.46] exectrace: execargs_alloc
+[11.46] exectrace: namei
+[11.46] exectrace: check_permissions
+[11.46] exectrace: read header
+[11.46] exectrace: imgact
+[11.46] exectrace: load_machfile
+[11.46] dyld_slide: 0x00098000
+[11.46] dyld_slide: 0x00098000
+[11.48] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.54] procexit: pid 28 (cp) status 0x0
+[11.56] overlay: job com.apple.syslogd
+[11.57] exectrace: exec_activate_image
+[11.57] exectrace: execargs_alloc
+[11.57] exectrace: namei
+[11.57] exectrace: check_permissions
+[11.57] exectrace: read header
+[11.57] exectrace: imgact
+[11.57] exectrace: load_machfile
+[11.57] dyld_slide: 0x00087000
+[11.57] dyld_slide: 0x00087000
+[11.59] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.63] procexit: pid 29 (cp) status 0x0
+[11.65] overlay: job com.apple.notifyd
+[11.66] exectrace: exec_activate_image
+[11.66] exectrace: execargs_alloc
+[11.66] exectrace: namei
+[11.66] exectrace: check_permissions
+[11.66] exectrace: read header
+[11.66] exectrace: imgact
+[11.66] exectrace: load_machfile
+[11.66] dyld_slide: 0x000ef000
+[11.66] dyld_slide: 0x000ef000
+[11.68] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[11.71] procexit: pid 30 (cp) status 0x0
+[11.73] overlay: job com.apple.xpcd
+[11.74] exectrace: exec_activate_image
+[11.74] exectrace: execargs_alloc
+[11.74] exectrace: namei
+[11.74] exectrace: check_permissions
+[11.74] exectrace: read header
+[11.74] exectrace: imgact
+[11.74] exectrace: load_machfile
+[11.74] dyld_slide: 0x000f5000
+[11.74] dyld_slide: 0x000f5000
+[11.76] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[11.80] procexit: pid 31 (cp) status 0x0
+[11.82] overlay: job com.apple.distnoted.xpc.daemon
+[11.83] abort #12288 data pc 0x396b250a far 0x2fc098 fsr 0x7 cpsr 0x80000030
+[11.83] exectrace: exec_activate_image
+[11.83] exectrace: execargs_alloc
+[11.83] exectrace: namei
+[11.83] exectrace: check_permissions
+[11.83] exectrace: read header
+[11.83] exectrace: imgact
+[11.83] exectrace: load_machfile
+[11.83] dyld_slide: 0x000c0000
+[11.83] dyld_slide: 0x000c0000
+[11.85] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.89] procexit: pid 32 (cp) status 0x0
+[11.91] overlay: job com.apple.configd
+[11.92] exectrace: exec_activate_image
+[11.92] exectrace: execargs_alloc
+[11.92] exectrace: namei
+[11.92] exectrace: check_permissions
+[11.92] exectrace: read header
+[11.92] exectrace: imgact
+[11.92] exectrace: load_machfile
+[11.92] dyld_slide: 0x00056000
+[11.92] dyld_slide: 0x00056000
+[11.94] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[11.98] procexit: pid 33 (cp) status 0x0
+[12.00] pcsample: pc 0x8011fce5 lr 0x8002d421 sp 0xd32d3d78 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3d94 r12 0xc126fc6c
+[12.00] overlay: job com.apple.UserEventAgent-System
+[12.01] exectrace: exec_activate_image
+[12.01] exectrace: execargs_alloc
+[12.01] exectrace: namei
+[12.01] exectrace: check_permissions
+[12.01] exectrace: read header
+[12.01] exectrace: imgact
+[12.01] exectrace: load_machfile
+[12.01] dyld_slide: 0x000e6000
+[12.01] dyld_slide: 0x000e6000
+[12.03] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.06] procexit: pid 34 (cp) status 0x0
+[12.08] overlay: job com.apple.mDNSResponder
+[12.09] exectrace: exec_activate_image
+[12.09] exectrace: execargs_alloc
+[12.09] exectrace: namei
+[12.09] exectrace: check_permissions
+[12.09] exectrace: read header
+[12.09] exectrace: imgact
+[12.09] exectrace: load_machfile
+[12.09] dyld_slide: 0x0008a000
+[12.09] dyld_slide: 0x0008a000
+[12.11] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.15] procexit: pid 35 (cp) status 0x0
+[12.17] overlay: job com.apple.fseventsd
+[12.18] exectrace: exec_activate_image
+[12.18] exectrace: execargs_alloc
+[12.18] exectrace: namei
+[12.18] exectrace: check_permissions
+[12.18] exectrace: read header
+[12.18] exectrace: imgact
+[12.18] exectrace: load_machfile
+[12.18] dyld_slide: 0x000d3000
+[12.18] dyld_slide: 0x000d3000
+[12.20] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[12.24] procexit: pid 36 (cp) status 0x0
+[12.26] overlay: job com.apple.lsd
+[12.27] exectrace: exec_activate_image
+[12.27] exectrace: execargs_alloc
+[12.27] exectrace: namei
+[12.27] exectrace: check_permissions
+[12.27] exectrace: read header
+[12.27] exectrace: imgact
+[12.27] exectrace: load_machfile
+[12.27] dyld_slide: 0x00041000
+[12.27] dyld_slide: 0x00041000
+[12.29] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.32] procexit: pid 37 (cp) status 0x0
+[12.34] overlay: job com.apple.securityd
+[12.35] exectrace: exec_activate_image
+[12.35] exectrace: execargs_alloc
+[12.35] exectrace: namei
+[12.35] exectrace: check_permissions
+[12.35] exectrace: read header
+[12.35] exectrace: imgact
+[12.35] exectrace: load_machfile
+[12.35] dyld_slide: 0x00034000
+[12.35] dyld_slide: 0x00034000
+[12.37] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.41] procexit: pid 38 (cp) status 0x0
+[12.43] overlay: job com.apple.sandboxd
+[12.44] exectrace: exec_activate_image
+[12.44] exectrace: execargs_alloc
+[12.44] exectrace: namei
+[12.44] exectrace: check_permissions
+[12.44] exectrace: read header
+[12.44] exectrace: imgact
+[12.44] exectrace: load_machfile
+[12.44] dyld_slide: 0x000a1000
+[12.44] dyld_slide: 0x000a1000
+[12.46] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[12.50] procexit: pid 39 (cp) status 0x0
+[12.52] overlay: job com.apple.powerd
+[12.53] exectrace: exec_activate_image
+[12.53] exectrace: execargs_alloc
+[12.53] exectrace: namei
+[12.53] exectrace: check_permissions
+[12.53] exectrace: read header
+[12.53] exectrace: imgact
+[12.53] exectrace: load_machfile
+[12.53] dyld_slide: 0x00020000
+[12.53] dyld_slide: 0x00020000
+[12.55] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.56] abort #16384 data pc 0x3926e692 far 0x392e02f4 fsr 0x7 cpsr 0x60000030
+[12.58] procexit: pid 40 (cp) status 0x0
+[12.60] overlay: job com.apple.mobile.keybagd
+[12.61] exectrace: exec_activate_image
+[12.61] exectrace: execargs_alloc
+[12.61] exectrace: namei
+[12.61] exectrace: check_permissions
+[12.61] exectrace: read header
+[12.61] exectrace: imgact
+[12.61] exectrace: load_machfile
+[12.61] dyld_slide: 0x0002e000
+[12.61] dyld_slide: 0x0002e000
+[12.63] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[12.67] procexit: pid 41 (cp) status 0x0
+[12.69] overlay: job com.apple.mobile.lockdown
+[12.71] exectrace: exec_activate_image
+[12.71] exectrace: execargs_alloc
+[12.71] exectrace: namei
+[12.71] exectrace: check_permissions
+[12.71] exectrace: read header
+[12.71] exectrace: imgact
+[12.71] exectrace: load_machfile
+[12.71] dyld_slide: 0x00018000
+[12.71] dyld_slide: 0x00018000
+[12.73] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.76] procexit: pid 42 (cp) status 0x0
+[12.78] overlay: job com.apple.ReportCrash
+[12.79] exectrace: exec_activate_image
+[12.79] exectrace: execargs_alloc
+[12.79] exectrace: namei
+[12.79] exectrace: check_permissions
+[12.79] exectrace: read header
+[12.79] exectrace: imgact
+[12.79] exectrace: load_machfile
+[12.79] dyld_slide: 0x00083000
+[12.79] dyld_slide: 0x00083000
+[12.81] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[12.85] procexit: pid 43 (cp) status 0x0
+[12.87] overlay: job com.apple.CrashHousekeeping
+[12.88] exectrace: exec_activate_image
+[12.88] exectrace: execargs_alloc
+[12.88] exectrace: namei
+[12.88] exectrace: check_permissions
+[12.88] exectrace: read header
+[12.88] exectrace: imgact
+[12.88] exectrace: load_machfile
+[12.88] dyld_slide: 0x00051000
+[12.88] dyld_slide: 0x00051000
+[12.90] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.93] procexit: pid 44 (cp) status 0x0
+[12.95] overlay: job com.apple.backboardd
+[12.96] exectrace: exec_activate_image
+[12.96] exectrace: execargs_alloc
+[12.96] exectrace: namei
+[12.96] exectrace: check_permissions
+[12.96] exectrace: read header
+[12.96] exectrace: imgact
+[12.96] exectrace: load_machfile
+[12.96] dyld_slide: 0x000b3000
+[12.96] dyld_slide: 0x000b3000
+[12.98] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[13.00] pcsample: pc 0x39765d94 lr 0x396b6f4b sp 0x2fdfeed0 cpsr 0x00000010 r0 0x00000000 r7 0x2fdfeef8 r12 0x00000049
+[13.02] procexit: pid 45 (cp) status 0x0
+[13.04] overlay: job com.apple.SpringBoard
+[13.05] exectrace: exec_activate_image
+[13.05] exectrace: execargs_alloc
+[13.05] exectrace: namei
+[13.05] exectrace: check_permissions
+[13.05] exectrace: read header
+[13.05] exectrace: imgact
+[13.05] exectrace: load_machfile
+[13.05] dyld_slide: 0x000fb000
+[13.05] dyld_slide: 0x000fb000
+[13.07] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[13.12] procexit: pid 46 (touch) status 0x0
+[13.16] exectrace: exec_activate_image
+[13.16] exectrace: execargs_alloc
+[13.16] exectrace: namei
+[13.16] exectrace: check_permissions
+[13.16] exectrace: read header
+[13.16] exectrace: imgact
+[13.16] exectrace: load_machfile
+[13.16] dyld_slide: 0x000a9000
+[13.16] dyld_slide: 0x000a9000
+[13.18] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.21] exectrace: exec_activate_image
+[13.21] exectrace: execargs_alloc
+[13.21] exectrace: namei
+[13.21] exectrace: check_permissions
+[13.21] exectrace: read header
+[13.21] exectrace: imgact
+[13.21] exectrace: load_machfile
+[13.21] dyld_slide: 0x000e0000
+[13.21] dyld_slide: 0x000e0000
+[13.23] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.26] exectrace: exec_activate_image
+[13.26] exectrace: execargs_alloc
+[13.26] exectrace: namei
+[13.26] exectrace: check_permissions
+[13.26] exectrace: read header
+[13.26] exectrace: imgact
+[13.26] exectrace: load_machfile
+[13.26] dyld_slide: 0x00047000
+[13.26] dyld_slide: 0x00047000
+[13.28] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[13.30] abort #20480 data pc 0x3926e692 far 0x3931848c fsr 0x5 cpsr 0x60000030
+[13.41] procexit: pid 51 (sync) status 0x0
+[13.43] overlay: done
+[13.43] procexit: pid 22 (bash) status 0x0
+[13.46] rc.goya.boot: starting report, update and getty
+[13.48] exectrace: exec_activate_image
+[13.48] exectrace: execargs_alloc
+[13.48] exectrace: namei
+[13.48] exectrace: check_permissions
+[13.48] exectrace: read header
+[13.48] exectrace: imgact
+[13.48] exectrace: load_machfile
+[13.48] dyld_slide: 0x00009000
+[13.48] dyld_slide: 0x00009000
+[13.50] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.50] procexit: pid 18 (bash) status 0x0
+[13.56] exectrace: exec_activate_image
+[13.56] exectrace: execargs_alloc
+[13.56] exectrace: namei
+[13.56] exectrace: check_permissions
+[13.56] exectrace: read header
+[13.56] exectrace: imgact
+[13.56] exectrace: load_machfile
+[13.56] dyld_slide: 0x00007000
+[13.56] dyld_slide: 0x00007000
+[13.58] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[13.58] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[13.58] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[13.66] pmap_remove_range: pmap 0xc125108c wired_count 0 < unwired 1, clamped
+[13.70] 
+[13.71] ==== goyawifi report ====
+[13.73] exectrace: exec_activate_image
+[13.73] exectrace: execargs_alloc
+[13.73] exectrace: namei
+[13.73] exectrace: check_permissions
+[13.73] exectrace: read header
+[13.73] exectrace: imgact
+[13.73] exectrace: load_machfile
+[13.73] dyld_slide: 0x000a0000
+[13.73] dyld_slide: 0x000a0000
+[13.73] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 1, clamped
+[13.73] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 1, clamped
+[13.73] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 1, clamped
+[13.73] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 1, clamped
+[13.73] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 1, clamped
+[13.73] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 1, clamped
+[13.74] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 2, clamped
+[13.75] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.79] Darwin localhost 13.0.0 Darwin Kernel Version 13.0.0: Wed Dec  2 15:55:37 CET 2026; jakaco:obj/DEBUG_ARM_PXA988 iPad2,1 arm K93AP Darwin
+[13.79] procexit: pid 56 (uname) status 0x0
+[13.90] exectrace: exec_activate_image
+[13.90] exectrace: execargs_alloc
+[13.90] exectrace: namei
+[13.90] exectrace: check_permissions
+[13.90] exectrace: read header
+[13.90] exectrace: imgact
+[13.90] exectrace: load_machfile
+[13.90] dyld_slide: 0x0005d000
+[13.90] dyld_slide: 0x0005d000
+[13.92] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[13.97] ProductName:    iPhone OS
+[13.97] ProductVersion: 6.1.3
+[13.97] BuildVersion:   10B329
+[13.97] procexit: pid 57 (sw_vers) status 0x0
+[14.00] pcsample: pc 0x313e1b0a lr 0x0000000a sp 0x2fd7bb44 cpsr 0x20000030 r0 0x1ed70c5b r7 0x2fd7bb64 r12 0x00010201
+[14.02] exectrace: exec_activate_image
+[14.02] exectrace: execargs_alloc
+[14.02] exectrace: namei
+[14.02] exectrace: check_permissions
+[14.02] exectrace: read header
+[14.02] exectrace: imgact
+[14.02] exectrace: load_machfile
+[14.02] dyld_slide: 0x00094000
+[14.02] dyld_slide: 0x00094000
+[14.04] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[14.07] hw.machine: iPad2,1
+[14.07] hw.model: K93AP
+[14.08] hw.ncpu: 1
+[14.08] hw.physmem: 684720128
+[14.08] hw.memsize: 684720128
+[14.08] hw.pagesize: 4096
+[14.08] hw.cachelinesize: 32
+[14.08] kern.osversion: 10B329
+[14.08] procexit: pid 58 (sysctl) status 0x0
+[14.14] exectrace: exec_activate_image
+[14.14] exectrace: execargs_alloc
+[14.14] exectrace: namei
+[14.14] exectrace: check_permissions
+[14.14] exectrace: read header
+[14.15] exectrace: imgact
+[14.15] exectrace: load_machfile
+[14.15] dyld_slide: 0x000cf000
+[14.15] dyld_slide: 0x000cf000
+[14.17] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[14.18] abort #24576 prefetch pc 0x3964158c far 0x3964158c fsr 0x7 cpsr 0x40000030
+[14.20] 16:00  0 users, load averages: 0.79 0.18 0.06
+[14.20] procexit: pid 59 (uptime) status 0x0
+[14.22] ---- mounts
+[14.24] exectrace: exec_activate_image
+[14.24] exectrace: execargs_alloc
+[14.24] exectrace: namei
+[14.24] exectrace: check_permissions
+[14.24] exectrace: read header
+[14.24] exectrace: imgact
+[14.24] exectrace: load_machfile
+[14.24] dyld_slide: 0x000c7000
+[14.24] dyld_slide: 0x000c7000
+[14.26] exec_mach_imgact: mach_header = c8000, sp 2fd38ed8
+[14.28] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[14.28] devfs on /dev (devfs, local, nobrowse)
+[14.28] procexit: pid 60 (mount) status 0x0
+[14.43] exectrace: exec_activate_image
+[14.43] exectrace: execargs_alloc
+[14.43] exectrace: namei
+[14.43] exectrace: check_permissions
+[14.43] exectrace: read header
+[14.44] exectrace: imgact
+[14.44] exectrace: load_machfile
+[14.44] dyld_slide: 0x0009e000
+[14.44] dyld_slide: 0x0009e000
+[14.46] exec_mach_imgact: mach_header = 1000, sp 2fdffee4
+[14.52] exectrace: execargs_alloc
+[14.52] exectrace: namei
+[14.52] exectrace: check_permissions
+[14.52] exectrace: read header
+[14.53] exectrace: imgact
+[14.53] exectrace: load_machfile
+[14.53] dyld_slide: 0x00050000
+[14.53] dyld_slide: 0x00050000
+[14.55] exec_mach_imgact: mach_header = 51000, sp 2fdafee4
+[14.66] Filesystem           1K-blocks      Used Available Use% Mounted on
+[14.66] /dev/disk0s2           2097152   1105488    970696  54% /
+[14.67] devfs                       18        18         0 100% /dev
+[14.67] procexit: pid 62 (df) status 0x0
+[14.69] ---- storage
+[14.71] exectrace: exec_activate_image
+[14.71] exectrace: execargs_alloc
+[14.71] exectrace: namei
+[14.71] exectrace: check_permissions
+[14.71] exectrace: read header
+[14.72] exectrace: imgact
+[14.72] exectrace: load_machfile
+[14.72] dyld_slide: 0x00022000
+[14.72] dyld_slide: 0x00022000
+[14.74] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[14.94] exectrace: execargs_alloc
+[14.94] exectrace: namei
+[14.95] exectrace: check_permissions
+[14.95] exectrace: read header
+[14.96] exectrace: imgact
+[14.96] exectrace: load_machfile
+[14.96] dyld_slide: 0x00036000
+[14.97] dyld_slide: 0x00036000
+[14.98] exec_mach_imgact: mach_header = 37000, sp 2fdc9edc
+[15.01] pcsample: pc 0x8011fce5 lr 0x80118665 sp 0xd659be4c cpsr 0x60000153 r0 0x00000000 r7 0xd659bfb4 r12 0xc156f31c
+[15.01] exectrace: execargs_alloc
+[15.01] exectrace: namei
+[15.01] exectrace: check_permissions
+[15.01] exectrace: read header
+[15.02] exectrace: imgact
+[15.02] exectrace: load_machfile
+[15.02] dyld_slide: 0x00019000
+[15.02] dyld_slide: 0x00019000
+[15.04] exec_mach_imgact: mach_header = 1a000, sp 2fde6ee8
+[15.04] exectrace: execargs_alloc
+[15.04] exectrace: namei
+[15.04] exectrace: check_permissions
+[15.04] exectrace: read header
+[15.06] exectrace: imgact
+[15.06] exectrace: load_machfile
+[15.06] dyld_slide: 0x00009000
+[15.06] dyld_slide: 0x00009000
+[15.08] exec_mach_imgact: mach_header = a000, sp 2fdf6e60
+[15.08] exectrace: execargs_alloc
+[15.08] exectrace: namei
+[15.08] exectrace: check_permissions
+[15.08] exectrace: read header
+[15.10] exectrace: imgact
+[15.10] exectrace: load_machfile
+[15.10] dyld_slide: 0x00079000
+[15.10] dyld_slide: 0x00079000
+[15.12] exec_mach_imgact: mach_header = 7a000, sp 2fd86e84
+[15.15] exectrace: execargs_alloc
+[15.15] exectrace: namei
+[15.15] exectrace: check_permissions
+[15.16] exectrace: read header
+[15.17] exectrace: imgact
+[15.17] exectrace: load_machfile
+[15.17] dyld_slide: 0x00033000
+[15.17] dyld_slide: 0x00033000
+[15.18] exec_mach_imgact: mach_header = 34000, sp 2fdcced8
+[15.18] exectrace: execargs_alloc
+[15.18] exectrace: namei
+[15.18] exectrace: check_permissions
+[15.18] exectrace: read header
+[15.20] exectrace: imgact
+[15.20] exectrace: load_machfile
+[15.20] dyld_slide: 0x0003b000
+[15.21] dyld_slide: 0x0003b000
+[15.23] exec_mach_imgact: mach_header = 3c000, sp 2fdc4eac
+[15.23] abort #28672 prefetch pc 0x2fe4ba84 far 0x2fe4ba84 fsr 0x7 cpsr 0x30
+[15.26] exectrace: execargs_alloc
+[15.26] exectrace: namei
+[15.26] exectrace: check_permissions
+[15.26] exectrace: read header
+[15.27] exectrace: imgact
+[15.27] exectrace: load_machfile
+[15.27] dyld_slide: 0x000b0000
+[15.28] dyld_slide: 0x000b0000
+[15.30] exec_mach_imgact: mach_header = b1000, sp 2fd4fee4
+[15.31] exectrace: execargs_alloc
+[15.31] exectrace: namei
+[15.31] exectrace: check_permissions
+[15.31] exectrace: read header
+[15.33] exectrace: imgact
+[15.33] exectrace: load_machfile
+[15.33] dyld_slide: 0x00034000
+[15.33] dyld_slide: 0x00034000
+[15.35] exec_mach_imgact: mach_header = 35000, sp 2fdcbee8
+[15.35] procexit: pid 48 (sleep) status 0x0
+[15.37] goya: sleep 2 woke
+[15.37] procexit: pid 47 (bash) status 0x0
+[15.41] exectrace: execargs_alloc
+[15.41] exectrace: namei
+[15.41] exectrace: check_permissions
+[15.41] exectrace: read header
+[15.43] exectrace: imgact
+[15.43] exectrace: load_machfile
+[15.43] dyld_slide: 0x00095000
+[15.43] dyld_slide: 0x00095000
+[15.44] exec_mach_imgact: mach_header = 96000, sp 2fd6aee4
+[15.59] exectrace: execargs_alloc
+[15.59] exectrace: namei
+[15.59] exectrace: check_permissions
+[15.59] exectrace: read header
+[15.61] exectrace: imgact
+[15.61] exectrace: load_machfile
+[15.61] dyld_slide: 0x00028000
+[15.61] dyld_slide: 0x00028000
+[15.62] exec_mach_imgact: mach_header = 29000, sp 2fdd7edc
+[16.00] pcsample: pc 0x39765568 lr 0x396b789d sp 0x2fda9344 cpsr 0x40000010 r0 0x000004e4 r7 0x2fda9358 r12 0x00000158
+[16.04] vm_map_pmap_enter:map: 0xc1583ef0, addr: 43000, object: 0xc15a3bd4, offset: 0
+[16.04] brw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/disk0
+[16.04] brw-r----- 1 root operator 14, 1 Dec 31 16:00 /dev/disk0s1
+[16.04] brw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/disk0s2
+[16.04] brw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/disk0s3
+[16.05] crw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/rdisk0
+[16.05] crw-r----- 1 root operator 14, 1 Dec 31 16:00 /dev/rdisk0s1
+[16.05] crw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/rdisk0s2
+[16.05] crw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/rdisk0s3
+[16.05] procexit: pid 64 (ls) status 0x0
+[16.06] vm_map_pmap_enter:map: 0xc02e26f0, addr: 5c000, object: 0xc15a3bd4, offset: 0
+[16.06] machmsg: 68 ool 212 bytes @0:        201 [Message 3b24fb88 connect_to_service: Falling back to slow lookup] [Level 3] [Time Dec 31 16:00:13] [TimeNanoSec 965601000] [Host localhost] [PID 68]
+[16.06] machmsg: 68 ool 212 bytes @160:  [UID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[16.07] machmsg: 68 ool 211 bytes @0:        200 [Message 3b24fb88 initUserClient: Can't find AppleKeyStore kext!] [Level 3] [Time Dec 31 16:00:13] [TimeNanoSec 973863000] [Host localhost] [PID 68] 
+[16.07] machmsg: 68 ool 211 bytes @160: [UID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[16.11] vm_map_pmap_enter:map: 0xc15839f0, addr: 7e000, object: 0xc15a3bd4, offset: 0
+[16.16] vm_map_pmap_enter:map: 0xc02e2510, addr: c1000, object: 0xc15a3bd4, offset: 0
+[16.23] exectrace: exec_activate_image
+[16.23] exectrace: execargs_alloc
+[16.23] exectrace: namei
+[16.23] exectrace: check_permissions
+[16.23] exectrace: read header
+[16.24] exectrace: imgact
+[16.24] exectrace: load_machfile
+[16.24] dyld_slide: 0x00085000
+[16.24] dyld_slide: 0x00085000
+[16.25] exec_mach_imgact: mach_header = 86000, sp 2fd7aec0
+[16.43] vm_map_pmap_enter:map: 0xc1583bd0, addr: 85000, object: 0xc15a3bd4, offset: 0
+[16.44] abort #32768 data pc 0x31361778 far 0x201109dc fsr 0x807 cpsr 0x60000030
+[16.61] vm_map_pmap_enter:map: 0xc02e2010, addr: bd000, object: 0xc15a3bd4, offset: 0
+[16.69] disk0: ioctl(_IOR,'d',80,8) is unsupported.
+[16.70] Disk: /dev/rdisk0	geometry: 3880/255/63 [62333952 sectors]
+[16.70] Signature: 0xAA55
+[16.70]          Starting       Ending
+[16.70]  #: id  cyl  hd sec -  cyl  hd sec [     start -       size]
+[16.70] ------------------------------------------------------------------------
+[16.70]  1: 0C 1023 254  63 - 1023 254  63 [      8192 -    4194304] Win95 FAT32L
+[16.70]  2: AF 1023 254  63 - 1023 254  63 [   4202496 -    4194304] HFS+        
+[16.70]  3: DA 1023 254  63 - 1023 254  63 [  16777216 -     131072] <Unknown ID>
+[16.71]  4: 00    0   0   0 -    0   0   0 [         0 -          0] unused      
+[16.71] procexit: pid 74 (fdisk) status 0x0
+[16.72] MBR partition table and signature:
+[16.75] exectrace: exec_activate_image
+[16.75] exectrace: execargs_alloc
+[16.75] exectrace: namei
+[16.75] exectrace: check_permissions
+[16.75] exectrace: read header
+[16.75] exectrace: imgact
+[16.75] exectrace: load_machfile
+[16.75] dyld_slide: 0x00044000
+[16.75] dyld_slide: 0x00044000
+[16.76] exec_mach_imgact: mach_header = 1000, sp 2fdffebc
+[16.79] exectrace: exec_activate_image
+[16.79] exectrace: execargs_alloc
+[16.79] exectrace: namei
+[16.79] exectrace: check_permissions
+[16.79] exectrace: read header
+[16.79] exectrace: imgact
+[16.79] exectrace: load_machfile
+[16.79] dyld_slide: 0x000c4000
+[16.79] dyld_slide: 0x000c4000
+[16.80] exec_mach_imgact: mach_header = 1000, sp 2fdffec0
+[16.86] machmsg: 71 ool 206 bytes @0:        195 [Message adding  com.apple.SystemConfiguration.InterfaceNamer] [Level 7] [Time Dec 31 16:00:14] [TimeNanoSec 758863000] [Host localhost] [PID 71] [UI
+[16.86] machmsg: 71 ool 206 bytes @160: D 0] [GID 0] [Sender configd] [Facility user].
+[16.86] machmsg: 71 ool 195 bytes @0:        184 [Message loading com.apple.configd.usbdeviceconfig] [Level 7] [Time Dec 31 16:00:14] [TimeNanoSec 762740000] [Host localhost] [PID 71] [UID 0] [GID 0
+[16.86] machmsg: 71 ool 195 bytes @160: ] [Sender configd] [Facility user].
+[16.98] machmsg: 66 ool 241 bytes @0:        230 [Message mDNSResponder mDNSResponder-397.36 (Dec 16 2012 20:39:37) starting iOSVers 10] [Level 3] [Time Dec 31 16:00:14] [TimeNanoSec 880984000] [Hos
+[16.98] machmsg: 66 ool 241 bytes @160: t localhost] [PID 66] [UID 65] [GID 65] [Sender mDNSResponder] [Facility daemon].
+[17.00] pcsample: pc 0x8011fce5 lr 0x8005dd97 sp 0xd659bf6c cpsr 0x60000153 r0 0x00000000 r7 0xd659bf70 r12 0xc1260218
+[17.04] procexit: pid 75 (dd) status 0x0
+[17.10] machmsg: 71 ool 211 bytes @0:        200 [Message adding  com.apple.SystemConfiguration.SCNetworkReachability] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 4910000] [Host localhost] [PID 71
+[17.10] machmsg: 71 ool 211 bytes @160: ] [UID 0] [GID 0] [Sender configd] [Facility user].
+[17.10] machmsg: 71 ool 208 bytes @0:        197 [Message adding  com.apple.SystemConfiguration.KernelEventMonitor] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 6888000] [Host localhost] [PID 71] [
+[17.10] machmsg: 71 ool 208 bytes @160: UID 0] [GID 0] [Sender configd] [Facility user].
+[17.11] machmsg: 71 ool 207 bytes @0:        196 [Message adding  com.apple.SystemConfiguration.LinkConfiguration] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 9003000] [Host localhost] [PID 71] [U
+[17.11] machmsg: 71 ool 207 bytes @160: ID 0] [GID 0] [Sender configd] [Facility user].
+[17.11] machmsg: 71 ool 209 bytes @0:        198 [Message adding  com.apple.SystemConfiguration.PreferencesMonitor] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 11122000] [Host localhost] [PID 71] 
+[17.11] machmsg: 71 ool 209 bytes @160: [UID 0] [GID 0] [Sender configd] [Facility user].
+[17.11] machmsg: 71 ool 206 bytes @0:        195 [Message loading com.apple.SystemConfiguration.EAPOLController] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 13244000] [Host localhost] [PID 71] [UI
+[17.11] machmsg: 71 ool 206 bytes @160: D 0] [GID 0] [Sender configd] [Facility user].
+[17.12] 00001be: 00fe ffff 0cfe ffff 0020 0000 0000 4000  ......... ....@.
+[17.12] 00001ce: 00fe ffff affe ffff 0020 4000 0000 4000  ......... @...@.
+[17.12] 00001de: 00fe ffff dafe ffff 0000 0001 0000 0200  ................
+[17.13] 00001ee: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+[17.13] 00001fe: 55aa                                     U.
+[17.13] procexit: pid 76 (xxd) status 0x0
+[17.42] raw read, 10 MiB:
+[17.45] exectrace: exec_activate_image
+[17.45] exectrace: execargs_alloc
+[17.45] exectrace: namei
+[17.45] exectrace: check_permissions
+[17.45] exectrace: read header
+[17.45] exectrace: imgact
+[17.45] exectrace: load_machfile
+[17.45] dyld_slide: 0x000d4000
+[17.45] dyld_slide: 0x000d4000
+[17.46] exec_mach_imgact: mach_header = 1000, sp 2fdffe94
+[17.67] machmsg: 71 ool 207 bytes @0:        196 [Message loading com.apple.SystemConfiguration.IPConfiguration] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 572538000] [Host localhost] [PID 71] [U
+[17.67] machmsg: 71 ool 207 bytes @160: ID 0] [GID 0] [Sender configd] [Facility user].
+[17.71] machmsg: 66 ool 207 bytes @0:        196 [Message Note: SetDomainSecrets: no keychain support] [Level 3] [Time Dec 31 16:00:15] [TimeNanoSec 616898000] [Host localhost] [PID 66] [UID 65] [GI
+[17.71] machmsg: 66 ool 207 bytes @160: D 65] [Sender mDNSResponder] [Facility daemon].
+[17.72] machmsg: 66 ool 200 bytes @0:        189 [Message getHelperPort: cannot contact helper] [Level 3] [Time Dec 31 16:00:15] [TimeNanoSec 620581000] [Host localhost] [PID 66] [UID 65] [GID 65] [
+[17.72] machmsg: 66 ool 200 bytes @160: Sender mDNSResponder] [Facility daemon].
+[17.72] machmsg: 66 ool 200 bytes @0:        189 [Message getHelperPort: cannot contact helper] [Level 3] [Time Dec 31 16:00:15] [TimeNanoSec 622026000] [Host localhost] [PID 66] [UID 65] [GID 65] [
+[17.72] machmsg: 66 ool 200 bytes @160: Sender mDNSResponder] [Facility daemon].
+[17.72] machmsg: 66 ool 289 bytes @0:        278 [Message __mDNSDynamicStoreSetConfig_block_invoke_0: Mach communication failed: 268435459 10000003 (ipc/send) invalid destination port] [Level 3] [Ti
+[17.72] machmsg: 66 ool 289 bytes @160: me Dec 31 16:00:15] [TimeNanoSec 623041000] [Host localhost] [PID 66] [UID 65] [GID 65] [Sender mDNSResponder] [Facility daemon].
+[17.72] machmsg: 66 ool 236 bytes @0:        225 [Message Note: Compiled without SnowLeopard Fine-Grained Power Management support] [Level 3] [Time Dec 31 16:00:15] [TimeNanoSec 626655000] [Host loc
+[17.72] machmsg: 66 ool 236 bytes @160: alhost] [PID 66] [UID 65] [GID 65] [Sender mDNSResponder] [Facility daemon].
+[17.81] vm_map_pmap_enter:map: 0xc1583b30, addr: 111000, object: 0xc15a3bd4, offset: 0
+[17.84] exectrace: exec_activate_image
+[17.84] exectrace: execargs_alloc
+[17.84] exectrace: namei
+[17.84] exectrace: check_permissions
+[17.84] exectrace: read header
+[17.84] exectrace: imgact
+[17.84] exectrace: load_machfile
+[17.84] dyld_slide: 0x00084000
+[17.84] dyld_slide: 0x00084000
+[17.85] exec_mach_imgact: mach_header = 1000, sp 2fdffea4
+[17.90] machmsg: 71 ool 213 bytes @0:        202 [Message loading com.apple.SystemConfiguration.CaptiveNetworkSupport] [Level 7] [Time Dec 31 16:00:15] [TimeNanoSec 800307000] [Host localhost] [PID 
+[17.90] machmsg: 71 ool 213 bytes @160: 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[17.99] abort #36864 data pc 0x8011a780 far 0x5a000 fsr 0x807 cpsr 0x200000d3
+[17.99] vm_map_pmap_enter:map: 0xc1583c70, addr: 15d000, object: 0xc15a3bd4, offset: 0
+[18.01] pcsample: pc 0x8011fce5 lr 0x80118665 sp 0xd6553e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6553fb4 r12 0xc156e218
+[18.34] machmsg: 70 ool 184 bytes @0:        173 [Message 3b24fb88 main: Starting Up] [Level 5] [Time Dec 31 16:00:16] [TimeNanoSec 231026000] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockd
+[18.34] machmsg: 70 ool 184 bytes @160: ownd] [Facility daemon].
+[18.49] vm_map_pmap_enter:map: 0xc02e21f0, addr: 88000, object: 0xc15a3bd4, offset: 0
+[18.50] machmsg: 61 ool 223 bytes @0:        212 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:16] [TimeNanoSec 397347000] [Ho
+[18.50] machmsg: 61 ool 223 bytes @160: st localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent].
+[18.50] machmsg: 61 ool 383 bytes @0:        372 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:16] [TimeNanoSec 401302000] [Ho
+[18.50] machmsg: 61 ool 383 bytes @160: st localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-E
+[18.50] machmsg: 61 ool 383 bytes @320: A4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[18.65] machmsg: 66 ool 187 bytes @0:        176 [Message D2DInitialize succeeded] [Level 3] [Time Dec 31 16:00:16] [TimeNanoSec 551510000] [Host localhost] [PID 66] [UID 65] [GID 65] [Sender mDNSRe
+[18.65] machmsg: 66 ool 187 bytes @160: sponder] [Facility daemon].
+[18.78] exectrace: execargs_alloc
+[18.78] exectrace: namei
+[18.78] exectrace: check_permissions
+[18.78] exectrace: read header
+[18.79] exectrace: imgact
+[18.79] exectrace: load_machfile
+[18.79] dyld_slide: 0x000a8000
+[18.80] dyld_slide: 0x000a8000
+[18.81] exec_mach_imgact: mach_header = a9000, sp 2fd57e78
+[18.84] machmsg: 66 ool 242 bytes @0:        231 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:16] [TimeNanoSec 741344000] [Ho
+[18.84] machmsg: 66 ool 242 bytes @160: st localhost] [PID 66] [UID 65] [GID 65] [Sender mDNSResponder] [Facility daemon].
+[18.84] machmsg: 66 ool 384 bytes @0:        373 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:16] [TimeNanoSec 742468000] [Ho
+[18.84] machmsg: 66 ool 384 bytes @160: st localhost] [PID 66] [UID 65] [GID 65] [Sender mDNSResponder] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-
+[18.84] machmsg: 66 ool 384 bytes @320: EA4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[19.01] pcsample: pc 0x8011fce5 lr 0x8011884b sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc15fa420
+[19.40] vm_map_pmap_enter:map: 0xc1583d10, addr: 78000, object: 0xc15a3bd4, offset: 0
+[19.49] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[19.49] goyaamfi: pid 70 selector 1: blob 822 bytes, error 0 -> reply 764 bytes, 0
+[19.74] vm_map_pmap_enter:map: 0xc1583950, addr: 11f000, object: 0xc15a3bd4, offset: 0
+[19.74] machmsg: 79 ool 184 bytes @0:        173 [Message Unexpected AppleKeyStore error: -536870212] [Level 3] [Time Dec 31 16:00:17] [TimeNanoSec 642919000] [Host localhost] [PID 79] [UID 64] [GID
+[19.74] machmsg: 79 ool 184 bytes @160:  64] [Sender securityd].
+[19.75] machmsg: 79 ool 167 bytes @0:        156 [Message aes codec not initialized] [Level 3] [Time Dec 31 16:00:17] [TimeNanoSec 648677000] [Host localhost] [PID 79] [UID 64] [GID 64] [Sender secu
+[19.75] machmsg: 79 ool 167 bytes @160: rityd].
+[19.75] machmsg: 79 ool 168 bytes @0:        157 [Message unable to access hwaes key] [Level 3] [Time Dec 31 16:00:17] [TimeNanoSec 650500000] [Host localhost] [PID 79] [UID 64] [GID 64] [Sender sec
+[19.75] machmsg: 79 ool 168 bytes @160: urityd].
+[19.92] IOS7LAB iokit method64 selector=0 native_request_bytes=84
+[19.93] IOS7LAB iokit method64 selector=9 native_request_bytes=76
+[20.00] pcsample: pc 0x39757570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[20.36] machmsg: 70 ool 220 bytes @0:        209 [Message 3b24fb88 _load_activation_keypair: Creating activation keypair] [Level 5] [Time Dec 31 16:00:18] [TimeNanoSec 267915000] [Host localhost] [P
+[20.36] machmsg: 70 ool 220 bytes @160: ID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[20.84] machmsg: 61 ool 312 bytes @0:        301 [Level 4] [Time Dec 31 16:00:18] [TimeNanoSec 738757000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility com.apple.consol
+[20.84] machmsg: 61 ool 312 bytes @160: e] [CFLog\sLocal\sTime 1969-12-31 16:00:16.-350] [CFLog\sThread 1003] [ReadUID 0] [Message Error calling IOServiceAddInterestNotification (0x10000003)].
+[21.01] pcsample: pc 0x39757570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[21.11] machmsg: 61 ool 285 bytes @0:        274 [Level 4] [Time Dec 31 16:00:19] [TimeNanoSec 11474000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility com.apple.console
+[21.11] machmsg: 61 ool 285 bytes @160: ] [CFLog\sLocal\sTime 1969-12-31 16:00:19.-990] [CFLog\sThread 1003] [ReadUID 0] [Message Unable to look up battery voltage].
+[21.28] goyafb: open type 0
+[21.35] machmsg: 61 ool 189 bytes @0:        178 [Message CLTM: could not find IOPMPowerSource] [Level 3] [Time Dec 31 16:00:19] [TimeNanoSec 249665000] [Host localhost] [PID 61] [UID 0] [GID 0] [Se
+[21.35] machmsg: 61 ool 189 bytes @160: nder CLTM] [Facility local2].
+[21.35] machmsg: 61 ool 193 bytes @0:        182 [Message watchdog: could not find IOWatchDogTimer service] [Level 3] [Time Dec 31 16:00:19] [TimeNanoSec 252148000] [Host localhost] [PID 61] [UID 0]
+[21.35] machmsg: 61 ool 193 bytes @160:  [GID 0] [Sender UserEventAgent].
+[21.36] machmsg: 61 ool 203 bytes @0:        192 [Message could not find AppleHDQGasGaugeControl service] [Level 3] [Time Dec 31 16:00:19] [TimeNanoSec 266433000] [Host localhost] [PID 61] [UID 0] [
+[21.36] machmsg: 61 ool 203 bytes @160: GID 0] [Sender com.apple.AppleHDQGasGauge].
+[21.43] IOS7LAB iokit method64 selector=7 native_request_bytes=68
+[21.43] goyafb: method 7 in 0/0 out 1/0
+[21.43] goyafb: method 7 -> 0
+[21.43] IOS7LAB iokit method64 selector=15 native_request_bytes=84
+[21.43] goyafb: method 15 in 2/0 out 1/0 s0=0 s1=10
+[21.43] goyafb: method 15 -> 0
+[21.43] IOS7LAB iokit method64 selector=22 native_request_bytes=76
+[21.44] goyafb: method 22 in 1/0 out 0/0 s0=0
+[21.44] goyafb: method 22 -> 0
+[21.44] IOS7LAB iokit method64 selector=8 native_request_bytes=68
+[21.44] goyafb: method 8 in 0/0 out 2/0
+[21.44] goyafb: method 8 -> 0
+[21.45] IOS7LAB iokit method64 selector=33 native_request_bytes=76
+[21.45] goyafb: method 33 in 1/0 out 0/0 s0=0
+[21.45] goyafb: method 33 -> 0
+[21.45] IOS7LAB iokit method64 selector=27 native_request_bytes=68
+[21.45] goyafb: method 27 in 0/0 out 0/3072
+[21.45] goyafb: method 27 -> 0
+[21.45] IOS7LAB iokit method64 selector=17 native_request_bytes=3140
+[21.45] goyafb: method 17 in 0/3072 out 0/0 st=0,4,1008,200c,3010,4014,5018,601c,
+[21.45] goyafb: method 17 -> 0
+[21.45] IOS7LAB iokit method64 selector=19 native_request_bytes=76
+[21.45] goyafb: method 19 in 1/0 out 0/0 s0=0
+[21.45] goyafb: method 19 -> 0
+[21.45] IOS7LAB iokit method64 selector=3 native_request_bytes=68
+[21.46] goyafb: method 3 in 0/0 out 1/0
+[21.46] goyafb: method 3 -> 0
+[21.46] goyasurf: open type 0
+[21.47] IOS7LAB iokit method64 selector=16 native_request_bytes=68
+[21.47] goyasurf: method 16 in 0/0 out 0/20
+[21.47] goyasurf: method 16 -> 0
+[21.47] IOS7LAB iokit method64 selector=6 native_request_bytes=76
+[21.47] goyasurf: method 6 in 1/0 out 0/1352 s0=1
+[21.47] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 00109000
+[21.47] goyasurf: method 6 -> 0
+[21.48] IOS7LAB iokit method64 selector=25 native_request_bytes=76
+[21.48] goyasurf: method 25 in 1/0 out 1/0 s0=1
+[21.48] goyasurf: method 25 -> 0
+[21.71] machmsg: 70 ool 197 bytes @0:        186 [Message 3b24fb88 lockstart_local: Build= 10B329] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 612320000] [Host localhost] [PID 70] [UID 0] [GID 0] 
+[21.71] machmsg: 70 ool 197 bytes @160: [Sender lockdownd] [Facility daemon].
+[21.81] machmsg: 70 ool 228 bytes @0:        217 [Message 3b24fb88 getDeviceTreeInt: no class property of IODeviceTree:/baseband] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 711087000] [Host local
+[21.81] machmsg: 70 ool 228 bytes @160: host] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[21.81] machmsg: 70 ool 239 bytes @0:        228 [Message 3b24fb88 getDeviceTreeInt: no lockdown-certtype property of IODeviceTree:/product] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 713438000] 
+[21.81] machmsg: 70 ool 239 bytes @160: [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[21.81] machmsg: 70 ool 231 bytes @0:        220 [Message 3b24fb88 __get_device_type_internal_block_invoke_0: product_type: iPad2,1] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 715701000] [Host lo
+[21.81] machmsg: 70 ool 231 bytes @160: calhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[21.81] machmsg: 70 ool 255 bytes @0:        244 [Message 3b24fb88 __get_device_type_internal_block_invoke_0: has_telephony: false, should_hactivate: false] [Level 5] [Time Dec 31 16:00:19] [TimeNan
+[21.81] machmsg: 70 ool 255 bytes @160: oSec 717859000] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[21.82] machmsg: 70 ool 242 bytes @0:        231 [Message 3b24fb88 __get_device_type_internal_block_invoke_0: baseband_class: -1, cert_type -1] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 72010300
+[21.82] machmsg: 70 ool 242 bytes @160: 0] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[21.82] machmsg: 70 ool 203 bytes @0:        192 [Message 3b24fb88 _load_product_type: old school Certs] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 722273000] [Host localhost] [PID 70] [UID 0] [G
+[21.82] machmsg: 70 ool 203 bytes @160: ID 0] [Sender lockdownd] [Facility daemon].
+[21.87] machmsg: 61 ool 266 bytes @0:        255 [Level 4] [Time Dec 31 16:00:19] [TimeNanoSec 771047000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility com.apple.consol
+[21.87] machmsg: 61 ool 266 bytes @160: e] [CFLog\sLocal\sTime 1969-12-31 16:00:19.-230] [CFLog\sThread 707] [ReadUID 0] [Message Factory called].
+[22.00] machmsg: 70 ool 302 bytes @0:        291 [Message 3b24fb88 _load_dict: Could not open /System/Library/PrivateFrameworks/Preferences.framework/AdditionalLanguages.plist: No such file or direc
+[22.00] machmsg: 70 ool 302 bytes @160: tory] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 904310000] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[22.00] machmsg: 70 ool 288 bytes @0:        277 [Message 3b24fb88 : Can't stat /System/Library/PrivateFrameworks/Preferences.framework/AdditionalLanguages.plist: No such file or directory] [Level 5
+[22.00] machmsg: 70 ool 288 bytes @160: ] [Time Dec 31 16:00:19] [TimeNanoSec 906666000] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[22.00] pcsample: pc 0x397231a4 lr 0x00000001 sp 0x20114de0 cpsr 0x80000030 r0 0x20114e00 r7 0x20114df8 r12 0x0b8808c7
+[22.01] machmsg: 70 ool 249 bytes @0:        238 [Message 3b24fb88 : stat /System/Library/PrivateFrameworks/Preferences.framework uid=0 gid=0 p=40755] [Level 5] [Time Dec 31 16:00:19] [TimeNanoSec 9
+[22.01] machmsg: 70 ool 249 bytes @160: 09658000] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[22.01] machmsg: 70 ool 290 bytes @0:        279 [Message 3b24fb88 load_additional_languages: Could not load /System/Library/PrivateFrameworks/Preferences.framework/AdditionalLanguages.plist] [Level
+[22.01] machmsg: 70 ool 290 bytes @160:  5] [Time Dec 31 16:00:19] [TimeNanoSec 912151000] [Host localhost] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[22.10] abort #40960 data pc 0x394035a2 far 0x3882506b fsr 0x7 cpsr 0x80000030
+[22.20] machmsg: 61 ool 182 bytes @0:        171 [Message (Note ) PIH: MCUEAPlugin initialized.] [Level 5] [Time Dec 31 16:00:20] [TimeNanoSec 105963000] [Host localhost] [PID 61] [UID 0] [GID 0] [S
+[22.20] machmsg: 61 ool 182 bytes @160: ender UserEventAgent].
+[22.21] machmsg: 61 ool 270 bytes @0:        259 [Level 3] [Time Dec 31 16:00:20] [TimeNanoSec 108738000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility com.apple.consol
+[22.21] machmsg: 61 ool 270 bytes @160: e] [CFLog\sLocal\sTime 1969-12-31 16:00:20.-893] [CFLog\sThread 707] [ReadUID 0] [Message Querying interface].
+[22.62] machmsg: 61 ool 255 bytes @0:        244 [Message libMobileGestalt copySystemVersionDictionaryValue: Could not lookup ReleaseType from system version dictionary] [Level 3] [Time Dec 31 16:00
+[22.62] machmsg: 61 ool 255 bytes @160: :20] [TimeNanoSec 519355000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent].
+[22.63] machmsg: 61 ool 223 bytes @0:        212 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:20] [TimeNanoSec 533303000] [Ho
+[22.63] machmsg: 61 ool 223 bytes @160: st localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent].
+[22.63] machmsg: 61 ool 383 bytes @0:        372 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:20] [TimeNanoSec 534393000] [Ho
+[22.63] machmsg: 61 ool 383 bytes @160: st localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-E
+[22.63] machmsg: 61 ool 383 bytes @320: A4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[22.67] machmsg: 61 ool 183 bytes @0:        172 [Message startOnQueue:956 _MISAttach failed: 45] [Level 3] [Time Dec 31 16:00:20] [TimeNanoSec 576597000] [Host localhost] [PID 61] [UID 0] [GID 0] [
+[22.67] machmsg: 61 ool 183 bytes @160: Sender UserEventAgent].
+[22.97] machmsg: 61 ool 360 bytes @0:        349 [Level 4] [Time Dec 31 16:00:20] [TimeNanoSec 876680000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility com.apple.consol
+[22.97] machmsg: 61 ool 360 bytes @160: e] [CFLog\sLocal\sTime 1969-12-31 16:00:20.-125] [CFLog\sThread 1003] [ReadUID 0] [Message BTA <ERROR>: BackgroundTaskAgentMonitor: init - Error calling IOServi
+[22.97] machmsg: 61 ool 360 bytes @320: ceAddInterestNotification (0x10000003)].
+[22.98] machmsg: 61 ool 343 bytes @0:        332 [Level 4] [Time Dec 31 16:00:20] [TimeNanoSec 880239000] [Host localhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility com.apple.consol
+[22.98] machmsg: 61 ool 343 bytes @160: e] [CFLog\sLocal\sTime 1969-12-31 16:00:20.-121] [CFLog\sThread 1003] [ReadUID 0] [Message BTA <ERROR>: initWithUserEventAgentProvider: BackgroundTaskAgentMonit
+[22.98] machmsg: 61 ool 343 bytes @320: or Init returned NULL].
+[23.00] pcsample: pc 0x2fe6c40c lr 0x2fe52f15 sp 0x2fdad568 cpsr 0x40000010 r0 0x00001000 r7 0x2fdae5d8 r12 0x00000099
+[23.00] machmsg: 71 ool 205 bytes @0:        194 [Message loading com.apple.SystemConfiguration.PPPController] [Level 7] [Time Dec 31 16:00:20] [TimeNanoSec 908286000] [Host localhost] [PID 71] [UID
+[23.01] machmsg: 71 ool 205 bytes @160:  0] [GID 0] [Sender configd] [Facility user].
+[23.22] machmsg: 71 ool 201 bytes @0:        190 [Message adding  com.apple.SystemConfiguration.IPMonitor] [Level 7] [Time Dec 31 16:00:21] [TimeNanoSec 124357000] [Host localhost] [PID 71] [UID 0] 
+[23.22] machmsg: 71 ool 201 bytes @160: [GID 0] [Sender configd] [Facility user].
+[23.26] machmsg: 71 ool 209 bytes @0:        198 [Message skipped com.apple.SystemConfiguration.Logger (disabled)] [Level 6] [Time Dec 31 16:00:21] [TimeNanoSec 158811000] [Host localhost] [PID 71] 
+[23.26] machmsg: 71 ool 209 bytes @160: [UID 0] [GID 0] [Sender configd] [Facility user].
+[23.26] machmsg: 71 ool 193 bytes @0:        182 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 167788000] [Host localhost] [PID 71] [UID 0] [GID 0] 
+[23.26] machmsg: 71 ool 193 bytes @160: [Sender configd] [Facility user].
+[23.46] machmsg: 61 ool 235 bytes @0:        224 [Message WiFi:\[-978307178.637482\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 362896000] [Host l
+[23.46] machmsg: 61 ool 235 bytes @160: ocalhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility user].
+[23.46] machmsg: 61 ool 235 bytes @0:        224 [Message WiFi:\[-978307178.634772\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 365392000] [Host l
+[23.46] machmsg: 61 ool 235 bytes @160: ocalhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility user].
+[23.47] machmsg: 61 ool 235 bytes @0:        224 [Message WiFi:\[-978307178.631642\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 368665000] [Host l
+[23.47] machmsg: 61 ool 235 bytes @160: ocalhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility user].
+[23.47] machmsg: 61 ool 235 bytes @0:        224 [Message WiFi:\[-978307178.629591\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 370574000] [Host l
+[23.47] machmsg: 61 ool 235 bytes @160: ocalhost] [PID 61] [UID 0] [GID 0] [Sender UserEventAgent] [Facility user].
+[23.59] machmsg: 71 ool 221 bytes @0:        210 [Message XPC server "com.apple.SystemConfiguration.DNSConfiguration" started] [Level 7] [Time Dec 31 16:00:21] [TimeNanoSec 497883000] [Host localhos
+[23.59] machmsg: 71 ool 221 bytes @160: t] [PID 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[23.60] machmsg: 71 ool 223 bytes @0:        212 [Message XPC server "com.apple.SystemConfiguration.NetworkInformation" started] [Level 7] [Time Dec 31 16:00:21] [TimeNanoSec 501376000] [Host localh
+[23.60] machmsg: 71 ool 223 bytes @160: ost] [PID 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[23.63] machmsg: 71 ool 183 bytes @0:        172 [Message DevUSB: Waiting for lockdownd] [Level 6] [Time Dec 31 16:00:21] [TimeNanoSec 534411000] [Host localhost] [PID 71] [UID 0] [GID 0] [Sender co
+[23.63] machmsg: 71 ool 183 bytes @160: nfigd] [Facility user].
+[23.75] machmsg: 71 ool 228 bytes @0:        217 [Message WiFi:\[-978307178.342664\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 657715000] [Host l
+[23.75] machmsg: 71 ool 228 bytes @160: ocalhost] [PID 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[23.76] machmsg: 71 ool 228 bytes @0:        217 [Message WiFi:\[-978307178.340873\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 659284000] [Host l
+[23.76] machmsg: 71 ool 228 bytes @160: ocalhost] [PID 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[23.76] machmsg: 71 ool 228 bytes @0:        217 [Message WiFi:\[-978307178.337966\]: bootstrap_look_up of WiFiManager server failed] [Level 3] [Time Dec 31 16:00:21] [TimeNanoSec 662198000] [Host l
+[23.76] machmsg: 71 ool 228 bytes @160: ocalhost] [PID 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[23.96] machmsg: 71 ool 227 bytes @0:        216 [Message setting hostname to "Unknown"] [Level 5] [Time Dec 31 16:00:21] [TimeNanoSec 865119000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Sender conf
+[23.96] machmsg: 71 ool 227 bytes @160: igd] [Facility user] [MessageDateTime 1969/12/31 16:00:21.864970 ].
+[24.01] pcsample: pc 0x39757570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[24.01] vm_map_pmap_enter:map: 0xc1583db0, addr: 3d000, object: 0xc15a3bd4, offset: 0
+[24.38] 160+0 records in
+[24.38] 160+0 records out
+[24.38] 10485760 bytes (10 MB) copied, 6.50687 s, 1.6 MB/s
+[24.39] procexit: pid 78 (dd) status 0x0
+[24.41] 
+[24.41] real	0m6.601s
+[24.41] user	0m1.526s
+[24.41] sys	0m0.000s
+[24.41] procexit: pid 77 (bash) status 0x0
+[24.43] ---- processes
+[24.44] exectrace: exec_activate_image
+[24.44] exectrace: execargs_alloc
+[24.44] exectrace: namei
+[24.44] exectrace: check_permissions
+[24.44] exectrace: read header
+[24.44] exectrace: imgact
+[24.44] exectrace: load_machfile
+[24.44] dyld_slide: 0x00064000
+[24.45] dyld_slide: 0x00064000
+[24.46] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[24.52]   PID   TT  STAT      TIME COMMAND
+[24.52]     1   ??  Ss     0:06.15 /sbin/launchd
+[24.52]    10   ??  Ss     0:00.73 /bin/launchctl bootstrap -S System
+[24.53]    49   ??  S      0:00.01 /bin/sh /tmp/goya-overlay.sh
+[24.53]    50   ??  S      0:00.05 sleep 45
+[24.53]    52   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[24.53]    53   ??  S      0:00.05 sleep 30
+[24.53]    54   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[24.53]    55   ??  S      0:00.11 /bin/sh /etc/rc.goya
+[24.53]    61   ??  Ss     0:01.91 /usr/libexec/UserEventAgent (System)
+[24.53]    63   ??  Ss     0:01.18 /usr/libexec/backboardd
+[24.54]    65   ??  Rs     0:00.10 /usr/libexec/CrashHousekeeping
+[24.54]    66   ??  Ss     0:00.57 /usr/sbin/mDNSResponder -launchd
+[24.54]    67   ??  Ss     0:00.27 /usr/sbin/syslogd
+[24.54]    68   ??  Ss     0:00.10 /usr/libexec/keybagd -t 15
+[24.54]    69   ??  Ss     0:00.60 /System/Library/CoreServices/powerd.bundle/powerd
+[24.54]    70   ??  Ss     0:00.85 /usr/libexec/lockdownd
+[24.54]    71   ??  Ss     0:01.61 /usr/libexec/configd
+[24.55]    72   ??  Ss     0:00.10 /usr/libexec/fseventsd
+[24.55]    73   ??  Ss     0:00.16 /usr/sbin/notifyd
+[24.55]    79   ??  Ss     0:00.23 /usr/libexec/securityd
+[24.55]    80   ??  R      0:00.05 ps ax
+[24.56] procexit: pid 80 (ps) status 0x0
+[24.57] ---- IOKit
+[24.58] exectrace: exec_activate_image
+[24.58] exectrace: execargs_alloc
+[24.58] exectrace: namei
+[24.58] exectrace: check_permissions
+[24.58] exectrace: read header
+[24.59] exectrace: imgact
+[24.59] exectrace: load_machfile
+[24.59] dyld_slide: 0x00043000
+[24.59] dyld_slide: 0x00043000
+[24.60] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[24.65] +-o Root  <class IORegistryEntry, retain 6>
+[24.65]   +-o K93AP  <class IOPlatformExpertDevice, registered, matched, active, busy 0, retain 12>
+[24.65]     +-o AppleARMPE  <class AppleARMPE, registered, matched, active, busy 0, retain 13>
+[24.65]     | +-o IOPMrootDomain  <class IOPMrootDomain, registered, matched, active, busy 0, retain 16>
+[24.65]     | | +-o IORootParent  <class IORootParent, !registered, !matched, active, busy 0, retain 7>
+[24.66]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.66]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.66]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.66]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.67]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.67]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.67]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.67]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[24.68]     | +-o cpu0@0  <class IOPlatformDevice, registered, matched, active, busy 0, retain 8>
+[24.69]     | | +-o AppleARMCPU  <class AppleARMCPU, registered, matched, active, busy 0, retain 7>
+[24.69]     | |   +-o AppleARMGrandCentral  <class AppleARMGrandCentral, registered, matched, active, busy 0, retain 7>
+[24.69]     | +-o arm-io  <class IOPlatformDevice, registered, matched, active, busy 0, retain 21>
+[24.69]     | | +-o AppleARMIO  <class AppleARMIO, registered, matched, active, busy 0, retain 19>
+[24.69]     | |   +-o lcd-panel  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.70]     | |   +-o lcd-controller@17000000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.70]     | |   +-o watchdog@D4080000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.70]     | |   +-o i2c2@D4037000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.70]     | |   +-o i2c1@D4010800  <class AppleARMIODevice, registered, matched, active, busy 0, retain 8>
+[24.71]     | |   +-o touchscreen@20  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.71]     | |   +-o sdhci3@D4281000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.71]     | |   +-o sdhci1@D4280000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.71]     | |   +-o pinmux@D401E000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.71]     | |   +-o gpio0@D4019000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.72]     | |   +-o uart1@D4017000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.72]     | |   +-o icu@D4282000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.72]     | |   +-o timer0@D4014000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.74]     | |   +-o interrupt-controller@D1DFF000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[24.74]     | +-o cpus  <class IOPlatformDevice, registered, matched, active, busy 0, retain 8>
+[24.74]     | +-o IOCoreSurfaceRoot  <class IOCoreSurfaceRoot, registered, matched, active, busy 0, retain 6>
+[24.74]     | | +-o IOS7GoyaSurfaceClient  <class IOS7GoyaSurfaceClient, !registered, !matched, active, busy 0, retain 5>
+[24.74]     | +-o AppleCLCD  <class AppleCLCD, registered, matched, active, busy 0, retain 6>
+[24.75]     | | +-o IOS7GoyaFramebufferClient  <class IOS7GoyaFramebufferClient, !registered, !matched, active, busy 0, retain 5>
+[24.75]     | +-o AppleMobileFileIntegrity  <class AppleMobileFileIntegrity, registered, matched, active, busy 0, retain 5>
+[24.75]     | +-o IOS7GoyaSDHC  <class IOS7GoyaSDHC, registered, matched, active, busy 0, retain 6>
+[24.75]     |   +-o IOBlockStorageDriver  <class IOBlockStorageDriver, registered, matched, active, busy 0, retain 8>
+[24.76]     |     +-o Samsung SM-T110 microSD Media  <class IOMedia, registered, matched, active, busy 0, retain 10>
+[24.76]     |       +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[24.76]     |       +-o IOFDiskPartitionScheme  <class IOFDiskPartitionScheme, !registered, !matched, active, busy 0, retain 8>
+[24.76]     |         +-o Untitled 1@1  <class IOMedia, registered, matched, active, busy 0, retain 8>
+[24.76]     |         | +-o IOMediamachmsg: 65 ool 204 bytes @0:        193 [Message Failed to locate PMU service] [Level 5] [Time Dec 31 16:00:22] [TimeNanoSec 477256000] [Host Unknown] [PID 65] [UID 0] [GID 0] [Sender Crash
+[24.77] machmsg: 65 ool 204 bytes @160: Housekeeping] [Facility Crash Housekeeping].
+[24.77] procexit: pid 65 (CrashHousekeepin) status 0x0
+[24.77] BSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[24.77]     |         +-o Untitled 2@2  <class IOMedia, registered, matched, active, busy 0, retain 9>
+[24.77]     |         | +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 7>
+[24.77]     |         +-o Untitled 3@3  <class IOMedia, registered, matched, active, busy 0, retain 8>
+[24.78]     |           +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[24.79]     +-o IOResources  <class IOResources, registered, matched, active, busy 0, retain 6>
+[24.79] procexit: pid 81 (ioreg) status 0x0
+[24.83] ==== end of report ====
+[24.83] 
+[24.83] Keys: Vol Up / Vol Down pick a command, Home = Enter. First pick is 'root' at login:.
+[24.83] 
+[24.83] procexit: pid 55 (bash) status 0x0
+[24.86] exectrace: exec_activate_image
+[24.86] exectrace: execargs_alloc
+[24.86] exectrace: namei
+[24.86] exectrace: check_permissions
+[24.86] exectrace: read header
+[24.87] exectrace: imgact
+[24.87] exectrace: load_machfile
+[24.87] dyld_slide: 0x0005a000
+[24.87] dyld_slide: 0x0005a000
+[24.89] exec_mach_imgact: mach_header = 1000, sp 2fdffea4
+[24.92] vm_map_pmap_enter:map: 0xc1583ef0, addr: 27000, object: 0xc15a3bd4, offset: 0
+[24.93] 
+[24.93] Darwin/BSD (Unknown) (console)
+[24.93] 
+[24.93] login: pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd658be68 cpsr 0x20000013 r0 0x00000001 r7 0xd658bec8 r12 0x00000001
+[26.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd658be68 cpsr 0x20000013 r0 0x00000001 r7 0xd658bec8 r12 0x00000001
+[27.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd658be68 cpsr 0x20000013 r0 0x00000001 r7 0xd658bec8 r12 0x00000000
+[28.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd658be68 cpsr 0x20000013 r0 0x00000001 r7 0xd658bec8 r12 0x00000001
+[29.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd658be68 cpsr 0x20000013 r0 0x00000001 r7 0xd658bec8 r12 0x00000000
+[30.00] pcsample: pc 0x8011fc45 lr 0x80049129 sp 0xd658be68 cpsr 0x20000013 r0 0x00000001 r7 0xd658bec8 r12 0x00000001
+[30.43] procexit: pid 79 (securityd) status 0x0
+[37.44] machmsg: 70 ool 233 bytes @0:        222 [Message 3b24fb88 special_case_get: MGCopyAnswer(kMGQUniqueDeviceIDData) returned NULL] [Level 5] [Time Dec 31 16:00:35] [TimeNanoSec 339765000] [Hos
+[37.44] machmsg: 70 ool 233 bytes @160: t Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[37.44] machmsg: 70 ool 217 bytes @0:        206 [Message 3b24fb88 create_cesm_context: Could not retrieve necessary ID] [Level 5] [Time Dec 31 16:00:35] [TimeNanoSec 340869000] [Host Unknown] [PID 
+[37.44] machmsg: 70 ool 217 bytes @160: 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[43.54] procexit: pid 53 (sleep) status 0x0
+[43.57] exectrace: exec_activate_image
+[43.57] exectrace: execargs_alloc
+[43.57] exectrace: namei
+[43.57] exectrace: check_permissions
+[43.57] exectrace: read header
+[43.57] exectrace: imgact
+[43.57] exectrace: load_machfile
+[43.57] dyld_slide: 0x00077000
+[43.57] dyld_slide: 0x00077000
+[43.58] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[43.61] procexit: pid 83 (sync) status 0x0
+[43.64] abort #45056 data pc 0x17c5c far 0x227f34 fsr 0x80f cpsr 0x60000030
+[43.64] exectrace: exec_activate_image
+[43.64] exectrace: execargs_alloc
+[43.64] exectrace: namei
+[43.64] exectrace: check_permissions
+[43.64] exectrace: read header
+[43.64] exectrace: imgact
+[43.64] exectrace: load_machfile
+[43.64] dyld_slide: 0x000ee000
+[43.64] dyld_slide: 0x000ee000
+[43.66] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[46.10] procexit: pid 68 (keybagd) status 0x0
+[52.47] machmsg: 70 ool 233 bytes @0:        222 [Message 3b24fb88 special_case_get: MGCopyAnswer(kMGQUniqueDeviceIDData) returned NULL] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 375570000] [Hos
+[52.47] machmsg: 70 ool 233 bytes @160: t Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.47] machmsg: 70 ool 222 bytes @0:        211 [Message 3b24fb88 extract_cesm_certificate: Could not retrieve necessary ID] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 376673000] [Host Unknown] 
+[52.47] machmsg: 70 ool 222 bytes @160: [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.47] machmsg: 70 ool 228 bytes @0:        217 [Message 3b24fb88 _load_cesm_certificate: Could not extract necessary certificate] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 377681000] [Host Unk
+[52.47] machmsg: 70 ool 228 bytes @160: nown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.48] machmsg: 70 ool 222 bytes @0:        211 [Message 3b24fb88 _load_cached_activation_state: No cached activation state] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 378752000] [Host Unknown] 
+[52.48] machmsg: 70 ool 222 bytes @160: [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.48] machmsg: 70 ool 236 bytes @0:        225 [Message 3b24fb88 local_connect: Could not connect to lockdown: No such file or directory] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 380166000] [
+[52.48] machmsg: 70 ool 236 bytes @160: Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.48] machmsg: 70 ool 205 bytes @0:        194 [Message 3b24fb88 fetch_me_brains: Could not spawn lockbot] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 381270000] [Host Unknown] [PID 70] [UID 0] 
+[52.48] machmsg: 70 ool 205 bytes @160: [GID 0] [Sender lockdownd] [Facility daemon].
+[52.48] machmsg: 70 ool 231 bytes @0:        220 [Message 3b24fb88 lockbot_copy_preference: Could not get a response from the lockbot] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 382246000] [Host 
+[52.48] machmsg: 70 ool 231 bytes @160: Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.49] machmsg: 70 ool 224 bytes @0:        213 [Message 3b24fb88 _load_international_settings: Could not load languages list] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 388942000] [Host Unknown
+[52.49] machmsg: 70 ool 224 bytes @160: ] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.49] machmsg: 70 ool 236 bytes @0:        225 [Message 3b24fb88 local_connect: Could not connect to lockdown: No such file or directory] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 390137000] [
+[52.49] machmsg: 70 ool 236 bytes @160: Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.49] machmsg: 70 ool 205 bytes @0:        194 [Message 3b24fb88 fetch_me_brains: Could not spawn lockbot] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 391242000] [Host Unknown] [PID 70] [UID 0] 
+[52.49] machmsg: 70 ool 205 bytes @160: [GID 0] [Sender lockdownd] [Facility daemon].
+[52.49] machmsg: 70 ool 231 bytes @0:        220 [Message 3b24fb88 lockbot_copy_preference: Could not get a response from the lockbot] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 392226000] [Host 
+[52.49] machmsg: 70 ool 231 bytes @160: Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.49] machmsg: 70 ool 220 bytes @0:        209 [Message 3b24fb88 _load_international_settings: Could not load the locale] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 393295000] [Host Unknown] [P
+[52.49] machmsg: 70 ool 220 bytes @160: ID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.50] machmsg: 70 ool 236 bytes @0:        225 [Message 20197000 local_connect: Could not connect to lockdown: No such file or directory] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 405466000] [
+[52.50] machmsg: 70 ool 236 bytes @160: Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.50] machmsg: 70 ool 205 bytes @0:        194 [Message 20197000 fetch_me_brains: Could not spawn lockbot] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 406602000] [Host Unknown] [PID 70] [UID 0] 
+[52.50] machmsg: 70 ool 205 bytes @160: [GID 0] [Sender lockdownd] [Facility daemon].
+[52.50] machmsg: 70 ool 231 bytes @0:        220 [Message 20197000 lockbot_copy_preference: Could not get a response from the lockbot] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 407589000] [Host 
+[52.50] machmsg: 70 ool 231 bytes @160: Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.51] machmsg: 70 ool 229 bytes @0:        218 [Message 3b24fb88 ping_configd: Not setting host name, it already has one: Unknown] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 413938000] [Host Un
+[52.51] machmsg: 70 ool 229 bytes @160: known] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.53] machmsg: 70 ool 243 bytes @0:        232 [Message 3b24fb88 lookup_baseband_info_old: _CTServerConnectionCopyFirmwareVersion() error: 1.45] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 42989
+[52.53] machmsg: 70 ool 243 bytes @160: 8000] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.53] machmsg: 70 ool 245 bytes @0:        234 [Message 3b24fb88 lookup_baseband_info_old: _CTServerConnectionCopyBootloaderVersion() error: 1.45] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 431
+[52.53] machmsg: 70 ool 245 bytes @160: 057000] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.53] machmsg: 70 ool 217 bytes @0:        206 [Message 3b24fb88 dealwith_activation: There are no activation records] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 434921000] [Host Unknown] [PID 
+[52.53] machmsg: 70 ool 217 bytes @160: 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.53] machmsg: 70 ool 221 bytes @0:        210 [Message 3b24fb88 dealwith_activation: Could not find an activation record] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 435953000] [Host Unknown] [
+[52.53] machmsg: 70 ool 221 bytes @160: PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.53] machmsg: 70 ool 252 bytes @0:        241 [Message 3b24fb88 determine_activation_state_old: This device is an iPad. It supports factory activation.] [Level 5] [Time Dec 31 16:00:50] [TimeNano
+[52.53] machmsg: 70 ool 252 bytes @160: Sec 437106000] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[52.54] vm_map_pmap_enter:map: 0xc1583e50, addr: 127000, object: 0xc15a3bd4, offset: 0
+[52.60] machmsg: 63 ool 233 bytes @0:        222 [Message Posting 'com.apple.iokit.hid.displayStatus' notifyState=1] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 503938000] [Host Unknown] [PID 63] 
+[52.60] machmsg: 63 ool 233 bytes @160: [UID 501] [GID 501] [Sender backboardd] [Facility com.apple.iokit.IOHID].
+[52.63] machmsg: 63 ool 223 bytes @0:        212 [Message void __IOHIDLoadBundles(): Loaded 3 HID plugins] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 531057000] [Host Unknown] [PID 63] [UID 501] 
+[52.63] machmsg: 63 ool 223 bytes @160: [GID 501] [Sender backboardd] [Facility com.apple.iokit.IOHID].
+[52.76] machmsg: 63 ool 222 bytes @0:        211 [Message ALS: open: legacy auto brightness plugin _plugInEnabled=false] [Level 5] [Time Dec 31 16:00:50] [TimeNanoSec 660221000] [Host Unknown] [PID 
+[52.76] machmsg: 63 ool 222 bytes @160: 63] [UID 501] [GID 501] [Sender backboardd] [Facility local4].
+[52.76] IOS7LAB named_map64 result=0 reply_bytes=44
+[52.76] IOS7LAB named_map64 result=0 reply_bytes=44
+[52.81] machmsg: 63 ool 253 bytes @0:        242 [Message libMobileGestalt copySystemVersionDictionaryValue: Could not lookup ReleaseType from system version dictionary] [Level 3] [Time Dec 31 16:00
+[52.82] machmsg: 63 ool 253 bytes @160: :50] [TimeNanoSec 718218000] [Host Unknown] [PID 63] [UID 501] [GID 501] [Sender backboardd].
+[53.25] exectrace: execargs_alloc
+[53.25] exectrace: namei
+[53.25] exectrace: check_permissions
+[53.25] exectrace: read header
+[53.26] exectrace: imgact
+[53.26] exectrace: load_machfile
+[53.26] dyld_slide: 0x0000f000
+[53.28] dyld_slide: 0x0000f000
+[53.30] exec_mach_imgact: mach_header = 10000, sp 2fdf0e40
+[55.99] abort #49152 data pc 0x3926e692 far 0x392c7230 fsr 0x7 cpsr 0x60000030
+[57.63] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[57.63] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[57.63] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:00:55] [TimeNanoSec 534028000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[57.63] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[57.63] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[57.64] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[57.64] machmsg: 63 ool 308 bytes @0:        297 [Level 4] [Time Dec 31 16:00:55] [TimeNanoSec 546661000] [Host Unknown] [PID 63] [UID 501] [GID 501] [Sender backboardd] [Facility com.apple.backboar
+[57.64] machmsg: 63 ool 308 bytes @160: dd] [CFLog\sLocal\sTime 1969-12-31 16:00:55.-458] [CFLog\sThread 170f] [ReadUID 501] [Message Telling the system app that it can start immediately].
+[57.64] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:00:55] [TimeNanoSec 548092000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[57.64] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[58.36] abort #53248 data pc 0x396b0690 far 0x1f2d9c00 fsr 0x807 cpsr 0x60000030
+[58.36] procexit: pid 50 (sleep) status 0x0
+[58.38] ==== late diagnostics
+[58.41] exectrace: exec_activate_image
+[58.41] exectrace: execargs_alloc
+[58.41] exectrace: namei
+[58.41] exectrace: check_permissions
+[58.41] exectrace: read header
+[58.41] exectrace: imgact
+[58.41] exectrace: load_machfile
+[58.41] dyld_slide: 0x00081000
+[58.41] dyld_slide: 0x00081000
+[58.43] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[58.54]   PID   TT  STAT      TIME COMMAND
+[58.55]     1   ??  Rs     0:08.23 /sbin/launchd
+[58.55]    10   ??  Ss     0:00.73 /bin/launchctl bootstrap -S System
+[58.72]    49   ??  S      0:00.01 /bin/sh /tmp/goya-overlay.sh
+[58.73]    52   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[58.73]    54   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[58.73]    61   ??  Ss     0:01.91 /usr/libexec/UserEventAgent (System)
+[58.73]    63   ??  Ss     0:01.80 /usr/libexec/backboardd
+[58.73]    66   ??  Ss     0:00.57 /usr/sbin/mDNSResponder -launchd
+[58.73]    67   ??  Rs     0:01.45 /usr/sbin/syslogd
+[58.73]    69   ??  Ss     0:00.60 /System/Library/CoreServices/powerd.bundle/powerd
+[58.74]    70   ??  Ss     0:00.95 /usr/libexec/lockdownd
+[58.74]    71   ??  Ss     0:01.61 /usr/libexec/configd
+[58.74]    72   ??  Ss     0:00.10 /usr/libexec/fseventsd
+[58.74]    73   ??  Ss     0:00.18 /usr/sbin/notifyd
+[58.74]    84   ??  S      0:00.05 sleep 30
+[58.74]    85   ??  Rs     0:01.92 /System/Library/CoreServices/SpringBoard.app/SpringBoard
+[58.74]    86   ??  R      0:00.05 ps ax
+[58.78]    82   ??  Ss+    0:00.07 /usr/libexec/getty std.9600 console
+[58.78] procexit: pid 86 (ps) status 0x0
+[59.01] ---- /var/log/syslog
+[59.03] exectrace: exec_activate_image
+[59.03] exectrace: execargs_alloc
+[59.03] exectrace: namei
+[59.03] exectrace: check_permissions
+[59.03] exectrace: read header
+[59.04] exectrace: imgact
+[59.04] exectrace: load_machfile
+[59.04] dyld_slide: 0x00059000
+[59.04] dyld_slide: 0x00059000
+[59.06] exec_mach_imgact: mach_header = 5a000, sp 2fda6ecc
+[59.14] procexit: pid 87 (cat) status 0x0
+[59.14] vm_map_pmap_enter:map: 0xc02e2150, addr: 335000, object: 0xc15a3bd4, offset: 0
+[59.30] ---- crash reports
+[59.32] exectrace: exec_activate_image
+[59.32] exectrace: execargs_alloc
+[59.32] exectrace: namei
+[59.32] exectrace: check_permissions
+[59.32] exectrace: read header
+[59.32] exectrace: imgact
+[59.32] exectrace: load_machfile
+[59.32] dyld_slide: 0x0000f000
+[59.32] dyld_slide: 0x0000f000
+[59.34] exec_mach_imgact: mach_header = 1000, sp 2fdffe98
+[59.37] /var/logs/CrashReporter:
+[59.37] total 0
+[59.37] vm_map_pmap_enter:map: 0xc02e26f0, addr: 43000, object: 0xc15a3bd4, offset: 0
+[59.37] drwxr-xr-x 2 root wheel 68 Dec 31 16:00 Baseband
+[59.38] drwxr-xr-x 2 root wheel 68 Dec 31 16:00 Panics
+[59.38] 
+[59.38] /var/mobile/Library/Logs/CrashReporter:
+[59.38] total 0
+[59.38] procexit: pid 88 (ls) status 0x0
+[59.59] ==== end of late diagnostics
+[59.59] procexit: pid 49 (bash) status 0x0
+[60.63] machmsg: 85 ool 318 bytes @0:        307 [Level 4] [Time Dec 31 16:00:58] [TimeNanoSec 531891000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[60.63] machmsg: 85 ool 318 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:00:58.-482] [CFLog\sThread a07] [ReadUID 501] [Message ERROR: _xpc_handle_outgoing_request error: Connection invalid].
+[61.01] IOS7LAB iokit method64 selector=12 native_request_bytes=76
+[61.01] goyafb: method 12 in 1/0 out 0/0 s0=1
+[61.01] goyafb: method 12 -> 0
+[61.01] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[61.01] goyafb: method 6 in 3/0 out 0/0 s0=0 s1=80000003 s2=0
+[61.02] goyafb: method 6 -> 0
+[61.02] goyafb: notification port type 0 port c154e188 refcon 0
+[61.02] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.02] goyafb: method 4 in 0/0 out 1/0
+[61.02] goyafb: method 4 -> 0
+[61.03] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.03] goyafb: method 5 in 0/216 out 0/0 st=1,1,0,0,0,0,400,258,
+[61.03] goyafb: swap[0] 1 1 0 0 0 0 400 258 0
+[61.03] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.03] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.03] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.03] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.03] goyafb: swap[45] 0 80000007 80000007 ff000000 0 0 0 0 0
+[61.03] goyafb: method 5 -> 0
+[61.64] IOS7LAB iokit method64 selector=9 native_request_bytes=84
+[61.65] goyafb: method 9 in 2/0 out 0/0 s0=3524cf3d s1=1f8c2600
+[61.65] goyafb: method 9 -> 0
+[61.65] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[61.65] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[61.66] goyafb: vsync 1 result 0
+[61.66] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.67] goyafb: method 4 in 0/0 out 1/0
+[61.67] goyafb: method 4 -> 0
+[61.67] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.67] goyafb: method 5 in 0/216 out 0/0 st=2,1,0,0,0,0,400,258,
+[61.67] goyafb: swap[0] 2 1 0 0 0 0 400 258 0
+[61.67] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.67] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.68] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.68] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.68] goyafb: swap[45] 0 1 1 ff000000 0 0 0 0 0
+[61.68] goyafb: method 5 -> 0
+[61.69] goyafb: vsync 2 result 0
+[61.69] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[61.69] goyafb: method 6 in 3/0 out 0/0 s0=1 s1=80000000 s2=3e8
+[61.69] goyafb: method 6 -> 0
+[61.69] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.69] goyafb: method 4 in 0/0 out 1/0
+[61.69] goyafb: method 4 -> 0
+[61.69] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.69] goyafb: method 5 in 0/216 out 0/0 st=3,1,0,0,0,0,400,258,
+[61.70] goyafb: swap[0] 3 1 0 0 0 0 400 258 0
+[61.70] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.70] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.70] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.70] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.70] goyafb: swap[45] 0 1 1 ff000000 0 0 0 0 0
+[61.70] goyafb: method 5 -> 0
+[61.70] machmsg: 85 ool 316 bytes @0:        305 [Level 4] [Time Dec 31 16:00:59] [TimeNanoSec 607905000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[61.70] machmsg: 85 ool 316 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:00:59.-411] [CFLog\sThread 1d07] [ReadUID 501] [Message No AppleBaseband service detected. Cellular data disabled.].
+[61.71] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 610252000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[61.71] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[61.71] goyafb: vsync 3 result 0
+[61.71] IOS7LAB iokit method64 selector=9 native_request_bytes=84
+[61.71] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[61.71] goyafb: method 9 -> 0
+[61.71] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[61.71] goyafb: method 6 in 3/0 out 0/0 s0=2 s1=80000000 s2=3e8
+[61.72] goyafb: method 6 -> 0
+[61.72] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.72] goyafb: method 4 in 0/0 out 1/0
+[61.72] goyafb: method 4 -> 0
+[61.72] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.72] goyafb: method 5 in 0/216 out 0/0 st=4,1,0,0,0,0,400,258,
+[61.72] goyafb: swap[0] 4 1 0 0 0 0 400 258 0
+[61.73] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.73] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.73] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.73] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.73] goyafb: swap[45] 0 1 1 ff000000 0 0 0 0 0
+[61.73] goyafb: method 5 -> 0
+[61.73] machmsg: 85 ool 204 bytes @0:        193 [Message WiFi: Consulting "no-sdio-devices" property.] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 614878000] [Host Unknown] [PID 85] [UID 501] [GI
+[61.73] machmsg: 85 ool 204 bytes @160: D 501] [Sender SpringBoard] [Facility user].
+[61.73] machmsg: 85 ool 203 bytes @0:        192 [Message WiFi: "no-sdio-devices" property not found.] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 633434000] [Host Unknown] [PID 85] [UID 501] [GID
+[61.73] machmsg: 85 ool 203 bytes @160:  501] [Sender SpringBoard] [Facility user].
+[61.77] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[61.78] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[61.80] machmsg: 85 ool 257 bytes @0:        246 [Message libMobileGestalt getDeviceTreeInt: value for camera-rear property of IODeviceTree:/arm-io/isp is invalid ((null))] [Level 3] [Time Dec 31 16
+[61.80] machmsg: 85 ool 257 bytes @160: :00:59] [TimeNanoSec 699913000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.80] IOS7LAB named_map64 result=0 reply_bytes=44
+[61.80] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 707379000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[61.80] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[61.81] IOS7LAB named_map64 result=0 reply_bytes=44
+[61.81] machmsg: 85 ool 244 bytes @0:        233 [Message 0x20115000 MOXPCTransportReceiveMessage: Connection blew up while waiting for messages on 0x1eda7da0] [Level 3] [Time Dec 31 16:00:59] [Time
+[61.81] machmsg: 85 ool 244 bytes @160: NanoSec 712928000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.81] machmsg: 85 ool 211 bytes @0:        200 [Message 0x20115000 call_and_response: Could not receive response from proxy] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 713855000] [Host Unknown]
+[61.81] machmsg: 85 ool 211 bytes @160:  [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.81] machmsg: 85 ool 229 bytes @0:        218 [Message 0x20115000 __MobileInstallationSetDeviceCapabilities_block_invoke_067: failed with -1] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 7155000
+[61.81] machmsg: 85 ool 229 bytes @160: 00] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.86] machmsg: 85 ool 314 bytes @0:        303 [Level 4] [Time Dec 31 16:00:59] [TimeNanoSec 762946000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[61.86] machmsg: 85 ool 314 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:00:59.-238] [CFLog\sThread 1d07] [ReadUID 501] [Message lockdown says the device is: \[Unactivated\], state is 1].
+[61.89] abort #57344 prefetch pc 0xdf3d8 far 0xdf3d8 fsr 0x7 cpsr 0x60000030
+[61.90] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 807894000] [Ho
+[61.90] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.91] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 808936000] [Ho
+[61.91] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[61.91] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[61.91] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 811133000] [Ho
+[61.91] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.91] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 811948000] [Ho
+[61.91] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[61.91] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[61.91] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 814133000] [Ho
+[61.91] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[61.91] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:00:59] [TimeNanoSec 815186000] [Ho
+[61.91] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[61.91] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[62.00] exectrace: execargs_alloc
+[62.00] exectrace: namei
+[62.00] exectrace: check_permissions
+[62.00] exectrace: read header
+[62.00] exectrace: imgact
+[62.00] exectrace: load_machfile
+[62.00] dyld_slide: 0x00014000
+[62.00] dyld_slide: 0x00014000
+[62.02] exec_mach_imgact: mach_header = 15000, sp 2fdebe90
+[62.21] vm_map_pmap_enter:map: 0xc02e26f0, addr: 35000, object: 0xc15a3bd4, offset: 0
+[62.84] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[62.84] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[62.85] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[62.85] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[62.85] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[62.85] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[62.86] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 767129000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[62.86] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[62.86] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 768267000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[62.86] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[62.87] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 769356000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[62.87] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[62.88] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[62.88] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[62.89] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 797375000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[62.89] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[62.91] machmsg: 63 ool 204 bytes @0:        193 [Message Could not get ideal gyro update interval, assuming 0.005000 s] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 814365000] [Host Unknown] [PID 
+[62.91] machmsg: 63 ool 204 bytes @160: 63] [UID 501] [GID 501] [Sender backboardd].
+[62.92] IOS7LAB named_map64 result=0 reply_bytes=44
+[62.92] IOS7LAB named_map64 result=0 reply_bytes=44
+[62.96] vm_map_pmap_enter:map: 0xc02e2150, addr: 2319000, object: 0xc1689010, offset: 0
+[62.96] machmsg: 85 ool 244 bytes @0:        233 [Message 0x20093000 MOXPCTransportReceiveMessage: Connection blew up while waiting for messages on 0x1edb1490] [Level 3] [Time Dec 31 16:01:00] [Time
+[62.97] machmsg: 85 ool 244 bytes @160: NanoSec 868321000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[62.97] machmsg: 85 ool 211 bytes @0:        200 [Message 0x20093000 call_and_response: Could not receive response from proxy] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 869499000] [Host Unknown]
+[62.97] machmsg: 85 ool 211 bytes @160:  [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[62.97] machmsg: 85 ool 229 bytes @0:        218 [Message 0x20093000 __MobileInstallationSetDeviceCapabilities_block_invoke_067: failed with -1] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 8711540
+[62.97] machmsg: 85 ool 229 bytes @160: 00] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[63.00] IOS7LAB iokit method64 selector=9 native_request_bytes=84
+[63.00] goyafb: method 9 in 2/0 out 0/0 s0=3524cf3d s1=1f8c2600
+[63.00] goyafb: method 9 -> 0
+[63.00] machmsg: 85 ool 186 bytes @0:        175 [Message Unexpected AppleKeyStore error: -536870212] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 908264000] [Host Unknown] [PID 85] [UID 501] [GID 
+[63.00] machmsg: 85 ool 186 bytes @160: 501] [Sender SpringBoard].
+[63.01] machmsg: 85 ool 186 bytes @0:        175 [Message Unexpected AppleKeyStore error: -536870212] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 910287000] [Host Unknown] [PID 85] [UID 501] [GID 
+[63.01] machmsg: 85 ool 186 bytes @160: 501] [Sender SpringBoard].
+[63.01] machmsg: 85 ool 186 bytes @0:        175 [Message Unexpected AppleKeyStore error: -536870212] [Level 3] [Time Dec 31 16:01:00] [TimeNanoSec 911286000] [Host Unknown] [PID 85] [UID 501] [GID 
+[63.01] machmsg: 85 ool 186 bytes @160: 501] [Sender SpringBoard].
+[63.03] goyafb: vsync 4 result 0
+[63.03] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[63.03] goyafb: method 6 in 3/0 out 0/0 s0=3 s1=80000000 s2=3e8
+[63.03] goyafb: method 6 -> 0
+[63.03] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[63.03] goyafb: method 4 in 0/0 out 1/0
+[63.03] goyafb: method 4 -> 0
+[63.03] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[63.03] goyafb: method 5 in 0/216 out 0/0 st=5,1,0,0,0,0,400,258,
+[63.03] goyafb: method 5 -> 0
+[63.05] goyafb: vsync 5 result 0
+[63.06] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[63.06] goyafb: method 6 in 3/0 out 0/0 s0=4 s1=80000000 s2=3e8
+[63.06] goyafb: method 6 -> 0
+[63.06] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[63.06] goyafb: method 4 in 0/0 out 1/0
+[63.06] goyafb: method 4 -> 0
+[63.06] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[63.06] goyafb: method 5 in 0/216 out 0/0 st=6,1,0,0,0,0,400,258,
+[63.06] goyafb: method 5 -> 0
+[63.09] goyafb: vsync 6 result 0
+[63.09] IOS7LAB iokit method64 selector=9 native_request_bytes=84
+[63.09] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[63.09] goyafb: method 9 -> 0
+[63.09] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[63.09] goyafb: method 6 in 3/0 out 0/0 s0=5 s1=80000000 s2=3e8
+[63.09] goyafb: method 6 -> 0
+[63.09] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[63.09] goyafb: method 4 in 0/0 out 1/0
+[63.10] goyafb: method 4 -> 0
+[63.10] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[63.10] goyafb: method 5 in 0/216 out 0/0 st=7,1,0,0,0,0,400,258,
+[63.10] goyafb: method 5 -> 0
+[63.15] machmsg: 85 ool 220 bytes @0:        209 [Message libMobileGestalt __getProductHash_block_invoke_0: invalid product id '(null)'] [Level 3] [Time Dec 31 16:01:01] [TimeNanoSec 58109000] [Host
+[63.15] machmsg: 85 ool 220 bytes @160:  Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[63.73] goyafb: method 9 in 2/0 out 0/0 s0=3524cf3d s1=1f8c2600
+[63.73] goyafb: method 9 -> 0
+[63.75] goyafb: vsync 7 result 0
+[63.75] goyafb: method 6 in 3/0 out 0/0 s0=6 s1=80000000 s2=3e8
+[63.75] goyafb: method 6 -> 0
+[63.76] goyafb: method 4 in 0/0 out 1/0
+[63.76] goyafb: method 4 -> 0
+[63.76] goyafb: method 5 in 0/216 out 0/0 st=8,1,0,0,0,0,400,258,
+[63.76] goyafb: method 5 -> 0
+[63.79] goyafb: vsync 8 result 0
+[63.79] goyafb: method 6 in 3/0 out 0/0 s0=7 s1=80000000 s2=3e8
+[63.79] goyafb: method 6 -> 0
+[63.79] goyafb: method 4 in 0/0 out 1/0
+[63.79] goyafb: method 4 -> 0
+[63.80] goyafb: method 5 in 0/216 out 0/0 st=9,1,0,0,0,0,400,258,
+[63.80] goyafb: method 5 -> 0
+[63.81] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[63.81] goyafb: method 9 -> 0
+[63.81] goyafb: method 6 in 3/0 out 0/0 s0=8 s1=80000000 s2=3e8
+[63.81] goyafb: method 6 -> 0
+[63.81] goyafb: method 4 in 0/0 out 1/0
+[63.81] goyafb: method 4 -> 0
+[63.81] goyafb: method 5 in 0/216 out 0/0 st=a,1,0,0,0,0,400,258,
+[63.81] goyafb: method 5 -> 0
+[63.91] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:01] [TimeNanoSec 812309000] [Ho
+[63.91] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[63.91] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:01] [TimeNanoSec 813133000] [Ho
+[63.91] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[63.91] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.14] machmsg: 85 ool 283 bytes @0:        272 [Level 4] [Time Dec 31 16:01:02] [TimeNanoSec 40441000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springbo
+[64.14] machmsg: 85 ool 283 bytes @160: ard] [CFLog\sLocal\sTime 1969-12-31 16:01:02.-961] [CFLog\sThread 1d07] [ReadUID 501] [Message BTM: attaching to BTServer].
+[64.14] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.14] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.15] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.15] machmsg: 71 ool 190 bytes @0:        179 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 54144000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Se
+[64.15] machmsg: 71 ool 190 bytes @160: nder configd] [Facility user].
+[64.15] machmsg: 71 ool 190 bytes @0:        179 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 55533000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Se
+[64.15] machmsg: 71 ool 190 bytes @160: nder configd] [Facility user].
+[64.15] machmsg: 71 ool 190 bytes @0:        179 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 56646000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Se
+[64.15] machmsg: 71 ool 190 bytes @160: nder configd] [Facility user].
+[64.16] machmsg: 85 ool 291 bytes @0:        280 [Level 4] [Time Dec 31 16:01:02] [TimeNanoSec 61881000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springbo
+[64.16] machmsg: 85 ool 291 bytes @160: ard] [CFLog\sLocal\sTime 1969-12-31 16:01:02.-939] [CFLog\sThread 1d07] [ReadUID 501] [Message BTM: failed to attach with error 9].
+[64.16] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.22] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 124070000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[64.22] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[64.22] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 127124000] [Ho
+[64.22] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.23] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 127366000] [Ho
+[64.23] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.23] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 127715000] [Ho
+[64.23] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.23] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 127891000] [Ho
+[64.23] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.23] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 129049000] [Ho
+[64.23] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.23] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 132662000] [Ho
+[64.23] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.23] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.23] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 133932000] [Ho
+[64.23] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.23] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.24] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 135463000] [Ho
+[64.24] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.24] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.24] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 135869000] [Ho
+[64.24] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.24] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.24] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 138152000] [Ho
+[64.24] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.24] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.24] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 142169000] [Ho
+[64.24] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.24] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 144180000] [Ho
+[64.24] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.24] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 146157000] [Ho
+[64.24] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.24] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.24] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 147318000] [Ho
+[64.24] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[64.24] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[64.25] machmsg: 85 ool 176 bytes @0:        165 [Message Couldn't look up vsassetd's port] [Level 4] [Time Dec 31 16:01:02] [TimeNanoSec 152236000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Send
+[64.25] machmsg: 85 ool 176 bytes @160: er SpringBoard].
+[64.27] machmsg: 85 ool 244 bytes @0:        233 [Message 0x20197000 MOXPCTransportReceiveMessage: Connection blew up while waiting for messages on 0x1edf88d0] [Level 3] [Time Dec 31 16:01:02] [Time
+[64.27] machmsg: 85 ool 244 bytes @160: NanoSec 172972000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.27] machmsg: 85 ool 211 bytes @0:        200 [Message 0x20197000 call_and_response: Could not receive response from proxy] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 174110000] [Host Unknown]
+[64.27] machmsg: 85 ool 211 bytes @160:  [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.27] machmsg: 85 ool 229 bytes @0:        218 [Message 0x20197000 __MobileInstallationSetDeviceCapabilities_block_invoke_067: failed with -1] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 1752720
+[64.27] machmsg: 85 ool 229 bytes @160: 00] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.29] goyafb: open type 0
+[64.29] goyafb: method 18 in 0/0 out 1/0
+[64.29] goyafb: method 18 -> 0
+[64.29] goyafb: method 8 in 0/0 out 2/0
+[64.29] goyafb: method 8 -> 0
+[64.29] goyafb: method 28 in 0/0 out 1/0
+[64.29] goyafb: method 28 -> 0
+[64.29] goyafb: client close
+[64.30] machmsg: 85 ool 289 bytes @0:        278 [Message libMobileGestalt __copyFrameBufferInfo_block_invoke_0: screen parameters are unexpected: MGScreenClass600x1024x1x170 SCREEN_TYPE( 600,1024,1
+[64.30] machmsg: 85 ool 289 bytes @160: ,170)] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 200317000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[64.47] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 369112000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[64.47] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[64.56] machmsg: 85 ool 293 bytes @0:        282 [Level 4] [Time Dec 31 16:01:02] [TimeNanoSec 458270000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[64.56] machmsg: 85 ool 293 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:01:02.-543] [CFLog\sThread a07] [ReadUID 501] [Message Error: Daemon connection invalidated].
+[64.58] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.59] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.60] goyafb: method 9 in 2/0 out 0/0 s0=3524cf3d s1=1f8c2600
+[64.60] goyafb: method 9 -> 0
+[64.63] goyafb: method 6 in 3/0 out 0/0 s0=9 s1=80000000 s2=3e8
+[64.63] goyafb: method 6 -> 0
+[64.63] goyafb: method 4 in 0/0 out 1/0
+[64.63] goyafb: method 4 -> 0
+[64.63] goyafb: method 5 in 0/216 out 0/0 st=b,1,0,0,0,0,400,258,
+[64.63] goyafb: method 5 -> 0
+[64.65] goyafb: method 6 in 3/0 out 0/0 s0=a s1=80000000 s2=3e8
+[64.65] goyafb: method 6 -> 0
+[64.65] goyafb: method 4 in 0/0 out 1/0
+[64.65] goyafb: method 4 -> 0
+[64.65] goyafb: method 5 in 0/216 out 0/0 st=c,1,0,0,0,0,400,258,
+[64.65] goyafb: method 5 -> 0
+[64.65] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 549134000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[64.65] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[64.66] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 558932000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[64.66] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[64.67] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[64.67] goyafb: method 9 -> 0
+[64.67] goyafb: method 6 in 3/0 out 0/0 s0=b s1=80000000 s2=3e8
+[64.67] goyafb: method 6 -> 0
+[64.67] goyafb: method 4 in 0/0 out 1/0
+[64.67] goyafb: method 4 -> 0
+[64.67] goyafb: method 5 in 0/216 out 0/0 st=d,1,0,0,0,0,400,258,
+[64.67] goyafb: method 5 -> 0
+[65.05] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 950041000] [Ho
+[65.05] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[65.05] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 950914000] [Ho
+[65.05] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[65.05] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[65.05] machmsg: 85 ool 334 bytes @0:        323 [Message Could not successfully update call center during initialization, CTCallCenter: CTCallCenter(0x1ed35f60): {\n\tserver_connection: 0x1ed35ee0\
+[65.05] machmsg: 85 ool 334 bytes @160: tcurrentCalls: {(\n)}\tcallEventHandler: 0x0\n}\n.] [Level 3] [Time Dec 31 16:01:02] [TimeNanoSec 953625000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender
+[65.05] machmsg: 85 ool 334 bytes @320:  SpringBoard].
+[65.09] machmsg: 85 ool 228 bytes @0:        217 [Level 4] [Time Dec 31 16:01:02] [TimeNanoSec 993222000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[65.09] machmsg: 85 ool 228 bytes @160: oard] [Message \[Warning\] Bad response from daemon for setup info].
+[65.21] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.21] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.21] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.22] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.22] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.23] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 130231000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.23] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.23] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 131353000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.23] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.23] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 132448000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.23] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.23] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.24] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.24] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.28] exectrace: execargs_alloc
+[65.28] exectrace: namei
+[65.28] exectrace: check_permissions
+[65.28] exectrace: read header
+[65.28] exectrace: imgact
+[65.28] exectrace: load_machfile
+[65.28] dyld_slide: 0x00073000
+[65.28] dyld_slide: 0x00073000
+[65.30] exec_mach_imgact: mach_header = 74000, sp 2fd8ced8
+[65.30] machmsg: 85 ool 411 bytes @0:        400 [Level 4] [Time Dec 31 16:01:03] [TimeNanoSec 204330000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[65.30] machmsg: 85 ool 411 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:01:03.-797] [CFLog\sThread 40b] [ReadUID 501] [Message Named service 'com.apple.PersistentURLTranslator.Gatekeeper' not 
+[65.30] machmsg: 85 ool 411 bytes @320: found. assetsd is down or misconfigured. Things will not work the way you expect them to.].
+[65.32] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 226934000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.32] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.33] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 228649000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.33] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.33] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 230368000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.33] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.33] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 232076000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.33] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.33] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 233841000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[65.33] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[65.41] vm_map_pmap_enter:map: 0xc02e2290, addr: 9c000, object: 0xc15a3bd4, offset: 0
+[65.42] machmsg: 90 ool 210 bytes @0:        199 [Message 3b24fb88 connect_to_service: Falling back to slow lookup] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 319179000] [Host Unknown] [PID 90] [
+[65.42] machmsg: 90 ool 210 bytes @160: UID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[65.42] machmsg: 90 ool 209 bytes @0:        198 [Message 3b24fb88 initUserClient: Can't find AppleKeyStore kext!] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 324344000] [Host Unknown] [PID 90] [U
+[65.42] machmsg: 90 ool 209 bytes @160: ID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[65.43] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.43] machmsg: 90 ool 209 bytes @0:        198 [Message 20115000 KBLoadKeyBag: Unable to load keybag: 538002808] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 337646000] [Host Unknown] [PID 90] [U
+[65.43] machmsg: 90 ool 209 bytes @160: ID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[65.44] machmsg: 90 ool 248 bytes @0:        237 [Message 20115000 __handle_getpasscodeblob_block_invoke_0: Huh? can't load the bag. That makes no sense] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSe
+[65.44] machmsg: 90 ool 248 bytes @160: c 338974000] [Host Unknown] [PID 90] [UID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[65.59] abort #61440 data pc 0x3529d6d4 far 0x3bd000 fsr 0x807 cpsr 0x30
+[66.07] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:03] [TimeNanoSec 970787000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[66.07] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[66.93] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[66.93] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:04] [TimeNanoSec 837114000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[66.93] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[66.94] machmsg: 90 ool 209 bytes @0:        198 [Message 20093000 KBLoadKeyBag: Unable to load keybag: 537470328] [Level 3] [Time Dec 31 16:01:04] [TimeNanoSec 839477000] [Host Unknown] [PID 90] [U
+[66.94] machmsg: 90 ool 209 bytes @160: ID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[66.94] machmsg: 90 ool 248 bytes @0:        237 [Message 20093000 __handle_getpasscodeblob_block_invoke_0: Huh? can't load the bag. That makes no sense] [Level 3] [Time Dec 31 16:01:04] [TimeNanoSe
+[66.94] machmsg: 90 ool 248 bytes @160: c 841173000] [Host Unknown] [PID 90] [UID 0] [GID 0] [Sender keybagd] [Facility daemon].
+[66.98] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[66.98] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:04] [TimeNanoSec 884746000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[66.98] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[67.02] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[67.18] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[67.18] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[67.19] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[67.19] machmsg: 71 ool 190 bytes @0:        179 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 97657000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Se
+[67.19] machmsg: 71 ool 190 bytes @160: nder configd] [Facility user].
+[67.20] machmsg: 71 ool 190 bytes @0:        179 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 98798000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Se
+[67.20] machmsg: 71 ool 190 bytes @160: nder configd] [Facility user].
+[67.20] machmsg: 71 ool 190 bytes @0:        179 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 99907000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Se
+[67.20] machmsg: 71 ool 190 bytes @160: nder configd] [Facility user].
+[67.20] machmsg: 71 ool 191 bytes @0:        180 [Message InterfaceNamer: No network stack object] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 101060000] [Host Unknown] [PID 71] [UID 0] [GID 0] [S
+[67.20] machmsg: 71 ool 191 bytes @160: ender configd] [Facility user].
+[67.41] machmsg: 85 ool 276 bytes @0:        265 [Level 4] [Time Dec 31 16:01:05] [TimeNanoSec 308917000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[67.41] machmsg: 85 ool 276 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:01:05.-695] [CFLog\sThread 6b07] [ReadUID 501] [Message CONNECTION INVALID].
+[67.56] machmsg: 85 ool 276 bytes @0:        265 [Level 4] [Time Dec 31 16:01:05] [TimeNanoSec 460690000] [Host Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [Facility com.apple.springb
+[67.56] machmsg: 85 ool 276 bytes @160: oard] [CFLog\sLocal\sTime 1969-12-31 16:01:05.-693] [CFLog\sThread 7703] [ReadUID 501] [Message CONNECTION INVALID].
+[67.56] machmsg: 85 ool 222 bytes @0:        211 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 464073000] [Ho
+[67.56] machmsg: 85 ool 222 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard].
+[67.56] machmsg: 85 ool 382 bytes @0:        371 [Message Bug: 10B329: libxpc.dylib + 8339 \[7F983066-EA4C-3C11-9F3E-2344A04FEF6E\]: 0x4] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 464907000] [Ho
+[67.56] machmsg: 85 ool 382 bytes @160: st Unknown] [PID 85] [UID 501] [GID 501] [Sender SpringBoard] [com.apple.message.domain com.apple.assumes.libxpc.dylib] [com.apple.message.signature 7F983066-EA
+[67.56] machmsg: 85 ool 382 bytes @320: 4C-3C11-9F3E-2344A04FEF6E:8339] [com.apple.message.value 0x4].
+[67.59] machmsg: 70 ool 241 bytes @0:        230 [Message 3b24fb88 determine_activation_state_old: The original activation state is Unactivated] [Level 5] [Time Dec 31 16:01:05] [TimeNanoSec 4979780
+[67.59] machmsg: 70 ool 241 bytes @160: 00] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[67.60] machmsg: 70 ool 236 bytes @0:        225 [Message 3b24fb88 determine_activation_state_old: SIM status: kCTSIMSupportSIMStatusReady] [Level 5] [Time Dec 31 16:01:05] [TimeNanoSec 499174000] [
+[67.60] machmsg: 70 ool 236 bytes @160: Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[67.60] machmsg: 70 ool 227 bytes @0:        216 [Message 3b24fb88 determine_activation_state_old: There is no activation record?] [Level 5] [Time Dec 31 16:01:05] [TimeNanoSec 500397000] [Host Unkn
+[67.60] machmsg: 70 ool 227 bytes @160: own] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[67.60] machmsg: 70 ool 234 bytes @0:        223 [Message 3b24fb88 determine_activation_state_old: The activation state has not changed.] [Level 5] [Time Dec 31 16:01:05] [TimeNanoSec 501474000] [Ho
+[67.60] machmsg: 70 ool 234 bytes @160: st Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[67.60] machmsg: 70 ool 198 bytes @0:        187 [Message WiFi: Consulting "no-sdio-devices" property.] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 504281000] [Host Unknown] [PID 70] [UID 0] [GID 
+[67.60] machmsg: 70 ool 198 bytes @160: 0] [Sender lockdownd] [Facility user].
+[67.60] machmsg: 70 ool 197 bytes @0:        186 [Message WiFi: "no-sdio-devices" property not found.] [Level 3] [Time Dec 31 16:01:05] [TimeNanoSec 505997000] [Host Unknown] [PID 70] [UID 0] [GID 0
+[67.60] machmsg: 70 ool 197 bytes @160: ] [Sender lockdownd] [Facility user].
+[68.76] procexit: pid 10 (launchctl) status 0x0
+[73.69] procexit: pid 84 (sleep) status 0x0
+[73.72] exectrace: exec_activate_image
+[73.72] exectrace: execargs_alloc
+[73.72] exectrace: namei
+[73.72] exectrace: check_permissions
+[73.72] exectrace: read header
+[73.72] exectrace: imgact
+[73.72] exectrace: load_machfile
+[73.72] dyld_slide: 0x00054000
+[73.72] dyld_slide: 0x00054000
+[73.74] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[73.77] procexit: pid 91 (sync) status 0x0
+[73.79] exectrace: exec_activate_image
+[73.79] exectrace: execargs_alloc
+[73.79] exectrace: namei
+[73.79] exectrace: check_permissions
+[73.79] exectrace: read header
+[73.79] exectrace: imgact
+[73.79] exectrace: load_machfile
+[73.79] dyld_slide: 0x000d3000
+[73.79] dyld_slide: 0x000d3000
+[73.81] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[75.25] machmsg: 63 ool 178 bytes @0:        167 [Message CoreAnimation: timed out fence 7e0f] [Level 4] [Time Dec 31 16:01:13] [TimeNanoSec 151251000] [Host Unknown] [PID 63] [UID 501] [GID 501] [S
+[75.25] machmsg: 63 ool 178 bytes @160: ender backboardd].
+[76.63] machmsg: 63 ool 206 bytes @0:        195 [Message Could not set all properties after too many retries. Giving up.] [Level 3] [Time Dec 31 16:01:14] [TimeNanoSec 532008000] [Host Unknown] [PI
+[76.63] machmsg: 63 ool 206 bytes @160: D 63] [UID 501] [GID 501] [Sender backboardd].
+[77.62] machmsg: 70 ool 226 bytes @0:        215 [Message 3b24fb88 special_case_get: MGCopyAnswer(kMGQWifiAddress) returned NULL] [Level 5] [Time Dec 31 16:01:15] [TimeNanoSec 524726000] [Host Unkno
+[77.62] machmsg: 70 ool 226 bytes @160: wn] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[77.63] machmsg: 70 ool 220 bytes @0:        209 [Message 3b24fb88 notification_worker: now listening for CT notifications] [Level 5] [Time Dec 31 16:01:15] [TimeNanoSec 530066000] [Host Unknown] [P
+[77.63] machmsg: 70 ool 220 bytes @160: ID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[77.63] machmsg: 70 ool 257 bytes @0:        246 [Message 3b24fb88 notification_worker: we've registered for notifications, now make sure we didn't miss one...] [Level 5] [Time Dec 31 16:01:15] [Tim
+[77.63] machmsg: 70 ool 257 bytes @160: eNanoSec 534332000] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[77.63] machmsg: 70 ool 217 bytes @0:        206 [Message 3b24fb88 dealwith_activation: There are no activation records] [Level 5] [Time Dec 31 16:01:15] [TimeNanoSec 535795000] [Host Unknown] [PID 
+[77.63] machmsg: 70 ool 217 bytes @160: 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[77.63] machmsg: 70 ool 221 bytes @0:        210 [Message 3b24fb88 dealwith_activation: Could not find an activation record] [Level 5] [Time Dec 31 16:01:15] [TimeNanoSec 536824000] [Host Unknown] [
+[77.63] machmsg: 70 ool 221 bytes @160: PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[77.63] machmsg: 70 ool 252 bytes @0:        241 [Message 3b24fb88 determine_activation_state_old: This device is an iPad. It supports factory activation.] [Level 5] [Time Dec 31 16:01:15] [TimeNano
+[77.63] machmsg: 70 ool 252 bytes @160: Sec 537891000] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[77.64] machmsg: 71 ool 182 bytes @0:        171 [Message DevUSB: lockdownd is available] [Level 6] [Time Dec 31 16:01:15] [TimeNanoSec 541673000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Sender con
+[77.64] machmsg: 71 ool 182 bytes @160: figd] [Facility user].
+[77.64] machmsg: 71 ool 193 bytes @0:        182 [Message DevUSB: waiting for IOUSBDeviceController] [Level 6] [Time Dec 31 16:01:15] [TimeNanoSec 542583000] [Host Unknown] [PID 71] [UID 0] [GID 0] 
+[77.64] machmsg: 71 ool 193 bytes @160: [Sender configd] [Facility user].
+[77.64] machmsg: 71 ool 151 bytes @0:        140 [Message] [Level 6] [Time Dec 31 16:01:15] [TimeNanoSec 543353000] [Host Unknown] [PID 71] [UID 0] [GID 0] [Sender configd] [Facility user].
+[92.68] machmsg: 70 ool 241 bytes @0:        230 [Message 3b24fb88 determine_activation_state_old: The original activation state is Unactivated] [Level 5] [Time Dec 31 16:01:30] [TimeNanoSec 5828790
+[92.68] machmsg: 70 ool 241 bytes @160: 00] [Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[92.68] machmsg: 70 ool 236 bytes @0:        225 [Message 3b24fb88 determine_activation_state_old: SIM status: kCTSIMSupportSIMStatusReady] [Level 5] [Time Dec 31 16:01:30] [TimeNanoSec 584079000] [
+[92.68] machmsg: 70 ool 236 bytes @160: Host Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[92.68] machmsg: 70 ool 227 bytes @0:        216 [Message 3b24fb88 determine_activation_state_old: There is no activation record?] [Level 5] [Time Dec 31 16:01:30] [TimeNanoSec 585120000] [Host Unkn
+[92.68] machmsg: 70 ool 227 bytes @160: own] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[92.68] machmsg: 70 ool 234 bytes @0:        223 [Message 3b24fb88 determine_activation_state_old: The activation state has not changed.] [Level 5] [Time Dec 31 16:01:30] [TimeNanoSec 586194000] [Ho
+[92.68] machmsg: 70 ool 234 bytes @160: st Unknown] [PID 70] [UID 0] [GID 0] [Sender lockdownd] [Facility daemon].
+[96.93] procexit: pid 90 (keybagd) status 0x0
+[103.84] procexit: pid 92 (sleep) status 0x0
+[103.86] exectrace: exec_activate_image
+[103.86] exectrace: execargs_alloc
+[103.86] exectrace: namei
+[103.86] exectrace: check_permissions
+[103.86] exectrace: read header
+[103.86] exectrace: imgact
+[103.86] exectrace: load_machfile
+[103.86] dyld_slide: 0x000b4000
+[103.86] dyld_slide: 0x000b4000
+[103.88] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[103.92] procexit: pid 93 (sync) status 0x0
+[103.95] exectrace: exec_activate_image
+[103.95] exectrace: execargs_alloc
+[103.95] exectrace: namei
+[103.95] exectrace: check_permissions
+[103.95] exectrace: read header
+[103.95] exectrace: imgact
+[103.95] exectrace: load_machfile
+[103.95] dyld_slide: 0x000ea000
+[103.95] dyld_slide: 0x000ea000
+[103.97] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[133.99] procexit: pid 94 (sleep) status 0x0
+[134.02] exectrace: exec_activate_image
+[134.02] exectrace: execargs_alloc
+[134.02] exectrace: namei
+[134.02] exectrace: check_permissions
+[134.02] exectrace: read header
+[134.02] exectrace: imgact
+[134.02] exectrace: load_machfile
+[134.02] dyld_slide: 0x0008c000
+[134.02] dyld_slide: 0x0008c000
+[134.04] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[134.07] abort #65536 data pc 0x313e248a far 0x398cfbb0 fsr 0x7 cpsr 0x80000030
+[134.07] procexit: pid 95 (sync) status 0x0
+[134.10] exectrace: exec_activate_image
+[134.10] exectrace: execargs_alloc
+[134.10] exectrace: namei
+[134.10] exectrace: check_permissions
+[134.10] exectrace: read header
+[134.10] exectrace: imgact
+[134.10] exectrace: load_machfile
+[134.10] dyld_slide: 0x00094000
+[134.10] dyld_slide: 0x00094000
+[134.12] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[164.15] procexit: pid 96 (sleep) status 0x0
+[164.17] exectrace: exec_activate_image
+[164.17] exectrace: execargs_alloc
+[164.17] exectrace: namei
+[164.17] exectrace: check_permissions
+[164.17] exectrace: read header
+[164.17] exectrace: imgact
+[164.17] exectrace: load_machfile
+[164.17] dyld_slide: 0x000e6000
+[164.17] dyld_slide: 0x000e6000
+[164.19] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[164.22] procexit: pid 97 (sync) status 0x0
+[164.25] exectrace: exec_activate_image
+[164.25] exectrace: execargs_alloc
+[164.25] exectrace: namei
+[164.25] exectrace: check_permissions
+[164.25] exectrace: read header
+[164.25] exectrace: imgact
+[164.25] exectrace: load_machfile
+[164.25] dyld_slide: 0x0009b000
+[164.25] dyld_slide: 0x0009b000
+[164.27] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[180.00] 
+[180.00] PE_PXA988: pxa_save_after reached, saving the log and resetting

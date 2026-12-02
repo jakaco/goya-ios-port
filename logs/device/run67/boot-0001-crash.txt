@@ -1,0 +1,1087 @@
+goyalog: Windows boot 1, crash after 150 s, stop code 0x54494D45
+boot log 50648 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8203872 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B1EE60 (entry 0x1741D8E0), ramdisk 0x17B1F000, devicetree 0x1931F000, boot_args 0x19320C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=150 ios7lab_vmabi=1"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82020c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011b000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Tue Dec  1 20:34:25 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80658000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32880
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.03] Initializing serial KDP
+[0.03] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=150 ios7lab_vmabi=1'
+[0.05] iBoot version: 
+[0.05] PE_init_iokit: starting IOKit now!
+[0.05] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.06] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.98] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[1.01] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[1.03] 	The Regents of the University of California. All rights reserved.
+[1.07] 
+[1.08] MAC Framework successfully initialized
+[1.36] using 3343 buffer headers and 3343 cluster IO buffer headers
+[1.40] pcsample: pc 0x8011fce5 lr 0x80047f4d sp 0xcd2c3f58 cpsr 0x60000153 r0 0x00000000 r7 0xcd2c3f70 r12 0xc1225d70
+[1.41] AppleARMPE::start: Welcome to the NeXT generation.
+[1.51] IOMemoryMap::getVirtualAddress(0x10cd293000) called on 64b map; use ::getAddress()
+[1.55] Backtrace 0x80580397 0x805819b9 0x805652ef 0x804e8d55 0x804e8827 0x804e99a9 0x804e960b
+[1.59]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd294000) called on 64b map; use ::getAddress()
+[1.65] Backtrace 0x805803a7 0x805819b9 0x805652ef 0x804e8d55 0x804e8827 0x804e99a9 0x804e960b
+[1.69]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[1.74] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[1.83] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[1.86] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[1.89] AppleARMCPU::start: registered processor with Mach subsystem.
+[1.93] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[2.04] pcsample: pc 0x8011fce5 lr 0x8002d1e1 sp 0xd656bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf94 r12 0xc125fd70
+[3.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd65dbe68 cpsr 0x20000113 r0 0x00000001 r7 0xd65dbec8 r12 0x00000000
+[3.43] MAC Framework enabling singlelabel support:  ->  ()
+[3.45] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[3.49] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[3.53] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[3.56] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[3.60] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[3.64] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[3.67] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[4.04] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[4.08] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[4.12] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[4.15] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[4.21] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[4.79] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[4.83] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[4.86] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.90] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.94] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[4.98] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[5.02] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[5.06] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[5.10] mbinit: done [40 MB total pool size, (27/13) split]
+[5.14] Pthread support ABORTS when sync kernel primitives misused
+[5.29] bsd_autoconf: calling kminit
+[5.33] lo0: attached
+[5.34] lo0: attached v2 protocol 30
+[5.37] gif0: attached
+[5.71] stf0: attached
+[5.72] Added memory device md0/rmd0 (02000000/0D000000) at 000000008081F000 for 0000000001800000
+[5.76] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[5.84] pcsample: pc 0x8011fce5 lr 0x80047f4d sp 0xd32d3f58 cpsr 0x60000153 r0 0x00000000 r7 0xd32d3f70 r12 0xc126031c
+[5.88] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[5.95] BSD root: disk0s2, major 14, minor 2
+[5.99] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[6.06] jnl: unknown-dev: replay_journal: from: 6521344 to: 6867456 (joffset 0x14000)
+[6.42] goyasdhc: CMD23 accepted (card status 00000900): multi-block writes announce their length
+[6.64] jnl: unknown-dev: journal replay done.
+[6.71] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[6.74] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[6.81] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[6.85] pcsample: pc 0x8011fce5 lr 0x8002d1e1 sp 0xd6543f78 cpsr 0x60000153 r0 0x00000000 r7 0xd6543f94 r12 0xc126f31c
+[6.92] ml_static_mfree: Released 0x13a pages at VA 0x806e5000, size:0x139e60, last ppn: 0x17b1e
+[6.92] abort #1 data pc 0x8011957c far 0x806e5000 fsr 0x807 cpsr 0x600001d3
+[6.92] abort #2 data pc 0x8011957c far 0x806e6000 fsr 0x807 cpsr 0x200001d3
+[6.92] abort #3 data pc 0x8011957c far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[6.92] abort #4 data pc 0x8011957c far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[6.92] abort #5 data pc 0x8011957c far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[6.92] abort #6 data pc 0x8011957c far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #7 data pc 0x8011957c far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #8 data pc 0x8011957c far 0x806ec000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #9 data pc 0x8011957c far 0x806ed000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #10 data pc 0x8011957c far 0x806ee000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #11 data pc 0x8011957c far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #12 data pc 0x8011957c far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #13 data pc 0x8011957c far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #14 data pc 0x8011957c far 0x806f2000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #15 data pc 0x8011957c far 0x806f3000 fsr 0x807 cpsr 0x200001d3
+[6.93] abort #16 data pc 0x8011957c far 0x806f4000 fsr 0x807 cpsr 0x200001d3
+[7.05] Serial keyboard started
+[7.05] PE_PXA988: watchdog runs at 256 ticks/s (1283 ticks in 5008 ms)
+[7.05] pcsample: pc 0x8011fce5 lr 0x80047f4d sp 0xd6583f58 cpsr 0x60000153 r0 0x00000000 r7 0xd6583f70 r12 0xc126dc6c
+[7.05] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[7.07] attempting to start init of /sbin/launchd
+[7.07] exectrace: copyout name
+[7.07] exectrace: copyout argv
+[7.07] exectrace: execve
+[7.07] exectrace: exec_activate_image
+[7.07] exectrace: execargs_alloc
+[7.07] exectrace: namei
+[7.09] exectrace: check_permissions
+[7.12] exectrace: read header
+[7.30] exectrace: imgact
+[7.31] exectrace: load_machfile
+[7.31] dyld_slide: 0x000f5000
+[7.57] dyld_slide: 0x000f5000
+[7.77] exec_mach_imgact: mach_header = f6000, sp 2fd0af54
+[8.07] pcsample: pc 0x8011fce5 lr 0x80117d7f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[8.78] IOS7LAB cache mapping 0 va=3312b000 size=09518000 offset=00000000 max=5 init=5
+[8.82] IOS7LAB cache mapping 1 va=3c643000 size=01aa6000 offset=09518000 max=23 init=23
+[8.85] IOS7LAB cache mapping 2 va=3e0e9000 size=01b48000 offset=0afbe000 max=1 init=1
+[8.89] IOS7LAB cache mapping 3 va=3fc31000 size=00125000 offset=0ea37000 max=1 init=1
+[9.60] Succesfully init slide_info with start_address: 0x9518000 region_size: 27942912 slide_header_size: 405504
+[10.00] pcsample: pc 0x8011fce5 lr 0x80047f4d sp 0xd32d3f58 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3f70 r12 0xc126dc6c
+[11.10] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[12.07] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[13.02] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[14.04] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[15.01] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[16.03] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[17.02] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[18.02] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[19.00] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[20.00] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[21.01] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[22.03] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[23.03] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[24.02] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[25.01] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[26.02] pcsample: pc 0x8011fce5 lr 0x80117f5f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126d6c0
+[26.06] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[26.09] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[26.53] com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+[26.60] com.apple.launchd                1        com.apple.launchd                                                1         *** Verbose boot, will log to /dev/console. ***
+[26.92] exectrace: execargs_alloc
+[26.92] exectrace: namei
+[26.93] exectrace: check_permissions
+[26.94] exectrace: read header
+[27.07] exectrace: imgact
+[27.07] exectrace: load_machfile
+[27.07] dyld_slide: 0x00007000
+[27.08] dyld_slide: 0x00007000
+[27.44] exec_mach_imgact: mach_header = 8000, sp 2fdf8f0c
+[27.44] pcsample: pc 0x8011fce5 lr 0x8002d1e1 sp 0xd32d3e48 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3e64 r12 0xc126f31c
+[27.81] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[27.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[28.02] pcsample: pc 0x8011fce5 lr 0x80117d7f sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126f31c
+[28.58] lo0: attached v2 protocol 2
+[28.60] lo0: attached v2 protocol 30
+[28.65] exectrace: exec_activate_image
+[28.65] exectrace: execargs_alloc
+[28.65] exectrace: namei
+[28.66] exectrace: exec_activate_image
+[28.66] exectrace: execargs_alloc
+[28.66] exectrace: namei
+[28.67] exectrace: exec_activate_image
+[28.67] exectrace: execargs_alloc
+[28.67] exectrace: namei
+[28.68] exectrace: exec_activate_image
+[28.68] exectrace: execargs_alloc
+[28.68] exectrace: namei
+[28.69] exectrace: check_permissions
+[28.69] exectrace: read header
+[28.74] exectrace: imgact
+[28.74] exectrace: load_machfile
+[28.74] dyld_slide: 0x00019000
+[28.74] dyld_slide: 0x00019000
+[28.75] exec_mach_imgact: mach_header = 1a000, sp 2fde6f14
+[28.90] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[28.93] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[29.00] pcsample: pc 0x8011fce5 lr 0x80117d7f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126fe74
+[29.03] exectrace: exec_activate_image
+[29.03] exectrace: execargs_alloc
+[29.03] exectrace: namei
+[29.03] exectrace: check_permissions
+[29.03] exectrace: read header
+[29.21] exectrace: imgact
+[29.21] exectrace: load_machfile
+[29.21] dyld_slide: 0x00036000
+[29.33] dyld_slide: 0x00036000
+[29.73] exec_mach_imgact: mach_header = 37000, sp 2fdc9ef8
+[29.89] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[29.92] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[30.15] pcsample: pc 0x8011fce5 lr 0x80117d7f sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc126fe74
+[30.26] ** /dev/rdisk0s2 (NO WRITE)
+[30.28] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[30.60] ** Root file system
+[30.61]    Executing fsck_hfs (version diskdev_cmds-558.1~378).
+[31.20] abort #4096 prefetch pc 0x3c5e3478 far 0x3c5e3478 fsr 0x7 cpsr 0x80000030
+[31.20] procexit: pid 12 (fsck_hfs) status 0x0
+[31.68] procexit: pid 11 (fsck) status 0x0
+[32.07] exectrace: exec_activate_image
+[32.07] exectrace: execargs_alloc
+[32.07] exectrace: namei
+[32.07] exectrace: exec_activate_image
+[32.07] exectrace: execargs_alloc
+[32.07] exectrace: namei
+[32.07] exectrace: exec_activate_image
+[32.07] exectrace: execargs_alloc
+[32.07] exectrace: namei
+[32.07] exectrace: exec_activate_image
+[32.07] exectrace: execargs_alloc
+[32.07] exectrace: namei
+[32.07] exectrace: check_permissions
+[32.07] exectrace: read header
+[32.12] exectrace: imgact
+[32.13] exectrace: load_machfile
+[32.13] dyld_slide: 0x00030000
+[32.13] dyld_slide: 0x00030000
+[32.14] exec_mach_imgact: mach_header = 31000, sp 2fdcff08
+[32.28] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[32.31] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[32.39] exectrace: exec_activate_image
+[32.39] exectrace: execargs_alloc
+[32.40] exectrace: namei
+[32.40] exectrace: check_permissions
+[32.40] exectrace: read header
+[32.45] exectrace: imgact
+[32.45] exectrace: load_machfile
+[32.45] dyld_slide: 0x00049000
+[32.45] dyld_slide: 0x00049000
+[32.84] exec_mach_imgact: mach_header = 4a000, sp 2fdb6ed4
+[33.00] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[33.03] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[33.18] hfs: Removed 0 orphaned / unlinked files and 2 directories 
+[33.23] procexit: pid 13 (fsck_hfs) status 0x0
+[33.68] procexit: pid 15 (mount_hfs) status 0x0
+[34.09] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[34.12] procexit: pid 14 (mount) status 0x0
+[34.55] exectrace: exec_activate_image
+[34.55] exectrace: execargs_alloc
+[34.55] exectrace: namei
+[34.55] exectrace: check_permissions
+[34.55] exectrace: read header
+[34.58] exectrace: imgact
+[34.58] exectrace: load_machfile
+[34.58] dyld_slide: 0x0004e000
+[34.61] dyld_slide: 0x0004e000
+[34.62] exec_mach_imgact: mach_header = 4f000, sp 2fdb1ee0
+[34.79] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.82] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.88] procexit: pid 16 (FinishRestoreFro) status 0x0
+[35.25] exectrace: exec_activate_image
+[35.25] exectrace: execargs_alloc
+[35.25] exectrace: namei
+[35.25] exectrace: check_permissions
+[35.25] exectrace: read header
+[35.27] exectrace: imgact
+[35.28] exectrace: load_machfile
+[35.28] dyld_slide: 0x0008c000
+[35.30] dyld_slide: 0x0008c000
+[35.30] exec_mach_imgact: mach_header = 8d000, sp 2fd73ef0
+[35.47] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[35.50] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[35.79] FIPS User Space Integrity Check Success
+[58.06] FIPS USER Space POST Success!
+[58.08] procexit: pid 17 (cc_fips_test) status 0x0
+[58.46] exectrace: exec_activate_image
+[58.46] exectrace: execargs_alloc
+[58.46] exectrace: namei
+[58.46] exectrace: check_permissions
+[58.46] exectrace: read header
+[58.47] exectrace: imgact
+[58.47] exectrace: load_machfile
+[58.47] dyld_slide: 0x00052000
+[58.48] dyld_slide: 0x00052000
+[58.49] exec_mach_imgact: mach_header = 1000, sp 2fdffeec
+[58.51] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[58.58] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[58.64] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[58.94] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[58.97] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[59.47] exectrace: exec_activate_image
+[59.47] exectrace: execargs_alloc
+[59.47] exectrace: namei
+[59.47] exectrace: check_permissions
+[59.47] exectrace: read header
+[59.47] exectrace: imgact
+[59.48] exectrace: load_machfile
+[59.48] dyld_slide: 0x000ed000
+[59.48] dyld_slide: 0x000ed000
+[59.85] exec_mach_imgact: mach_header = 1000, sp 2fdffeb8
+[60.01] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[60.31] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[60.38] disk0s3: ioctl(_IOR,'d',80,8) is unsupported.
+[60.42] procexit: pid 20 (dd) status 0x0
+[60.79] procexit: pid 19 (bash) status 0x0
+[61.24] exectrace: exec_activate_image
+[61.24] exectrace: execargs_alloc
+[61.24] exectrace: namei
+[61.24] exectrace: check_permissions
+[61.24] exectrace: read header
+[61.24] exectrace: imgact
+[61.24] exectrace: load_machfile
+[61.24] dyld_slide: 0x00017000
+[61.24] dyld_slide: 0x00017000
+[61.61] exec_mach_imgact: mach_header = 1000, sp 2fdffe90
+[61.75] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[61.78] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[61.90] procexit: pid 21 (dd) status 0x0
+[62.32] exectrace: exec_activate_image
+[62.32] exectrace: execargs_alloc
+[62.32] exectrace: namei
+[62.32] exectrace: check_permissions
+[62.32] exectrace: read header
+[62.32] exectrace: imgact
+[62.32] exectrace: load_machfile
+[62.32] dyld_slide: 0x000b1000
+[62.32] dyld_slide: 0x000b1000
+[62.72] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[62.73] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[62.78] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[62.82] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[63.03] pmap_remove_range: pmap 0xc1250674 wired_count 0 < unwired 1, clamped
+[63.03] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[63.06] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[63.15] overlay: applying (2026-12-01 20:45)
+[63.22] exectrace: exec_activate_image
+[63.22] exectrace: execargs_alloc
+[63.22] exectrace: namei
+[63.22] exectrace: check_permissions
+[63.22] exectrace: read header
+[63.22] exectrace: imgact
+[63.22] exectrace: load_machfile
+[63.22] dyld_slide: 0x0003f000
+[63.23] dyld_slide: 0x0003f000
+[63.23] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 2, clamped
+[63.23] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 1, clamped
+[63.24] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 1, clamped
+[63.24] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 1, clamped
+[63.24] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 1, clamped
+[63.24] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 2, clamped
+[63.52] pmap_remove_range: pmap 0xc1250770 wired_count 0 < unwired 1, clamped
+[63.60] exec_mach_imgact: mach_header = 40000, sp 2fdc0ec4
+[63.65] abort #8192 data pc 0x2fe50e28 far 0x3e768044 fsr 0x7 cpsr 0x20000030
+[63.75] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[63.78] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[63.82] procexit: pid 23 (mkdir) status 0x0
+[64.28] exectrace: exec_activate_image
+[64.28] exectrace: execargs_alloc
+[64.28] exectrace: namei
+[64.28] exectrace: check_permissions
+[64.28] exectrace: read header
+[64.28] exectrace: imgact
+[64.29] exectrace: load_machfile
+[64.29] dyld_slide: 0x000b2000
+[64.29] dyld_slide: 0x000b2000
+[64.69] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[64.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[64.88] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[64.94] procexit: pid 24 (xxd) status 0x0
+[65.39] exectrace: exec_activate_image
+[65.39] exectrace: execargs_alloc
+[65.39] exectrace: namei
+[65.39] exectrace: check_permissions
+[65.39] exectrace: read header
+[65.40] exectrace: imgact
+[65.40] exectrace: load_machfile
+[65.40] dyld_slide: 0x0009e000
+[65.41] dyld_slide: 0x0009e000
+[65.78] exec_mach_imgact: mach_header = 9f000, sp 2fd61ea0
+[65.93] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[65.96] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[66.02] procexit: pid 25 (mv) status 0x0
+[66.44] exectrace: exec_activate_image
+[66.44] exectrace: execargs_alloc
+[66.44] exectrace: namei
+[66.44] exectrace: check_permissions
+[66.44] exectrace: read header
+[66.45] exectrace: imgact
+[66.45] exectrace: load_machfile
+[66.45] dyld_slide: 0x00000000
+[66.46] dyld_slide: 0x00000000
+[66.82] exec_mach_imgact: mach_header = 1000, sp 2fdffeb4
+[66.98] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[67.01] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[67.32] procexit: pid 26 (chmod) status 0x0
+[67.69] overlay: /private/etc/syslog.conf
+[67.78] exectrace: exec_activate_image
+[67.78] exectrace: execargs_alloc
+[67.78] exectrace: namei
+[67.78] exectrace: check_permissions
+[67.78] exectrace: read header
+[67.79] exectrace: imgact
+[67.79] exectrace: load_machfile
+[67.79] dyld_slide: 0x0001a000
+[67.80] dyld_slide: 0x0001a000
+[68.19] exec_mach_imgact: mach_header = 1b000, sp 2fde5b04
+[68.46] procexit: pid 27 (rm) status 0x0
+[68.91] exectrace: exec_activate_image
+[68.91] exectrace: execargs_alloc
+[68.91] exectrace: namei
+[68.91] exectrace: check_permissions
+[68.91] exectrace: read header
+[68.92] exectrace: imgact
+[68.92] exectrace: load_machfile
+[68.92] dyld_slide: 0x000a2000
+[68.93] dyld_slide: 0x000a2000
+[69.29] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[69.56] procexit: pid 28 (cp) status 0x0
+[69.93] overlay: job com.apple.syslogd
+[70.00] exectrace: exec_activate_image
+[70.00] exectrace: execargs_alloc
+[70.00] exectrace: namei
+[70.00] exectrace: check_permissions
+[70.00] exectrace: read header
+[70.00] exectrace: imgact
+[70.00] exectrace: load_machfile
+[70.00] dyld_slide: 0x000d5000
+[70.00] dyld_slide: 0x000d5000
+[70.37] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[70.59] procexit: pid 29 (cp) status 0x0
+[70.97] overlay: job com.apple.notifyd
+[71.03] exectrace: exec_activate_image
+[71.03] exectrace: execargs_alloc
+[71.03] exectrace: namei
+[71.03] exectrace: check_permissions
+[71.04] exectrace: read header
+[71.04] exectrace: imgact
+[71.04] exectrace: load_machfile
+[71.04] dyld_slide: 0x000f2000
+[71.04] dyld_slide: 0x000f2000
+[71.43] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[71.63] procexit: pid 30 (cp) status 0x0
+[72.03] overlay: job com.apple.xpcd
+[72.10] exectrace: exec_activate_image
+[72.10] exectrace: execargs_alloc
+[72.10] exectrace: namei
+[72.10] exectrace: check_permissions
+[72.10] exectrace: read header
+[72.10] exectrace: imgact
+[72.10] exectrace: load_machfile
+[72.10] dyld_slide: 0x00061000
+[72.10] dyld_slide: 0x00061000
+[72.47] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[72.69] procexit: pid 31 (cp) status 0x0
+[73.06] overlay: job com.apple.distnoted.xpc.daemon
+[73.12] abort #12288 prefetch pc 0x3c6325d8 far 0x3c6325d8 fsr 0x7 cpsr 0x60000030
+[73.14] exectrace: exec_activate_image
+[73.14] exectrace: execargs_alloc
+[73.14] exectrace: namei
+[73.14] exectrace: check_permissions
+[73.14] exectrace: read header
+[73.14] exectrace: imgact
+[73.14] exectrace: load_machfile
+[73.14] dyld_slide: 0x000a9000
+[73.14] dyld_slide: 0x000a9000
+[73.54] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[73.75] procexit: pid 32 (cp) status 0x0
+[74.15] overlay: job com.apple.configd
+[74.22] exectrace: exec_activate_image
+[74.22] exectrace: execargs_alloc
+[74.22] exectrace: namei
+[74.22] exectrace: check_permissions
+[74.22] exectrace: read header
+[74.22] exectrace: imgact
+[74.23] exectrace: load_machfile
+[74.23] dyld_slide: 0x000d4000
+[74.23] dyld_slide: 0x000d4000
+[74.62] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[74.85] procexit: pid 33 (cp) status 0x0
+[75.25] overlay: job com.apple.UserEventAgent-System
+[75.33] exectrace: exec_activate_image
+[75.33] exectrace: execargs_alloc
+[75.33] exectrace: namei
+[75.33] exectrace: check_permissions
+[75.33] exectrace: read header
+[75.33] exectrace: imgact
+[75.33] exectrace: load_machfile
+[75.33] dyld_slide: 0x000a2000
+[75.34] dyld_slide: 0x000a2000
+[75.73] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[75.94] procexit: pid 34 (cp) status 0x0
+[76.35] overlay: job com.apple.mDNSResponder
+[76.42] exectrace: exec_activate_image
+[76.42] exectrace: execargs_alloc
+[76.42] exectrace: namei
+[76.42] exectrace: check_permissions
+[76.42] exectrace: read header
+[76.42] exectrace: imgact
+[76.42] exectrace: load_machfile
+[76.42] dyld_slide: 0x00009000
+[76.42] dyld_slide: 0x00009000
+[76.79] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[77.00] procexit: pid 35 (cp) status 0x0
+[77.37] overlay: job com.apple.fseventsd
+[77.44] exectrace: exec_activate_image
+[77.44] exectrace: execargs_alloc
+[77.44] exectrace: namei
+[77.44] exectrace: check_permissions
+[77.44] exectrace: read header
+[77.44] exectrace: imgact
+[77.45] exectrace: load_machfile
+[77.45] dyld_slide: 0x0004d000
+[77.45] dyld_slide: 0x0004d000
+[77.82] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[78.03] procexit: pid 36 (cp) status 0x0
+[78.40] overlay: job com.apple.lsd
+[78.47] exectrace: exec_activate_image
+[78.47] exectrace: execargs_alloc
+[78.47] exectrace: namei
+[78.47] exectrace: check_permissions
+[78.47] exectrace: read header
+[78.47] exectrace: imgact
+[78.47] exectrace: load_machfile
+[78.47] dyld_slide: 0x00014000
+[78.48] dyld_slide: 0x00014000
+[78.84] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[79.03] procexit: pid 37 (cp) status 0x0
+[79.40] overlay: job com.apple.securityd
+[79.47] exectrace: exec_activate_image
+[79.47] exectrace: execargs_alloc
+[79.47] exectrace: namei
+[79.47] exectrace: check_permissions
+[79.47] exectrace: read header
+[79.47] exectrace: imgact
+[79.47] exectrace: load_machfile
+[79.47] dyld_slide: 0x00021000
+[79.47] dyld_slide: 0x00021000
+[79.87] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[80.09] procexit: pid 38 (cp) status 0x0
+[80.48] overlay: job com.apple.sandboxd
+[80.56] exectrace: exec_activate_image
+[80.56] exectrace: execargs_alloc
+[80.56] exectrace: namei
+[80.56] exectrace: check_permissions
+[80.56] exectrace: read header
+[80.56] exectrace: imgact
+[80.56] exectrace: load_machfile
+[80.56] dyld_slide: 0x000d6000
+[80.56] dyld_slide: 0x000d6000
+[80.96] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[81.18] procexit: pid 39 (cp) status 0x0
+[81.58] overlay: job com.apple.powerd
+[81.64] exectrace: exec_activate_image
+[81.64] exectrace: execargs_alloc
+[81.64] exectrace: namei
+[81.64] exectrace: check_permissions
+[81.64] exectrace: read header
+[81.64] exectrace: imgact
+[81.65] exectrace: load_machfile
+[81.65] dyld_slide: 0x000d4000
+[81.65] dyld_slide: 0x000d4000
+[82.01] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[82.10] abort #16384 data pc 0x3c50bc26 far 0x3e0c9fd0 fsr 0x7 cpsr 0x60000030
+[82.22] procexit: pid 40 (cp) status 0x0
+[82.59] overlay: job com.apple.mobile.keybagd
+[82.66] exectrace: exec_activate_image
+[82.66] exectrace: execargs_alloc
+[82.66] exectrace: namei
+[82.66] exectrace: check_permissions
+[82.66] exectrace: read header
+[82.67] exectrace: imgact
+[82.67] exectrace: load_machfile
+[82.67] dyld_slide: 0x0009e000
+[82.67] dyld_slide: 0x0009e000
+[83.07] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[83.28] procexit: pid 41 (cp) status 0x0
+[83.68] overlay: job com.apple.mobile.lockdown
+[83.75] exectrace: exec_activate_image
+[83.75] exectrace: execargs_alloc
+[83.75] exectrace: namei
+[83.75] exectrace: check_permissions
+[83.75] exectrace: read header
+[83.75] exectrace: imgact
+[83.75] exectrace: load_machfile
+[83.75] dyld_slide: 0x000c9000
+[83.75] dyld_slide: 0x000c9000
+[84.12] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[84.32] procexit: pid 42 (cp) status 0x0
+[84.69] overlay: job com.apple.ReportCrash
+[84.76] exectrace: exec_activate_image
+[84.76] exectrace: execargs_alloc
+[84.76] exectrace: namei
+[84.76] exectrace: check_permissions
+[84.76] exectrace: read header
+[84.76] exectrace: imgact
+[84.77] exectrace: load_machfile
+[84.77] dyld_slide: 0x00009000
+[84.77] dyld_slide: 0x00009000
+[85.16] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[85.37] procexit: pid 43 (cp) status 0x0
+[85.77] overlay: job com.apple.CrashHousekeeping
+[85.84] exectrace: exec_activate_image
+[85.84] exectrace: execargs_alloc
+[85.84] exectrace: namei
+[85.84] exectrace: check_permissions
+[85.84] exectrace: read header
+[85.85] exectrace: imgact
+[85.85] exectrace: load_machfile
+[85.85] dyld_slide: 0x000e9000
+[85.86] dyld_slide: 0x000e9000
+[86.22] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[86.43] procexit: pid 44 (touch) status 0x0
+[87.07] exectrace: exec_activate_image
+[87.07] exectrace: execargs_alloc
+[87.07] exectrace: namei
+[87.07] exectrace: check_permissions
+[87.07] exectrace: read header
+[87.07] exectrace: imgact
+[87.08] exectrace: load_machfile
+[87.08] dyld_slide: 0x00060000
+[87.08] dyld_slide: 0x00060000
+[87.47] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[87.54] exectrace: exec_activate_image
+[87.54] exectrace: execargs_alloc
+[87.54] exectrace: namei
+[87.54] exectrace: check_permissions
+[87.54] exectrace: read header
+[87.54] exectrace: imgact
+[87.54] exectrace: load_machfile
+[87.54] dyld_slide: 0x000a5000
+[87.55] dyld_slide: 0x000a5000
+[87.91] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[88.32] procexit: pid 47 (sync) status 0x0
+[88.69] overlay: done
+[88.92] procexit: pid 22 (bash) status 0x0
+[89.30] rc.goya.boot: starting report, update and getty
+[89.40] procexit: pid 18 (bash) status 0x0
+[89.50] exectrace: exec_activate_image
+[89.50] exectrace: execargs_alloc
+[89.50] exectrace: namei
+[89.50] exectrace: check_permissions
+[89.50] exectrace: read header
+[89.50] exectrace: imgact
+[89.50] exectrace: load_machfile
+[89.50] dyld_slide: 0x000c7000
+[89.51] dyld_slide: 0x000c7000
+[89.87] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[90.27] exectrace: exec_activate_image
+[90.27] exectrace: execargs_alloc
+[90.27] exectrace: namei
+[90.27] exectrace: check_permissions
+[90.27] exectrace: read header
+[90.27] exectrace: imgact
+[90.27] exectrace: load_machfile
+[90.27] dyld_slide: 0x000f8000
+[90.27] dyld_slide: 0x000f8000
+[90.64] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[90.66] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[90.86] IOS7LAB vm_allocate64 size=00000000:01400000 flags=14000001 result=0 address=00138000
+[91.16] abort #20480 prefetch pc 0x3c39537c far 0x3c39537c fsr 0x7 cpsr 0x40000030
+[91.57] 
+[91.57] ==== goyawifi report ====
+[91.72] exectrace: exec_activate_image
+[91.72] exectrace: execargs_alloc
+[91.72] exectrace: namei
+[91.72] exectrace: check_permissions
+[91.72] exectrace: read header
+[91.72] exectrace: imgact
+[91.72] exectrace: load_machfile
+[91.73] dyld_slide: 0x000f9000
+[91.73] dyld_slide: 0x000f9000
+[92.11] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[92.63] Darwin localhost 13.0.0 Darwin Kernel Version 13.0.0: Tue Dec  1 20:34:25 CET 2026; jakaco:obj/DEBUG_ARM_PXA988 Samsung Galaxy Tab 3 7.0 WiFi (SM-T110) arm samsung,goyawifi Darwin
+[92.84] procexit: pid 52 (uname) status 0x0
+[93.69] exectrace: exec_activate_image
+[93.69] exectrace: execargs_alloc
+[93.69] exectrace: namei
+[93.69] exectrace: check_permissions
+[93.69] exectrace: read header
+[93.70] exectrace: imgact
+[93.70] exectrace: load_machfile
+[93.70] dyld_slide: 0x0001b000
+[93.70] dyld_slide: 0x0001b000
+[94.08] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[94.83] [31msw_vers[53]: [34musermode data abort, EXC_BAD_ACCESS at 0x74615730 in map 0xc02e26f0 (pmap 0xc1250a64) (Translation fault on section)[0m
+[94.89] Thread has ARM register state:
+[94.91]     r0: 0x3c754cc4  r1: 0x74615720  r2: 0x00179ff0  r3: 0x74615720
+[94.94]     r4: 0x3c754cc4  r5: 0x0000000a  r6: 0x3c74dc2c  r7: 0x2fdff020
+[94.97]     r8: 0x00000000  r9: 0x00179ff0 r10: 0x00000001 r11: 0x3c74dc34
+[95.00]    r12: 0x00000000  sp: 0x2fdfefb4  lr: 0x3c0f6927  pc: 0x3c0f5a46
+[95.03]   cpsr: 0x20000030
+[95.04] dyld_all_image_info_addr: 0x2fe3cbf0   dyld_all_image_info_size: 0x00000054
+[95.22] exectrace: execargs_alloc
+[95.22] exectrace: namei
+[95.23] exectrace: check_permissions
+[95.24] exectrace: read header
+[95.30] exectrace: imgact
+[95.31] exectrace: load_machfile
+[95.31] dyld_slide: 0x00050000
+[95.31] dyld_slide: 0x00050000
+[95.67] exec_mach_imgact: mach_header = 51000, sp 2fdafee4
+[95.70] procexit: pid 53 (sw_vers) status 0xa (signal)
+[96.33] /etc/rc.goya: line 8:    53 Bus error: 10           sw_vers 2> /dev/null
+[96.46] exectrace: exec_activate_image
+[96.46] exectrace: execargs_alloc
+[96.46] exectrace: namei
+[96.46] exectrace: check_permissions
+[96.46] exectrace: read header
+[96.47] exectrace: imgact
+[96.47] exectrace: load_machfile
+[96.47] dyld_slide: 0x00010000
+[96.47] dyld_slide: 0x00010000
+[96.85] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[97.09] procexit: pid 10 (launchctl) status 0x0
+[97.77] exectrace: execargs_alloc
+[97.77] exectrace: namei
+[97.78] exectrace: check_permissions
+[97.79] exectrace: read header
+[97.91] exectrace: imgact
+[97.91] exectrace: load_machfile
+[97.91] dyld_slide: 0x000be000
+[97.92] dyld_slide: 0x000be000
+[98.29] exec_mach_imgact: mach_header = bf000, sp 2fd41ed8
+[98.30] exectrace: execargs_alloc
+[98.30] exectrace: namei
+[98.30] exectrace: check_permissions
+[98.30] exectrace: read header
+[98.37] exectrace: imgact
+[98.37] exectrace: load_machfile
+[98.37] dyld_slide: 0x00064000
+[98.37] dyld_slide: 0x00064000
+[98.79] exec_mach_imgact: mach_header = 65000, sp 2fd9bee8
+[98.81] exectrace: execargs_alloc
+[98.81] exectrace: namei
+[98.82] exectrace: check_permissions
+[98.82] exectrace: read header
+[98.99] exectrace: imgact
+[98.99] exectrace: load_machfile
+[98.99] dyld_slide: 0x000cc000
+[99.09] dyld_slide: 0x000cc000
+[99.45] exec_mach_imgact: mach_header = cd000, sp 2fd33eac
+[99.46] exectrace: execargs_alloc
+[99.46] exectrace: namei
+[99.46] exectrace: check_permissions
+[99.46] exectrace: read header
+[99.63] exectrace: imgact
+[99.63] exectrace: load_machfile
+[99.63] dyld_slide: 0x00007000
+[99.74] dyld_slide: 0x00007000
+[100.14] exec_mach_imgact: mach_header = 8000, sp 2fdf8ee4
+[100.14] exectrace: execargs_alloc
+[100.14] exectrace: namei
+[100.15] exectrace: check_permissions
+[100.15] exectrace: read header
+[100.33] exectrace: imgact
+[100.33] exectrace: load_machfile
+[100.33] dyld_slide: 0x0006a000
+[100.38] dyld_slide: 0x0006a000
+[100.74] exec_mach_imgact: mach_header = 6b000, sp 2fd95e60
+[100.79] exectrace: execargs_alloc
+[100.79] exectrace: namei
+[100.80] exectrace: check_permissions
+[100.80] exectrace: read header
+[100.98] exectrace: imgact
+[100.98] exectrace: load_machfile
+[100.98] dyld_slide: 0x00089000
+[101.04] dyld_slide: 0x00089000
+[101.40] exec_mach_imgact: mach_header = 8a000, sp 2fd76edc
+[101.47] exectrace: execargs_alloc
+[101.47] exectrace: namei
+[101.47] exectrace: check_permissions
+[101.47] exectrace: read header
+[101.65] exectrace: imgact
+[101.65] exectrace: load_machfile
+[101.65] dyld_slide: 0x00024000
+[101.69] dyld_slide: 0x00024000
+[102.08] exec_mach_imgact: mach_header = 25000, sp 2fddbee8
+[102.10] exectrace: execargs_alloc
+[102.10] exectrace: namei
+[102.10] exectrace: check_permissions
+[102.10] exectrace: read header
+[102.25] exectrace: imgact
+[102.25] exectrace: load_machfile
+[102.25] dyld_slide: 0x0009d000
+[102.25] dyld_slide: 0x0009d000
+[102.61] exec_mach_imgact: mach_header = 9e000, sp 2fd62ee4
+[102.74] abort #24576 prefetch pc 0x2fed8384 far 0x2fed8384 fsr 0x7 cpsr 0x40000030
+[103.40] hw.machine: Samsung Galaxy Tab 3 7.0 WiFi (SM-T110)
+[104.93] hw.model: samsung,goyawifi
+[104.95] hw.ncpu: 1
+[104.97] hw.physmem: 684720128
+[105.27] hw.memsize: 684720128
+[105.30] hw.pagesize: 4096
+[105.33] hw.cachelinesize: 32
+[105.34] kern.osversiexectrace: execargs_alloc
+[105.68] exectrace: namei
+[105.68] exectrace: check_permissions
+[105.68] exectrace: read header
+[105.84] exectrace: imgact
+[105.84] exectrace: load_machfile
+[105.84] dyld_slide: 0x00075000
+[105.84] dyld_slide: 0x00075000
+[106.20] exec_mach_imgact: mach_header = 76000, sp 2fd8aedc
+[106.22] on: 10B329
+[106.23] procexit: pid 60 (sysctl) status 0x0
+[107.11] exectrace: exec_activate_image
+[107.15] exectrace: execargs_alloc
+[107.15] exectrace: namei
+[107.15] exectrace: check_permissions
+[107.15] exectrace: read header
+[107.16] exectrace: imgact
+[107.16] exectrace: load_machfile
+[107.16] dyld_slide: 0x000da000
+[107.16] dyld_slide: 0x000da000
+[107.53] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[109.41] abort #28672 data pc 0x2fe6625c far 0x39753384 fsr 0x7 cpsr 0x20000010
+[110.21] vm_map_pmap_enter:map: 0xc02e2650, addr: e7000, object: 0xc1574d6c, offset: 0
+[110.22] vm_map_pmap_enter:map: 0xc1566d10, addr: c9000, object: 0xc1574d6c, offset: 0
+[110.23] vm_map_pmap_enter:map: 0xc02e2010, addr: 75000, object: 0xc1574d6c, offset: 0
+[110.56] vm_map_pmap_enter:map: 0xc1566c70, addr: 21000, object: 0xc1574d6c, offset: 0
+[110.57] 16:01  0 users, load averages: 3.84 1.17 0.45
+[110.98] procexit: pid 65 (uptime) status 0x0
+[111.80] vm_map_pmap_enter:map: 0xc02e26f0, addr: 11e000, object: 0xc1574d6c, offset: 0
+[112.30] ---- mounts
+[112.38] vm_map_pmap_enter:map: 0xc02e20b0, addr: d1000, object: 0xc1574d6c, offset: 0
+[112.46] exectrace: exec_activate_image
+[112.46] exectrace: execargs_alloc
+[112.46] exectrace: namei
+[112.46] exectrace: check_permissions
+[112.46] exectrace: read header
+[112.46] exectrace: imgact
+[112.46] exectrace: load_machfile
+[112.46] dyld_slide: 0x000c0000
+[112.47] dyld_slide: 0x000c0000
+[112.82] exec_mach_imgact: mach_header = c1000, sp 2fd3fed8
+[114.94] /dev/disk0s2 on /vm_map_pmap_enter:map: 0xc1566e50, addr: b4000, object: 0xc1574d6c, offset: 0
+[115.37]  (hfs, local, journaled, noatime)
+[115.39] devfs on /dev (devfs, local, nobrowse)
+[115.41] procexit: pid 66 (mount) status 0x0
+[115.77] procexit: pid 56 (mDNSResponder) status 0x4700
+[117.15] exectrace: exec_activate_image
+[117.15] exectrace: execargs_alloc
+[117.15] exectrace: namei
+[117.15] exectrace: check_permissions
+[117.15] exectrace: read header
+[117.16] exectrace: imgact
+[117.16] exectrace: load_machfile
+[117.16] dyld_slide: 0x000ff000
+[117.17] dyld_slide: 0x000ff000
+[117.52] exec_mach_imgact: mach_header = 1000, sp 2fdffee4
+[118.76] exectrace: execargs_alloc
+[118.76] exectrace: namei
+[118.76] exectrace: check_permissions
+[118.76] exectrace: read header
+[118.76] exectrace: imgact
+[118.76] exectrace: load_machfile
+[118.76] dyld_slide: 0x000bd000
+[118.77] dyld_slide: 0x000bd000
+[119.12] exec_mach_imgact: mach_header = be000, sp 2fd42e60
+[120.75] Filesystem           1K-blocks      Used Available Use% Mounted on
+[121.29] /dev/disk0s2  abort #32768 data pc 0x3c0ebed8 far 0x3c76c4fc fsr 0x7 cpsr 0x40000030
+[121.75] exectrace: execargs_alloc
+[121.75] exectrace: namei
+[121.75] exectrace: check_permissions
+[121.75] exectrace: read header
+[121.92] exectrace: imgact
+[121.92] exectrace: load_machfile
+[121.92] dyld_slide: 0x0003a000
+[121.97] dyld_slide: 0x0003a000
+[122.33] exec_mach_imgact: mach_header = 3b000, sp 2fdc5e78
+[122.57]          2097152   1093728    982456  53vm_map_pmap_enter:map: 0xc02e2150, addr: 92000, object: 0xc1574d6c, offset: 0
+[122.94] % /
+[122.94] devfs                       18        18         0vm_map_pmap_enter:map: 0xc1566db0, addr: 171000, object: 0xc1574d6c, offset: 0
+[123.39]  100% /dev
+[123.40] procexit: pid 67 (df) status 0x0
+[124.61] ---- storage
+[125.38] exectrace: exec_activate_image
+[125.38] exectrace: execargs_alloc
+[125.38] exectrace: namei
+[125.38] exectrace: check_permissions
+[125.38] exectrace: read header
+[125.39] exectrace: imgact
+[125.39] exectrace: load_machfile
+[125.39] dyld_slide: 0x00079000
+[125.40] dyld_slide: 0x00079000
+[125.75] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[126.11] procexit: pid 68 (mDNSResponder) status 0x4700
+[129.70] exectrace: execargs_alloc
+[129.70] exectrace: namei
+[129.70] exectrace: check_permissions
+[129.70] exectrace: read header
+[129.70] exectrace: imgact
+[129.71] exectrace: load_machfile
+[129.71] dyld_slide: 0x00053000
+[129.71] dyld_slide: 0x00053000
+[130.08] exec_mach_imgact: mach_header = 54000, sp 2fdace60
+[130.30] vm_map_pmap_enter:map: 0xc02e26f0, addr: 43000, object: 0xc1574d6c, offset: 0
+[130.30] brw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/disk0
+[130.61] brwvm_map_pmap_enter:map: 0xc02e2290, addr: 109000, object: 0xc1574d6c, offset: 0
+[130.75] vm_map_pmap_enter:map: 0xc1566b30, addr: b1000, object: 0xc1574d6c, offset: 0
+[131.07] -r----- 1 root operator 14, 1 Dec 31 16:00 /dev/disk0s1
+[131.24] brw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/disk0s2
+[132.72] brw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/disk0s3
+[133.04] crw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/rdisk0
+[133.07] crw-r----- 1 root procexit: pid 69 (securityd) status 0xc (signal)
+[133.76] operator 14, 1 Dec 31 16:00 /dev/rdisk0s1
+[133.79] crw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/rdisk0s2
+[134.07] crw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/rdisk0svm_map_pmap_enter:map: 0xc1566c70, addr: 107000, object: 0xc1574d6c, offset: 0
+[134.61] 3
+[134.61] procexit: pid 70 (ls) status 0x0
+[135.57] exectrace: execargs_alloc
+[135.57] exectrace: namei
+[135.57] exectrace: check_permissions
+[135.58] exectrace: read header
+[135.58] exectrace: imgact
+[135.58] exectrace: load_machfile
+[135.58] dyld_slide: 0x000ca000
+[135.58] dyld_slide: 0x000ca000
+[135.94] exec_mach_imgact: mach_header = cb000, sp 2fd35e78
+[136.19] exectrace: exec_activate_image
+[136.19] exectrace: execargs_alloc
+[136.19] exectrace: namei
+[136.19] exectrace: check_permissions
+[136.19] exectrace: read header
+[136.20] exectrace: imgact
+[136.20] exectrace: load_machfile
+[136.20] dyld_slide: 0x000b5000
+[136.21] dyld_slide: 0x000b5000
+[136.57] exec_mach_imgact: mach_header = b6000, sp 2fd4aec0
+[136.74] procexit: pid 71 (mDNSResponder) status 0x4700
+[137.55] abort #36864 prefetch pc 0x3c39537c far 0x3c39537c fsr 0x7 cpsr 0x40000030
+[137.69] [31mpowerd[59]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x341d25d4 in map 0xc02e2290 (pmap 0xc1250380)[0m
+[137.75] Thread has ARM register state:
+[137.76]     r0: 0x000000c0  r1: 0x1fd30bf0  r2: 0x1fd32670  r3: 0x7cdaa5e8
+[137.80]     r4: 0x1fd32a50  r5: 0x1fd32670  r6: 0x1fd30bf0  r7: 0x2fd33d50
+[137.83]     r8: 0x3c76f950  r9: 0x000ed50c r10: 0x1fd32960 r11: 0x1fd32a50
+[137.86]    r12: 0x3c74ab40  sp: 0x2fd33d1c  lr: 0x341d2557  pc: 0x341d25d4
+[137.89]   cpsr: 0x20000010
+[137.90] dyld_all_image_info_addr: 0x2feedbf0   dyld_all_image_info_size: 0x00000054
+[138.53] procexit: pid 59 (powerd) status 0x4 (signal)
+[139.33] disk0: ioctl(_IOR,'d',80,8) is unsupported.
+[139.36] Disk: /dev/rdisk0	geometrexectrace: execargs_alloc
+[139.39] exectrace: namei
+[139.39] exectrace: check_permissions
+[139.40] exectrace: read header
+[139.40] exectrace: imgact
+[139.40] exectrace: load_machfile
+[139.40] dyld_slide: 0x00097000
+[139.40] dyld_slide: 0x00097000
+[139.78] exec_mach_imgact: mach_header = 98000, sp 2fd68e60
+[139.86] vm_map_pmap_enter:map: 0xc1566db0, addr: 13e000, object: 0xc1574d6c, offset: 0
+[140.10] y: 3880/255/63 [62333952 sectors]
+[140.16] Signature:exectrace: execargs_alloc
+[140.24] exectrace: namei
+[140.24] exectrace: check_permissions
+[140.24] exectrace: read header
+[140.24] exectrace: imgact
+[140.24] exectrace: load_machfile
+[140.24] dyld_slide: 0x000af000
+[140.24] dyld_slide: 0x000af000
+[140.61] exec_mach_imgact: mach_header = b0000, sp 2fd50eac
+[140.78]  0xAA55
+[140.78]          Starting       Ending
+[140.80]  #: id  cyl  hd sec -  cyl  hd seprocexit: pid 72 (securityd) status 0xc (signal)
+[141.44] c [     start -       size]
+[141.73] procexit: pid 58 (keybagd) status 0x0
+[142.69] ------------------------------------------------------------------------
+[142.90]  1: 0C 1023 254  63 - 1023 254  63 [      8192 -    4194304] Win95 FAT32L
+[143.07]  2: AF 1023 254  63 - 1023 254  63 [   4202496 -    4194304] HFS+        
+[143.53]  3: DA 1023 254  63 - 1023 254  63 [  16777216 -     131072] <Uvm_map_pmap_enter:map: 0xc02e26f0, addr: 14b000, object: 0xc1574d6c, offset: 0
+[143.77] nknown ID>
+[143.77]  4: 00    0   0   0 -    0   0   0 [         0 -          0] unused      
+[144.11] procexit: pid 73 (fdisk) status 0x0
+[145.10] MBR partition table and signature:
+[145.25] exectrace: exec_activate_image
+[145.25] exectrace: execargs_alloc
+[145.25] exectrace: namei
+[145.26] exectrace: check_permissions
+[145.26] exectrace: read header
+[145.26] exectrace: imgact
+[145.26] exectrace: load_machfile
+[145.26] dyld_slide: 0x0001c000
+[145.26] dyld_slide: 0x0001c000
+[145.63] exec_mach_imgact: mach_header = 1000, sp 2fdffebc
+[145.65] procexit: pid 74 (mDNSResponder) status 0x4700
+[146.14] exectrace: exec_activate_image
+[146.14] exectrace: execargs_alloc
+[146.14] exectrace: namei
+[146.14] exectrace: check_permissions
+[146.14] exectrace: read header
+[146.14] exectrace: imgact
+[146.14] exectrace: load_machfile
+[146.14] dyld_slide: 0x0007a000
+[146.14] dyld_slide: 0x0007a000
+[146.50] exec_mach_imgact: mach_header = 1000, sp 2fdffec0
+[146.55] vm_map_pmap_enter:map: 0xc1566c70, addr: ec000, object: 0xc1574d6c, offset: 0
+[147.62] [31mpowerd[75]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x341d25d4 in map 0xc1566c70 (pmap 0xc124faa4)[0m
+[147.68] Thread has ARM register state:
+[147.70]     r0: 0x000000c0  r1: 0x1f512de0  r2: 0x1f514860  r3: 0x2a64353f
+[147.73]     r4: 0x1f514c40  r5: 0x1f514860  r6: 0x1f512de0  r7: 0x2fd50d50
+[147.76]     r8: 0x3c76f950  r9: 0x000d050c r10: 0x1f514b50 r11: 0x1f514c40
+[147.79]    r12: 0x3c74ab40  sp: 0x2fd50d1c  lr: 0x341d2557  pc: 0x341d25d4
+[147.82]   cpsr: 0x20000010
+[147.83] dyld_all_image_info_addr: 0x2fed0bf0   dyld_all_image_info_size: 0x00000054
+[147.91] abort #40960 data pc 0x3c0f8692 far 0x3c16dd7c fsr 0x7 cpsr 0x60000030
+[148.01] [31mdd[76]: [34musermode data abort, EXC_BAD_ACCESS at 0x8c8c8c9c in map 0xc1566db0 (pmap 0xc124fc9c) (Permission fault on page)[0m
+[148.07] Thread has ARM register state:
+[148.09]     r0: 0x3e0e7324  r1: 0x8c8c8c8c  r2: 0x0010fff0  r3: 0x8c8c8c8c
+[148.12]     r4: 0x3e0e7324  r5: 0x3e0e7180  r6: 0x3e0e6894  r7: 0x2fdfef98
+[148.46]     r8: 0x2fdff108  r9: 0x0010fff0 r10: 0x3e0e7324 r11: 0x3e09cb34
+[148.49]    r12: 0x00110010  sp: 0x2fdfef8c  lr: 0x3c0f633b  pc: 0x3c0f5a46
+[148.52]   cpsr: 0xa0000030
+[148.53] dyld_all_image_info_addr: 0x2fe3dbf0   dyld_all_image_info_size: 0x00000054
+[148.91] procexit: pid 75 (powerd) status 0x4 (signal)
+[149.64] procexit: pid 76 (dd) status 0xa (signal)
+[150.00] 
+[150.00] PE_PXA988: pxa_save_after reached, saving the log and resetting

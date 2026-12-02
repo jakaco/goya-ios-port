@@ -1,0 +1,22 @@
+# Stock launch jobs to enable (names from LaunchDaemons.stock), one per line.
+com.apple.syslogd
+com.apple.notifyd
+# batch 2: core services
+com.apple.xpcd
+com.apple.distnoted.xpc.daemon
+com.apple.configd
+com.apple.UserEventAgent-System
+com.apple.mDNSResponder
+com.apple.fseventsd
+com.apple.lsd
+com.apple.securityd
+com.apple.sandboxd
+com.apple.powerd
+com.apple.mobile.keybagd
+com.apple.mobile.lockdown
+com.apple.ReportCrash
+com.apple.CrashHousekeeping
+# batch 3: towards the display
+com.apple.backboardd
+# batch 4: the system app
+com.apple.SpringBoard

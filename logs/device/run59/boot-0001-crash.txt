@@ -1,0 +1,2278 @@
+goyalog: Windows boot 1, crash after 100 s, stop code 0x54494D45
+boot log 157584 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8203696 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B1EDB0 (entry 0x1741D8E0), ramdisk 0x17B1F000, devicetree 0x1931F000, boot_args 0x19320C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=100 ios7lab_vmabi=1 pxa_systrace=10 pxa_systrace_max=4000"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82020c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011b000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Tue Dec  1 19:49:32 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80658000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32886
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.03] Initializing serial KDP
+[0.03] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=100 ios7lab_vmabi=1 pxa_systrace=10 pxa_systrace_max=4000'
+[0.05] iBoot version: 
+[0.05] PE_init_iokit: starting IOKit now!
+[0.06] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.06] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.98] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[1.01] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[1.03] 	The Regents of the University of California. All rights reserved.
+[1.07] 
+[1.08] MAC Framework successfully initialized
+[1.37] using 3343 buffer headers and 3343 cluster IO buffer headers
+[1.40] pcsample: pc 0x8011fce5 lr 0x80047be5 sp 0xcd2c3f58 cpsr 0x60000153 r0 0x00000000 r7 0xcd2c3f70 r12 0xc1225d70
+[1.41] AppleARMPE::start: Welcome to the NeXT generation.
+[1.51] IOMemoryMap::getVirtualAddress(0x10cd293000) called on 64b map; use ::getAddress()
+[1.55] Backtrace 0x80580397 0x805819b9 0x805652ef 0x804e8d55 0x804e8827 0x804e99a9 0x804e960b
+[1.59]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd294000) called on 64b map; use ::getAddress()
+[1.65] Backtrace 0x805803a7 0x805819b9 0x805652ef 0x804e8d55 0x804e8827 0x804e99a9 0x804e960b
+[1.69]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[1.74] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[1.84] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[1.86] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[1.89] AppleARMCPU::start: registered processor with Mach subsystem.
+[1.93] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[2.04] pcsample: pc 0x8011fce5 lr 0x8002ce79 sp 0xd656bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf94 r12 0xc125fd70
+[3.00] pcsample: pc 0x8011fc45 lr 0x80048b81 sp 0xd65dbe68 cpsr 0x20000113 r0 0x00000001 r7 0xd65dbec8 r12 0x00000001
+[3.42] MAC Framework enabling singlelabel support:  ->  ()
+[3.45] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[3.49] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[3.52] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[3.56] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[3.60] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[3.63] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[3.67] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[4.04] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[4.07] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[4.11] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[4.15] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[4.21] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[4.79] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[4.82] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[4.86] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.90] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.94] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[4.97] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[5.01] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[5.05] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[5.09] mbinit: done [40 MB total pool size, (27/13) split]
+[5.13] Pthread support ABORTS when sync kernel primitives misused
+[5.28] bsd_autoconf: calling kminit
+[5.33] lo0: attached
+[5.34] lo0: attached v2 protocol 30
+[5.36] gif0: attached
+[5.70] stf0: attached
+[5.72] Added memory device md0/rmd0 (02000000/0D000000) at 000000008081F000 for 0000000001800000
+[5.76] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[5.83] pcsample: pc 0x8011fce5 lr 0x80047be5 sp 0xd32d3f58 cpsr 0x60000153 r0 0x00000000 r7 0xd32d3f70 r12 0xc126031c
+[5.88] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[5.94] BSD root: disk0s2, major 14, minor 2
+[5.97] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[6.05] jnl: unknown-dev: replay_journal: from: 6212608 to: 6282752 (joffset 0x14000)
+[6.16] goyasdhc: CMD23 accepted (card status 00000900): multi-block writes announce their length
+[6.25] jnl: unknown-dev: journal replay done.
+[6.32] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[6.35] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[6.42] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[6.46] pcsample: pc 0x8011fce5 lr 0x8002ce79 sp 0xd658bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd658bf94 r12 0xc126fe74
+[6.52] ml_static_mfree: Released 0x13a pages at VA 0x806e5000, size:0x139db0, last ppn: 0x17b1e
+[6.53] abort #1 data pc 0x8011927c far 0x806e5000 fsr 0x807 cpsr 0x600001d3
+[6.53] abort #2 data pc 0x8011927c far 0x806e6000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #3 data pc 0x8011927c far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #4 data pc 0x8011927c far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #5 data pc 0x8011927c far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #6 data pc 0x8011927c far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #7 data pc 0x8011927c far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #8 data pc 0x8011927c far 0x806ec000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #9 data pc 0x8011927c far 0x806ed000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #10 data pc 0x8011927c far 0x806ee000 fsr 0x807 cpsr 0x200001d3
+[6.53] abort #11 data pc 0x8011927c far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[6.54] abort #12 data pc 0x8011927c far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[6.54] abort #13 data pc 0x8011927c far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[6.54] abort #14 data pc 0x8011927c far 0x806f2000 fsr 0x807 cpsr 0x200001d3
+[6.54] abort #15 data pc 0x8011927c far 0x806f3000 fsr 0x807 cpsr 0x200001d3
+[6.54] abort #16 data pc 0x8011927c far 0x806f4000 fsr 0x807 cpsr 0x200001d3
+[6.65] Serial keyboard started
+[6.66] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[6.67] attempting to start init of /sbin/launchd
+[6.67] exectrace: copyout name
+[6.67] exectrace: copyout argv
+[6.67] exectrace: execve
+[6.67] exectrace: exec_activate_image
+[6.67] exectrace: execargs_alloc
+[6.67] exectrace: namei
+[6.70] exectrace: check_permissions
+[6.72] exectrace: read header
+[6.91] exectrace: imgact
+[6.91] exectrace: load_machfile
+[6.91] dyld_slide: 0x00007000
+[7.17] dyld_slide: 0x00007000
+[7.37] exec_mach_imgact: mach_header = 8000, sp 2fdf8f54
+[7.53] PE_PXA988: watchdog runs at 255 ticks/s (1404 ticks in 5484 ms)
+[7.53] pcsample: pc 0x8011fce5 lr 0x8005ce3f sp 0xd656bf84 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf90 r12 0xc126f8c8
+[8.37] pcsample: pc 0x2fe22ecc lr 0x2fe22bb3 sp 0x2fdf6764 cpsr 0x00000010 r0 0x00000000 r7 0x2fdf6768 r12 0x0000005c
+[8.37] IOS7LAB cache mapping 0 va=30ac9000 size=09518000 offset=00000000 max=5 init=5
+[8.41] IOS7LAB cache mapping 1 va=39fe1000 size=01aa6000 offset=09518000 max=23 init=23
+[8.45] IOS7LAB cache mapping 2 va=3ba87000 size=01b48000 offset=0afbe000 max=1 init=1
+[8.49] IOS7LAB cache mapping 3 va=3d5cf000 size=00125000 offset=0ea37000 max=1 init=1
+[9.18] Succesfully init slide_info with start_address: 0x9518000 region_size: 27942912 slide_header_size: 405504
+[9.57] pcsample: pc 0x8011fce5 lr 0x80047be5 sp 0xd32d3f58 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3f70 r12 0xc126f31c
+[10.06] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[11.07] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[12.03] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[13.01] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[14.03] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[15.03] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[16.02] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[17.00] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[18.00] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[19.02] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[20.01] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[21.00] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[22.02] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[23.01] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[24.00] pcsample: pc 0x2fe10fd6 lr 0x2fe11087 sp 0x2fdf82c8 cpsr 0x80000030 r0 0x601c1614 r7 0x2fdf85b4 r12 0x000003fc
+[25.02] pcsample: pc 0x8011fce5 lr 0x80117c57 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[25.41] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[25.44] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[25.87] com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+[25.95] com.apple.launchd                1        com.apple.launchd                                        pcsample: pc 0x8011fce5 lr 0x801018d5 sp 0xd656ba38 cpsr 0x60000053 r0 0x00000000 r7 0xd656ba4c r12 0xc126f8c8
+[26.00]         1         *** Verbose boot, will log to /dev/console. ***
+[26.20] machtrace: 10 task_self_trap(-28) = 103
+[26.21] machtrace: 10 thread_self_trap(-27) = 203
+[26.21] machtrace: 10 mach_reply_port(-26) = 303
+[26.21] systrace: 10 thread_selfid(372) [0 0 0 0] = 0 (42)
+[26.21] machtrace: 10 task_self_trap(-28) = 103
+[26.21] machmsg: 10 send id 3409 to 103 reply 303 size 36 option 3 rcv 303: 0
+[26.21] machmsg: 10 received id 3509 size 44 bits 80000012 retcode 0
+[26.21] machtrace: 10 task_self_trap(-28) = 103
+[26.21] machtrace: 10 mach_reply_port(-26) = 503
+[26.22] machtrace: 10 host_self_trap(-29) = 603
+[26.22] machtrace: 10 mach_reply_port(-26) = 703
+[26.22] machmsg: 10 send id 206 to 603 reply 703 size 36 option 3 rcv 703: 0
+[26.22] machmsg: 10 received id 306 size 44 bits 80000012 retcode 0
+[26.22] machmsg: 10 send id 3418 to 103 reply 703 size 40 option 3 rcv 703: 0
+[26.22] machmsg: 10 received id 3518 size 44 bits 80000012 retcode 0
+[26.22] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[26.23] machmsg: 10 send id 3404 to 103 reply 703 size 24 option 3 rcv 703: 0
+[26.23] machmsg: 10 received id 3504 size 56 bits 80000012 retcode 0
+[26.23] machtrace: 10 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[26.23] machtrace: 10 _kernelrpc_mach_vm_deallocate_trap(-12) = 0
+[26.23] machtrace: 10 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[26.23] systrace: 10 getpid(20) [0 0 0 0] = 0 (a)
+[26.23] systrace: 10 __sysctl(202) [2fdf8cd4 2 2fdf8c9c 2fdf8c98] = 0 (0)
+[26.23] systrace: 10 __sysctl(202) [2fdf8c9c 3 0 0] = 0 (0)
+[26.23] systrace: 10 sigprocmask(48) [3 2fdf8d08 0 0] = 0 (0)
+[26.24] machmsg: 10 send id 407 to 403 reply 703 size 40 option 3 rcv 703: 0
+[26.26] machmsg: 10 received id 507 size 44 bits 80000012 retcode 0
+[26.26] systrace: 10 close(6) [6 0 0 0] = 0 (0)
+[26.26] systrace: 10 fcntl(92) [7 2 1 2fdf8d18] = 0 (0)
+[26.26] systrace: 10 read(3) [7 2fdf8d6c 4 2fdf8d18] = 0 (4)
+[26.26] systrace: 10 getuid(24) [7 2fdf8d6c 4 2fdf8d18] = 0 (0)
+[26.27] systrace: 10 open path /dev/console
+[26.27] systrace: 10 open(5) [1c55ed70 20209 1b6 209] = 0 (3)
+[26.27] systrace: 10 dup2(90) [3 1 1b6 209] = 0 (1)
+[26.27] systrace: 10 close(6) [3 0 1b6 209] = 0 (0)
+[26.27] systrace: 10 open path /dev/console
+[26.27] systrace: 10 open(5) [1c55ed80 20209 1b6 209] = 0 (3)
+[26.27] systrace: 10 dup2(90) [3 2 1b6 209] = 0 (2)
+[26.27] systrace: 10 close(6) [3 0 1b6 209] = 0 (0)
+[26.27] systrace: 10 getppid(39) [3 0 1b6 209] = 0 (1)
+[26.28] systrace: 10 setsid(147) [3 0 1b6 209] = 0 (a)
+[26.28] systrace: 10 process_policy(323) [1 5 6 6] = 22 (0)
+[26.28] machmsg: 10 send id 438 to 403 reply 703 size 24 option 3 rcv 703: 0
+[26.28] machmsg: 10 received id 538 size 36 bits 12 retcode 44e
+[26.28] systrace: 10 posix_spawn path /bin/launchctl
+[26.28] exectrace: execargs_alloc
+[26.28] exectrace: namei
+[26.29] exectrace: check_permissions
+[26.30] exectrace: read header
+[26.43] exectrace: imgact
+[26.44] exectrace: load_machfile
+[26.44] dyld_slide: 0x0005d000
+[26.44] dyld_slide: 0x0005d000
+[26.80] exec_mach_imgact: mach_header = 5e000, sp 2fda2f0c
+[26.80] systrace: 10 posix_spawn(244) [0 1c55ed44 2fdf63a4 2fdf68a8] = 0 (0)
+[26.81] machtrace: 10 task_self_trap(-28) = 907
+[26.81] machtrace: 10 mach_reply_port(-26) = 807
+[26.81] systrace: 10 issetugid(327) [0 1c55ed44 2fdf63a4 2fdf68a8] = 0 (0)
+[26.82] systrace: 10 geteuid(25) [0 1c55ed44 2fdf63a4 2fdf68a8] = 0 (0)
+[26.82] systrace: 10 shared_region_check_np(294) [2fda0970 2fe7e0ec 2fdf63a4 2fdf68a8] = 0 (0)
+[26.82] systrace: 10 stat64 path /System/Library/Caches/com.apple.dyld/enable-dylibs-to-override-cache
+[26.82] systrace: 10 stat64(338) [2fe7a296 2fda082c 2fe7e1a0 2fdf68a8] = 2 (0)
+[26.82] machtrace: 10 kern_invalid(-3) = 3ee77edd
+[26.85] machtrace: 10 kern_invalid(-3) = 4083c3bb
+[26.85] machtrace: 10 kern_invalid(-3) = 408ac9ce
+[26.85] machtrace: 10 kern_invalid(-3) = 40ae7136
+[26.96] machtrace: 10 kern_invalid(-3) = 474c2af6
+[26.96] machtrace: 10 kern_invalid(-3) = 4768d982
+[26.96] machtrace: 10 kern_invalid(-3) = 4770de64
+[26.96] systrace: 10 open path /dev/dtracehelper
+[26.96] systrace: 10 open(5) [2fe7a4ec 2 2fda2860 2fe6a609] = 2 (0)
+[26.97] machtrace: 10 kern_invalid(-3) = 478cf318
+[26.97] machtrace: 10 kern_invalid(-3) = 479209fb
+[26.97] machtrace: 10 thread_self_trap(-27) = 707
+[26.97] machtrace: 10 kern_invalid(-3) = 479c221d
+[26.97] machtrace: 10 kern_invalid(-3) = 47a13431
+[26.97] machtrace: 10 kern_invalid(-3) = 47a62838
+[26.97] machtrace: 10 kern_invalid(-3) = 47ab3de7
+[26.97] machtrace: 10 kern_invalid(-3) = 47b04d93
+[26.97] machtrace: 10 kern_invalid(-3) = 47b5620e
+[26.97] machtrace: 10 kern_invalid(-3) = 47ba7b58
+[26.97] machtrace: 10 kern_invalid(-3) = 47bf89d1
+[26.97] machtrace: 10 kern_invalid(-3) = 47c49d18
+[26.97] machtrace: 10 kern_invalid(-3) = 47c9b060
+[26.97] machtrace: 10 kern_invalid(-3) = 47cebed8
+[26.97] machtrace: 10 kern_invalid(-3) = 47d3ce84
+[26.97] machtrace: 10 kern_invalid(-3) = 47d8dcfd
+[26.97] machtrace: 10 kern_invalid(-3) = 47ddf77b
+[26.97] machtrace: 10 kern_invalid(-3) = 47e30258
+[26.97] machtrace: 10 kern_invalid(-3) = 47e80f9d
+[26.97] machtrace: 10 kern_invalid(-3) = 47ed1bae
+[26.97] machtrace: 10 kern_invalid(-3) = 47f23c2e
+[26.97] machtrace: 10 kern_invalid(-3) = 47f815c7
+[26.97] machtrace: 10 kern_invalid(-3) = 47fd3044
+[26.97] machtrace: 10 kern_invalid(-3) = 48023d89
+[26.97] machtrace: 10 kern_invalid(-3) = 4807a28c
+[26.97] machtrace: 10 kern_invalid(-3) = 480cad69
+[26.97] machtrace: 10 kern_invalid(-3) = 4811b713
+[26.98] machtrace: 10 task_self_trap(-28) = 907
+[26.98] machtrace: 10 mach_reply_port(-26) = 60b
+[26.98] machmsg: 10 send id 3409 to 907 reply 60b size 36 option 3 rcv 60b: 0
+[26.98] machmsg: 10 received id 3509 size 44 bits 80000012 retcode 0
+[26.98] machtrace: 10 task_self_trap(-28) = 907
+[26.98] machtrace: 10 mach_reply_port(-26) = 407
+[26.98] machtrace: 10 host_self_trap(-29) = 307
+[26.98] machtrace: 10 mach_reply_port(-26) = 207
+[26.98] machmsg: 10 send id 200 to 307 reply 207 size 40 option 3 rcv 207: 0
+[26.98] machmsg: 10 received id 300 size 72 bits 12 retcode 0
+[26.98] systrace: 10 __sysctl(202) [2fda21f4 2 2fda21ec 2fda21f0] = 0 (0)
+[26.98] machtrace: 10 thread_self_trap(-27) = 707
+[26.99] machtrace: 10 mach_reply_port(-26) = 107
+[26.99] machmsg: 10 send id 3616 to 707 reply 107 size 48 option 3 rcv 107: 0
+[26.99] machmsg: 10 received id 3716 size 36 bits 12 retcode 0
+[26.99] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[26.99] machtrace: 10 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[26.99] systrace: 10 bsdthread_register(366) [39ee71d0 39edc89c 1000 39ee71dd] = 0 (0)
+[26.99] systrace: 10 thread_selfid(372) [39ee71d0 39edc89c 1000 39ee71dd] = 0 (42)
+[26.99] machtrace: 10 host_self_trap(-29) = a03
+[26.99] machmsg: 10 send id 206 to a03 reply 107 size 36 option 3 rcv 107: 0
+[26.99] machmsg: 10 received id 306 size 44 bits 80000012 retcode 0
+[26.99] machmsg: 10 send id 3418 to 907 reply 107 size 40 option 3 rcv 107: 0
+[26.99] machmsg: 10 received id 3518 size 44 bits 80000012 retcode 0
+[26.99] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[27.00] systrace: 10 mmap(197) [0 2000 3 1002] = 0 (6e000)
+[27.00] systrace: 10 mprotect(74) [6e000 44 1 39ef57a9] = 0 (0)
+[27.00] systrace: 10 mmap(197) [0 c000 3 1002] = 0 (70000)
+[27.00] systrace: 10 mprotect(74) [70000 1000 0 1] = 0 (0)
+[27.00] systrace: 10 mprotect(74) [7b000 1000 0 1] = 0 (0)
+[27.00] systrace: 10 mmap(197) [0 c000 3 1002] = 0 (7c000)
+[27.00] systrace: 10 mprotect(74) [7c000 1000 0 1] = 0 (0)
+[27.00] systrace: 10 mprotect(74) [87000 1000 0 1] = 0 (0)
+[27.00] systrace: 10 mmap(197) [0 1000 3 1002] = 0 (88000)
+[27.00] systrace: 10 mprotect(74) [88000 1000 1 1002] = 0 (0)
+[27.00] pcsample: pc 0x800ad6e9 lr 0x800ad5c3 sp 0xd32d3da4 cpsr 0x00000033 r0 0x00013d80 r7 0xd32d3df0 r12 0xc149cd20
+[27.01] systrace: 10 mprotect(74) [6e000 44 3 1002] = 0 (0)
+[27.01] systrace: 10 mmap(197) [1d500000 200000 3 1002] = 0 (1d500000)
+[27.01] systrace: 10 munmap(73) [1d600000 100000 3 1002] = 0 (0)
+[27.01] systrace: 10 mprotect(74) [6e000 44 1 0] = 0 (0)
+[27.01] systrace: 10 mmap(197) [0 1000 3 1002] = 0 (89000)
+[27.05] systrace: 10 mmap(197) [1d500000 1000000 3 1002] = 0 (1d600000)
+[27.06] systrace: 10 munmap(73) [1d600000 200000 3 1002] = 0 (0)
+[27.07] systrace: 10 munmap(73) [1e000000 600000 3 1002] = 0 (0)
+[27.20] machmsg: 10 send id 3404 to 907 reply 107 size 24 option 3 rcv 107: 0
+[27.20] machmsg: 10 received id 3504 size 56 bits 80000012 retcode 0
+[27.20] machtrace: 10 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[27.20] machtrace: 10 _kernelrpc_mach_vm_deallocate_trap(-12) = 0
+[27.20] machmsg: 10 send id 3409 to 907 reply 107 size 36 option 3 rcv 107: 0
+[27.20] machmsg: 10 received id 3509 size 44 bits 80000012 retcode 0
+[27.20] machtrace: 10 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[27.20] machtrace: 10 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[27.20] systrace: 10 getpid(20) [1e000000 600000 3 1002] = 0 (a)
+[27.21] systrace: 10 __mac_syscall(381) [39fc9ef8 2 2fda20e0 0] = 103 (0)
+[27.21] machtrace: 10 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[27.21] machmsg: 10 send id 3218 to 907 reply 107 size 60 option 3 rcv 107: 0
+[27.21] machmsg: 10 received id 3318 size 36 bits 12 retcode 0
+[27.21] machtrace: 10 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[27.21] machtrace: 10 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[27.21] machmsg: 10 send id 3218 to 907 reply 107 size 60 option 3 rcv 107: 0
+[27.21] machmsg: 10 received id 3318 size 36 bits 12 retcode 0
+[27.21] machtrace: 10 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[27.21] machtrace: 10 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[27.21] machmsg: 10 send id 3218 to 907 reply 107 size 60 option 3 rcv 107: 0
+[27.21] machmsg: 10 received id 3318 size 36 bits 12 retcode 0
+[27.21] machmsg: 10 send id 3229 to 907 reply 107 size 44 option 3 rcv 107: 0
+[27.21] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[27.24] machmsg: 10 received id 3329 size 36 bits 12 retcode 0
+[27.24] machtrace: 10 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[27.24] machmsg: 10 send id 3218 to 907 reply 107 size 60 option 3 rcv 107: 0
+[27.25] machmsg: 10 received id 3318 size 36 bits 12 retcode 0
+[27.25] machmsg: 10 send id 3229 to 907 reply 107 size 44 option 3 rcv 107: 0
+[27.25] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[27.28] machmsg: 10 received id 3329 size 36 bits 12 retcode 0
+[27.28] machtrace: 10 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[27.28] machmsg: 10 send id 3414 to 907 reply 107 size 36 option 3 rcv 107: 0
+[27.28] machmsg: 10 received id 3514 size 564 bits 80000012 retcode 0
+[27.28] systrace: 10 audit_session_self(428) [39fc9ef8 2 2fda20e0 0] = 22 (0)
+[27.28] systrace: 10 geteuid(25) [39fc9ef8 2 2fda20e0 0] = 0 (0)
+[27.28] systrace: 10 getegid(43) [39fc9ef8 2 2fda20e0 0] = 0 (0)
+[27.28] systrace: 10 getaudit_addr(357) [2fda20d8 30 54485244 0] = 0 (0)
+[27.28] machtrace: 10 kern_invalid(-3) = 5a70a967
+[27.28] machtrace: 10 kern_invalid(-3) = 5a75d5ec
+[27.28] machtrace: 10 kern_invalid(-3) = 5a7b0c0e
+[27.29] machtrace: 10 kern_invalid(-3) = 5a9e1267
+[27.29] machtrace: 10 kern_invalid(-3) = 5aa34e8c
+[27.29] machtrace: 10 kern_invalid(-3) = 5aa9114e
+[27.34] machtrace: 10 kern_invalid(-3) = 5dbd65ce
+[27.34] machtrace: 10 kern_invalid(-3) = 5dc2fae4
+[27.55] systrace: 10 getuid(24) [2fda20d8 30 54485244 0] = 0 (0)
+[27.84] systrace: 10 geteuid(25) [2fda20d8 30 54485244 0] = 0 (0)
+[27.84] systrace: 10 getuid(24) [2fda20d8 30 54485244 0] = 0 (0)
+[27.84] machtrace: 10 mach_timebase_info_trap(-89) = 0
+[27.87] machtrace: 10 kern_invalid(-3) = 7d5b5716
+[27.87] machtrace: 10 kern_invalid(-3) = 7d60fbcc
+[27.87] machtrace: 10 kern_invalid(-3) = 7d66753d
+[27.87] machtrace: 10 kern_invalid(-3) = 7d6c0920
+[27.87] machtrace: 10 kern_invalid(-3) = 7d716a87
+[27.87] machtrace: 10 kern_invalid(-3) = 7d76c11d
+[27.87] systrace: 10 stat64 path /AppleInternal
+[27.87] systrace: 10 stat64(338) [657f9 2fda24f4 2fda2f28 0] = 2 (0)
+[27.87] systrace: 10 __sysctl(202) [2fda24c4 2 2fda248c 2fda2488] = 0 (0)
+[27.87] systrace: 10 __sysctl(202) [2fda248c 2 2fda2560 2fda24f0] = 0 (0)
+[27.88] systrace: 10 stat64 path /var/db/.launchd_shutdown_debugging
+[27.90] systrace: 10 stat64(338) [65839 2fda24f4 ffffffff 2fda24f0] = 2 (0)
+[27.90] machtrace: 10 kern_invalid(-3) = 7f575ac4
+[27.90] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[27.90] machtrace: 10 kern_invalid(-3) = 7f65aca2
+[27.90] machmsg: 10 send id 416 to 507 reply 107 size 48 option 3 rcv 107: 0
+[27.90] machmsg: 10 received id 516 size 44 bits 12 retcode 0
+[27.91] systrace: 10 ioctl(54) [0 4004667a 2fda2d08 34] = 0 (0)
+[27.93] systrace: 10 __sysctl(202) [2fda1984 2 2fda28dc 2fda1980] = 0 (0)
+[27.95] systrace: 10 open path /System/Library/CoreServices/SystemVersion.plist
+[27.97] systrace: 10 open(5) [2fda13fc 0 1b6 0] = 0 (3)
+[27.97] systrace: 10 read(3) [3 2fd9f7f8 2000 2fd9f79c] = 0 (1a0)
+[27.97] systrace: 10 read(3) [3 2fd9f7f8 2000 2fd9f79c] = 0 (0)
+[27.99] systrace: 10 close(6) [3 1d560200 2000 2fd9f79c] = 0 (0)
+[27.99] systrace: 10 __sysctl(202) [2fda1984 2 0 0] = 0 (0)
+[27.99] systrace: 10 kqueue(362) [2fda1984 2 0 0] = 0 (3)
+[27.99] systrace: 10 sigaction(46) [f 2fda1838 2fda1850 2fda1838] = 0 (0)
+[27.99] systrace: 10 __sysctl(202) [2fda196c 2 0 0] = 0 (0)
+[27.99] systrace: 10 socket(97) [2 2 0 0] = 0 (4)
+[27.99] systrace: 10 ioctl(54) [4 c0206911 2fda1998 0] = 0 (0)
+[28.00] systrace: 10 ioctl(54) [4 80206910 2fda1998 0] = 0 (0)
+[28.00] pcsample: pc 0x8011fce5 lr 0x800474c5 sp 0xd32d3e14 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3e80 r12 0xc1270420
+[28.00] lo0: attached v2 protocol 2
+[28.02] systrace: 10 ioctl(54) [4 8040691a 2fda19b8 10] = 0 (0)
+[28.02] systrace: 10 close(6) [4 0 2fda19b8 10] = 0 (0)
+[28.02] systrace: 10 socket(97) [1e 2 0 10] = 0 (4)
+[28.02] systrace: 10 ioctl(54) [4 c0206911 2fda19f8 10] = 0 (0)
+[28.02] systrace: 10 ioctl(54) [4 80206910 2fda19f8 10] = 0 (0)
+[28.02] lo0: attached v2 protocol 30
+[28.04] systrace: 10 ioctl(54) [4 8078691a 2fda1a18 1c] = 0 (0)
+[28.04] systrace: 10 close(6) [4 0 2fda1a18 1c] = 0 (0)
+[28.04] systrace: 10 getrlimit(194) [8 2fda17fc 0 1c] = 0 (0)
+[28.04] systrace: 10 open_nocancel path /etc/sysctl.conf
+[28.04] systrace: 10 open_nocancel(398) [66953 0 1b6 fffffc90] = 2 (0)
+[28.04] systrace: 10 stat64 path /etc/rc.boot
+[28.05] systrace: 10 stat64(338) [66964 2fda1aa4 3 fffffc90] = 2 (0)
+[28.05] systrace: 10 stat64 path /etc/rc.cdrom
+[28.05] systrace: 10 stat64(338) [66971 2fda1b10 54485244 fffffc90] = 2 (0)
+[28.05] systrace: 10 __sysctl(202) [2fda1984 2 2fda1b80 2fda1b7c] = 0 (0)
+[28.05] systrace: 10 statfs64(345) [658ca 2fda1b98 66bee 2fda1b7c] = 0 (0)
+[28.05] systrace: 10 __sysctl(202) [2fda1854 2 2fda1850 2fda184c] = 0 (0)
+[28.05] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[28.06] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[28.06] systrace: 10 getuid(24) [2fda1854 2 2fda1850 2fda184c] = 0 (0)
+[28.06] systrace: 10 getgid(47) [2fda1854 2 2fda1850 2fda184c] = 0 (0)
+[28.07] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[28.07] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[28.07] machmsg: 10 send id 78945669 to 0 reply 107 size 52 option 3 rcv 107: 0
+[28.07] systrace: 10 geteuid(25) [2fda1854 2 2fda1850 2fda184c] = 0 (0)
+[28.07] machmsg: 10 send id 78945669 to 0 reply 107 size 52 option 3 rcv 107: 0
+[28.08] machtrace: 10 kern_invalid(-3) = 89bcd0e7
+[28.08] systrace: 10 gettimeofday(116) [2fda0e84 0 2830acd7 2fda184c] = 0 (18)
+[28.08] systrace: 10 __sysctl(202) [2fda0d3c 2 2fda0d48 2fda0d38] = 0 (0)
+[28.08] systrace: 10 getuid(24) [2fda0d3c 2 2fda0d48 2fda0d38] = 0 (0)
+[28.08] systrace: 10 getgid(47) [2fda0d3c 2 2fda0d48 2fda0d38] = 0 (0)
+[28.08] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[28.08] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[28.08] systrace: 10 vfork(66) [2fda0d3c 2 2fda0d48 2fda0d38] = 0 (b)
+[28.09] exectrace: exec_activate_image
+[28.09] exectrace: execargs_alloc
+[28.09] exectrace: namei
+[28.10] exectrace: exec_activate_image
+[28.10] exectrace: execargs_alloc
+[28.10] exectrace: namei
+[28.11] exectrace: exec_activate_image
+[28.11] exectrace: execargs_alloc
+[28.11] exectrace: namei
+[28.12] exectrace: exec_activate_image
+[28.12] exectrace: execargs_alloc
+[28.12] exectrace: namei
+[28.12] exectrace: check_permissions
+[28.12] exectrace: read header
+[28.18] exectrace: imgact
+[28.18] exectrace: load_machfile
+[28.18] dyld_slide: 0x0005a000
+[28.18] dyld_slide: 0x0005a000
+[28.19] exec_mach_imgact: mach_header = 5b000, sp 2fda5f14
+[28.33] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[28.36] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[28.46] exectrace: exec_activate_image
+[28.46] exectrace: execargs_alloc
+[28.46] exectrace: namei
+[28.46] exectrace: check_permissions
+[28.46] exectrace: read header
+[28.63] exectrace: imgact
+[28.64] exectrace: load_machfile
+[28.64] dyld_slide: 0x000b4000
+[28.76] dyld_slide: 0x000b4000
+[29.12] exec_mach_imgact: mach_header = b5000, sp 2fd4bef8
+[29.12] pcsample: pc 0x2feb5028 lr 0x00000000 sp 0x2fd4bef8 cpsr 0x00000010 r0 0x00000000 r7 0x00000000 r12 0x00000000
+[29.27] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[29.30] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[29.64] ** /dev/rdisk0s2 (NO WRITE)
+[29.65] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[29.95] ** Root file system
+[29.96]    Executing fsck_hfs (version diskdev_cmds-558.1~378).
+[30.27] pcsample: pc 0x8011fce5 lr 0x801018d5 sp 0xd656ba38 cpsr 0x60000053 r0 0x00000000 r7 0xd656ba4c r12 0xc125d010
+[30.55] procexit: pid 12 (fsck_hfs) status 0x0
+[30.98] abort #4096 data pc 0x2fe7494a far 0x2fe7cf68 fsr 0x80f cpsr 0x60000030
+[30.98] procexit: pid 11 (fsck) status 0x0
+[31.35] systrace: 10 stat64 path /etc/fstab
+[31.35] systrace: 10 stat64(338) [66cd1 2fda2434 0 0] = 0 (0)
+[31.35] systrace: 10 vfork(66) [66cd1 2fda2434 0 0] = 0 (e)
+[31.35] exectrace: exec_activate_image
+[31.35] exectrace: execargs_alloc
+[31.35] exectrace: namei
+[31.35] exectrace: exec_activate_image
+[31.35] exectrace: execargs_alloc
+[31.35] exectrace: namei
+[31.36] exectrace: exec_activate_image
+[31.36] exectrace: execargs_alloc
+[31.36] exectrace: namei
+[31.36] exectrace: exec_activate_image
+[31.36] exectrace: execargs_alloc
+[31.36] exectrace: namei
+[31.36] exectrace: check_permissions
+[31.36] exectrace: read header
+[31.41] exectrace: imgact
+[31.41] exectrace: load_machfile
+[31.41] dyld_slide: 0x000b9000
+[31.41] dyld_slide: 0x000b9000
+[31.42] exec_mach_imgact: mach_header = ba000, sp 2fd46f08
+[31.57] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[31.60] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[31.68] exectrace: exec_activate_image
+[31.68] exectrace: execargs_alloc
+[31.68] exectrace: namei
+[31.68] exectrace: check_permissions
+[31.68] exectrace: read header
+[31.73] exectrace: imgact
+[31.73] exectrace: load_machfile
+[31.73] dyld_slide: 0x00058000
+[31.74] dyld_slide: 0x00058000
+[32.09] exec_mach_imgact: mach_header = 59000, sp 2fda7ed4
+[32.24] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[32.27] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[32.39] procexit: pid 15 (mount_hfs) status 0x0
+[32.78] procexit: pid 13 (fsck_hfs) status 0x0
+[33.24] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[33.26] procexit: pid 14 (mount) status 0x0
+[33.63] systrace: 10 stat64 path /sbin/launchd
+[33.63] systrace: 10 stat64(338) [66ce7 2fda24a0 0 0] = 0 (0)
+[33.63] systrace: 10 stat64 path /tmp/
+[33.64] systrace: 10 stat64(338) [66b28 2fda24a0 0 0] = 0 (0)
+[33.64] systrace: 10 stat64 path /var/tmp/
+[33.64] systrace: 10 stat64(338) [66cf5 2fda24a0 0 0] = 0 (0)
+[33.64] systrace: 10 stat64 path /var/folders
+[33.65] systrace: 10 stat64(338) [66cff 2fda24a0 0 0] = 0 (0)
+[33.65] systrace: 10 stat64 path /private/var/db/launchd.db
+[33.65] systrace: 10 stat64(338) [66d0c 2fda24a0 0 0] = 0 (0)
+[33.65] systrace: 10 stat64 path /private/var/db/launchd.db/com.apple.launchd
+[33.65] systrace: 10 stat64(338) [66d27 2fda24a0 0 0] = 0 (0)
+[33.65] systrace: 10 stat64 path /var/db/
+[33.65] systrace: 10 stat64(338) [66d54 2fda24a0 0 0] = 0 (0)
+[33.65] systrace: 10 stat64 path /usr/libexec/FinishRestoreFromBackup
+[33.69] systrace: 10 stat64(338) [669a6 2fda250c 0 0] = 0 (0)
+[33.69] systrace: 10 vfork(66) [669a6 2fda250c 0 0] = 0 (10)
+[33.69] exectrace: exec_activate_image
+[33.69] exectrace: execargs_alloc
+[33.69] exectrace: namei
+[33.69] exectrace: check_permissions
+[33.69] exectrace: read header
+[33.72] exectrace: imgact
+[33.72] exectrace: load_machfile
+[33.72] dyld_slide: 0x0001c000
+[33.75] dyld_slide: 0x0001c000
+[33.76] exec_mach_imgact: mach_header = 1d000, sp 2fde3ee0
+[33.93] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[33.96] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.02] procexit: pid 16 (FinishRestoreFro) status 0x0
+[34.39] systrace: 10 stat64 path /usr/libexec/cc_fips_test
+[34.39] systrace: 10 stat64(338) [669eb 2fda2578 0 0] = 0 (0)
+[34.39] systrace: 10 vfork(66) [669eb 2fda2578 0 0] = 0 (11)
+[34.39] exectrace: exec_activate_image
+[34.39] exectrace: execargs_alloc
+[34.39] exectrace: namei
+[34.39] exectrace: check_permissions
+[34.40] exectrace: read header
+[34.41] exectrace: imgact
+[34.42] exectrace: load_machfile
+[34.42] dyld_slide: 0x0001a000
+[34.44] dyld_slide: 0x0001a000
+[34.44] exec_mach_imgact: mach_header = 1b000, sp 2fde5ef0
+[34.60] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.64] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.93] FIPS User Space Integrity Check Success
+[54.33] FIPS USER Space POST Success!
+[54.35] procexit: pid 17 (cc_fips_test) status 0x0
+[54.72] systrace: 10 stat64 path /etc/rc.server
+[54.72] systrace: 10 stat64(338) [66a28 2fda25e4 0 0] = 2 (0)
+[54.72] systrace: 10 getppid(39) [66a28 2fda25e4 0 0] = 0 (1)
+[54.72] systrace: 10 open_nocancel path /etc/launchd.conf
+[54.72] systrace: 10 open_nocancel(398) [668f9 0 1b6 0] = 0 (4)
+[54.72] systrace: 10 fstat64(339) [4 2fda11f0 2fda1270 0] = 0 (0)
+[54.73] systrace: 10 read_nocancel(396) [4 1d820a00 1000 39f353d9] = 0 (ab)
+[54.73] machmsg: 10 send id 420 to 507 reply 107 size 60 option 3 rcv 107: 0
+[54.74] machmsg: 10 received id 520 size 36 bits 12 retcode 1
+[54.74] systrace: 10 getppid(39) [4 1d820a00 1000 39f353d9] = 0 (1)
+[54.74] machtrace: 10 kern_invalid(-3) = beedb876
+[54.74] systrace: 10 gettimeofday(116) [2fd9fc4c 0 140e4666 39f353d9] = 0 (33)
+[54.74] systrace: 10 __sysctl(202) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[54.74] systrace: 10 getpid(20) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (a)
+[54.74] systrace: 10 getuid(24) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[54.74] systrace: 10 getgid(47) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[54.74] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[54.74] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[54.74] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.goya.report.plist
+[54.76] systrace: 10 stat64(338) [2fda1469 2fda0120 0 2fd9fb00] = 0 (0)
+[54.76] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.goya.report.plist
+[54.76] systrace: 10 stat64(338) [2fda1469 2fda01a8 6 2fd9fb00] = 0 (0)
+[54.76] systrace: 10 __sysctl(202) [2fd9fc24 2 2fd9fd78 2fd9fc2c] = 0 (0)
+[54.76] systrace: 10 __sysctl(202) [2fd9f900 2 2fd9f8c8 2fd9f8c4] = 0 (0)
+[54.76] systrace: 10 __sysctl(202) [2fd9f8c8 2 2fd9f934 2fd9f930] = 0 (0)
+[54.76] machtrace: 10 kern_invalid(-3) = c0732129
+[54.76] machtrace: 10 kern_invalid(-3) = c0793cdd
+[54.76] machtrace: 10 kern_invalid(-3) = c07fbd87
+[54.76] machtrace: 10 kern_invalid(-3) = c0851082
+[54.76] machtrace: 10 kern_invalid(-3) = c08a41d6
+[54.77] machtrace: 10 kern_invalid(-3) = c08fbdae
+[54.77] machtrace: 10 kern_invalid(-3) = c0a02b36
+[54.77] machtrace: 10 kern_invalid(-3) = c0a54480
+[54.77] machtrace: 10 kern_invalid(-3) = c0aa6633
+[54.77] machtrace: 10 thread_self_trap(-27) = 707
+[54.77] machtrace: 10 kern_invalid(-3) = c0b6e484
+[54.77] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[54.77] machtrace: 10 kern_invalid(-3) = c0c5ee47
+[54.89] systrace: 10 mmap(197) [0 8000 3 1002] = 0 (8b000)
+[54.89] systrace: 10 mmap(197) [0 1000 3 1002] = 0 (93000)
+[54.89] systrace: 10 mmap(197) [0 8000 3 1002] = 0 (94000)
+[55.21] systrace: 10 munmap(73) [8b000 8000 8000 1002] = 0 (0)
+[55.21] systrace: 10 munmap(73) [94000 8000 8000 1002] = 0 (0)
+[55.22] machtrace: 10 kern_invalid(-3) = db67b06e
+[55.22] systrace: 10 gettimeofday(116) [2fd9f360 0 30883e5e 1002] = 0 (33)
+[55.22] systrace: 10 __sysctl(202) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.22] systrace: 10 getuid(24) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.22] systrace: 10 getgid(47) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.22] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.22] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.22] machtrace: 10 kern_invalid(-3) = dbd266f1
+[55.22] systrace: 10 gettimeofday(116) [2fd9f360 0 30f2f4e1 2fd9f214] = 0 (33)
+[55.22] systrace: 10 __sysctl(202) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.22] systrace: 10 getuid(24) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.22] systrace: 10 getgid(47) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.23] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.23] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.23] machmsg: 10 send id 420 to 507 reply 107 size 60 option 3 rcv 107: 0
+[55.23] machmsg: 10 received id 520 size 36 bits 12 retcode 1
+[55.23] systrace: 10 getppid(39) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (1)
+[55.23] machtrace: 10 kern_invalid(-3) = dc5d0a87
+[55.23] systrace: 10 gettimeofday(116) [2fd9fc4c 0 317d9877 2fd9f214] = 0 (33)
+[55.23] systrace: 10 __sysctl(202) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[55.23] systrace: 10 getuid(24) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[55.23] systrace: 10 getgid(47) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[55.23] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.24] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.24] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.goya.update.plist
+[55.24] systrace: 10 stat64(338) [2fda1469 2fda0120 0 2fd9fb00] = 0 (0)
+[55.24] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.goya.update.plist
+[55.24] systrace: 10 stat64(338) [2fda1469 2fda01a8 6 2fd9fb00] = 0 (0)
+[55.24] systrace: 10 __sysctl(202) [2fd9fc24 2 2fd9fd78 2fd9fc2c] = 0 (0)
+[55.24] systrace: 10 __sysctl(202) [2fd9f900 2 2fd9f8c8 2fd9f8c4] = 0 (0)
+[55.24] systrace: 10 __sysctl(202) [2fd9f8c8 2 2fd9f934 2fd9f930] = 0 (0)
+[55.24] machtrace: 10 kern_invalid(-3) = dd259578
+[55.25] systrace: 10 gettimeofday(116) [2fd9f360 0 32462368 2fd9f930] = 0 (33)
+[55.25] systrace: 10 __sysctl(202) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.25] systrace: 10 getuid(24) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.25] systrace: 10 getgid(47) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.25] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.25] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.25] machtrace: 10 kern_invalid(-3) = dd7557bd
+[55.25] systrace: 10 gettimeofday(116) [2fd9f360 0 3295e5ad 2fd9f214] = 0 (33)
+[55.25] systrace: 10 __sysctl(202) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.25] systrace: 10 getuid(24) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.25] systrace: 10 getgid(47) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.25] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.25] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.26] machmsg: 10 send id 420 to 507 reply 107 size 60 option 3 rcv 107: 0
+[55.26] machmsg: 10 received id 520 size 36 bits 12 retcode 1
+[55.26] systrace: 10 getppid(39) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (1)
+[55.26] machtrace: 10 kern_invalid(-3) = ddfeb59b
+[55.26] systrace: 10 gettimeofday(116) [2fd9fc4c 0 331f438b 2fd9f214] = 0 (33)
+[55.26] systrace: 10 __sysctl(202) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[55.26] systrace: 10 getuid(24) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[55.26] systrace: 10 getgid(47) [2fd9fb04 2 2fd9fb10 2fd9fb00] = 0 (0)
+[55.26] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.26] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.27] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.getty.plist
+[55.27] systrace: 10 stat64(338) [2fda1469 2fda0120 0 2fd9fb00] = 0 (0)
+[55.27] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.getty.plist
+[55.27] systrace: 10 stat64(338) [2fda1469 2fda01a8 6 2fd9fb00] = 0 (0)
+[55.27] systrace: 10 __sysctl(202) [2fd9fc24 2 2fd9fd78 2fd9fc2c] = 0 (0)
+[55.27] systrace: 10 __sysctl(202) [2fd9f900 2 2fd9f8c8 2fd9f8c4] = 0 (0)
+[55.27] systrace: 10 __sysctl(202) [2fd9f8c8 2 2fd9f934 2fd9f930] = 0 (0)
+[55.27] machtrace: 10 kern_invalid(-3) = dec9442c
+[55.27] systrace: 10 gettimeofday(116) [2fd9f360 0 33e9d21c 2fd9f930] = 0 (33)
+[55.27] systrace: 10 __sysctl(202) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.27] systrace: 10 getuid(24) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.27] systrace: 10 getgid(47) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.28] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.28] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.28] machtrace: 10 kern_invalid(-3) = df194289
+[55.28] systrace: 10 gettimeofday(116) [2fd9f360 0 3439d079 2fd9f214] = 0 (33)
+[55.28] systrace: 10 __sysctl(202) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.28] systrace: 10 getuid(24) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.28] systrace: 10 getgid(47) [2fd9f218 2 2fd9f224 2fd9f214] = 0 (0)
+[55.28] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.28] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.28] systrace: 10 read_nocancel(396) [4 1d820a00 1000 39f353d9] = 0 (0)
+[55.28] systrace: 10 close_nocancel(399) [4 39f353f1 1000 39f353d9] = 0 (0)
+[55.29] systrace: 10 stat64 path /var/account/acct
+[55.29] systrace: 10 stat64(338) [66a37 2fda2650 3 39f353d9] = 2 (0)
+[55.29] systrace: 10 stat64 path /etc/rc.installer_cleanup
+[55.29] systrace: 10 stat64(338) [66a49 2fda26bc 54485244 39f353d9] = 2 (0)
+[55.29] systrace: 10 stat64 path /etc/rc.deferred_install
+[55.29] systrace: 10 stat64(338) [66a63 2fda2728 54485244 39f353d9] = 2 (0)
+[55.29] systrace: 10 lstat64 path /var/run/
+[55.29] systrace: 10 lstat64(340) [66b1e 2fda17e4 54485244 39f353d9] = 0 (0)
+[55.29] systrace: 10 open path .
+[55.29] systrace: 10 open(5) [66bd6 0 54485244 54485244] = 0 (4)
+[55.29] systrace: 10 chdir path /var/run/
+[55.30] systrace: 10 chdir(12) [66b1e 0 54485244 54485244] = 0 (0)
+[55.30] systrace: 10 open_nocancel path .
+[55.30] systrace: 10 open_nocancel(398) [66bd6 1100004 54485244 54485244] = 0 (5)
+[55.30] systrace: 10 __sysctl(202) [2fda0eac 2 3ba796ec 2fda0ea8] = 0 (0)
+[55.30] systrace: 10 fstatfs64(346) [5 2fda0edc 6bb7cc97 2fda0ea8] = 0 (0)
+[55.31] systrace: 10 getdirentries64(344) [5 1d820a00 1000 1d5a6858] = 0 (50)
+[55.31] systrace: 10 lstat64 path utmpx
+[55.31] systrace: 10 lstat64(340) [1d820a45 2fda1778 75 1d5a6858] = 0 (0)
+[55.31] systrace: 10 lstat64 path utmpx
+[55.31] systrace: 10 lstat64(340) [1d820a45 2fda16f4 75 1d5a6858] = 0 (0)
+[55.32] systrace: 10 chflags(34) [1d820a45 0 75 1d5a6858] = 0 (0)
+[55.32] systrace: 10 lstat64 path utmpx
+[55.32] systrace: 10 lstat64(340) [1d820a45 2fda16fc 75 1d5a6858] = 0 (0)
+[55.32] systrace: 10 unlink path utmpx
+[55.32] systrace: 10 unlink(10) [1d820a45 0 75 1d5a6858] = 0 (0)
+[55.32] systrace: 10 getdirentries64(344) [5 1d820a00 1000 1d5a6858] = 0 (0)
+[55.32] systrace: 10 close_nocancel(399) [5 1d5a6000 1000 1d5a6858] = 0 (0)
+[55.32] systrace: 10 fchdir(13) [4 0 1000 1d5a6858] = 0 (0)
+[55.32] systrace: 10 close(6) [4 0 1000 1d5a6858] = 0 (0)
+[55.32] systrace: 10 lstat64 path /tmp/
+[55.32] systrace: 10 lstat64(340) [66b28 2fda17e4 1d5a7000 1d5a6858] = 0 (0)
+[55.32] systrace: 10 open path .
+[55.33] systrace: 10 open(5) [66bd6 0 1d5a7000 273a03d1] = 0 (4)
+[55.33] systrace: 10 chdir path /tmp/
+[55.33] systrace: 10 chdir(12) [66b28 0 1d5a7000 273a03d1] = 0 (0)
+[55.33] systrace: 10 open_nocancel path .
+[55.33] systrace: 10 open_nocancel(398) [66bd6 1100004 1d5a7000 273a03d1] = 0 (5)
+[55.33] systrace: 10 fstatfs64(346) [5 2fda0edc 6bb7cc97 273a03d1] = 0 (0)
+[55.33] systrace: 10 getdirentries64(344) [5 1d820a00 1000 1d5a6858] = 0 (30)
+[55.33] systrace: 10 getdirentries64(344) [5 1d820a00 1000 1d5a6858] = 0 (0)
+[55.33] systrace: 10 close_nocancel(399) [5 1d5a6000 1000 1d5a6858] = 0 (0)
+[55.33] systrace: 10 fchdir(13) [4 0 1000 1d5a6858] = 0 (0)
+[55.33] systrace: 10 close(6) [4 0 1000 1d5a6858] = 0 (0)
+[55.33] systrace: 10 lstat64 path /etc/nologin
+[55.33] systrace: 10 lstat64(340) [66b2e 2fda17f8 1d5a7000 1d5a6858] = 2 (0)
+[55.34] systrace: 10 stat64 path /usr/libexec/dirhelper
+[55.34] systrace: 10 stat64(338) [66b3b 2fda2794 54485244 1d5a6858] = 2 (0)
+[55.34] systrace: 10 open path /var/run/utmpx
+[55.34] systrace: 10 open(5) [66b5f 200 1b6 54485244] = 0 (4)
+[55.34] systrace: 10 close(6) [4 0 1b6 54485244] = 0 (0)
+[55.34] systrace: 10 stat64 path /etc/security/rc.audit
+[55.34] systrace: 10 stat64(338) [66b6e 2fda2800 1b6 54485244] = 2 (0)
+[55.35] systrace: 10 __sysctl(202) [2fda17c8 2 2fda17c4 2fda17c0] = 0 (0)
+[55.35] systrace: 10 stat64 path /usr/sbin/BootCacheControl
+[55.35] systrace: 10 stat64(338) [66bb7 2fda17f0 2fda17c4 2fda17c0] = 2 (0)
+[55.35] machmsg: 10 send id 416 to 507 reply 107 size 48 option 3 rcv 107: 0
+[55.35] machmsg: 10 received id 516 size 36 bits 12 retcode 1
+[55.35] systrace: 10 __sysctl(202) [2fda1854 2 2fda1850 2fda184c] = 0 (0)
+[55.35] machmsg: 10 send id 420 to 507 reply 107 size 60 option 3 rcv 107: 0
+[55.35] machmsg: 10 received id 520 size 36 bits 12 retcode 1
+[55.35] systrace: 10 getppid(39) [2fda1854 2 2fda1850 2fda184c] = 0 (1)
+[55.35] machtrace: 10 kern_invalid(-3) = e3b13a9d
+[55.36] systrace: 10 gettimeofday(116) [2fda01f0 0 38d1c88d 2fda184c] = 0 (33)
+[55.36] systrace: 10 __sysctl(202) [2fda00a8 2 2fda00b4 2fda00a4] = 0 (0)
+[55.36] systrace: 10 getuid(24) [2fda00a8 2 2fda00b4 2fda00a4] = 0 (0)
+[55.36] systrace: 10 getgid(47) [2fda00a8 2 2fda00b4 2fda00a4] = 0 (0)
+[55.36] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.36] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.36] systrace: 10 issetugid(327) [2fda00a8 2 2fda00b4 2fda00a4] = 0 (0)
+[55.36] systrace: 10 __sysctl(202) [2fda0790 2 2fda0758 2fda0754] = 0 (0)
+[55.36] systrace: 10 __sysctl(202) [2fda0758 2 2fda07c4 2fda07c0] = 0 (0)
+[55.37] systrace: 10 __sysctl(202) [2fda0790 2 2fda0758 2fda0754] = 0 (0)
+[55.37] systrace: 10 __sysctl(202) [2fda0758 2 2fda07c4 2fda07c0] = 0 (0)
+[55.37] systrace: 10 __sysctl(202) [2fda0790 2 2fda0758 2fda0754] = 0 (0)
+[55.37] systrace: 10 __sysctl(202) [2fda0758 2 2fda07c4 2fda07c0] = 0 (0)
+[55.37] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mediastream.mstreamd.plist
+[55.38] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fda07c0] = 2 (0)
+[55.38] machtrace: 10 kern_invalid(-3) = e505cf51
+[55.38] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3a265d41 2fda07c0] = 0 (33)
+[55.38] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.38] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.38] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.38] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.38] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.38] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.webinspectord.plist
+[55.38] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.38] machtrace: 10 kern_invalid(-3) = e5772f5b
+[55.38] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3a97bd4b 2fd9fb88] = 0 (33)
+[55.39] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.39] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.39] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.39] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.39] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.39] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.OTATaskingAgent.plist
+[55.39] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.39] machtrace: 10 kern_invalid(-3) = e5f4114e
+[55.39] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3b149f3e 2fd9fb88] = 0 (33)
+[55.39] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.39] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.39] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.40] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.40] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.40] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.atc.plist
+[55.40] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.40] machtrace: 10 kern_invalid(-3) = e6618cf3
+[55.40] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3b821ae3 2fd9fb88] = 0 (33)
+[55.40] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.40] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.40] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.40] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.40] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.41] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.midiserver-ios.plist
+[55.41] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.41] machtrace: 10 kern_invalid(-3) = e6d3e0fb
+[55.41] systrace: 10 gettimeofday(116) [2fd9fcd4 0 59a4eb 2fd9fb88] = 0 (34)
+[55.41] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.41] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.41] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.41] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.41] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.41] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.xpcd.plist
+[55.41] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.42] machtrace: 10 kern_invalid(-3) = e74e44b6
+[55.42] systrace: 10 gettimeofday(116) [2fd9fcd4 0 d408a6 2fd9fb88] = 0 (34)
+[55.42] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.42] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.42] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.42] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.42] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.42] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.iapauthd.plist
+[55.42] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.42] machtrace: 10 kern_invalid(-3) = e7bf4f69
+[55.42] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1451359 2fd9fb88] = 0 (34)
+[55.42] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.42] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.42] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.43] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.43] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.43] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.gamed.plist
+[55.43] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.43] machtrace: 10 kern_invalid(-3) = e82d0d29
+[55.43] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1b2d119 2fd9fb88] = 0 (34)
+[55.43] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.43] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.43] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.43] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.44] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.44] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.lskdrl.plist
+[55.44] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.44] machtrace: 10 kern_invalid(-3) = e8a9627d
+[55.44] systrace: 10 gettimeofday(116) [2fd9fcd4 0 22f266d 2fd9fb88] = 0 (34)
+[55.44] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.44] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.44] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.44] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.44] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.44] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.airplaydiagnostics.server.ios.plist
+[55.45] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.45] machtrace: 10 kern_invalid(-3) = e91edd02
+[55.45] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2a4a0f2 2fd9fb88] = 0 (34)
+[55.45] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.45] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.45] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.45] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.45] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.45] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.VoiceOverTouch.plist
+[55.45] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.45] machtrace: 10 kern_invalid(-3) = e99afea7
+[55.45] systrace: 10 gettimeofday(116) [2fd9fcd4 0 320c297 2fd9fb88] = 0 (34)
+[55.45] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.46] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.46] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.46] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.46] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.46] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.coreservices.appleid.authentication.plist
+[55.46] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.46] machtrace: 10 kern_invalid(-3) = ea0feb58
+[55.46] systrace: 10 gettimeofday(116) [2fd9fcd4 0 395af48 2fd9fb88] = 0 (34)
+[55.46] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.46] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.46] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.46] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.47] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.47] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.CommCenter.plist
+[55.47] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.47] machtrace: 10 kern_invalid(-3) = ea7e562c
+[55.47] systrace: 10 gettimeofday(116) [2fd9fcd4 0 4041a1c 2fd9fb88] = 0 (34)
+[55.47] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.47] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.47] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.47] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.48] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.48] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.coreservices.appleid.passwordcheck.plist
+[55.48] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.48] machtrace: 10 kern_invalid(-3) = eb0e4cbd
+[55.48] systrace: 10 gettimeofday(116) [2fd9fcd4 0 49410ad 2fd9fb88] = 0 (34)
+[55.48] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.48] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.48] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.48] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.48] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.48] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.pfd.plist
+[55.48] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.49] machtrace: 10 kern_invalid(-3) = eb7eacc4
+[55.49] systrace: 10 gettimeofday(116) [2fd9fcd4 0 50470b4 2fd9fb88] = 0 (34)
+[55.49] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.49] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.49] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.49] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.49] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.49] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ReportCrash.DirectoryService.plist
+[55.49] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.49] machtrace: 10 kern_invalid(-3) = ebfdd20c
+[55.49] systrace: 10 gettimeofday(116) [2fd9fcd4 0 58395fc 2fd9fb88] = 0 (34)
+[55.49] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.50] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.50] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.50] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.50] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.50] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ReportCrash.SimulateCrash.plist
+[55.50] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.50] machtrace: 10 kern_invalid(-3) = ec715e93
+[55.50] systrace: 10 gettimeofday(116) [2fd9fcd4 0 5f72283 2fd9fb88] = 0 (34)
+[55.50] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.50] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.50] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.50] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.51] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.51] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ftp-proxy-embedded.plist
+[55.51] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.51] machtrace: 10 kern_invalid(-3) = ece17416
+[55.51] systrace: 10 gettimeofday(116) [2fd9fcd4 0 6673806 2fd9fb88] = 0 (34)
+[55.51] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.51] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.51] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.51] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.51] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.51] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.networkd_privileged.plist
+[55.52] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.52] machtrace: 10 kern_invalid(-3) = ed5ed0a2
+[55.52] systrace: 10 gettimeofday(116) [2fd9fcd4 0 6e49492 2fd9fb88] = 0 (34)
+[55.52] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.52] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.52] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.52] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.52] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.52] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.NetworkLinkConditioner.plist
+[55.52] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.52] machtrace: 10 kern_invalid(-3) = edd1fbce
+[55.52] systrace: 10 gettimeofday(116) [2fd9fcd4 0 757bfbe 2fd9fb88] = 0 (34)
+[55.53] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.53] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.53] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.53] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.53] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.53] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.storage_mounter.plist
+[55.53] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.53] machtrace: 10 kern_invalid(-3) = ee4fa8e2
+[55.53] systrace: 10 gettimeofday(116) [2fd9fcd4 0 7d56cd2 2fd9fb88] = 0 (34)
+[55.53] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.53] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.53] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.54] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.54] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.54] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.deleted.plist
+[55.54] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.54] machtrace: 10 kern_invalid(-3) = eebf4c36
+[55.54] systrace: 10 gettimeofday(116) [2fd9fcd4 0 8451026 2fd9fb88] = 0 (34)
+[55.54] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.54] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.54] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.54] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.54] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.55] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.itunesstored.plist
+[55.55] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.55] machtrace: 10 kern_invalid(-3) = ef313076
+[55.55] systrace: 10 gettimeofday(116) [2fd9fcd4 0 8b6f466 2fd9fb88] = 0 (34)
+[55.55] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.55] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.55] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.55] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.55] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.55] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.BlueTool.plist
+[55.56] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.56] machtrace: 10 kern_invalid(-3) = efac594e
+[55.56] systrace: 10 gettimeofday(116) [2fd9fcd4 0 9321d3e 2fd9fb88] = 0 (34)
+[55.56] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.56] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.56] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.56] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.56] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.56] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mdt.plist
+[55.56] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.56] machtrace: 10 kern_invalid(-3) = f01cf6a2
+[55.56] systrace: 10 gettimeofday(116) [2fd9fcd4 0 9a2ba92 2fd9fb88] = 0 (34)
+[55.56] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.56] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.57] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.57] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.57] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.57] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mDNSResponderHelper.plist
+[55.57] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.57] machtrace: 10 kern_invalid(-3) = f08dae67
+[55.57] systrace: 10 gettimeofday(116) [2fd9fcd4 0 a137257 2fd9fb88] = 0 (34)
+[55.57] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.57] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.57] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.57] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.58] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.58] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.searchd.plist
+[55.58] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.58] machtrace: 10 kern_invalid(-3) = f10a423b
+[55.58] systrace: 10 gettimeofday(116) [2fd9fcd4 0 a90062b 2fd9fb88] = 0 (34)
+[55.58] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.58] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.58] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.58] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.58] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.58] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.softwareupdateservicesd.plist
+[55.59] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.59] machtrace: 10 kern_invalid(-3) = f17e3753
+[55.59] systrace: 10 gettimeofday(116) [2fd9fcd4 0 b03fb43 2fd9fb88] = 0 (34)
+[55.59] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.59] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.59] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.59] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.59] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.59] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.fseventsd.plist
+[55.59] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.60] machtrace: 10 kern_invalid(-3) = f2040fc0
+[55.60] systrace: 10 gettimeofday(116) [2fd9fcd4 0 b89d3b0 2fd9fb88] = 0 (34)
+[55.60] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.60] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.60] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.60] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.60] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.60] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.networkd.plist
+[55.60] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.60] machtrace: 10 kern_invalid(-3) = f274bcb3
+[55.60] systrace: 10 gettimeofday(116) [2fd9fcd4 0 bfa80a3 2fd9fb88] = 0 (34)
+[55.60] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.60] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.60] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.61] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.61] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.61] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.installd.plist
+[55.61] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.61] machtrace: 10 kern_invalid(-3) = f2e49c20
+[55.61] systrace: 10 gettimeofday(116) [2fd9fcd4 0 c6a6010 2fd9fb88] = 0 (34)
+[55.61] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.61] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.61] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.61] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.62] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.62] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.BTServer.plist
+[55.62] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.62] machtrace: 10 kern_invalid(-3) = f35feca2
+[55.62] systrace: 10 gettimeofday(116) [2fd9fcd4 0 ce5b092 2fd9fb88] = 0 (34)
+[55.62] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.62] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.62] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.62] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.62] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.62] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.ptp_device_arbitrator.plist
+[55.62] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.63] machtrace: 10 kern_invalid(-3) = f3d3eef3
+[55.63] systrace: 10 gettimeofday(116) [2fd9fcd4 0 d59b2e3 2fd9fb88] = 0 (34)
+[55.63] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.63] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.63] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.63] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.63] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.63] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.distnoted.xpc.daemon.plist
+[55.63] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.63] machtrace: 10 kern_invalid(-3) = f45105c9
+[55.63] systrace: 10 gettimeofday(116) [2fd9fcd4 0 dd6c9b9 2fd9fb88] = 0 (34)
+[55.63] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.64] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.64] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.64] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.64] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.64] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.assetsd.plist
+[55.64] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.64] machtrace: 10 kern_invalid(-3) = f4bf080c
+[55.64] systrace: 10 gettimeofday(116) [2fd9fcd4 0 e44cbfc 2fd9fb88] = 0 (34)
+[55.64] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.64] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.64] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.64] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.65] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.65] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.telephonyutilities.remotelogdaemon.plist
+[55.65] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.65] machtrace: 10 kern_invalid(-3) = f534dde9
+[55.65] systrace: 10 gettimeofday(116) [2fd9fcd4 0 ebaa1d9 2fd9fb88] = 0 (34)
+[55.65] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.65] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.65] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.65] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.65] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.65] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.appsupport.cplogd.plist
+[55.66] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.66] machtrace: 10 kern_invalid(-3) = f5b2ed8c
+[55.66] systrace: 10 gettimeofday(116) [2fd9fcd4 0 f38b17c 2fd9fb88] = 0 (34)
+[55.66] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.66] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.66] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.66] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.66] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.66] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.TextInput.kbd.plist
+[55.66] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.66] machtrace: 10 kern_invalid(-3) = f624c6fb
+[55.66] systrace: 10 gettimeofday(116) [2fd9fcd4 0 faa8aeb 2fd9fb88] = 0 (34)
+[55.67] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.67] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.67] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.67] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.67] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.67] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.accessory_device_arbitrator.plist
+[55.67] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.67] machtrace: 10 kern_invalid(-3) = f6a46a76
+[55.67] systrace: 10 gettimeofday(116) [2fd9fcd4 0 102a2e66 2fd9fb88] = 0 (34)
+[55.67] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.67] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.67] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.68] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.68] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.68] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.imagent.plist
+[55.68] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.68] machtrace: 10 kern_invalid(-3) = f71307c4
+[55.68] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1098cbb4 2fd9fb88] = 0 (34)
+[55.68] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.68] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.68] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.68] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.68] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.69] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.marcoagent.plist
+[55.69] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.69] machtrace: 10 kern_invalid(-3) = f784428c
+[55.69] systrace: 10 gettimeofday(116) [2fd9fcd4 0 110a067c 2fd9fb88] = 0 (34)
+[55.69] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.69] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.69] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.69] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.69] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.69] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ait.aitd.plist
+[55.70] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.70] machtrace: 10 kern_invalid(-3) = f80942a0
+[55.70] systrace: 10 gettimeofday(116) [2fd9fcd4 0 118f0690 2fd9fb88] = 0 (34)
+[55.70] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.70] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.70] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.70] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.70] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.70] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.managedconfiguration.mdmd.plist
+[55.70] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.70] machtrace: 10 kern_invalid(-3) = f87ce998
+[55.70] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1202ad88 2fd9fb88] = 0 (34)
+[55.70] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.71] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.71] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.71] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.71] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.71] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.iap2d.plist
+[55.71] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.71] machtrace: 10 kern_invalid(-3) = f8eb3660
+[55.71] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1270fa50 2fd9fb88] = 0 (34)
+[55.71] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.71] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.71] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.71] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.72] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.72] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.absinthed.plist
+[55.72] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.72] machtrace: 10 kern_invalid(-3) = f966c2fb
+[55.72] systrace: 10 gettimeofday(116) [2fd9fcd4 0 12ec86eb 2fd9fb88] = 0 (34)
+[55.72] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.72] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.72] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.72] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.73] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.73] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.WebBookmarks.webbookmarksd.plist
+[55.73] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.73] machtrace: 10 kern_invalid(-3) = f9fbfa80
+[55.73] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1381be70 2fd9fb88] = 0 (34)
+[55.73] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.73] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.73] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.73] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.73] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.73] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.DMHelper.plist
+[55.74] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.74] machtrace: 10 kern_invalid(-3) = fa779922
+[55.74] systrace: 10 gettimeofday(116) [2fd9fcd4 0 13fd5d12 2fd9fb88] = 0 (34)
+[55.74] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.74] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.74] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.74] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.74] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.74] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.configd.plist
+[55.74] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.75] machtrace: 10 kern_invalid(-3) = faf4c6ce
+[55.75] systrace: 10 gettimeofday(116) [2fd9fcd4 0 147a8abe 2fd9fb88] = 0 (34)
+[55.75] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.75] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.75] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.75] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.75] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.75] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.FileCoordination.plist
+[55.75] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.75] machtrace: 10 kern_invalid(-3) = fb721d58
+[55.75] systrace: 10 gettimeofday(116) [2fd9fcd4 0 14f7e148 2fd9fb88] = 0 (34)
+[55.75] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.75] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.76] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.76] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.76] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.76] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.vendor_device_arbitrator.plist
+[55.76] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.76] machtrace: 10 kern_invalid(-3) = fbe52e13
+[55.76] systrace: 10 gettimeofday(116) [2fd9fcd4 0 156af203 2fd9fb88] = 0 (34)
+[55.76] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.76] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.76] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.76] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.77] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.77] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.dataaccess.dataaccessd.plist
+[55.77] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.77] machtrace: 10 kern_invalid(-3) = fc593c69
+[55.77] systrace: 10 gettimeofday(116) [2fd9fcd4 0 15df0059 2fd9fb88] = 0 (34)
+[55.77] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.77] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.77] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.77] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.77] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.77] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.locationd.plist
+[55.78] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.78] machtrace: 10 kern_invalid(-3) = fcd5533d
+[55.78] systrace: 10 gettimeofday(116) [2fd9fcd4 0 165b172d 2fd9fb88] = 0 (34)
+[55.78] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.78] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.78] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.78] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.78] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.78] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.aggregated.addaily.plist
+[55.78] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.78] machtrace: 10 kern_invalid(-3) = fd4885a0
+[55.78] systrace: 10 gettimeofday(116) [2fd9fcd4 0 16ce4990 2fd9fb88] = 0 (34)
+[55.79] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.79] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.79] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.79] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.79] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.79] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.accountsd.plist
+[55.79] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.79] machtrace: 10 kern_invalid(-3) = fdb83029
+[55.79] systrace: 10 gettimeofday(116) [2fd9fcd4 0 173df419 2fd9fb88] = 0 (34)
+[55.79] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.79] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.79] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.79] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.80] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.80] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.lockdown.plist
+[55.80] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.80] machtrace: 10 kern_invalid(-3) = fe359ff1
+[55.80] systrace: 10 gettimeofday(116) [2fd9fcd4 0 17bb63e1 2fd9fb88] = 0 (34)
+[55.80] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.80] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.80] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.80] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.80] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.80] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.DumpPanic.plist
+[55.81] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.81] machtrace: 10 kern_invalid(-3) = fea7c17d
+[55.81] systrace: 10 gettimeofday(116) [2fd9fcd4 0 182d856d 2fd9fb88] = 0 (34)
+[55.81] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.81] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.81] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.81] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.81] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.81] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.racoon.plist
+[55.81] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.82] machtrace: 10 kern_invalid(-3) = ff236af1
+[55.82] systrace: 10 gettimeofday(116) [2fd9fcd4 0 18a92ee1 2fd9fb88] = 0 (34)
+[55.82] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.82] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.82] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.82] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.82] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.82] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.search.appindexer.plist
+[55.82] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.82] machtrace: 10 kern_invalid(-3) = ff969d53
+[55.82] systrace: 10 gettimeofday(116) [2fd9fcd4 0 191c6143 2fd9fb88] = 0 (34)
+[55.82] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.82] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.82] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.83] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.83] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.83] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.atc.atwakeup.plist
+[55.83] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.83] machtrace: 10 kern_invalid(-3) = 5fd58
+[55.83] systrace: 10 gettimeofday(116) [2fd9fcd4 0 198bc148 2fd9fb88] = 0 (34)
+[55.83] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.83] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.83] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.83] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.84] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.84] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.scrod.plist
+[55.84] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.84] machtrace: 10 kern_invalid(-3) = 8d3120
+[55.84] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1a12f510 2fd9fb88] = 0 (34)
+[55.84] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.84] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.84] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.84] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.84] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.84] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.afcd.plist
+[55.85] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.85] machtrace: 10 kern_invalid(-3) = 109264c
+[55.85] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1a8eea3c 2fd9fb88] = 0 (34)
+[55.85] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.85] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.85] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.85] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.85] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.85] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.BTServer.map.plist
+[55.85] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.86] machtrace: 10 kern_invalid(-3) = 18529e4
+[55.86] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1b0aedd4 2fd9fb88] = 0 (34)
+[55.86] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.86] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.86] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.86] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.86] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.86] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.crashreportcopymobile.plist
+[55.86] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.86] machtrace: 10 kern_invalid(-3) = 1f7f14e
+[55.86] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1b7db53e 2fd9fb88] = 0 (34)
+[55.86] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.86] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.86] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.87] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.87] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.87] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.L65d.mobile.plist
+[55.87] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.87] machtrace: 10 kern_invalid(-3) = 2662adb
+[55.87] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1bebeecb 2fd9fb88] = 0 (34)
+[55.87] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.87] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.87] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.87] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.88] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.88] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.SCHelper-embedded.plist
+[55.88] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.88] machtrace: 10 kern_invalid(-3) = 2e38500
+[55.88] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1c6948f0 2fd9fb88] = 0 (34)
+[55.88] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.88] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.88] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.88] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.88] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.88] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.weibod.plist
+[55.89] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.89] machtrace: 10 kern_invalid(-3) = 362acae
+[55.89] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1ce8709e 2fd9fb88] = 0 (34)
+[55.89] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.89] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.89] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.89] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.89] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.89] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ubd.plist
+[55.89] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.89] machtrace: 10 kern_invalid(-3) = 3dddf24
+[55.89] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1d63a314 2fd9fb88] = 0 (34)
+[55.90] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.90] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.90] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.90] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.90] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.90] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.profile_janitor.plist
+[55.90] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.90] machtrace: 10 kern_invalid(-3) = 44f9f56
+[55.90] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1dd56346 2fd9fb88] = 0 (34)
+[55.90] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.90] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.90] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.90] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.91] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.91] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.wifiFirmwareLoader.plist
+[55.91] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.91] machtrace: 10 kern_invalid(-3) = 4c407d1
+[55.91] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1e49cbc1 2fd9fb88] = 0 (34)
+[55.91] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.91] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.91] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.91] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.91] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.92] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ReportCrash.StackShot.plist
+[55.92] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.92] machtrace: 10 kern_invalid(-3) = 53d37db
+[55.92] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1ec2fbcb 2fd9fb88] = 0 (34)
+[55.92] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.92] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.92] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.92] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.92] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.92] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.powerd.plist
+[55.92] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.92] machtrace: 10 kern_invalid(-3) = 5ae5f67
+[55.93] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1f342357 2fd9fb88] = 0 (34)
+[55.93] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.93] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.93] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.93] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.93] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.93] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.lskdd.plist
+[55.93] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.93] machtrace: 10 kern_invalid(-3) = 61c5471
+[55.93] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1fa21861 2fd9fb88] = 0 (34)
+[55.93] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.93] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.94] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.94] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.94] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.94] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mediaserverd.plist
+[55.94] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.94] machtrace: 10 kern_invalid(-3) = 6993062
+[55.94] systrace: 10 gettimeofday(116) [2fd9fcd4 0 201ef452 2fd9fb88] = 0 (34)
+[55.94] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.94] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.94] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.94] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.95] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.95] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.securekeyvaultd.K93.plist
+[55.95] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.95] machtrace: 10 kern_invalid(-3) = 70bf096
+[55.95] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2091b486 2fd9fb88] = 0 (34)
+[55.95] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.95] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.95] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.95] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.95] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.95] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.keybagd.plist
+[55.96] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.96] machtrace: 10 kern_invalid(-3) = 7893eb6
+[55.96] systrace: 10 gettimeofday(116) [2fd9fcd4 0 210f02a6 2fd9fb88] = 0 (34)
+[55.96] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.96] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.96] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.96] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.96] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.96] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.geod.plist
+[55.96] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.96] machtrace: 10 kern_invalid(-3) = 80fe4a9
+[55.97] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2195a899 2fd9fb88] = 0 (34)
+[55.97] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.97] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.97] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.97] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.97] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.97] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.sharktrace.plist
+[55.97] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.97] machtrace: 10 kern_invalid(-3) = 87fef5b
+[55.97] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2205b34b 2fd9fb88] = 0 (34)
+[55.97] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.97] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.98] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.98] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.98] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.98] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.CommCenterClassic.plist
+[55.98] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.98] machtrace: 10 kern_invalid(-3) = 8fe7260
+[55.98] systrace: 10 gettimeofday(116) [2fd9fcd4 0 22843650 2fd9fb88] = 0 (34)
+[55.98] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.98] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.98] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.98] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.99] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.99] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.usb_device_arbitrator.plist
+[55.99] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[55.99] machtrace: 10 kern_invalid(-3) = 9742c98
+[55.99] systrace: 10 gettimeofday(116) [2fd9fcd4 0 22f9f088 2fd9fb88] = 0 (34)
+[55.99] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.99] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.99] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[55.99] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[55.99] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[55.99] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.munchd.plist
+[56.00] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.00] machtrace: 10 kern_invalid(-3) = 9f0ef4c
+[56.00] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2376b33c 2fd9fb88] = 0 (34)
+[56.00] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.00] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.00] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.00] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.00] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.00] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.recentsd.plist
+[56.00] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.00] machtrace: 10 kern_invalid(-3) = a620ad3
+[56.00] systrace: 10 gettimeofday(116) [2fd9fcd4 0 23e7cec3 2fd9fb88] = 0 (34)
+[56.00] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.01] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.01] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.01] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.01] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.01] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.twitterd.plist
+[56.01] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.01] machtrace: 10 kern_invalid(-3) = ad0eb71
+[56.01] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2456af61 2fd9fb88] = 0 (34)
+[56.01] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.01] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.01] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.01] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.02] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.02] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mediacontrold.plist
+[56.02] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.02] machtrace: 10 kern_invalid(-3) = b4d5a02
+[56.02] systrace: 10 gettimeofday(116) [2fd9fcd4 0 24d31df2 2fd9fb88] = 0 (34)
+[56.02] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.02] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.02] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.02] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.02] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.02] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.AOSNotification.plist
+[56.03] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.03] machtrace: 10 kern_invalid(-3) = bbfbedd
+[56.03] systrace: 10 gettimeofday(116) [2fd9fcd4 0 254582cd 2fd9fb88] = 0 (34)
+[56.03] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.03] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.03] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.03] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.03] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.03] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.UserEventAgent-System.plist
+[56.03] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.04] machtrace: 10 kern_invalid(-3) = c3dcae4
+[56.04] systrace: 10 gettimeofday(116) [2fd9fcd4 0 25c38ed4 2fd9fb88] = 0 (34)
+[56.04] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.04] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.04] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.04] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.04] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.04] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.syslogd.plist
+[56.04] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.04] machtrace: 10 kern_invalid(-3) = cac7ca2
+[56.04] systrace: 10 gettimeofday(116) [2fd9fcd4 0 26324092 2fd9fb88] = 0 (34)
+[56.04] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.04] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.04] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.05] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.16] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.16] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.tccd.plist
+[56.16] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.16] machtrace: 10 kern_invalid(-3) = 13947b9b
+[56.16] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2d1a3f8b 2fd9fb88] = 0 (34)
+[56.16] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.16] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.16] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.16] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.16] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.16] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.securityd.plist
+[56.16] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.17] machtrace: 10 kern_invalid(-3) = 14061b58
+[56.17] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2d8bdf48 2fd9fb88] = 0 (34)
+[56.17] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.17] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.17] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.17] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.17] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.17] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.calaccessd.plist
+[56.17] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.17] machtrace: 10 kern_invalid(-3) = 14837449
+[56.17] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2e093839 2fd9fb88] = 0 (34)
+[56.17] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.18] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.18] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.18] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.18] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.18] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.itdbprep.server.plist
+[56.18] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.18] machtrace: 10 kern_invalid(-3) = 14f39704
+[56.18] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2e795af4 2fd9fb88] = 0 (34)
+[56.18] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.18] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.18] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.18] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.19] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.19] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.wifi.wapic.plist
+[56.19] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.19] machtrace: 10 kern_invalid(-3) = 1565f376
+[56.19] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2eebb766 2fd9fb88] = 0 (34)
+[56.19] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.19] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.19] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.19] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.19] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.19] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.fud.plist
+[56.20] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.20] machtrace: 10 kern_invalid(-3) = 15e1f10c
+[56.20] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2f67b4fc 2fd9fb88] = 0 (34)
+[56.20] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.20] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.20] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.20] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.20] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.20] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.OTACrashCopier.plist
+[56.20] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.20] machtrace: 10 kern_invalid(-3) = 1654ab3d
+[56.20] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2fda6f2d 2fd9fb88] = 0 (34)
+[56.21] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.21] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.21] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.21] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.21] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.21] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.aggregated.plist
+[56.21] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.21] machtrace: 10 kern_invalid(-3) = 16c419ae
+[56.21] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3049dd9e 2fd9fb88] = 0 (34)
+[56.21] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.21] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.21] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.22] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.22] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.22] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.nfsconf.plist
+[56.22] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.22] machtrace: 10 kern_invalid(-3) = 174073d1
+[56.22] systrace: 10 gettimeofday(116) [2fd9fcd4 0 30c637c1 2fd9fb88] = 0 (34)
+[56.22] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.22] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.22] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.22] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.23] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.23] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.MobileFileIntegrity.plist
+[56.23] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.23] machtrace: 10 kern_invalid(-3) = 17c06dd6
+[56.23] systrace: 10 gettimeofday(116) [2fd9fcd4 0 314631c6 2fd9fb88] = 0 (34)
+[56.23] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.23] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.23] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.23] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.23] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.23] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.AddressBook.plist
+[56.24] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.24] machtrace: 10 kern_invalid(-3) = 183c0ee0
+[56.24] systrace: 10 gettimeofday(116) [2fd9fcd4 0 31c1d2d0 2fd9fb88] = 0 (34)
+[56.24] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.24] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.24] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.24] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.24] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.24] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.BTServer.avrcp.plist
+[56.24] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.24] machtrace: 10 kern_invalid(-3) = 18ae62e7
+[56.24] systrace: 10 gettimeofday(116) [2fd9fcd4 0 323426d7 2fd9fb88] = 0 (34)
+[56.24] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.25] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.25] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.25] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.25] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.25] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.syncdefaultsd.plist
+[56.25] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.25] machtrace: 10 kern_invalid(-3) = 191ddaf6
+[56.25] systrace: 10 gettimeofday(116) [2fd9fcd4 0 32a39ee6 2fd9fb88] = 0 (34)
+[56.25] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.25] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.25] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.25] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.26] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.26] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.SpringBoard.plist
+[56.26] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.26] machtrace: 10 kern_invalid(-3) = 199a9673
+[56.26] systrace: 10 gettimeofday(116) [2fd9fcd4 0 33205a63 2fd9fb88] = 0 (34)
+[56.26] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.26] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.26] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.26] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.26] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.26] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.cvmsServ.plist
+[56.27] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.27] machtrace: 10 kern_invalid(-3) = 1a0bf416
+[56.27] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3391b806 2fd9fb88] = 0 (34)
+[56.27] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.27] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.27] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.27] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.27] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.27] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.CommCenterMobileHelper.plist
+[56.27] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.27] machtrace: 10 kern_invalid(-3) = 1a8a2560
+[56.28] systrace: 10 gettimeofday(116) [2fd9fcd4 0 340fe950 2fd9fb88] = 0 (34)
+[56.28] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.28] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.28] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.28] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.28] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.28] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mDNSResponder.plist
+[56.28] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.28] machtrace: 10 kern_invalid(-3) = 1afb5ef3
+[56.28] systrace: 10 gettimeofday(116) [2fd9fcd4 0 348122e3 2fd9fb88] = 0 (34)
+[56.28] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.28] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.28] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.29] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.29] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.29] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ReportCrash.plist
+[56.29] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.29] machtrace: 10 kern_invalid(-3) = 1b6ec9d3
+[56.29] systrace: 10 gettimeofday(116) [2fd9fcd4 0 34f48dc3 2fd9fb88] = 0 (34)
+[56.29] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.29] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.29] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.29] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.30] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.30] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.itunescloudd.plist
+[56.30] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.30] machtrace: 10 kern_invalid(-3) = 1beb600e
+[56.30] systrace: 10 gettimeofday(116) [2fd9fcd4 0 357123fe 2fd9fb88] = 0 (34)
+[56.30] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.30] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.30] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.30] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.30] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.30] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobilecheckpoint.checkpointd.plist
+[56.30] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.31] machtrace: 10 kern_invalid(-3) = 1c5ff3ce
+[56.31] systrace: 10 gettimeofday(116) [2fd9fcd4 0 35e5b7be 2fd9fb88] = 0 (34)
+[56.31] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.31] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.31] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.31] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.31] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.31] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.vsassetd.plist
+[56.31] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.31] machtrace: 10 kern_invalid(-3) = 1cdbbc82
+[56.31] systrace: 10 gettimeofday(116) [2fd9fcd4 0 36618072 2fd9fb88] = 0 (34)
+[56.31] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.32] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.32] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.32] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.32] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.32] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.hpfd.mobile.plist
+[56.32] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.32] machtrace: 10 kern_invalid(-3) = 1d4b24f1
+[56.32] systrace: 10 gettimeofday(116) [2fd9fcd4 0 36d0e8e1 2fd9fb88] = 0 (34)
+[56.32] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.32] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.32] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.32] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.33] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.33] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.assertion_agent.plist
+[56.33] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.33] machtrace: 10 kern_invalid(-3) = 1dbec5e7
+[56.33] systrace: 10 gettimeofday(116) [2fd9fcd4 0 374489d7 2fd9fb88] = 0 (34)
+[56.33] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.33] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.33] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.33] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.33] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.33] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.CommCenterRootHelper.plist
+[56.34] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.34] machtrace: 10 kern_invalid(-3) = 1e3bb77b
+[56.34] systrace: 10 gettimeofday(116) [2fd9fcd4 0 37c17b6b 2fd9fb88] = 0 (34)
+[56.34] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.34] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.34] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.34] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.34] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.34] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.imavagent.plist
+[56.35] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.35] machtrace: 10 kern_invalid(-3) = 1ecf8a07
+[56.35] systrace: 10 gettimeofday(116) [2fd9fcd4 0 38554df7 2fd9fb88] = 0 (34)
+[56.35] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.35] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.35] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.35] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.35] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.35] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ReportCrash.SafetyNet.plist
+[56.35] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.35] machtrace: 10 kern_invalid(-3) = 1f4e4322
+[56.36] systrace: 10 gettimeofday(116) [2fd9fcd4 0 38d40712 2fd9fb88] = 0 (34)
+[56.36] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.36] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.36] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.36] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.36] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.36] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.daily.plist
+[56.36] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.36] machtrace: 10 kern_invalid(-3) = 1fbd05b3
+[56.36] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3942c9a3 2fd9fb88] = 0 (34)
+[56.36] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.36] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.36] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.36] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.37] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.37] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.CrashHousekeeping.plist
+[56.37] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.37] machtrace: 10 kern_invalid(-3) = 20307a31
+[56.37] systrace: 10 gettimeofday(116) [2fd9fcd4 0 39b63e21 2fd9fb88] = 0 (34)
+[56.37] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.37] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.37] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.37] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.38] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.38] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.notification_proxy.plist
+[56.38] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.38] machtrace: 10 kern_invalid(-3) = 20af622c
+[56.38] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3a35261c 2fd9fb88] = 0 (34)
+[56.38] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.38] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.38] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.38] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.38] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.38] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.backboardd.plist
+[56.38] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.39] machtrace: 10 kern_invalid(-3) = 21212860
+[56.39] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3aa6ec50 2fd9fb88] = 0 (34)
+[56.39] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.39] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.39] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.39] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.39] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.39] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.softwareupdated.plist
+[56.39] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.39] machtrace: 10 kern_invalid(-3) = 219fce40
+[56.39] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3b259230 2fd9fb88] = 0 (34)
+[56.39] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.40] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.40] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.40] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.40] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.40] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.obliteration.plist
+[56.40] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.40] machtrace: 10 kern_invalid(-3) = 2210645d
+[56.40] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3b96284d 2fd9fb88] = 0 (35)
+[56.40] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.40] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.40] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.40] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.41] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.41] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.assistivetouchd.plist
+[56.41] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.41] machtrace: 10 kern_invalid(-3) = 22833096
+[56.41] systrace: 10 gettimeofday(116) [2fd9fcd4 0 6e2a86 2fd9fb88] = 0 (35)
+[56.41] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.41] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.41] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.41] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.41] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.41] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.lsd.plist
+[56.42] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.42] machtrace: 10 kern_invalid(-3) = 22fe2358
+[56.42] systrace: 10 gettimeofday(116) [2fd9fcd4 0 e91d48 2fd9fb88] = 0 (35)
+[56.42] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.42] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.42] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.42] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.42] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.42] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.NetworkBrowserAgent.plist
+[56.42] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.42] machtrace: 10 kern_invalid(-3) = 23718a9d
+[56.42] systrace: 10 gettimeofday(116) [2fd9fcd4 0 15c848d 2fd9fb88] = 0 (35)
+[56.43] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.43] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.43] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.43] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.43] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.43] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.ReportCrash.Jetsam.plist
+[56.43] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.43] machtrace: 10 kern_invalid(-3) = 23e1d502
+[56.43] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1cccef2 2fd9fb88] = 0 (35)
+[56.43] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.43] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.43] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.44] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.44] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.44] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.cvmsCompAgent_armv7.plist
+[56.44] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.44] machtrace: 10 kern_invalid(-3) = 245ffb7b
+[56.44] systrace: 10 gettimeofday(116) [2fd9fcd4 0 24af56b 2fd9fb88] = 0 (35)
+[56.44] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.44] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.44] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.44] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.44] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.45] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.notifyd.plist
+[56.45] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.45] machtrace: 10 kern_invalid(-3) = 24d19b38
+[56.45] systrace: 10 gettimeofday(116) [2fd9fcd4 0 2bc9528 2fd9fb88] = 0 (35)
+[56.45] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.45] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.45] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.45] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.45] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.45] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.prdaily.plist
+[56.45] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.46] machtrace: 10 kern_invalid(-3) = 254eae73
+[56.46] systrace: 10 gettimeofday(116) [2fd9fcd4 0 339a863 2fd9fb88] = 0 (35)
+[56.46] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.46] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.46] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.46] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.46] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.46] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.usbptpd.plist
+[56.46] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.46] machtrace: 10 kern_invalid(-3) = 25c0b58e
+[56.46] systrace: 10 gettimeofday(116) [2fd9fcd4 0 3abaf7e 2fd9fb88] = 0 (35)
+[56.46] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.46] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.47] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.47] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.47] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.47] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.cfnetwork.AuthBrokerAgent.plist
+[56.47] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.47] machtrace: 10 kern_invalid(-3) = 2632e7ee
+[56.47] systrace: 10 gettimeofday(116) [2fd9fcd4 0 41de1de 2fd9fb88] = 0 (35)
+[56.47] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.47] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.47] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.47] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.48] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.48] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.apsd.plist
+[56.48] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.48] machtrace: 10 kern_invalid(-3) = 26b7f407
+[56.48] systrace: 10 gettimeofday(116) [2fd9fcd4 0 4a2edf7 2fd9fb88] = 0 (35)
+[56.48] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.48] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.48] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.48] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.48] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.48] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.vibrationmanagerd.plist
+[56.49] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.49] machtrace: 10 kern_invalid(-3) = 272af789
+[56.49] systrace: 10 gettimeofday(116) [2fd9fcd4 0 515f179 2fd9fb88] = 0 (35)
+[56.49] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.49] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.49] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.49] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.49] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.49] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.iaptransportd.plist
+[56.49] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.49] machtrace: 10 kern_invalid(-3) = 27a8313b
+[56.50] systrace: 10 gettimeofday(116) [2fd9fcd4 0 5932b2b 2fd9fb88] = 0 (35)
+[56.50] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.50] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.50] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.50] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.50] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.50] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.sandboxd.plist
+[56.50] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.50] machtrace: 10 kern_invalid(-3) = 2816bee9
+[56.50] systrace: 10 gettimeofday(116) [2fd9fcd4 0 601b8d9 2fd9fb88] = 0 (35)
+[56.50] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.50] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.50] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.51] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.51] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.51] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.CommCenterLite.plist
+[56.51] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.51] machtrace: 10 kern_invalid(-3) = 28890e22
+[56.51] systrace: 10 gettimeofday(116) [2fd9fcd4 0 6740812 2fd9fb88] = 0 (35)
+[56.51] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.51] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.51] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.51] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.51] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.52] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.sociald.plist
+[56.52] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.52] machtrace: 10 kern_invalid(-3) = 29006369
+[56.52] systrace: 10 gettimeofday(116) [2fd9fcd4 0 6eb5d59 2fd9fb88] = 0 (35)
+[56.52] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.52] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.52] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.52] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.52] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.52] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mtmergeprops.plist
+[56.52] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.52] machtrace: 10 kern_invalid(-3) = 297265b6
+[56.53] systrace: 10 gettimeofday(116) [2fd9fcd4 0 75d5fa6 2fd9fb88] = 0 (35)
+[56.53] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.53] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.53] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.53] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.53] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.53] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.certui.relay.plist
+[56.53] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.53] machtrace: 10 kern_invalid(-3) = 29e18ad6
+[56.53] systrace: 10 gettimeofday(116) [2fd9fcd4 0 7cc84c6 2fd9fb88] = 0 (35)
+[56.53] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.53] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.54] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.54] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.54] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.54] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.backupd.plist
+[56.54] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.54] machtrace: 10 kern_invalid(-3) = 2a5ed1c0
+[56.54] systrace: 10 gettimeofday(116) [2fd9fcd4 0 849cbb0 2fd9fb88] = 0 (35)
+[56.54] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.54] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.54] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.54] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.55] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.55] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.iapd.plist
+[56.55] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.55] machtrace: 10 kern_invalid(-3) = 2acf97f1
+[56.55] systrace: 10 gettimeofday(116) [2fd9fcd4 0 8ba91e1 2fd9fb88] = 0 (35)
+[56.55] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.55] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.55] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.55] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.55] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.55] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.voiced.plist
+[56.56] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.56] machtrace: 10 kern_invalid(-3) = 2b4b6f11
+[56.56] systrace: 10 gettimeofday(116) [2fd9fcd4 0 9366901 2fd9fb88] = 0 (35)
+[56.56] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.56] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.56] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.56] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.56] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.56] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.aslmanager.plist
+[56.56] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.56] machtrace: 10 kern_invalid(-3) = 2bbcc1e2
+[56.56] systrace: 10 gettimeofday(116) [2fd9fcd4 0 9a7bbd2 2fd9fb88] = 0 (35)
+[56.56] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.56] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.57] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.57] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.57] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.57] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.lockbot.plist
+[56.57] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.57] machtrace: 10 kern_invalid(-3) = 2c2cd4fd
+[56.57] systrace: 10 gettimeofday(116) [2fd9fcd4 0 a17ceed 2fd9fb88] = 0 (35)
+[56.57] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.57] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.57] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.57] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.58] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.58] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobileassetd.plist
+[56.58] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.58] machtrace: 10 kern_invalid(-3) = 2ca9e838
+[56.58] systrace: 10 gettimeofday(116) [2fd9fcd4 0 a94e228 2fd9fb88] = 0 (35)
+[56.58] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.58] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.58] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.58] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.58] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.58] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.printd.plist
+[56.59] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.59] machtrace: 10 kern_invalid(-3) = 2d1afef1
+[56.59] systrace: 10 gettimeofday(116) [2fd9fcd4 0 b05f8e1 2fd9fb88] = 0 (35)
+[56.59] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.59] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.59] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.59] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.59] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.59] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mediaremoted.plist
+[56.59] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.60] machtrace: 10 kern_invalid(-3) = 2da932c9
+[56.60] systrace: 10 gettimeofday(116) [2fd9fcd4 0 b942cb9 2fd9fb88] = 0 (35)
+[56.60] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.60] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.60] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.60] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.60] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.60] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.librariand.plist
+[56.60] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.60] machtrace: 10 kern_invalid(-3) = 2e1acb51
+[56.60] systrace: 10 gettimeofday(116) [2fd9fcd4 0 c05c541 2fd9fb88] = 0 (35)
+[56.60] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.60] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.61] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.61] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.61] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.61] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.powerlog.plist
+[56.61] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.61] machtrace: 10 kern_invalid(-3) = 2e89e5a0
+[56.61] systrace: 10 gettimeofday(116) [2fd9fcd4 0 c74df90 2fd9fb88] = 0 (35)
+[56.61] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.61] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.61] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.61] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.62] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.62] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.crash_mover.plist
+[56.62] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.62] machtrace: 10 kern_invalid(-3) = 2f06435d
+[56.62] systrace: 10 gettimeofday(116) [2fd9fcd4 0 cf13d4d 2fd9fb88] = 0 (35)
+[56.62] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.62] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.62] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.62] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.62] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.62] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.AdminLite.plist
+[56.63] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.63] machtrace: 10 kern_invalid(-3) = 2f7822ce
+[56.63] systrace: 10 gettimeofday(116) [2fd9fcd4 0 d631cbe 2fd9fb88] = 0 (35)
+[56.63] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.63] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.63] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.63] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.63] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.63] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.aggregated.dbservice.plist
+[56.63] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.63] machtrace: 10 kern_invalid(-3) = 2ff5f189
+[56.63] systrace: 10 gettimeofday(116) [2fd9fcd4 0 de0eb79 2fd9fb88] = 0 (35)
+[56.64] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.64] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.64] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.64] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.64] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.64] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.fairplayd.K93.plist
+[56.64] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.64] machtrace: 10 kern_invalid(-3) = 30660973
+[56.64] systrace: 10 gettimeofday(116) [2fd9fcd4 0 e510363 2fd9fb88] = 0 (35)
+[56.64] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.64] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.64] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.64] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.65] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.65] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.UIKit.pasteboardd.plist
+[56.65] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.65] machtrace: 10 kern_invalid(-3) = 30d93707
+[56.65] systrace: 10 gettimeofday(116) [2fd9fcd4 0 ec430f7 2fd9fb88] = 0 (35)
+[56.65] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.65] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.65] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.65] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.65] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.66] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.mobile.audio_device_arbitrator.plist
+[56.66] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.66] machtrace: 10 kern_invalid(-3) = 3158d0e4
+[56.66] systrace: 10 gettimeofday(116) [2fd9fcd4 0 f43cad4 2fd9fb88] = 0 (35)
+[56.66] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.66] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.66] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.66] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.66] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.66] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.MobileInternetSharing.plist
+[56.66] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.67] machtrace: 10 kern_invalid(-3) = 31ccaf27
+[56.67] systrace: 10 gettimeofday(116) [2fd9fcd4 0 fb7a917 2fd9fb88] = 0 (35)
+[56.67] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.67] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.67] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.67] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.67] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.67] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.datamigrator.plist
+[56.67] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.67] machtrace: 10 kern_invalid(-3) = 323ce2b6
+[56.67] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1027dca6 2fd9fb88] = 0 (35)
+[56.67] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.67] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.68] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.68] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.68] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.68] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.timed.plist
+[56.68] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.68] machtrace: 10 kern_invalid(-3) = 32b97689
+[56.68] systrace: 10 gettimeofday(116) [2fd9fcd4 0 10a47079 2fd9fb88] = 0 (35)
+[56.68] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.68] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.68] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.68] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.69] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.69] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.awdd.plist
+[56.69] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.69] machtrace: 10 kern_invalid(-3) = 332aa1b1
+[56.69] systrace: 10 gettimeofday(116) [2fd9fcd4 0 11159ba1 2fd9fb88] = 0 (35)
+[56.69] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.69] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.69] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.69] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.69] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.69] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.cfnetwork.cfnetworkagent.plist
+[56.70] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.70] machtrace: 10 kern_invalid(-3) = 33a94ec7
+[56.70] systrace: 10 gettimeofday(116) [2fd9fcd4 0 119448b7 2fd9fb88] = 0 (35)
+[56.70] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.70] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.70] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.70] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.70] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.70] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.managedconfiguration.profiled.plist
+[56.70] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.70] machtrace: 10 kern_invalid(-3) = 341e9a6c
+[56.70] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1209945c 2fd9fb88] = 0 (35)
+[56.71] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.71] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.71] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.71] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.71] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.71] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.wifid.plist
+[56.71] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.71] machtrace: 10 kern_invalid(-3) = 348dca5d
+[56.71] systrace: 10 gettimeofday(116) [2fd9fcd4 0 1278c44d 2fd9fb88] = 0 (35)
+[56.71] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.71] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.71] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.72] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.72] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.72] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.L65ancd.mobile.plist
+[56.72] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.72] machtrace: 10 kern_invalid(-3) = 35131fc7
+[56.72] systrace: 10 gettimeofday(116) [2fd9fcd4 0 12fe19b7 2fd9fb88] = 0 (35)
+[56.72] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.72] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.72] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.72] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.73] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.73] systrace: 10 stat64 path /System/Library/LaunchDaemons/com.apple.coresymbolicationd.plist
+[56.73] systrace: 10 stat64(338) [2fda0c4c 2fda06c4 ffffffff 2fd9fb88] = 2 (0)
+[56.73] machtrace: 10 kern_invalid(-3) = 35955bec
+[56.73] systrace: 10 gettimeofday(116) [2fd9fcd4 0 138055dc 2fd9fb88] = 0 (35)
+[56.73] systrace: 10 __sysctl(202) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.73] systrace: 10 getuid(24) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.73] systrace: 10 getgid(47) [2fd9fb8c 2 2fd9fb98 2fd9fb88] = 0 (0)
+[56.73] machmsg: 10 send id 404 to 507 reply 107 size 188 option 3000003 rcv 107: 0
+[56.73] machmsg: 10 received id 504 size 36 bits 12 retcode 44e
+[56.80] machtrace: 10 host_self_trap(-29) = 1003
+[56.80] machmsg: 10 send id 205 to 1003 reply 107 size 24 option 3 rcv 107: 0
+[56.80] machmsg: 10 received id 305 size 44 bits 80000012 retcode 0
+[56.80] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[56.83] machmsg: 10 send id 2809 to 1103 reply 107 size 52 option 3 rcv 107: 0
+[56.83] machmsg: 10 received id 2909 size 44 bits 80000012 retcode 0
+[56.83] machmsg: 10 send id 2832 to 1007 reply 107 size 40 option 3 rcv 107: 0
+[56.83] machmsg: 10 received id 2932 size 36 bits 12 retcode 0
+[56.83] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[56.83] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[56.83] systrace: 10 __sysctl(202) [2fda17c8 2 2fda17c4 2fda17c0] = 0 (0)
+[56.83] systrace: 10 stat64 path /usr/sbin/BootCacheControl
+[56.83] systrace: 10 stat64(338) [66bb7 2fda17f0 2fda17c4 2fda17c0] = 2 (0)
+[56.84] machtrace: 10 host_self_trap(-29) = 1107
+[56.84] machmsg: 10 send id 205 to 1107 reply 107 size 24 option 3 rcv 107: 0
+[56.84] machmsg: 10 received id 305 size 44 bits 80000012 retcode 0
+[56.84] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[56.84] machmsg: 10 send id 2809 to 100b reply 107 size 64 option 3 rcv 107: 0
+[56.84] machmsg: 10 received id 2909 size 44 bits 80000012 retcode 0
+[56.84] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[56.84] machmsg: 10 send id 2805 to 110b reply 107 size 56 option 3 rcv 107: 0
+[56.84] machmsg: 10 received id 2905 size 36 bits 12 retcode e00002f0
+[56.84] machtrace: 10 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[56.84] machmsg: 10 send id 416 to 507 reply 107 size 48 option 3 rcv 107: 0
+[56.84] machmsg: 10 received id 516 size 36 bits 12 retcode 1
+[88.00] systrace: 10 close(6) [3 0 0 2fda1958] = 0 (0)
+[88.00] procexit: pid 10 (launchctl) status 0x0
+[100.00] 
+[100.00] PE_PXA988: pxa_save_after reached, saving the log and resetting

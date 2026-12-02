@@ -17,13 +17,16 @@ SUM=$(sha256sum "$IMG" | cut -d' ' -f1)
 TYPE=$($A shell 'dd if=/dev/block/mmcblk1 bs=1 skip=466 count=1 2>/dev/null | od -b' | awk 'NR==1{print $2}' | tr -d '\r')
 [ "$TYPE" = 257 ] || { echo "partition 2 is type (octal) '$TYPE', not 0xAF: run format-card.sh"; exit 1; }
 P2=$($A shell "awk '\$4==\"mmcblk1p2\"{print \$3}' /proc/partitions" | tr -d '\r')
-[ -n "$P2" ] && [ $((P2 * 1024)) -ge "$BYTES" ] || { echo "partition 2 too small ($P2 KiB)"; exit 1; }
+[ -n "$P2" ] || { echo "no partition 2"; exit 1; }
 # The partition must be exactly the volume's size: HFS+ keeps its alternate volume header in the
-# partition's second-to-last sector, and fsck_hfs -q (launchctl's boot check) fails with exit 8 when
-# the partition is bigger than the volume. Shrink entry 2's length (MBR offset 474, LE32 sectors) to
-# match; nothing else on the card changes.
+# partition's second-to-last sector, where fsck looks for it. Set entry 2's length (MBR offset 474,
+# LE32 sectors) to the image's, growing or shrinking p2 in place; nothing else on the card changes.
+# p2 is the last partition, so growing only needs room before the end of the card.
 if [ $((P2 * 1024)) -ne "$BYTES" ]; then
   SECT=$((BYTES / 512))
+  CARD=$(( $($A shell "awk '\$4==\"mmcblk1\"{print \$3}' /proc/partitions" | tr -d '\r') * 2 ))
+  START2=$(( $($A shell 'cat /sys/block/mmcblk1/mmcblk1p2/start' | tr -d '\r') ))
+  [ $((START2 + SECT)) -le "$CARD" ] || { echo "the image does not fit on the card after p2's start"; exit 1; }
   echo "partition 2 is $P2 KiB, the image $((BYTES / 1024)) KiB: setting its length to $SECT sectors"
   LEN=$IOS/build/card/p2len.bin       # not /tmp: adb.exe cannot see Git Bash's /tmp
   printf "$(printf '\\x%02x\\x%02x\\x%02x\\x%02x' $((SECT & 255)) $((SECT >> 8 & 255)) $((SECT >> 16 & 255)) $((SECT >> 24 & 255)))" > "$LEN"

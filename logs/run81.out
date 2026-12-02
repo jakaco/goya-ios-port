@@ -1,0 +1,6 @@
+build/card/darwin/mach_kernel: 1 file pushed, 0 skipped. 23.9 MB/s (8208064 bytes in 0.327s)
+build/card/darwin/boot-args.txt: 1 file pushed, 0 skipped. 1.5 MB/s (140 bytes in 0.000s)
+build/card/darwin/SHA256SUMS: 1 file pushed, 0 skipped. 3.8 MB/s (322 bytes in 0.000s)
+boot-0001-crash.txt  cpu1.txt
+/sdpe/goya/logs/./: 2 files pulled, 0 skipped. 3.4 MB/s (43510 bytes in 0.012s)
+pulled to logs/device/run81

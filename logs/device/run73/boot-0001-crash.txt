@@ -1,0 +1,2213 @@
+goyalog: Windows boot 1, crash after 40 s, stop code 0x54494D45
+boot log 122956 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8208064 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B1FEC0 (entry 0x1741D8E0), ramdisk 0x17B20000, devicetree 0x19320000, boot_args 0x19321C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=40 ios7lab_vmabi=1 pxa_systrace_name=mDNSResponder pxa_systrace_max=1500"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82021c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011b000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Tue Dec  1 22:18:25 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80659000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32649
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.01] Initializing serial KDP
+[0.01] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=40 ios7lab_vmabi=1 pxa_systrace_name=mDNSResponder pxa_systrace_max=1500'
+[0.01] iBoot version: 
+[0.01] PE_init_iokit: starting IOKit now!
+[0.01] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.01] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.05] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[0.05] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[0.05] 	The Regents of the University of California. All rights reserved.
+[0.05] 
+[0.05] MAC Framework successfully initialized
+[0.09] using 3343 buffer headers and 3343 cluster IO buffer headers
+[0.09] AppleARMPE::start: Welcome to the NeXT generation.
+[0.10] IOMemoryMap::getVirtualAddress(0x10cd293000) called on 64b map; use ::getAddress()
+[0.10] Backtrace 0x80580657 0x80581c79 0x805655af 0x804e9015 0x804e8ae7 0x804e9c69 0x804e98cb
+[0.10]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd294000) called on 64b map; use ::getAddress()
+[0.10] Backtrace 0x80580667 0x80581c79 0x805655af 0x804e9015 0x804e8ae7 0x804e9c69 0x804e98cb
+[0.10]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[0.12] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[0.13] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[0.13] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[0.13] AppleARMCPU::start: registered processor with Mach subsystem.
+[0.13] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[1.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e68 cpsr 0x20000113 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000001
+[2.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e68 cpsr 0x20000113 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000001
+[2.09] MAC Framework enabling singlelabel support:  ->  ()
+[2.09] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[2.10] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[2.10] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[2.10] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[2.10] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[2.10] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[2.10] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[2.11] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[2.11] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[2.11] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[2.11] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[2.12] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[2.15] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[2.15] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[2.15] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[2.16] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[2.16] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[2.16] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[2.16] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[2.16] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[2.16] mbinit: done [40 MB total pool size, (27/13) split]
+[2.16] Pthread support ABORTS when sync kernel primitives misused
+[2.17] bsd_autoconf: calling kminit
+[2.17] lo0: attached
+[2.17] lo0: attached v2 protocol 30
+[2.18] gif0: attached
+[2.18] stf0: attached
+[2.19] Added memory device md0/rmd0 (02000000/0D000000) at 0000000080820000 for 0000000001800000
+[2.19] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[2.19] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[2.20] BSD root: disk0s2, major 14, minor 2
+[2.20] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[2.20] jnl: unknown-dev: replay_journal: from: 8232960 to: 63488 (joffset 0x14000)
+[2.26] goyasdhc: CMD23 accepted (card status 00000900): multi-block writes announce their length
+[2.33] jnl: unknown-dev: journal replay done.
+[2.34] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[2.34] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[2.34] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[2.36] ml_static_mfree: Released 0x13a pages at VA 0x806e6000, size:0x139ec0, last ppn: 0x17b1f
+[2.36] abort #1 data pc 0x8011981c far 0x806e6000 fsr 0x807 cpsr 0x600001d3
+[2.36] abort #2 data pc 0x8011981c far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #3 data pc 0x8011981c far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #4 data pc 0x8011981c far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #5 data pc 0x8011981c far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #6 data pc 0x8011981c far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #7 data pc 0x8011981c far 0x806ec000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #8 data pc 0x8011981c far 0x806ed000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #9 data pc 0x8011981c far 0x806ee000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #10 data pc 0x8011981c far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #11 data pc 0x8011981c far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #12 data pc 0x8011981c far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #13 data pc 0x8011981c far 0x806f2000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #14 data pc 0x8011981c far 0x806f3000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #15 data pc 0x8011981c far 0x806f4000 fsr 0x807 cpsr 0x200001d3
+[2.36] abort #16 data pc 0x8011981c far 0x806f5000 fsr 0x807 cpsr 0x200001d3
+[2.38] Serial keyboard started
+[2.38] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[2.38] attempting to start init of /sbin/launchd
+[2.38] exectrace: copyout name
+[2.38] exectrace: copyout argv
+[2.38] exectrace: execve
+[2.38] exectrace: exec_activate_image
+[2.38] exectrace: execargs_alloc
+[2.38] exectrace: namei
+[2.39] exectrace: check_permissions
+[2.39] exectrace: read header
+[2.41] exectrace: imgact
+[2.41] exectrace: load_machfile
+[2.41] dyld_slide: 0x00093000
+[2.44] dyld_slide: 0x00093000
+[2.47] exec_mach_imgact: mach_header = 94000, sp 2fd6cf54
+[2.68] IOS7LAB cache mapping 0 va=3289d000 size=09518000 offset=00000000 max=5 init=5
+[2.68] IOS7LAB cache mapping 1 va=3bdb5000 size=01aa6000 offset=09518000 max=23 init=23
+[2.68] IOS7LAB cache mapping 2 va=3d85b000 size=01b48000 offset=0afbe000 max=1 init=1
+[2.68] IOS7LAB cache mapping 3 va=3f3a3000 size=00125000 offset=0ea37000 max=1 init=1
+[2.83] Succesfully init slide_info with start_address: 0x9518000 region_size: 27942912 slide_header_size: 405504
+[3.02] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e218
+[4.01] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e218
+[5.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e218
+[6.00] PE_PXA988: watchdog runs at 256 ticks/s (1025 ticks in 4000 ms)
+[6.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e218
+[7.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e218
+[8.01] pcsample: pc 0x8011fce5 lr 0x80117f2d sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e218
+[8.29] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.29] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.34] com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+[8.34] com.apple.launchd                1        com.apple.launchd                                                1         *** Verbose boot, will log to /dev/console. ***
+[8.37] exectrace: execargs_alloc
+[8.37] exectrace: namei
+[8.37] exectrace: check_permissions
+[8.37] exectrace: read header
+[8.38] exectrace: imgact
+[8.38] exectrace: load_machfile
+[8.38] dyld_slide: 0x000cb000
+[8.38] dyld_slide: 0x000cb000
+[8.40] exec_mach_imgact: mach_header = cc000, sp 2fd34f0c
+[8.50] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.50] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.71] lo0: attached v2 protocol 2
+[8.71] lo0: attached v2 protocol 30
+[8.71] exectrace: exec_activate_image
+[8.71] exectrace: execargs_alloc
+[8.71] exectrace: namei
+[8.72] exectrace: exec_activate_image
+[8.72] exectrace: execargs_alloc
+[8.72] exectrace: namei
+[8.72] exectrace: exec_activate_image
+[8.72] exectrace: execargs_alloc
+[8.72] exectrace: namei
+[8.72] exectrace: exec_activate_image
+[8.72] exectrace: execargs_alloc
+[8.72] exectrace: namei
+[8.72] exectrace: check_permissions
+[8.72] exectrace: read header
+[8.73] exectrace: imgact
+[8.73] exectrace: load_machfile
+[8.73] dyld_slide: 0x00097000
+[8.73] dyld_slide: 0x00097000
+[8.73] exec_mach_imgact: mach_header = 98000, sp 2fd68f14
+[8.75] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.75] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.77] exectrace: exec_activate_image
+[8.77] exectrace: execargs_alloc
+[8.77] exectrace: namei
+[8.77] exectrace: check_permissions
+[8.77] exectrace: read header
+[8.79] exectrace: imgact
+[8.79] exectrace: load_machfile
+[8.79] dyld_slide: 0x00012000
+[8.80] dyld_slide: 0x00012000
+[8.82] exec_mach_imgact: mach_header = 13000, sp 2fdedef8
+[8.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.89] ** /dev/rdisk0s2 (NO WRITE)
+[8.89] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[8.92] ** Root file system
+[8.92]    Executing fsck_hfs (version diskdev_cmds-558.1~378).
+[8.96] procexit: pid 12 (fsck_hfs) status 0x0
+[8.96] abort #4096 data pc 0x2fe23e28 far 0x3ded741e fsr 0x7 cpsr 0x20000030
+[8.99] procexit: pid 11 (fsck) status 0x0
+[9.01] pcsample: pc 0x8011fce5 lr 0x8002d1e1 sp 0xd659bd90 cpsr 0x60000053 r0 0x00000000 r7 0xd659bdac r12 0xc126e7c4
+[9.01] exectrace: exec_activate_image
+[9.01] exectrace: execargs_alloc
+[9.01] exectrace: namei
+[9.01] exectrace: exec_activate_image
+[9.01] exectrace: execargs_alloc
+[9.01] exectrace: namei
+[9.01] exectrace: exec_activate_image
+[9.01] exectrace: execargs_alloc
+[9.01] exectrace: namei
+[9.01] exectrace: exec_activate_image
+[9.01] exectrace: execargs_alloc
+[9.01] exectrace: namei
+[9.01] exectrace: check_permissions
+[9.01] exectrace: read header
+[9.02] exectrace: imgact
+[9.02] exectrace: load_machfile
+[9.02] dyld_slide: 0x000b3000
+[9.02] dyld_slide: 0x000b3000
+[9.02] exec_mach_imgact: mach_header = b4000, sp 2fd4cf08
+[9.04] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.04] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.05] exectrace: exec_activate_image
+[9.05] exectrace: execargs_alloc
+[9.05] exectrace: namei
+[9.05] exectrace: check_permissions
+[9.05] exectrace: read header
+[9.06] exectrace: imgact
+[9.06] exectrace: load_machfile
+[9.06] dyld_slide: 0x0007d000
+[9.06] dyld_slide: 0x0007d000
+[9.08] exec_mach_imgact: mach_header = 7e000, sp 2fd82ed4
+[9.11] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.11] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.13] hfs: Removed 0 orphaned / unlinked files and 2 directories 
+[9.14] procexit: pid 15 (mount_hfs) status 0x0
+[9.16] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[9.16] procexit: pid 14 (mount) status 0x0
+[9.19] exectrace: exec_activate_image
+[9.19] exectrace: execargs_alloc
+[9.19] exectrace: namei
+[9.19] exectrace: check_permissions
+[9.19] exectrace: read header
+[9.19] exectrace: imgact
+[9.19] exectrace: load_machfile
+[9.19] dyld_slide: 0x00049000
+[9.19] dyld_slide: 0x00049000
+[9.19] exec_mach_imgact: mach_header = 4a000, sp 2fdb6ee0
+[9.22] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.22] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.22] procexit: pid 16 (FinishRestoreFro) status 0x0
+[9.24] exectrace: exec_activate_image
+[9.24] exectrace: execargs_alloc
+[9.24] exectrace: namei
+[9.24] exectrace: check_permissions
+[9.24] exectrace: read header
+[9.24] exectrace: imgact
+[9.25] exectrace: load_machfile
+[9.25] dyld_slide: 0x00021000
+[9.25] dyld_slide: 0x00021000
+[9.25] exec_mach_imgact: mach_header = 22000, sp 2fddeef0
+[9.27] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.27] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.35] FIPS User Space Integrity Check Success
+[9.98] procexit: pid 13 (fsck_hfs) status 0x0
+[10.00] pcsample: pc 0x3bc55cb0 lr 0x00000000 sp 0x2fddbf38 cpsr 0x20000010 r0 0x00000008 r7 0x441716eb r12 0x00000000
+[10.41] FIPS USER Space POST Success!
+[10.41] procexit: pid 17 (cc_fips_test) status 0x0
+[10.44] exectrace: exec_activate_image
+[10.44] exectrace: execargs_alloc
+[10.44] exectrace: namei
+[10.44] exectrace: check_permissions
+[10.44] exectrace: read header
+[10.44] exectrace: imgact
+[10.44] exectrace: load_machfile
+[10.44] dyld_slide: 0x0002e000
+[10.44] dyld_slide: 0x0002e000
+[10.45] exec_mach_imgact: mach_header = 1000, sp 2fdffeec
+[10.45] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[10.46] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[10.46] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[10.52] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.52] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.63] exectrace: exec_activate_image
+[10.64] exectrace: execargs_alloc
+[10.64] exectrace: namei
+[10.64] exectrace: check_permissions
+[10.64] exectrace: read header
+[10.64] exectrace: imgact
+[10.64] exectrace: load_machfile
+[10.64] dyld_slide: 0x000cb000
+[10.64] dyld_slide: 0x000cb000
+[10.66] exec_mach_imgact: mach_header = 1000, sp 2fdffeb8
+[10.69] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.70] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.71] disk0s3: ioctl(_IOR,'d',80,8) is unsupported.
+[10.72] procexit: pid 20 (dd) status 0x0
+[10.74] procexit: pid 19 (bash) status 0x0
+[10.77] exectrace: exec_activate_image
+[10.77] exectrace: execargs_alloc
+[10.77] exectrace: namei
+[10.77] exectrace: check_permissions
+[10.77] exectrace: read header
+[10.77] exectrace: imgact
+[10.77] exectrace: load_machfile
+[10.77] dyld_slide: 0x000e6000
+[10.77] dyld_slide: 0x000e6000
+[10.79] exec_mach_imgact: mach_header = 1000, sp 2fdffe90
+[10.82] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.82] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.83] procexit: pid 21 (dd) status 0x0
+[10.86] exectrace: exec_activate_image
+[10.86] exectrace: execargs_alloc
+[10.86] exectrace: namei
+[10.86] exectrace: check_permissions
+[10.86] exectrace: read header
+[10.86] exectrace: imgact
+[10.86] exectrace: load_machfile
+[10.86] dyld_slide: 0x00089000
+[10.86] dyld_slide: 0x00089000
+[10.88] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[10.89] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[10.89] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[10.89] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[10.92] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.92] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.93] overlay: applying (2026-12-01 21:15)
+[10.94] exectrace: exec_activate_image
+[10.94] exectrace: execargs_alloc
+[10.94] exectrace: namei
+[10.94] exectrace: check_permissions
+[10.94] exectrace: read header
+[10.94] exectrace: imgact
+[10.94] exectrace: load_machfile
+[10.94] dyld_slide: 0x00014000
+[10.94] dyld_slide: 0x00014000
+[10.96] exec_mach_imgact: mach_header = 15000, sp 2fdebec4
+[10.97] abort #8192 data pc 0x2fe20378 far 0x3bc30018 fsr 0x7 cpsr 0x60000030
+[10.99] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.99] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.99] procexit: pid 23 (mkdir) status 0x0
+[11.01] pcsample: pc 0x8011fce5 lr 0x8002d1e1 sp 0xd32d3d90 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3dac r12 0xc125fd70
+[11.03] exectrace: exec_activate_image
+[11.03] exectrace: execargs_alloc
+[11.03] exectrace: namei
+[11.03] exectrace: check_permissions
+[11.03] exectrace: read header
+[11.03] exectrace: imgact
+[11.03] exectrace: load_machfile
+[11.03] dyld_slide: 0x000c6000
+[11.03] dyld_slide: 0x000c6000
+[11.05] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[11.08] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.08] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.09] procexit: pid 24 (xxd) status 0x0
+[11.12] exectrace: exec_activate_image
+[11.12] exectrace: execargs_alloc
+[11.12] exectrace: namei
+[11.12] exectrace: check_permissions
+[11.12] exectrace: read header
+[11.12] exectrace: imgact
+[11.12] exectrace: load_machfile
+[11.12] dyld_slide: 0x0005f000
+[11.12] dyld_slide: 0x0005f000
+[11.14] exec_mach_imgact: mach_header = 60000, sp 2fda0ea0
+[11.17] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.17] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.18] procexit: pid 25 (mv) status 0x0
+[11.21] exectrace: exec_activate_image
+[11.21] exectrace: execargs_alloc
+[11.21] exectrace: namei
+[11.21] exectrace: check_permissions
+[11.21] exectrace: read header
+[11.21] exectrace: imgact
+[11.21] exectrace: load_machfile
+[11.21] dyld_slide: 0x000f4000
+[11.21] dyld_slide: 0x000f4000
+[11.23] exec_mach_imgact: mach_header = 1000, sp 2fdffeb4
+[11.26] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.26] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.28] procexit: pid 26 (chmod) status 0x0
+[11.30] overlay: /private/etc/syslog.conf
+[11.32] exectrace: exec_activate_image
+[11.32] exectrace: execargs_alloc
+[11.32] exectrace: namei
+[11.32] exectrace: check_permissions
+[11.32] exectrace: read header
+[11.32] exectrace: imgact
+[11.32] exectrace: load_machfile
+[11.32] dyld_slide: 0x000f8000
+[11.32] dyld_slide: 0x000f8000
+[11.34] exec_mach_imgact: mach_header = f9000, sp 2fd07b04
+[11.39] procexit: pid 27 (rm) status 0x0
+[11.41] exectrace: exec_activate_image
+[11.41] exectrace: execargs_alloc
+[11.41] exectrace: namei
+[11.41] exectrace: check_permissions
+[11.41] exectrace: read header
+[11.42] exectrace: imgact
+[11.42] exectrace: load_machfile
+[11.42] dyld_slide: 0x0005c000
+[11.42] dyld_slide: 0x0005c000
+[11.44] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.49] procexit: pid 28 (cp) status 0x0
+[11.52] overlay: job com.apple.syslogd
+[11.52] exectrace: exec_activate_image
+[11.52] exectrace: execargs_alloc
+[11.52] exectrace: namei
+[11.52] exectrace: check_permissions
+[11.52] exectrace: read header
+[11.52] exectrace: imgact
+[11.52] exectrace: load_machfile
+[11.52] dyld_slide: 0x00015000
+[11.52] dyld_slide: 0x00015000
+[11.54] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.58] procexit: pid 29 (cp) status 0x0
+[11.60] overlay: job com.apple.notifyd
+[11.61] exectrace: exec_activate_image
+[11.61] exectrace: execargs_alloc
+[11.61] exectrace: namei
+[11.61] exectrace: check_permissions
+[11.61] exectrace: read header
+[11.61] exectrace: imgact
+[11.61] exectrace: load_machfile
+[11.61] dyld_slide: 0x00005000
+[11.61] dyld_slide: 0x00005000
+[11.63] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[11.67] procexit: pid 30 (cp) status 0x0
+[11.69] overlay: job com.apple.xpcd
+[11.70] exectrace: exec_activate_image
+[11.70] exectrace: execargs_alloc
+[11.70] exectrace: namei
+[11.70] exectrace: check_permissions
+[11.70] exectrace: read header
+[11.70] exectrace: imgact
+[11.70] exectrace: load_machfile
+[11.70] dyld_slide: 0x0004d000
+[11.70] dyld_slide: 0x0004d000
+[11.72] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[11.76] procexit: pid 31 (cp) status 0x0
+[11.78] overlay: job com.apple.distnoted.xpc.daemon
+[11.78] abort #12288 data pc 0x303c2 far 0x74d6c fsr 0x7 cpsr 0x20000030
+[11.78] exectrace: exec_activate_image
+[11.78] exectrace: execargs_alloc
+[11.78] exectrace: namei
+[11.78] exectrace: check_permissions
+[11.78] exectrace: read header
+[11.79] exectrace: imgact
+[11.79] exectrace: load_machfile
+[11.79] dyld_slide: 0x00038000
+[11.79] dyld_slide: 0x00038000
+[11.81] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.84] procexit: pid 32 (cp) status 0x0
+[11.86] overlay: job com.apple.configd
+[11.87] exectrace: exec_activate_image
+[11.87] exectrace: execargs_alloc
+[11.87] exectrace: namei
+[11.87] exectrace: check_permissions
+[11.87] exectrace: read header
+[11.87] exectrace: imgact
+[11.87] exectrace: load_machfile
+[11.87] dyld_slide: 0x000b0000
+[11.87] dyld_slide: 0x000b0000
+[11.89] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[11.93] procexit: pid 33 (cp) status 0x0
+[11.95] overlay: job com.apple.UserEventAgent-System
+[11.96] exectrace: exec_activate_image
+[11.96] exectrace: execargs_alloc
+[11.96] exectrace: namei
+[11.96] exectrace: check_permissions
+[11.96] exectrace: read header
+[11.96] exectrace: imgact
+[11.96] exectrace: load_machfile
+[11.96] dyld_slide: 0x000d4000
+[11.96] dyld_slide: 0x000d4000
+[11.98] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.00] pcsample: pc 0x3bd61c40 lr 0x3bcb2ec3 sp 0x2fdfeec0 cpsr 0x00000010 r0 0x00200000 r7 0x2fdfeef8 r12 0x000000c5
+[12.02] procexit: pid 34 (cp) status 0x0
+[12.04] overlay: job com.apple.mDNSResponder
+[12.05] exectrace: exec_activate_image
+[12.05] exectrace: execargs_alloc
+[12.05] exectrace: namei
+[12.05] exectrace: check_permissions
+[12.05] exectrace: read header
+[12.05] exectrace: imgact
+[12.05] exectrace: load_machfile
+[12.05] dyld_slide: 0x00008000
+[12.05] dyld_slide: 0x00008000
+[12.07] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.11] procexit: pid 35 (cp) status 0x0
+[12.13] overlay: job com.apple.fseventsd
+[12.14] exectrace: exec_activate_image
+[12.14] exectrace: execargs_alloc
+[12.14] exectrace: namei
+[12.14] exectrace: check_permissions
+[12.14] exectrace: read header
+[12.14] exectrace: imgact
+[12.14] exectrace: load_machfile
+[12.14] dyld_slide: 0x00050000
+[12.14] dyld_slide: 0x00050000
+[12.16] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[12.19] procexit: pid 36 (cp) status 0x0
+[12.21] overlay: job com.apple.lsd
+[12.22] exectrace: exec_activate_image
+[12.22] exectrace: execargs_alloc
+[12.22] exectrace: namei
+[12.22] exectrace: check_permissions
+[12.22] exectrace: read header
+[12.22] exectrace: imgact
+[12.22] exectrace: load_machfile
+[12.22] dyld_slide: 0x00041000
+[12.22] dyld_slide: 0x00041000
+[12.24] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.28] procexit: pid 37 (cp) status 0x0
+[12.30] overlay: job com.apple.securityd
+[12.30] exectrace: exec_activate_image
+[12.30] exectrace: execargs_alloc
+[12.31] exectrace: namei
+[12.31] exectrace: check_permissions
+[12.31] exectrace: read header
+[12.31] exectrace: imgact
+[12.31] exectrace: load_machfile
+[12.31] dyld_slide: 0x000c0000
+[12.31] dyld_slide: 0x000c0000
+[12.33] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.37] procexit: pid 38 (cp) status 0x0
+[12.39] overlay: job com.apple.sandboxd
+[12.40] exectrace: exec_activate_image
+[12.40] exectrace: execargs_alloc
+[12.40] exectrace: namei
+[12.40] exectrace: check_permissions
+[12.40] exectrace: read header
+[12.40] exectrace: imgact
+[12.40] exectrace: load_machfile
+[12.40] dyld_slide: 0x000ad000
+[12.40] dyld_slide: 0x000ad000
+[12.42] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[12.46] procexit: pid 39 (cp) status 0x0
+[12.48] overlay: job com.apple.powerd
+[12.49] exectrace: exec_activate_image
+[12.49] exectrace: execargs_alloc
+[12.49] exectrace: namei
+[12.49] exectrace: check_permissions
+[12.49] exectrace: read header
+[12.49] exectrace: imgact
+[12.49] exectrace: load_machfile
+[12.49] dyld_slide: 0x00013000
+[12.49] dyld_slide: 0x00013000
+[12.51] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.53] abort #16384 data pc 0x3b86a692 far 0x3b8f31e4 fsr 0x7 cpsr 0x60000030
+[12.55] procexit: pid 40 (cp) status 0x0
+[12.57] overlay: job com.apple.mobile.keybagd
+[12.57] exectrace: exec_activate_image
+[12.57] exectrace: execargs_alloc
+[12.57] exectrace: namei
+[12.57] exectrace: check_permissions
+[12.57] exectrace: read header
+[12.57] exectrace: imgact
+[12.57] exectrace: load_machfile
+[12.57] dyld_slide: 0x0003e000
+[12.58] dyld_slide: 0x0003e000
+[12.59] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[12.63] procexit: pid 41 (cp) status 0x0
+[12.65] overlay: job com.apple.mobile.lockdown
+[12.66] exectrace: exec_activate_image
+[12.66] exectrace: execargs_alloc
+[12.66] exectrace: namei
+[12.66] exectrace: check_permissions
+[12.66] exectrace: read header
+[12.66] exectrace: imgact
+[12.66] exectrace: load_machfile
+[12.66] dyld_slide: 0x000f6000
+[12.66] dyld_slide: 0x000f6000
+[12.68] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.71] procexit: pid 42 (cp) status 0x0
+[12.74] overlay: job com.apple.ReportCrash
+[12.74] exectrace: exec_activate_image
+[12.74] exectrace: execargs_alloc
+[12.74] exectrace: namei
+[12.74] exectrace: check_permissions
+[12.74] exectrace: read header
+[12.74] exectrace: imgact
+[12.74] exectrace: load_machfile
+[12.74] dyld_slide: 0x00067000
+[12.75] dyld_slide: 0x00067000
+[12.76] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[12.80] procexit: pid 43 (cp) status 0x0
+[12.82] overlay: job com.apple.CrashHousekeeping
+[12.83] exectrace: exec_activate_image
+[12.83] exectrace: execargs_alloc
+[12.83] exectrace: namei
+[12.83] exectrace: check_permissions
+[12.83] exectrace: read header
+[12.83] exectrace: imgact
+[12.83] exectrace: load_machfile
+[12.84] dyld_slide: 0x000e5000
+[12.84] dyld_slide: 0x000e5000
+[12.86] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[12.90] procexit: pid 44 (touch) status 0x0
+[12.94] exectrace: exec_activate_image
+[12.94] exectrace: execargs_alloc
+[12.94] exectrace: namei
+[12.94] exectrace: check_permissions
+[12.94] exectrace: read header
+[12.94] exectrace: imgact
+[12.94] exectrace: load_machfile
+[12.94] dyld_slide: 0x00051000
+[12.94] dyld_slide: 0x00051000
+[12.96] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.00] pcsample: pc 0x8011fce5 lr 0x80117f2d sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc1260e74
+[13.01] exectrace: exec_activate_image
+[13.01] exectrace: execargs_alloc
+[13.01] exectrace: namei
+[13.01] exectrace: check_permissions
+[13.01] exectrace: read header
+[13.01] exectrace: imgact
+[13.01] exectrace: load_machfile
+[13.01] dyld_slide: 0x00055000
+[13.01] dyld_slide: 0x00055000
+[13.03] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.06] exectrace: exec_activate_image
+[13.06] exectrace: execargs_alloc
+[13.06] exectrace: namei
+[13.06] exectrace: check_permissions
+[13.06] exectrace: read header
+[13.06] exectrace: imgact
+[13.06] exectrace: load_machfile
+[13.06] dyld_slide: 0x000b7000
+[13.07] dyld_slide: 0x000b7000
+[13.08] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[13.18] procexit: pid 49 (sync) status 0x0
+[13.20] overlay: done
+[13.21] procexit: pid 22 (bash) status 0x0
+[13.23] rc.goya.boot: starting report, update and getty
+[13.25] exectrace: exec_activate_image
+[13.25] exectrace: execargs_alloc
+[13.25] exectrace: namei
+[13.25] exectrace: check_permissions
+[13.25] exectrace: read header
+[13.25] exectrace: imgact
+[13.25] exectrace: load_machfile
+[13.25] dyld_slide: 0x000f5000
+[13.25] dyld_slide: 0x000f5000
+[13.27] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.27] abort #20480 prefetch pc 0x3bd20e44 far 0x3bd20e44 fsr 0x7 cpsr 0x80000030
+[13.28] procexit: pid 18 (bash) status 0x0
+[13.31] exectrace: exec_activate_image
+[13.31] exectrace: execargs_alloc
+[13.31] exectrace: namei
+[13.31] exectrace: check_permissions
+[13.31] exectrace: read header
+[13.31] exectrace: imgact
+[13.31] exectrace: load_machfile
+[13.31] dyld_slide: 0x00069000
+[13.31] dyld_slide: 0x00069000
+[13.33] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[13.35] IOS7LAB vm_allocate64 size=00000000:01400000 flags=14000001 result=0 address=000d6000
+[13.36] pmap_remove_range: pmap 0xc1250b60 wired_count 0 < unwired 1, clamped
+[13.39] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[13.45] 
+[13.45] ==== goyawifi report ====
+[13.47] exectrace: exec_activate_image
+[13.47] exectrace: execargs_alloc
+[13.47] exectrace: namei
+[13.47] exectrace: check_permissions
+[13.47] exectrace: read header
+[13.48] exectrace: imgact
+[13.48] exectrace: load_machfile
+[13.48] dyld_slide: 0x0001a000
+[13.48] dyld_slide: 0x0001a000
+[13.50] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.57] Darwin localhost 13.0.0 Darwin Kernel Version 13.0.0: Tue Dec  1 22:18:25 CET 2026; jakaco:obj/DEBUG_ARM_PXA988 Samsung Galaxy Tab 3 7.0 WiFi (SM-T110) arm samsung,goyawifi Darwin
+[13.58] procexit: pid 54 (uname) status 0x0
+[13.65] exectrace: exec_activate_image
+[13.65] exectrace: execargs_alloc
+[13.65] exectrace: namei
+[13.65] exectrace: check_permissions
+[13.65] exectrace: read header
+[13.65] exectrace: imgact
+[13.65] exectrace: load_machfile
+[13.65] dyld_slide: 0x00078000
+[13.66] dyld_slide: 0x00078000
+[13.67] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[13.72] ProductName:    iPhone OS
+[13.72] ProductVersion: 6.1.3
+[13.72] BuildVersion:   10B329
+[13.72] procexit: pid 55 (sw_vers) status 0x0
+[13.77] exectrace: exec_activate_image
+[13.77] exectrace: execargs_alloc
+[13.77] exectrace: namei
+[13.77] exectrace: check_permissions
+[13.77] exectrace: read header
+[13.78] exectrace: imgact
+[13.78] exectrace: load_machfile
+[13.78] dyld_slide: 0x000d1000
+[13.78] dyld_slide: 0x000d1000
+[13.80] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[13.83] hw.machine: Samsung Galaxy Tab 3 7.0 WiFi (SM-T110)
+[13.83] hw.model: samsung,goyawifi
+[13.83] hw.ncpu: 1
+[13.83] hw.physmem: 684720128
+[13.83] hw.memsize: 684720128
+[13.83] hw.pagesize: 4096
+[13.84] hw.cachelinesize: 32
+[13.84] kern.osversion: 10B329
+[13.84] procexit: pid 56 (sysctl) status 0x0
+[13.95] exectrace: exec_activate_image
+[13.95] exectrace: execargs_alloc
+[13.95] exectrace: namei
+[13.95] exectrace: check_permissions
+[13.95] exectrace: read header
+[13.95] exectrace: imgact
+[13.95] exectrace: load_machfile
+[13.95] dyld_slide: 0x000ea000
+[13.95] dyld_slide: 0x000ea000
+[13.97] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[14.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc126e7c4
+[14.01] 16:00  0 users, load averages: 0.86 0.19 0.07
+[14.01] procexit: pid 57 (uptime) status 0x0
+[14.03] ---- mounts
+[14.05] exectrace: exec_activate_image
+[14.05] exectrace: execargs_alloc
+[14.05] exectrace: namei
+[14.05] exectrace: check_permissions
+[14.05] exectrace: read header
+[14.05] exectrace: imgact
+[14.05] exectrace: load_machfile
+[14.05] dyld_slide: 0x000f6000
+[14.05] dyld_slide: 0x000f6000
+[14.07] exec_mach_imgact: mach_header = f7000, sp 2fd09ed8
+[14.09] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[14.09] devfs on /dev (devfs, local, nobrowse)
+[14.09] procexit: pid 58 (mount) status 0x0
+[14.13] exectrace: exec_activate_image
+[14.13] exectrace: execargs_alloc
+[14.13] exectrace: namei
+[14.13] exectrace: check_permissions
+[14.13] exectrace: read header
+[14.13] exectrace: imgact
+[14.13] exectrace: load_machfile
+[14.13] dyld_slide: 0x0009f000
+[14.14] dyld_slide: 0x0009f000
+[14.15] exec_mach_imgact: mach_header = 1000, sp 2fdffee4
+[14.17] abort #24576 data pc 0x3bcae210 far 0x3bd2c120 fsr 0x7 cpsr 0x20000010
+[14.29] exectrace: execargs_alloc
+[14.29] exectrace: namei
+[14.29] exectrace: check_permissions
+[14.30] exectrace: read header
+[14.31] exectrace: imgact
+[14.31] exectrace: load_machfile
+[14.31] dyld_slide: 0x00037000
+[14.31] dyld_slide: 0x00037000
+[14.33] exec_mach_imgact: mach_header = 38000, sp 2fdc8ee4
+[14.37] Filesystem           1K-blocks      Used Available Use% Mounted on
+[14.38] /dev/disk0s2           2097152   1093880    982304  53% /
+[14.38] devfs                       18        18         0 100% /dev
+[14.38] procexit: pid 59 (df) status 0x0
+[14.40] ---- storage
+[14.43] exectrace: exec_activate_image
+[14.43] exectrace: execargs_alloc
+[14.43] exectrace: namei
+[14.43] exectrace: check_permissions
+[14.43] exectrace: read header
+[14.44] exectrace: imgact
+[14.44] exectrace: load_machfile
+[14.44] dyld_slide: 0x00060000
+[14.44] dyld_slide: 0x00060000
+[14.46] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[14.75] exectrace: execargs_alloc
+[14.75] exectrace: namei
+[14.75] exectrace: check_permissions
+[14.75] exectrace: read header
+[14.76] exectrace: imgact
+[14.76] exectrace: load_machfile
+[14.76] dyld_slide: 0x0001a000
+[14.76] dyld_slide: 0x0001a000
+[14.78] exec_mach_imgact: mach_header = 1b000, sp 2fde5ee8
+[14.78] exectrace: execargs_alloc
+[14.78] exectrace: namei
+[14.78] exectrace: check_permissions
+[14.78] exectrace: read header
+[14.80] exectrace: imgact
+[14.80] exectrace: load_machfile
+[14.80] dyld_slide: 0x00035000
+[14.81] dyld_slide: 0x00035000
+[14.82] exec_mach_imgact: mach_header = 36000, sp 2fdcae60
+[14.82] exectrace: execargs_alloc
+[14.82] exectrace: namei
+[14.83] exectrace: check_permissions
+[14.83] exectrace: read header
+[14.84] exectrace: imgact
+[14.84] exectrace: load_machfile
+[14.84] dyld_slide: 0x000cc000
+[14.85] dyld_slide: 0x000cc000
+[14.87] exec_mach_imgact: mach_header = cd000, sp 2fd33edc
+[14.87] exectrace: execargs_alloc
+[14.87] exectrace: namei
+[14.87] exectrace: check_permissions
+[14.87] exectrace: read header
+[14.88] exectrace: imgact
+[14.89] exectrace: load_machfile
+[14.89] dyld_slide: 0x00004000
+[14.89] dyld_slide: 0x00004000
+[14.90] exec_mach_imgact: mach_header = 5000, sp 2fdfbed8
+[14.90] exectrace: execargs_alloc
+[14.90] exectrace: namei
+[14.90] exectrace: check_permissions
+[14.90] exectrace: read header
+[14.92] exectrace: imgact
+[14.92] exectrace: load_machfile
+[14.92] dyld_slide: 0x00019000
+[14.93] dyld_slide: 0x00019000
+[14.94] exec_mach_imgact: mach_header = 1a000, sp 2fde6eac
+[14.94] exectrace: execargs_alloc
+[14.94] exectrace: namei
+[14.94] exectrace: check_permissions
+[14.94] exectrace: read header
+[14.96] exectrace: imgact
+[14.96] exectrace: load_machfile
+[14.96] dyld_slide: 0x00074000
+[14.97] dyld_slide: 0x00074000
+[14.98] exec_mach_imgact: mach_header = 75000, sp 2fd8bee4
+[15.01] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd659be4c cpsr 0x60000153 r0 0x00000000 r7 0xd659bfb4 r12 0xc15607c4
+[15.01] exectrace: execargs_alloc
+[15.01] exectrace: namei
+[15.02] exectrace: check_permissions
+[15.02] exectrace: read header
+[15.03] exectrace: imgact
+[15.03] exectrace: load_machfile
+[15.03] dyld_slide: 0x00044000
+[15.04] dyld_slide: 0x00044000
+[15.05] exec_mach_imgact: mach_header = 45000, sp 2fdbbee8
+[15.05] exectrace: execargs_alloc
+[15.05] exectrace: namei
+[15.05] exectrace: check_permissions
+[15.05] exectrace: read header
+[15.07] exectrace: imgact
+[15.07] exectrace: load_machfile
+[15.07] dyld_slide: 0x000ae000
+[15.07] dyld_slide: 0x000ae000
+[15.08] exec_mach_imgact: mach_header = af000, sp 2fd51ee4
+[15.09] machtrace: 63 task_self_trap(-28) = a07
+[15.09] machtrace: 63 mach_reply_port(-26) = 907
+[15.09] systrace> 63 issetugid(327) [0 1d50c64c 2fd69b1c 2fd6a020]
+[15.09] systrace: 63 issetugid(327) [0 1d50c64c 2fd69b1c 2fd6a020] = 0 (0)
+[15.09] systrace> 63 geteuid(25) [0 1d50c64c 2fd69b1c 2fd6a020]
+[15.09] systrace: 63 geteuid(25) [0 1d50c64c 2fd69b1c 2fd6a020] = 0 (41)
+[15.09] systrace> 63 shared_region_check_np(294) [2fdc88d0 2fe560ec 2fd69b1c 2fd6a020]
+[15.09] systrace: 63 shared_region_check_np(294) [2fdc88d0 2fe560ec 2fd69b1c 2fd6a020] = 0 (0)
+[15.09] systrace> 63 stat64(338) [2fe52296 2fdc878c 2fe561a0 2fd6a020]
+[15.09] systrace: 63 stat64 path /System/Library/Caches/com.apple.dyld/enable-dylibs-to-override-cache
+[15.09] systrace: 63 stat64(338) [2fe52296 2fdc878c 2fe561a0 2fd6a020] = 2 (0)
+[15.12] exectrace: execargs_alloc
+[15.12] exectrace: namei
+[15.12] exectrace: check_permissions
+[15.12] exectrace: read header
+[15.13] exectrace: imgact
+[15.14] exectrace: load_machfile
+[15.14] dyld_slide: 0x00053000
+[15.14] dyld_slide: 0x00053000
+[15.15] exec_mach_imgact: mach_header = 54000, sp 2fdacedc
+[15.20] procexit: pid 46 (sleep) status 0x0
+[15.22] goya: sleep 2 woke
+[15.22] procexit: pid 45 (bash) status 0x0
+[15.33] abort #28672 prefetch pc 0x3b860884 far 0x3b860884 fsr 0x7 cpsr 0x20000030
+[15.54] vm_map_pmap_enter:map: 0xc02e2470, addr: 43000, object: 0xc154bf88, offset: 0
+[15.54] brw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/disk0
+[15.54] brw-r----- 1 root operator 14, 1 Dec 31 16:00 /dev/disk0s1
+[15.54] brw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/disk0s2
+[15.55] brw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/disk0s3
+[15.55] crw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/rdisk0
+[15.55] crw-r----- 1 root operator 14, 1 Dec 31 16:00 /dev/rdisk0s1
+[15.55] crw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/rdisk0s2
+[15.55] crw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/rdisk0s3
+[15.55] procexit: pid 61 (ls) status 0x0
+[15.57] systrace> 63 open(5) [2fe524ec 2 2fdca7c0 2fe42609]
+[15.57] systrace: 63 open path /dev/dtracehelper
+[15.57] systrace: 63 open(5) [2fe524ec 2 2fdca7c0 2fe42609] = 2 (0)
+[15.57] machtrace: 63 thread_self_trap(-27) = 807
+[15.57] machtrace: 63 task_self_trap(-28) = a07
+[15.57] machtrace: 63 mach_reply_port(-26) = 707
+[15.57] machmsg: 63 send id 3409 to a07 reply 707 size 36 option 3 rcv 707: 0
+[15.57] machmsg: 63 received id 3509 size 44 bits 80000012 retcode 0
+[15.57] machtrace: 63 task_self_trap(-28) = a07
+[15.57] machtrace: 63 mach_reply_port(-26) = 507
+[15.57] machtrace: 63 host_self_trap(-29) = 407
+[15.57] machtrace: 63 mach_reply_port(-26) = 307
+[15.57] machmsg: 63 send id 200 to 407 reply 307 size 40 option 3 rcv 307: 0
+[15.57] machmsg: 63 received id 300 size 72 bits 12 retcode 0
+[15.57] systrace> 63 __sysctl(202) [2fdca054 2 2fdca04c 2fdca050]
+[15.57] systrace: 63 __sysctl(202) [2fdca054 2 2fdca04c 2fdca050] = 0 (0)
+[15.57] machtrace: 63 thread_self_trap(-27) = 807
+[15.57] machtrace: 63 mach_reply_port(-26) = 207
+[15.57] machmsg: 63 send id 3616 to 807 reply 207 size 48 option 3 rcv 207: 0
+[15.57] machmsg: 63 received id 3716 size 36 bits 12 retcode 0
+[15.57] machtrace: 63 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[15.57] machtrace: 63 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[15.57] systrace> 63 bsdthread_register(366) [3bcbb1d0 3bcb089c 1000 3bcbb1dd]
+[15.57] systrace: 63 bsdthread_register(366) [3bcbb1d0 3bcb089c 1000 3bcbb1dd] = 0 (0)
+[15.57] systrace> 63 thread_selfid(372) [3bcbb1d0 3bcb089c 1000 3bcbb1dd]
+[15.57] systrace: 63 thread_selfid(372) [3bcbb1d0 3bcb089c 1000 3bcbb1dd] = 0 (79)
+[15.57] machtrace: 63 host_self_trap(-29) = 107
+[15.57] machmsg: 63 send id 206 to 107 reply 207 size 36 option 3 rcv 207: 0
+[15.57] machmsg: 63 received id 306 size 44 bits 80000012 retcode 0
+[15.57] machmsg: 63 send id 3418 to a07 reply 207 size 40 option 3 rcv 207: 0
+[15.57] machmsg: 63 received id 3518 size 44 bits 80000012 retcode 0
+[15.58] machtrace: 63 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[15.58] systrace> 63 mmap(197) [0 2000 3 1002]
+[15.58] systrace: 63 mmap(197) [0 2000 3 1002] = 0 (cd000)
+[15.58] systrace> 63 mprotect(74) [cd000 44 1 3bcc97a9]
+[15.58] systrace: 63 mprotect(74) [cd000 44 1 3bcc97a9] = 0 (0)
+[15.58] systrace> 63 mmap(197) [0 c000 3 1002]
+[15.58] systrace: 63 mmap(197) [0 c000 3 1002] = 0 (cf000)
+[15.58] systrace> 63 mprotect(74) [cf000 1000 0 1]
+[15.58] systrace: 63 mprotect(74) [cf000 1000 0 1] = 0 (0)
+[15.58] systrace> 63 mprotect(74) [da000 1000 0 1]
+[15.58] systrace: 63 mprotect(74) [da000 1000 0 1] = 0 (0)
+[15.58] systrace> 63 mmap(197) [0 c000 3 1002]
+[15.58] systrace: 63 mmap(197) [0 c000 3 1002] = 0 (db000)
+[15.58] systrace> 63 mprotect(74) [db000 1000 0 1]
+[15.58] systrace: 63 mprotect(74) [db000 1000 0 1] = 0 (0)
+[15.58] systrace> 63 mprotect(74) [e6000 1000 0 1]
+[15.58] systrace: 63 mprotect(74) [e6000 1000 0 1] = 0 (0)
+[15.58] systrace> 63 mmap(197) [0 1000 3 1002]
+[15.58] systrace: 63 mmap(197) [0 1000 3 1002] = 0 (e7000)
+[15.58] systrace> 63 mprotect(74) [e7000 1000 1 1002]
+[15.58] systrace: 63 mprotect(74) [e7000 1000 1 1002] = 0 (0)
+[15.58] systrace> 63 mprotect(74) [cd000 44 3 1002]
+[15.58] systrace: 63 mprotect(74) [cd000 44 3 1002] = 0 (0)
+[15.58] systrace> 63 mmap(197) [1fd00000 200000 3 1002]
+[15.58] systrace: 63 mmap(197) [1fd00000 200000 3 1002] = 0 (1fd00000)
+[15.58] systrace> 63 munmap(73) [1fe00000 100000 3 1002]
+[15.58] systrace: 63 munmap(73) [1fe00000 100000 3 1002] = 0 (0)
+[15.58] systrace> 63 mprotect(74) [cd000 44 1 0]
+[15.58] systrace: 63 mprotect(74) [cd000 44 1 0] = 0 (0)
+[15.58] systrace> 63 mmap(197) [0 1000 3 1002]
+[15.58] systrace: 63 mmap(197) [0 1000 3 1002] = 0 (e8000)
+[15.58] systrace> 63 mmap(197) [1fd00000 1000000 3 1002]
+[15.58] systrace: 63 mmap(197) [1fd00000 1000000 3 1002] = 0 (1fe00000)
+[15.58] systrace> 63 munmap(73) [1fe00000 200000 3 1002]
+[15.58] systrace: 63 munmap(73) [1fe00000 200000 3 1002] = 0 (0)
+[15.58] systrace> 63 munmap(73) [20800000 600000 3 1002]
+[15.58] systrace: 63 munmap(73) [20800000 600000 3 1002] = 0 (0)
+[15.59] machmsg: 63 send id 3404 to a07 reply 207 size 24 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3504 size 56 bits 80000012 retcode 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[15.59] machtrace: 63 _kernelrpc_mach_vm_deallocate_trap(-12) = 0
+[15.59] machmsg: 63 send id 3409 to a07 reply 207 size 36 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3509 size 44 bits 80000012 retcode 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[15.59] systrace> 63 getpid(20) [20800000 600000 3 1002]
+[15.59] systrace: 63 getpid(20) [20800000 600000 3 1002] = 0 (3f)
+[15.59] systrace> 63 __mac_syscall(381) [3bd9def8 2 2fdc9f40 0]
+[15.59] systrace: 63 __mac_syscall(381) [3bd9def8 2 2fdc9f40 0] = 103 (0)
+[15.59] machtrace: 63 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[15.59] machmsg: 63 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3318 size 36 bits 12 retcode 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[15.59] machmsg: 63 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3318 size 36 bits 12 retcode 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[15.59] machmsg: 63 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3318 size 36 bits 12 retcode 0
+[15.59] machmsg: 63 send id 3229 to a07 reply 207 size 44 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3329 size 36 bits 12 retcode 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[15.59] machmsg: 63 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3318 size 36 bits 12 retcode 0
+[15.59] machmsg: 63 send id 3229 to a07 reply 207 size 44 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3329 size 36 bits 12 retcode 0
+[15.59] machtrace: 63 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[15.59] machmsg: 63 send id 3414 to a07 reply 207 size 36 option 3 rcv 207: 0
+[15.59] machmsg: 63 received id 3514 size 564 bits 80000012 retcode 0
+[15.59] systrace> 63 audit_session_self(428) [3bd9def8 2 2fdc9f40 0]
+[15.59] systrace: 63 audit_session_self(428) [3bd9def8 2 2fdc9f40 0] = 22 (0)
+[15.59] systrace> 63 geteuid(25) [3bd9def8 2 2fdc9f40 0]
+[15.59] systrace: 63 geteuid(25) [3bd9def8 2 2fdc9f40 0] = 0 (41)
+[15.59] systrace> 63 getegid(43) [3bd9def8 2 2fdc9f40 0]
+[15.59] systrace: 63 getegid(43) [3bd9def8 2 2fdc9f40 0] = 0 (41)
+[15.59] systrace> 63 getaudit_addr(357) [2fdc9f38 30 54485244 0]
+[15.59] systrace: 63 getaudit_addr(357) [2fdc9f38 30 54485244 0] = 0 (0)
+[15.59] systrace> 63 getuid(24) [2fdc9f38 30 54485244 0]
+[15.59] systrace: 63 getuid(24) [2fdc9f38 30 54485244 0] = 0 (41)
+[15.59] systrace> 63 geteuid(25) [2fdc9f38 30 54485244 0]
+[15.59] systrace: 63 geteuid(25) [2fdc9f38 30 54485244 0] = 0 (41)
+[15.59] systrace> 63 getrlimit(194) [1008 2fdc9154 0 0]
+[15.59] systrace: 63 getrlimit(194) [8 2fdc9154 0 0] = 0 (0)
+[15.59] systrace> 63 open_nocancel(398) [3bd4f842 0 1b6 fffffc90]
+[15.59] systrace: 63 open_nocancel path /etc/passwd
+[15.60] systrace: 63 open_nocancel(398) [3bd4f842 0 1b6 fffffc90] = 0 (3)
+[15.60] systrace> 63 fstat64(339) [3 2fdc9144 0 fffffc90]
+[15.60] systrace: 63 fstat64(339) [3 2fdc9144 0 fffffc90] = 0 (0)
+[15.60] systrace> 63 fstat64(339) [3 2fdc80cc 2fdc814c fffffc90]
+[15.60] systrace: 63 fstat64(339) [3 2fdc80cc 2fdc814c fffffc90] = 0 (0)
+[15.60] systrace> 63 read_nocancel(396) [3 2002d200 1000 3bd093d9]
+[15.60] systrace: 63 read_nocancel(396) [3 2002d200 1000 3bd093d9] = 0 (2d5)
+[15.60] systrace> 63 close_nocancel(399) [3 3bd093f1 1000 3bd093d9]
+[15.60] systrace: 63 close_nocancel(399) [3 3bd093f1 1000 3bd093d9] = 0 (0)
+[15.60] systrace> 63 issetugid(327) [3 3bd093f1 1000 3bd093d9]
+[15.60] systrace: 63 issetugid(327) [3 3bd093f1 1000 3bd093d9] = 0 (0)
+[15.60] systrace> 63 open(5) [33a53ed3 0 0 0]
+[15.60] systrace: 63 open path /dev/autofs_nowait
+[15.60] systrace: 63 open(5) [33a53ed3 0 0 0] = 2 (0)
+[15.60] systrace> 63 open(5) [2fdc9304 0 0 54485244]
+[15.60] systrace: 63 open path /var/empty/.CFUserTextEncoding
+[15.60] systrace: 63 open(5) [2fdc9304 0 0 54485244] = 2 (0)
+[15.60] systrace> 63 geteuid(25) [2fdc9304 0 0 54485244]
+[15.60] systrace: 63 geteuid(25) [2fdc9304 0 0 54485244] = 0 (41)
+[15.60] systrace> 63 getuid(24) [2fdc9304 0 0 54485244]
+[15.60] systrace: 63 getuid(24) [2fdc9304 0 0 54485244] = 0 (41)
+[15.60] machtrace: 63 mach_timebase_info_trap(-89) = 0
+[15.60] machtrace: 63 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[15.66] vm_map_pmap_enter:map: 0xc156cbd0, addr: da000, object: 0xc154bf88, offset: 0
+[15.68] vm_map_pmap_enter:map: 0xc156ce50, addr: 2d000, object: 0xc154bf88, offset: 0
+[15.72] exectrace: exec_activate_image
+[15.72] exectrace: execargs_alloc
+[15.72] exectrace: namei
+[15.72] exectrace: check_permissions
+[15.72] exectrace: read header
+[15.72] exectrace: imgact
+[15.72] exectrace: load_machfile
+[15.72] dyld_slide: 0x000e5000
+[15.72] dyld_slide: 0x000e5000
+[15.74] exec_mach_imgact: mach_header = e6000, sp 2fd1aec0
+[15.92] vm_map_pmap_enter:map: 0xc156cef0, addr: 114000, object: 0xc154bf88, offset: 0
+[15.99] systrace> 63 open(5) [2fdca09c 0 1b6 2fdca518]
+[15.99] systrace: 63 open path /System/Library/CoreServices/SystemVersion.plist
+[15.99] systrace: 63 open(5) [2fdca09c 0 1b6 2fdca518] = 0 (3)
+[15.99] systrace> 63 fstat64(339) [3 2fdca000 1b6 2fdca518]
+[15.99] systrace: 63 fstat64(339) [3 2fdca000 1b6 2fdca518] = 0 (0)
+[15.99] systrace> 63 read(3) [3 1fd37ef0 1a0 600]
+[15.99] systrace: 63 read(3) [3 1fd37ef0 1a0 600] = 0 (1a0)
+[15.99] systrace> 63 close(6) [3 0 1a0 600]
+[15.99] systrace: 63 close(6) [3 0 1a0 600] = 0 (0)
+[15.99] systrace> 63 open_nocancel(398) [2fdca15c 1100004 7 3bee18c8]
+[15.99] systrace: 63 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[15.99] systrace: 63 open_nocancel(398) [2fdca15c 1100004 7 3bee18c8] = 2 (0)
+[15.99] systrace> 63 stat64(338) [2fdca628 2fdca528 0 3bee18c8]
+[15.99] systrace: 63 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[15.99] systrace: 63 stat64(338) [2fdca628 2fdca528 0 3bee18c8] = 2 (0)
+[15.99] systrace> 63 open_nocancel(398) [2fdca15c 1100004 7 3bee18c8]
+[15.99] systrace: 63 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[15.99] systrace: 63 open_nocancel(398) [2fdca15c 1100004 7 3bee18c8] = 2 (0)
+[15.99] systrace> 63 stat64(338) [2fdca628 2fdca528 0 3bee18c8]
+[15.99] systrace: 63 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[15.99] systrace: 63 stat64(338) [2fdca628 2fdca528 0 3bee18c8] = 2 (0)
+[15.99] systrace> 63 open_nocancel(398) [2fdca15c 1100004 7 3bee18c8]
+[15.99] systrace: 63 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[15.99] systrace: 63 open_nocancel(398) [2fdca15c 1100004 7 3bee18c8] = 2 (0)
+[15.99] systrace> 63 stat64(338) [2fdca628 2fdca528 0 3bee18c8]
+[15.99] systrace: 63 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[15.99] systrace: 63 stat64(338) [2fdca628 2fdca528 0 3bee18c8] = 2 (0)
+[16.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd6593e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6593fb4 r12 0xc1561e74
+[16.11] vm_map_pmap_enter:map: 0xc156cc70, addr: 95000, object: 0xc154bf88, offset: 0
+[16.21] disk0: ioctl(_IOR,'d',80,8) is unsupported.
+[16.21] Disk: /dev/rdisk0	geometry: 3880/255/63 [62333952 sectors]
+[16.22] Signature: 0xAA55
+[16.22]          Starting       Ending
+[16.22]  #: id  cyl  hd sec -  cyl  hd sec [     start -       size]
+[16.22] ------------------------------------------------------------------------
+[16.22]  1: 0C 1023 254  63 - 1023 254  63 [      8192 -    4194304] Win95 FAT32L
+[16.22]  2: AF 1023 254  63 - 1023 254  63 [   4202496 -    4194304] HFS+        
+[16.22]  3: DA 1023 254  63 - 1023 254  63 [  16777216 -     131072] <Unknown ID>
+[16.22]  4: 00    0   0   0 -    0   0   0 [         0 -          0] unused      
+[16.23] procexit: pid 71 (fdisk) status 0x0
+[16.29] machmsg: 63 send id 404 to 60b reply 207 size 188 option 3000003 rcv 207: 0
+[16.34] machmsg: 63 received id 504 size 44 bits 80000012 retcode 0
+[16.34] systrace> 63 getuid(24) [2fdca628 2fdca528 0 3bee18c8]
+[16.34] systrace: 63 getuid(24) [2fdca628 2fdca528 0 3bee18c8] = 0 (41)
+[16.34] systrace> 63 getgid(47) [2fdca628 2fdca528 0 3bee18c8]
+[16.34] systrace: 63 getgid(47) [2fdca628 2fdca528 0 3bee18c8] = 0 (41)
+[16.34] machmsg: 63 send id 404 to 60b reply 207 size 188 option 3000003 rcv 207: 0
+[16.34] machmsg: 63 received id 504 size 44 bits 80000012 retcode 0
+[16.34] machmsg: 63 send id 78945669 to 1103 reply 207 size 52 option 3 rcv 207: 0
+[16.34] machmsg: 63 received id 78945769 size 44 bits 12 retcode 0
+[16.34] machmsg: 63 send id 78945681 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[16.35] machmsg: 63 received id 78945781 size 48 bits 12 retcode 0
+[16.35] machmsg: 63 send id 78945679 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[16.35] machmsg: 63 received id 78945779 size 40 bits 12 retcode 0
+[16.35] machmsg: 63 send id 78945695 to 1103 reply 207 size 56 option 3 rcv 207: 0
+[16.35] machmsg: 63 received id 78945795 size 56 bits 12 retcode 0
+[16.35] systrace> 63 shm_open(266) [3bd9bef1 0 0 0]
+[16.35] systrace: 63 shm_open(266) [3bd9bef1 0 0 0] = 0 (3)
+[16.35] systrace> 63 mmap(197) [0 1000 1 1]
+[16.35] vm_map_pmap_enter:map: 0xc02e26f0, addr: e9000, object: 0xc154bf88, offset: 0
+[16.35] systrace: 63 mmap(197) [0 1000 1 1] = 0 (e9000)
+[16.35] systrace> 63 close_nocancel(399) [3 0 1 1]
+[16.35] systrace: 63 close_nocancel(399) [3 0 1 1] = 0 (0)
+[16.35] machmsg: 63 send id 78945694 to 1103 reply 0 size 56 option 1 rcv 0: 0
+[16.35] systrace> 63 geteuid(25) [3 0 1 1]
+[16.35] systrace: 63 geteuid(25) [3 0 1 1] = 0 (41)
+[16.35] machmsg: 63 send id 78945694 to 1103 reply 0 size 56 option 1 rcv 0: 0
+[16.37] machmsg: 63 send id 78945701 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[16.37] machmsg: 63 received id 78945801 size 56 bits 12 retcode 0
+[16.37] machmsg: 63 send id 78945701 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[16.37] machmsg: 63 received id 78945801 size 56 bits 12 retcode 0
+[16.37] systrace> 63 gettimeofday(116) [2fdca1cc 0 10a4fa18 1]
+[16.37] systrace: 63 gettimeofday(116) [2fdca1cc 0 10a4fa18 1] = 0 (e)
+[16.37] systrace> 63 __sysctl(202) [2fdca084 2 2fdca090 2fdca080]
+[16.37] systrace: 63 __sysctl(202) [2fdca084 2 2fdca090 2fdca080] = 0 (0)
+[16.37] systrace> 63 getuid(24) [2fdca084 2 2fdca090 2fdca080]
+[16.37] systrace: 63 getuid(24) [2fdca084 2 2fdca090 2fdca080] = 0 (41)
+[16.37] systrace> 63 getgid(47) [2fdca084 2 2fdca090 2fdca080]
+[16.37] systrace: 63 getgid(47) [2fdca084 2 2fdca090 2fdca080] = 0 (41)
+[16.37] machtrace: 63 _kernelrpc_mach_vm_allocate_trap(-10) = 0
+[16.37] systrace> 63 madvise(75) [20030000 1000 5 1000]
+[16.37] systrace: 63 madvise(75) [20030000 1000 5 1000] = 0 (0)
+[16.37] systrace> 63 access(33) [3bd2fbc6 4 0 1000]
+[16.37] systrace: 63 access path /var/db/timezone/localtime
+[16.37] systrace: 63 access(33) [3bd2fbc6 4 0 1000] = 0 (0)
+[16.37] systrace> 63 open_nocancel(398) [3bd2fbc6 0 0 0]
+[16.37] systrace: 63 open_nocancel path /var/db/timezone/localtime
+[16.37] systrace: 63 open_nocancel(398) [3bd2fbc6 0 0 0] = 0 (3)
+[16.37] systrace> 63 fstat64(339) [3 2fdc9ff0 0 0]
+[16.37] systrace: 63 fstat64(339) [3 2fdc9ff0 0 0] = 0 (0)
+[16.37] systrace> 63 read_nocancel(396) [3 2fdc80e8 1f08 0]
+[16.37] systrace: 63 read_nocancel(396) [3 2fdc80e8 1f08 0] = 0 (3f9)
+[16.37] systrace> 63 close_nocancel(399) [3 0 1f08 0]
+[16.37] systrace: 63 close_nocancel(399) [3 0 1f08 0] = 0 (0)
+[16.37] machmsg: 63 send id 78945695 to 1103 reply 207 size 56 option 3 rcv 207: 0
+[16.37] machmsg: 63 received id 78945795 size 56 bits 12 retcode 0
+[16.37] machmsg: 63 send id 118 to 1003 reply 0 size 52 option 1 rcv 0: 0
+[16.38] systrace> 63 madvise(75) [2002f000 1000 5 1000]
+[16.38] systrace: 63 madvise(75) [2002f000 1000 5 1000] = 0 (0)
+[16.38] systrace> 63 geteuid(25) [2002f000 1000 5 1000]
+[16.38] systrace: 63 geteuid(25) [2002f000 1000 5 1000] = 0 (41)
+[16.38] systrace> 63 sigaction(46) [1 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [1 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [2 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [2 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [d 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [d 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [f 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [f 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [1d 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [1d 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [1e 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [1e 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [1f 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [1f 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [10 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [10 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [17 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [17 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [1b 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [1b 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 sigaction(46) [12 2fdcadac 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 sigaction(46) [12 2fdcadac 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 dup(41) [10 10 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 dup(41) [10 10 2fdcadc4 2fdcadac] = 0 (3)
+[16.38] systrace> 63 close_nocancel(399) [3 0 2fdcadc4 2fdcadac]
+[16.38] systrace: 63 close_nocancel(399) [3 0 2fdcadc4 2fdcadac] = 0 (0)
+[16.38] systrace> 63 fcntl_nocancel(406) [10 2 1 2fdcabec]
+[16.38] systrace: 63 fcntl_nocancel(406) [10 2 1 2fdcabec] = 0 (0)
+[16.38] machmsg: 63 send id 412 to 60b reply 207 size 24 option 3 rcv 207: 0
+[16.38] machmsg: 63 received id 512 size 164 bits 12 retcode 0
+[16.38] systrace> 63 socket(97) [1 1 0 6b]
+[16.38] systrace: 63 socket(97) [1 1 0 6b] = 0 (3)
+[16.38] systrace> 63 fcntl_nocancel(406) [3 2 1 2fdcabec]
+[16.38] systrace: 63 fcntl_nocancel(406) [3 2 1 2fdcabec] = 0 (0)
+[16.38] machmsg: 63 send id 416 to 60b reply 207 size 48 option 3 rcv 207: 0
+[16.38] machmsg: 63 received id 516 size 44 bits 12 retcode 0
+[16.38] systrace> 63 connect_nocancel(409) [3 2fdcabf0 6a 34]
+[16.38] systrace: 63 connect_nocancel(409) [3 2fdcabf0 6a 34] = 13 (0)
+[16.38] systrace> 63 close_nocancel(399) [3 ffffffff 6a 34]
+[16.38] systrace: 63 close_nocancel(399) [3 ffffffff 6a 34] = 0 (0)
+[16.38] systrace> 63 fcntl_nocancel(406) [ffffffff 4 4 2fdcabd8]
+[16.38] systrace: 63 fcntl_nocancel(406) [ffffffff 4 4 2fdcabd8] = 9 (0)
+[16.38] systrace> 63 fcntl_nocancel(406) [10 4 4 2fdcabd8]
+[16.38] systrace: 63 fcntl_nocancel(406) [10 4 4 2fdcabd8] = 0 (0)
+[16.38] systrace> 63 mmap(197) [0 a00000 3 1002]
+[16.38] systrace: 63 mmap(197) [0 a00000 3 1002] = 0 (ea000)
+[16.38] systrace> 63 mmap(197) [0 1000 3 1002]
+[16.38] systrace: 63 mmap(197) [0 1000 3 1002] = 0 (aea000)
+[16.38] systrace> 63 sendmsg_nocancel(402) [10 2fdcaccc 0 0]
+[16.38] systrace: 63 sendmsg_nocancel(402) [10 2fdcaccc 0 0] = 0 (30)
+[16.38] systrace> 63 munmap(73) [ea000 a00000 a00000 0]
+[16.38] systrace: 63 munmap(73) [ea000 a00000 a00000 0] = 0 (0)
+[16.38] systrace> 63 recvmsg_nocancel(401) [10 2fdc9cd4 0 1fdfc09c]
+[16.38] systrace: 63 recvmsg_nocancel(401) [10 2fdc9cd4 0 1fdfc09c] = 0 (490)
+[16.38] systrace> 63 fcntl_nocancel(406) [3 2 1 2fdc9bd4]
+[16.38] systrace: 63 fcntl_nocancel(406) [3 2 1 2fdc9bd4] = 0 (0)
+[16.38] machmsg: 63 send id 402 to 60b reply 207 size 168 option 3 rcv 207: 0
+[16.39] machmsg: 63 received id 502 size 68 bits 80000012 retcode 0
+[16.39] systrace> 63 chmod(15) [93129 1b6 0 2fdc9bd4]
+[16.39] systrace: 63 chmod path /var/run/mDNSResponder
+[16.39] systrace: 63 chmod(15) [93129 1b6 0 2fdc9bd4] = 1 (0)
+[16.39] systrace> 63 kqueue(362) [93129 1b6 0 2fdc9bd4]
+[16.39] systrace: 63 kqueue(362) [93129 1b6 0 2fdc9bd4] = 0 (4)
+[16.39] systrace> 63 socketpair(135) [1 1 0 2fdcae20]
+[16.39] systrace: 63 socketpair(135) [1 1 0 2fdcae20] = 0 (0)
+[16.39] systrace> 63 kevent(363) [4 2fdcadc4 1 0]
+[16.54] MBR partition table and signature:
+[16.57] abort #32768 prefetch pc 0x2e3f2 far 0x2e3f2 fsr 0x7 cpsr 0x60000030
+[16.57] exectrace: exec_activate_image
+[16.57] exectrace: execargs_alloc
+[16.57] exectrace: namei
+[16.57] exectrace: check_permissions
+[16.57] exectrace: read header
+[16.57] exectrace: imgact
+[16.57] exectrace: load_machfile
+[16.57] dyld_slide: 0x000fb000
+[16.57] dyld_slide: 0x000fb000
+[16.59] exec_mach_imgact: mach_header = 1000, sp 2fdffebc
+[16.62] exectrace: exec_activate_image
+[16.62] exectrace: execargs_alloc
+[16.62] exectrace: namei
+[16.62] exectrace: check_permissions
+[16.62] exectrace: read header
+[16.62] exectrace: imgact
+[16.62] exectrace: load_machfile
+[16.62] dyld_slide: 0x0005c000
+[16.62] dyld_slide: 0x0005c000
+[16.64] exec_mach_imgact: mach_header = 1000, sp 2fdffec0
+[16.65] procexit: pid 72 (dd) status 0x0
+[16.69] machtrace: 63 thread_self_trap(-27) = 807
+[16.69] machtrace: 63 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[16.72] systrace> 63 __mac_syscall(381) [3ba3ef50 1 2fdcac90 1]
+[16.72] systrace: 63 __mac_syscall(381) [3ba3ef50 1 2fdcac90 1] = 103 (0)
+[16.72] systrace> 63 gettimeofday(116) [2fdca1cc 0 25ac1704 1]
+[16.72] systrace: 63 gettimeofday(116) [2fdca1cc 0 25ac1704 1] = 0 (e)
+[16.72] systrace> 63 __sysctl(202) [2fdca084 2 2fdca090 2fdca080]
+[16.72] systrace: 63 __sysctl(202) [2fdca084 2 2fdca090 2fdca080] = 0 (0)
+[16.72] systrace> 63 getuid(24) [2fdca084 2 2fdca090 2fdca080]
+[16.72] systrace: 63 getuid(24) [2fdca084 2 2fdca090 2fdca080] = 0 (41)
+[16.72] systrace> 63 getgid(47) [2fdca084 2 2fdca090 2fdca080]
+[16.72] systrace: 63 getgid(47) [2fdca084 2 2fdca090 2fdca080] = 0 (41)
+[16.72] machtrace: 63 _kernelrpc_mach_vm_allocate_trap(-10) = 0
+[16.72] machmsg: 63 send id 118 to 1003 reply 0 size 52 option 1 rcv 0: 0
+[16.73] systrace> 63 madvise(75) [20035000 1000 5 1000]
+[16.73] systrace: 63 madvise(75) [20035000 1000 5 1000] = 0 (0)
+[16.73] systrace> 63 write_nocancel(397) [2 2fdca974 f 3bd093e1]
+[16.73] systrace: 63 write fd 2: mDNSResponder: 
+[16.73] systrace: 63 write_nocancel(397) [2 2fdca974 f 3bd093e1] = 0 (f)
+[16.73] systrace> 63 write_nocancel(397) [2 1fd39430 27 3bd093e1]
+[16.73] systrace: 63 write fd 2: sandbox_init() failed: Policy not found
+[16.73] systrace: 63 write_nocancel(397) [2 1fd39430 27 3bd093e1] = 0 (27)
+[16.73] systrace> 63 write_nocancel(397) [2 3d847ff3 1 3bd093e1]
+[16.73] systrace: 63 write fd 2:  
+[16.73] systrace: 63 write_nocancel(397) [2 3d847ff3 1 3bd093e1] = 0 (1)
+[16.73] systrace> 63 exit(1) [47 a 1 3bd093e1]
+[16.73] procexit: pid 63 (mDNSResponder) status 0x4700
+[16.84] 00001be: 00fe ffff 0cfe ffff 0020 0000 0000 4000  ......... ....@.
+[16.84] 00001ce: 00fe ffff affe ffff 0020 4000 0000 4000  ......... @...@.
+[16.84] 00001de: 00fe ffff dafe ffff 0000 0001 0000 0200  ................
+[16.84] 00001ee: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+[16.85] 00001fe: 55aa                                     U.
+[16.85] procexit: pid 73 (xxd) status 0x0
+[17.00] pcsample: pc 0x8011fce5 lr 0x80117f2d sp 0xd6553e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6553fb4 r12 0xc1560d70
+[17.05] raw read, 10 MiB:
+[17.08] exectrace: exec_activate_image
+[17.08] exectrace: execargs_alloc
+[17.08] exectrace: namei
+[17.08] exectrace: check_permissions
+[17.09] exectrace: read header
+[17.09] exectrace: imgact
+[17.09] exectrace: load_machfile
+[17.09] dyld_slide: 0x000bc000
+[17.09] dyld_slide: 0x000bc000
+[17.11] exec_mach_imgact: mach_header = 1000, sp 2fdffe94
+[17.32] vm_map_pmap_enter:map: 0xc02e26f0, addr: 111000, object: 0xc154bf88, offset: 0
+[17.34] exectrace: exec_activate_image
+[17.34] exectrace: execargs_alloc
+[17.34] exectrace: namei
+[17.34] exectrace: check_permissions
+[17.34] exectrace: read header
+[17.34] exectrace: imgact
+[17.34] exectrace: load_machfile
+[17.34] dyld_slide: 0x00036000
+[17.34] dyld_slide: 0x00036000
+[17.36] exec_mach_imgact: mach_header = 1000, sp 2fdffea4
+[17.44] vm_map_pmap_enter:map: 0xc156cd10, addr: 121000, object: 0xc154bf88, offset: 0
+[18.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc15e9420
+[18.06] exectrace: execargs_alloc
+[18.06] exectrace: namei
+[18.06] exectrace: check_permissions
+[18.06] exectrace: read header
+[18.07] exectrace: imgact
+[18.07] exectrace: load_machfile
+[18.07] dyld_slide: 0x00051000
+[18.08] dyld_slide: 0x00051000
+[18.10] exec_mach_imgact: mach_header = 52000, sp 2fdaee78
+[18.29] vm_map_pmap_enter:map: 0xc02e2010, addr: 75000, object: 0xc154bf88, offset: 0
+[18.48] abort #36864 data pc 0x2fe62e28 far 0x3d9ed5a9 fsr 0x7 cpsr 0x20000030
+[18.51] vm_map_pmap_enter:map: 0xc156cdb0, addr: 56000, object: 0xc154bf88, offset: 0
+[18.73] vm_map_pmap_enter:map: 0xc02e2470, addr: c8000, object: 0xc154bf88, offset: 0
+[18.99] [31mpowerd[66]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x339445d4 in map 0xc156cdb0 (pmap 0xc124fc9c)[0m
+[19.00] Thread has ARM register state:
+[19.00]     r0: 0x000000c0  r1: 0x1c524ec0  r2: 0x1c5267f0  r3: 0x68d705fe
+[19.00]     r4: 0x1c526d20  r5: 0x1c5267f0  r6: 0x1c524ec0  r7: 0x2fde6d50
+[19.00]     r8: 0x3bee1950  r9: 0x0003a50c r10: 0x1c526c30 r11: 0x1c526d20
+[19.01]    r12: 0x3bebcb40  sp: 0x2fde6d1c  lr: 0x33944557  pc: 0x339445d4
+[19.01]   cpsr: 0x20000010
+[19.01] dyld_all_image_info_addr: 0x2fe3abf0   dyld_all_image_info_size: 0x00000054
+[19.01] user backtrace: pc 0x339445d4 lr 0x33944557: 0x33944557 0x345eb48f 0x345eb1af 0x345ea263 0x0001e0f9 0x0001b6eb 0x3bc9bb20
+[19.01] pcsample: pc 0x8011fce5 lr 0x80118871 sp 0xd6553ef0 cpsr 0x60000053 r0 0x00000000 r7 0xd6553fb4 r12 0xc1560d70
+[19.15] procexit: pid 66 (powerd) status 0x4 (signal)
+[20.00] pcsample: pc 0x3bd53570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[21.02] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd65abe4c cpsr 0x60000153 r0 0x00000000 r7 0xd65abfb4 r12 0xc15629cc
+[22.00] pcsample: pc 0x8011fce5 lr 0x80118113 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc15e9420
+[23.00] pcsample: pc 0x3bd53570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[23.42] vm_map_pmap_enter:map: 0xc156ca90, addr: 3e000, object: 0xc154bf88, offset: 0
+[23.54] 160+0 records in
+[23.54] 160+0 records out
+[23.54] 10485760 bytes (10 MB) copied, 6.15003 s, 1.7 MB/s
+[23.54] procexit: pid 75 (dd) status 0x0
+[23.56] 
+[23.56] real	0m6.248s
+[23.56] user	0m1.538s
+[23.56] sys	0m0.000s
+[23.56] procexit: pid 74 (bash) status 0x0
+[23.58] ---- processes
+[23.59] exectrace: exec_activate_image
+[23.59] exectrace: execargs_alloc
+[23.59] exectrace: namei
+[23.59] exectrace: check_permissions
+[23.59] exectrace: read header
+[23.60] exectrace: imgact
+[23.60] exectrace: load_machfile
+[23.60] dyld_slide: 0x0004f000
+[23.60] dyld_slide: 0x0004f000
+[23.62] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[23.68]   PID   TT  STAT      TIME COMMAND
+[23.68]     1   ??  Ss     0:06.13 /sbin/launchd
+[23.68]    10   ??  Ss     0:00.73 /bin/launchctl bootstrap -S System
+[23.69]    47   ??  S      0:00.01 /bin/sh /tmp/goya-overlay.sh
+[23.69]    48   ??  S      0:00.06 sleep 45
+[23.69]    50   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[23.69]    51   ??  S      0:00.05 sleep 30
+[23.70]    52   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[23.70]    53   ??  S      0:00.10 /bin/sh /etc/rc.goya
+[23.70]    60   ??  Ss     0:02.15 /usr/libexec/UserEventAgent (System)
+[23.70]    62   ??  Rs     0:00.12 /usr/libexec/CrashHousekeeping
+[23.70]    64   ??  Ss     0:00.28 /usr/sbin/syslogd
+[23.70]    65   ??  Ss     0:00.12 /usr/libexec/keybagd -t 15
+[23.70]    67   ??  Ss     0:01.27 /usr/libexec/lockdownd
+[23.70]    68   ??  Ss     0:01.68 /usr/libexec/configd
+[23.71]    69   ??  Ss     0:00.08 /usr/libexec/fseventsd
+[23.71]    70   ??  Rs     0:00.15 /usr/sbin/notifyd
+[23.71]    76   ??  Ss     0:00.24 /usr/libexec/securityd
+[23.71]    77   ??  R      0:00.07 ps ax
+[23.71] procexit: pid 77 (ps) status 0x0
+[23.73] ---- IOKit
+[23.75] exectrace: exec_activate_image
+[23.75] exectrace: execargs_alloc
+[23.75] exectrace: namei
+[23.75] exectrace: check_permissions
+[23.75] exectrace: read header
+[23.75] exectrace: imgact
+[23.75] exectrace: load_machfile
+[23.75] dyld_slide: 0x00017000
+[23.75] dyld_slide: 0x00017000
+[23.77] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[23.80] abort #40960 data pc 0x3b86a66c far 0x3b88afd3 fsr 0x7 cpsr 0x20000030
+[23.82] +-o Root  <class IORegistryEntry, retain 6>
+[23.83]   +-o samsung,goyawifi  <class IOPlatformExpertDevice, registered, matched, active, busy 0, retain 12>
+[23.83]     +-o AppleARMPE  <class AppleARMPE, registered, matched, active, busy 0, retain 10>
+[23.83]     | +-o IOPMrootDomain  <class IOPMrootDomain, registered, matched, active, busy 0, retain 11>
+[23.83]     | | +-o IORootParent  <class IORootParent, !registered, !matched, active, busy 0, retain 7>
+[23.83]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[23.84]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[23.84]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[23.84]     | +-o cpu0@0  <class IOPlatformDevice, registered, matched, active, busy 0, retain 8>
+[23.84]     | | +-o AppleARMCPU  <class AppleARMCPU, registered, matched, active, busy 0, retain 7>
+[23.85]     | |   +-o AppleARMGrandCentral  <class AppleARMGrandCentral, registered, matched, active, busy 0, retain 7>
+[23.85]     | +-o arm-io  <class IOPlatformDevice, registered, matched, active, busy 0, retain 21>
+[23.85]     | | +-o AppleARMIO  <class AppleARMIO, registered, matched, active, busy 0, retain 19>
+[23.85]     | |   +-o lcd-panel  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.85]     | |   +-o lcd-controller@17000000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.86]     | |   +-o watchdog@D4080000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.86]     | |   +-o i2c2@D4037000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.86]     | |   +-o i2c1@D4010800  <class AppleARMIODevice, registered, matched, active, busy 0, retain 8>
+[23.86]     | |   +-o touchscreen@20  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.88]     | |   +-o sdhci3@D4281000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.88]     | |   +-o sdhci1@D4280000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.88]     | |   +-o pinmux@D401E000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.88]     | |   +-o gpio0@D4019000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.89]     | |   +-o uart1@D4017000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.89]     | |   +-o icu@D4282000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.89]     | |   +-o timer0@D4014000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.89]     | |   +-o interrupt-controller@D1DFF000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[23.90]     | +-o cpus  <class IOPlatformDevice, registered, matched, active, busy 0, retain 8>
+[23.90]     | +-o IOS7GoyaSDHC  <class IOS7GoyaSDHC, registered, matched, active, busy 0, retain 6>
+[23.90]     |   +-o IOBlockStorageDriver  <class IOBlockStorageDriver, registered, matched, active, busy 0, retain 8>
+[23.90]     |     +-o Samsung SM-T110 microSD Media  <class IOMedia, registered, matched, active, busy 0, retain 10>
+[23.90]     |       +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[23.91]     |       +-o IOFDiskPartitionScheme  <class IOFDiskPartitionScheme, !registered, !matched, active, busy 0, retain 8>
+[23.91]     |         +-o Untitled 1@1  <class IOMedia, registered, matched, active, busy 0, retain 8>
+[23.91]     |         | +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[23.91]     |         +-o Untitled 2@2  <class IOMedia, registered, matched, active, busy 0, retain 9>
+[23.91]     |         | +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 7>
+[23.93]     |         +-o Untitled 3@3  <class IOMedia, registered, matched, active, busy 0, retain 8>
+[23.93]     |           +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[23.93]     +-o IOResources  <class IOResources, registered, matched, active, busy 0, retain 6>
+[23.94] procexit: pid 78 (ioreg) status 0x0
+[23.96] ==== end of report ====
+[23.96] 
+[23.96] Keys: Vol Up / Vol Down pick a command, Home = Enter. First pick is 'root' at login:.
+[23.96] 
+[23.96] procexit: pid 53 (bash) status 0x0
+[23.96] pmap_remove_range: pmap 0xc125008c wired_count 0 < unwired 1, clamped
+[23.99] exectrace: exec_activate_image
+[23.99] exectrace: execargs_alloc
+[23.99] exectrace: namei
+[23.99] exectrace: check_permissions
+[23.99] exectrace: read header
+[24.00] exectrace: imgact
+[24.00] exectrace: load_machfile
+[24.00] dyld_slide: 0x00064000
+[24.00] dyld_slide: 0x00064000
+[24.02] exec_mach_imgact: mach_header = 1000, sp 2fdffea4
+[24.02] pcsample: pc 0x2fe65028 lr 0x00000000 sp 0x2fdffea4 cpsr 0x00000010 r0 0x00000000 r7 0x00000000 r12 0x00000000
+[24.05] vm_map_pmap_enter:map: 0xc02e2330, addr: 27000, object: 0xc154bf88, offset: 0
+[24.06] 
+[24.06] Darwin/BSD (Unknown) (console)
+[24.06] 
+[24.06] login: procexit: pid 62 (CrashHousekeepin) status 0x0
+[24.98] exectrace: execargs_alloc
+[24.98] exectrace: namei
+[24.98] exectrace: check_permissions
+[24.98] exectrace: read header
+[24.98] exectrace: imgact
+[24.98] exectrace: load_machfile
+[24.98] dyld_slide: 0x000fa000
+[24.99] dyld_slide: 0x000fa000
+[25.00] exec_mach_imgact: mach_header = fb000, sp 2fd05e60
+[25.00] pcsample: pc 0x8011fce5 lr 0x8002d1e1 sp 0xd32d3da8 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3dc4 r12 0xc1562420
+[25.00] machtrace: 80 task_self_trap(-28) = a07
+[25.00] machtrace: 80 mach_reply_port(-26) = 907
+[25.00] systrace> 80 issetugid(327) [0 1d50c64c 2fd68ec4 2fd693c8]
+[25.00] systrace: 80 issetugid(327) [0 1d50c64c 2fd68ec4 2fd693c8] = 0 (0)
+[25.00] systrace> 80 geteuid(25) [0 1d50c64c 2fd68ec4 2fd693c8]
+[25.00] systrace: 80 geteuid(25) [0 1d50c64c 2fd68ec4 2fd693c8] = 0 (41)
+[25.00] systrace> 80 shared_region_check_np(294) [2fd038d0 2ff1b0ec 2fd68ec4 2fd693c8]
+[25.00] systrace: 80 shared_region_check_np(294) [2fd038d0 2ff1b0ec 2fd68ec4 2fd693c8] = 0 (0)
+[25.00] systrace> 80 stat64(338) [2ff17296 2fd0378c 2ff1b1a0 2fd693c8]
+[25.00] systrace: 80 stat64 path /System/Library/Caches/com.apple.dyld/enable-dylibs-to-override-cache
+[25.00] systrace: 80 stat64(338) [2ff17296 2fd0378c 2ff1b1a0 2fd693c8] = 2 (0)
+[25.01] systrace> 80 open(5) [2ff174ec 2 2fd057c0 2ff07609]
+[25.01] systrace: 80 open path /dev/dtracehelper
+[25.01] systrace: 80 open(5) [2ff174ec 2 2fd057c0 2ff07609] = 2 (0)
+[25.01] machtrace: 80 thread_self_trap(-27) = 807
+[25.01] machtrace: 80 task_self_trap(-28) = a07
+[25.01] machtrace: 80 mach_reply_port(-26) = 707
+[25.01] machmsg: 80 send id 3409 to a07 reply 707 size 36 option 3 rcv 707: 0
+[25.01] machmsg: 80 received id 3509 size 44 bits 80000012 retcode 0
+[25.01] machtrace: 80 task_self_trap(-28) = a07
+[25.01] machtrace: 80 mach_reply_port(-26) = 507
+[25.01] machtrace: 80 host_self_trap(-29) = 407
+[25.01] machtrace: 80 mach_reply_port(-26) = 307
+[25.01] machmsg: 80 send id 200 to 407 reply 307 size 40 option 3 rcv 307: 0
+[25.01] machmsg: 80 received id 300 size 72 bits 12 retcode 0
+[25.02] systrace> 80 __sysctl(202) [2fd05054 2 2fd0504c 2fd05050]
+[25.02] systrace: 80 __sysctl(202) [2fd05054 2 2fd0504c 2fd05050] = 0 (0)
+[25.02] machtrace: 80 thread_self_trap(-27) = 807
+[25.02] machtrace: 80 mach_reply_port(-26) = 207
+[25.02] machmsg: 80 send id 3616 to 807 reply 207 size 48 option 3 rcv 207: 0
+[25.02] machmsg: 80 received id 3716 size 36 bits 12 retcode 0
+[25.02] machtrace: 80 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[25.02] machtrace: 80 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.02] systrace> 80 bsdthread_register(366) [3bcbb1d0 3bcb089c 1000 3bcbb1dd]
+[25.02] systrace: 80 bsdthread_register(366) [3bcbb1d0 3bcb089c 1000 3bcbb1dd] = 0 (0)
+[25.02] systrace> 80 thread_selfid(372) [3bcbb1d0 3bcb089c 1000 3bcbb1dd]
+[25.02] systrace: 80 thread_selfid(372) [3bcbb1d0 3bcb089c 1000 3bcbb1dd] = 0 (b3)
+[25.02] machtrace: 80 host_self_trap(-29) = 107
+[25.02] machmsg: 80 send id 206 to 107 reply 207 size 36 option 3 rcv 207: 0
+[25.02] machmsg: 80 received id 306 size 44 bits 80000012 retcode 0
+[25.02] machmsg: 80 send id 3418 to a07 reply 207 size 40 option 3 rcv 207: 0
+[25.02] machmsg: 80 received id 3518 size 44 bits 80000012 retcode 0
+[25.02] machtrace: 80 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[25.02] systrace> 80 mmap(197) [0 2000 3 1002]
+[25.02] systrace: 80 mmap(197) [0 2000 3 1002] = 0 (192000)
+[25.02] systrace> 80 mprotect(74) [192000 44 1 3bcc97a9]
+[25.02] systrace: 80 mprotect(74) [192000 44 1 3bcc97a9] = 0 (0)
+[25.02] systrace> 80 mmap(197) [0 c000 3 1002]
+[25.02] systrace: 80 mmap(197) [0 c000 3 1002] = 0 (194000)
+[25.02] systrace> 80 mprotect(74) [194000 1000 0 1]
+[25.02] systrace: 80 mprotect(74) [194000 1000 0 1] = 0 (0)
+[25.02] systrace> 80 mprotect(74) [19f000 1000 0 1]
+[25.02] systrace: 80 mprotect(74) [19f000 1000 0 1] = 0 (0)
+[25.02] systrace> 80 mmap(197) [0 c000 3 1002]
+[25.02] systrace: 80 mmap(197) [0 c000 3 1002] = 0 (1a0000)
+[25.02] systrace> 80 mprotect(74) [1a0000 1000 0 1]
+[25.02] systrace: 80 mprotect(74) [1a0000 1000 0 1] = 0 (0)
+[25.02] systrace> 80 mprotect(74) [1ab000 1000 0 1]
+[25.02] systrace: 80 mprotect(74) [1ab000 1000 0 1] = 0 (0)
+[25.02] systrace> 80 mmap(197) [0 1000 3 1002]
+[25.02] systrace: 80 mmap(197) [0 1000 3 1002] = 0 (1ac000)
+[25.02] systrace> 80 mprotect(74) [1ac000 1000 1 1002]
+[25.02] systrace: 80 mprotect(74) [1ac000 1000 1 1002] = 0 (0)
+[25.02] systrace> 80 mprotect(74) [192000 44 3 1002]
+[25.02] systrace: 80 mprotect(74) [192000 44 3 1002] = 0 (0)
+[25.02] systrace> 80 mmap(197) [1f500000 200000 3 1002]
+[25.02] systrace: 80 mmap(197) [1f500000 200000 3 1002] = 0 (1f500000)
+[25.02] systrace> 80 munmap(73) [1f600000 100000 3 1002]
+[25.02] systrace: 80 munmap(73) [1f600000 100000 3 1002] = 0 (0)
+[25.02] systrace> 80 mprotect(74) [192000 44 1 0]
+[25.02] systrace: 80 mprotect(74) [192000 44 1 0] = 0 (0)
+[25.02] systrace> 80 mmap(197) [0 1000 3 1002]
+[25.02] systrace: 80 mmap(197) [0 1000 3 1002] = 0 (1ad000)
+[25.02] systrace> 80 mmap(197) [1f500000 1000000 3 1002]
+[25.03] systrace: 80 mmap(197) [1f500000 1000000 3 1002] = 0 (1f600000)
+[25.03] systrace> 80 munmap(73) [1f600000 200000 3 1002]
+[25.03] systrace: 80 munmap(73) [1f600000 200000 3 1002] = 0 (0)
+[25.03] systrace> 80 munmap(73) [20000000 600000 3 1002]
+[25.03] systrace: 80 munmap(73) [20000000 600000 3 1002] = 0 (0)
+[25.03] machmsg: 80 send id 3404 to a07 reply 207 size 24 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3504 size 56 bits 80000012 retcode 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[25.03] machtrace: 80 _kernelrpc_mach_vm_deallocate_trap(-12) = 0
+[25.03] machmsg: 80 send id 3409 to a07 reply 207 size 36 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3509 size 44 bits 80000012 retcode 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[25.03] systrace> 80 getpid(20) [20000000 600000 3 1002]
+[25.03] systrace: 80 getpid(20) [20000000 600000 3 1002] = 0 (50)
+[25.03] systrace> 80 __mac_syscall(381) [3bd9def8 2 2fd04f40 0]
+[25.03] systrace: 80 __mac_syscall(381) [3bd9def8 2 2fd04f40 0] = 103 (0)
+[25.03] machtrace: 80 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.03] machmsg: 80 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3318 size 36 bits 12 retcode 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.03] machmsg: 80 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3318 size 36 bits 12 retcode 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.03] machmsg: 80 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3318 size 36 bits 12 retcode 0
+[25.03] machmsg: 80 send id 3229 to a07 reply 207 size 44 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3329 size 36 bits 12 retcode 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.03] machmsg: 80 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3318 size 36 bits 12 retcode 0
+[25.03] machmsg: 80 send id 3229 to a07 reply 207 size 44 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3329 size 36 bits 12 retcode 0
+[25.03] machtrace: 80 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[25.03] machmsg: 80 send id 3414 to a07 reply 207 size 36 option 3 rcv 207: 0
+[25.03] machmsg: 80 received id 3514 size 564 bits 80000012 retcode 0
+[25.03] systrace> 80 audit_session_self(428) [3bd9def8 2 2fd04f40 0]
+[25.03] systrace: 80 audit_session_self(428) [3bd9def8 2 2fd04f40 0] = 22 (0)
+[25.03] systrace> 80 geteuid(25) [3bd9def8 2 2fd04f40 0]
+[25.03] systrace: 80 geteuid(25) [3bd9def8 2 2fd04f40 0] = 0 (41)
+[25.03] systrace> 80 getegid(43) [3bd9def8 2 2fd04f40 0]
+[25.03] systrace: 80 getegid(43) [3bd9def8 2 2fd04f40 0] = 0 (41)
+[25.03] systrace> 80 getaudit_addr(357) [2fd04f38 30 54485244 0]
+[25.03] systrace: 80 getaudit_addr(357) [2fd04f38 30 54485244 0] = 0 (0)
+[25.03] systrace> 80 getuid(24) [2fd04f38 30 54485244 0]
+[25.03] systrace: 80 getuid(24) [2fd04f38 30 54485244 0] = 0 (41)
+[25.03] systrace> 80 geteuid(25) [2fd04f38 30 54485244 0]
+[25.03] systrace: 80 geteuid(25) [2fd04f38 30 54485244 0] = 0 (41)
+[25.03] systrace> 80 getrlimit(194) [1008 2fd04154 0 0]
+[25.03] systrace: 80 getrlimit(194) [8 2fd04154 0 0] = 0 (0)
+[25.03] systrace> 80 open_nocancel(398) [3bd4f842 0 1b6 fffffc90]
+[25.03] systrace: 80 open_nocancel path /etc/passwd
+[25.04] systrace: 80 open_nocancel(398) [3bd4f842 0 1b6 fffffc90] = 0 (3)
+[25.04] systrace> 80 fstat64(339) [3 2fd04144 0 fffffc90]
+[25.04] systrace: 80 fstat64(339) [3 2fd04144 0 fffffc90] = 0 (0)
+[25.04] systrace> 80 fstat64(339) [3 2fd030cc 2fd0314c fffffc90]
+[25.04] systrace: 80 fstat64(339) [3 2fd030cc 2fd0314c fffffc90] = 0 (0)
+[25.04] systrace> 80 read_nocancel(396) [3 1f8a5400 1000 3bd093d9]
+[25.04] systrace: 80 read_nocancel(396) [3 1f8a5400 1000 3bd093d9] = 0 (2d5)
+[25.04] systrace> 80 close_nocancel(399) [3 3bd093f1 1000 3bd093d9]
+[25.04] systrace: 80 close_nocancel(399) [3 3bd093f1 1000 3bd093d9] = 0 (0)
+[25.04] systrace> 80 issetugid(327) [3 3bd093f1 1000 3bd093d9]
+[25.04] systrace: 80 issetugid(327) [3 3bd093f1 1000 3bd093d9] = 0 (0)
+[25.04] systrace> 80 open(5) [33a53ed3 0 0 0]
+[25.04] systrace: 80 open path /dev/autofs_nowait
+[25.04] systrace: 80 open(5) [33a53ed3 0 0 0] = 2 (0)
+[25.04] systrace> 80 open(5) [2fd04304 0 0 54485244]
+[25.04] systrace: 80 open path /var/empty/.CFUserTextEncoding
+[25.04] systrace: 80 open(5) [2fd04304 0 0 54485244] = 2 (0)
+[25.04] systrace> 80 geteuid(25) [2fd04304 0 0 54485244]
+[25.04] systrace: 80 geteuid(25) [2fd04304 0 0 54485244] = 0 (41)
+[25.04] systrace> 80 getuid(24) [2fd04304 0 0 54485244]
+[25.04] systrace: 80 getuid(24) [2fd04304 0 0 54485244] = 0 (41)
+[25.04] machtrace: 80 mach_timebase_info_trap(-89) = 0
+[25.04] machtrace: 80 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[25.04] systrace> 80 open(5) [2fd0509c 0 1b6 2fd05518]
+[25.04] systrace: 80 open path /System/Library/CoreServices/SystemVersion.plist
+[25.04] systrace: 80 open(5) [2fd0509c 0 1b6 2fd05518] = 0 (3)
+[25.04] systrace> 80 fstat64(339) [3 2fd05000 1b6 2fd05518]
+[25.04] systrace: 80 fstat64(339) [3 2fd05000 1b6 2fd05518] = 0 (0)
+[25.04] systrace> 80 read(3) [3 1f554cf0 1a0 600]
+[25.04] systrace: 80 read(3) [3 1f554cf0 1a0 600] = 0 (1a0)
+[25.04] systrace> 80 close(6) [3 0 1a0 600]
+[25.04] systrace: 80 close(6) [3 0 1a0 600] = 0 (0)
+[25.04] systrace> 80 open_nocancel(398) [2fd0515c 1100004 7 3bee18c8]
+[25.04] systrace: 80 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[25.04] systrace: 80 open_nocancel(398) [2fd0515c 1100004 7 3bee18c8] = 2 (0)
+[25.04] systrace> 80 stat64(338) [2fd05628 2fd05528 0 3bee18c8]
+[25.04] systrace: 80 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[25.04] systrace: 80 stat64(338) [2fd05628 2fd05528 0 3bee18c8] = 2 (0)
+[25.04] systrace> 80 open_nocancel(398) [2fd0515c 1100004 7 3bee18c8]
+[25.04] systrace: 80 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[25.05] systrace: 80 open_nocancel(398) [2fd0515c 1100004 7 3bee18c8] = 2 (0)
+[25.05] systrace> 80 stat64(338) [2fd05628 2fd05528 0 3bee18c8]
+[25.05] systrace: 80 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[25.05] systrace: 80 stat64(338) [2fd05628 2fd05528 0 3bee18c8] = 2 (0)
+[25.05] systrace> 80 open_nocancel(398) [2fd0515c 1100004 7 3bee18c8]
+[25.05] systrace: 80 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[25.05] systrace: 80 open_nocancel(398) [2fd0515c 1100004 7 3bee18c8] = 2 (0)
+[25.05] systrace> 80 stat64(338) [2fd05628 2fd05528 0 3bee18c8]
+[25.05] systrace: 80 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[25.05] systrace: 80 stat64(338) [2fd05628 2fd05528 0 3bee18c8] = 2 (0)
+[25.05] machmsg: 80 send id 404 to 60b reply 207 size 188 option 3000003 rcv 207: 0
+[25.05] machmsg: 80 received id 504 size 44 bits 80000012 retcode 0
+[25.05] systrace> 80 getuid(24) [2fd05628 2fd05528 0 3bee18c8]
+[25.05] systrace: 80 getuid(24) [2fd05628 2fd05528 0 3bee18c8] = 0 (41)
+[25.05] systrace> 80 getgid(47) [2fd05628 2fd05528 0 3bee18c8]
+[25.05] systrace: 80 getgid(47) [2fd05628 2fd05528 0 3bee18c8] = 0 (41)
+[25.05] machmsg: 80 send id 404 to 60b reply 207 size 188 option 3000003 rcv 207: 0
+[25.05] machmsg: 80 received id 504 size 44 bits 80000012 retcode 0
+[25.05] machmsg: 80 send id 78945669 to 1103 reply 207 size 52 option 3 rcv 207: 0
+[25.05] machmsg: 80 received id 78945769 size 44 bits 12 retcode 0
+[25.05] machmsg: 80 send id 78945681 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[25.05] machmsg: 80 received id 78945781 size 48 bits 12 retcode 0
+[25.05] machmsg: 80 send id 78945679 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[25.05] machmsg: 80 received id 78945779 size 40 bits 12 retcode 0
+[25.05] machmsg: 80 send id 78945695 to 1103 reply 207 size 56 option 3 rcv 207: 0
+[25.05] machmsg: 80 received id 78945795 size 56 bits 12 retcode 0
+[25.05] systrace> 80 shm_open(266) [3bd9bef1 0 0 0]
+[25.05] systrace: 80 shm_open(266) [3bd9bef1 0 0 0] = 0 (3)
+[25.05] systrace> 80 mmap(197) [0 1000 1 1]
+[25.05] vm_map_pmap_enter:map: 0xc02e20b0, addr: 1ae000, object: 0xc154bf88, offset: 0
+[25.05] systrace: 80 mmap(197) [0 1000 1 1] = 0 (1ae000)
+[25.05] systrace> 80 close_nocancel(399) [3 0 1 1]
+[25.05] systrace: 80 close_nocancel(399) [3 0 1 1] = 0 (0)
+[25.05] machmsg: 80 send id 78945694 to 1103 reply 0 size 56 option 1 rcv 0: 0
+[25.05] systrace> 80 geteuid(25) [3 0 1 1]
+[25.05] systrace: 80 geteuid(25) [3 0 1 1] = 0 (41)
+[25.05] machmsg: 80 send id 78945694 to 1103 reply 0 size 56 option 1 rcv 0: 0
+[25.05] machmsg: 80 send id 78945701 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[25.05] machmsg: 80 received id 78945801 size 56 bits 12 retcode 0
+[25.05] machmsg: 80 send id 78945701 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[25.05] machmsg: 80 received id 78945801 size 56 bits 12 retcode 0
+[25.05] systrace> 80 gettimeofday(116) [2fd051cc 0 394b56f1 1]
+[25.05] systrace: 80 gettimeofday(116) [2fd051cc 0 394b56f1 1] = 0 (16)
+[25.05] systrace> 80 __sysctl(202) [2fd05084 2 2fd05090 2fd05080]
+[25.05] systrace: 80 __sysctl(202) [2fd05084 2 2fd05090 2fd05080] = 0 (0)
+[25.05] systrace> 80 getuid(24) [2fd05084 2 2fd05090 2fd05080]
+[25.05] systrace: 80 getuid(24) [2fd05084 2 2fd05090 2fd05080] = 0 (41)
+[25.05] systrace> 80 getgid(47) [2fd05084 2 2fd05090 2fd05080]
+[25.05] systrace: 80 getgid(47) [2fd05084 2 2fd05090 2fd05080] = 0 (41)
+[25.05] machtrace: 80 _kernelrpc_mach_vm_allocate_trap(-10) = 0
+[25.05] systrace> 80 madvise(75) [1f8a8000 1000 5 1000]
+[25.05] systrace: 80 madvise(75) [1f8a8000 1000 5 1000] = 0 (0)
+[25.05] systrace> 80 access(33) [3bd2fbc6 4 0 1000]
+[25.05] systrace: 80 access path /var/db/timezone/localtime
+[25.05] systrace: 80 access(33) [3bd2fbc6 4 0 1000] = 0 (0)
+[25.05] systrace> 80 open_nocancel(398) [3bd2fbc6 0 0 0]
+[25.05] systrace: 80 open_nocancel path /var/db/timezone/localtime
+[25.06] systrace: 80 open_nocancel(398) [3bd2fbc6 0 0 0] = 0 (3)
+[25.06] systrace> 80 fstat64(339) [3 2fd04ff0 0 0]
+[25.06] systrace: 80 fstat64(339) [3 2fd04ff0 0 0] = 0 (0)
+[25.06] systrace> 80 read_nocancel(396) [3 2fd030e8 1f08 0]
+[25.06] systrace: 80 read_nocancel(396) [3 2fd030e8 1f08 0] = 0 (3f9)
+[25.06] systrace> 80 close_nocancel(399) [3 0 1f08 0]
+[25.06] systrace: 80 close_nocancel(399) [3 0 1f08 0] = 0 (0)
+[25.06] machmsg: 80 send id 78945695 to 1103 reply 207 size 56 option 3 rcv 207: 0
+[25.06] machmsg: 80 received id 78945795 size 56 bits 12 retcode 0
+[25.06] machmsg: 80 send id 118 to 1003 reply 0 size 52 option 1 rcv 0: 0
+[25.06] systrace> 80 madvise(75) [1f8a7000 1000 5 1000]
+[25.06] systrace: 80 madvise(75) [1f8a7000 1000 5 1000] = 0 (0)
+[25.06] systrace> 80 geteuid(25) [1f8a7000 1000 5 1000]
+[25.06] systrace: 80 geteuid(25) [1f8a7000 1000 5 1000] = 0 (41)
+[25.06] systrace> 80 sigaction(46) [1 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [1 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [2 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [2 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [d 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [d 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [f 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [f 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [1d 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [1d 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [1e 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [1e 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [1f 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [1f 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [10 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [10 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [17 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [17 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [1b 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [1b 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 sigaction(46) [12 2fd05dac 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 sigaction(46) [12 2fd05dac 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 dup(41) [1a 1a 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 dup(41) [1a 1a 2fd05dc4 2fd05dac] = 0 (3)
+[25.06] systrace> 80 close_nocancel(399) [3 0 2fd05dc4 2fd05dac]
+[25.06] systrace: 80 close_nocancel(399) [3 0 2fd05dc4 2fd05dac] = 0 (0)
+[25.06] systrace> 80 fcntl_nocancel(406) [1a 2 1 2fd05bec]
+[25.06] systrace: 80 fcntl_nocancel(406) [1a 2 1 2fd05bec] = 0 (0)
+[25.06] machmsg: 80 send id 412 to 60b reply 207 size 24 option 3 rcv 207: 0
+[25.06] machmsg: 80 received id 512 size 164 bits 12 retcode 0
+[25.06] systrace> 80 socket(97) [1 1 0 6b]
+[25.06] systrace: 80 socket(97) [1 1 0 6b] = 0 (3)
+[25.06] systrace> 80 fcntl_nocancel(406) [3 2 1 2fd05bec]
+[25.06] systrace: 80 fcntl_nocancel(406) [3 2 1 2fd05bec] = 0 (0)
+[25.06] machmsg: 80 send id 416 to 60b reply 207 size 48 option 3 rcv 207: 0
+[25.06] machmsg: 80 received id 516 size 44 bits 12 retcode 0
+[25.06] systrace> 80 connect_nocancel(409) [3 2fd05bf0 6a 34]
+[25.06] systrace: 80 connect_nocancel(409) [3 2fd05bf0 6a 34] = 13 (0)
+[25.06] systrace> 80 close_nocancel(399) [3 ffffffff 6a 34]
+[25.06] systrace: 80 close_nocancel(399) [3 ffffffff 6a 34] = 0 (0)
+[25.06] systrace> 80 fcntl_nocancel(406) [ffffffff 4 4 2fd05bd8]
+[25.06] systrace: 80 fcntl_nocancel(406) [ffffffff 4 4 2fd05bd8] = 9 (0)
+[25.06] systrace> 80 fcntl_nocancel(406) [1a 4 4 2fd05bd8]
+[25.06] systrace: 80 fcntl_nocancel(406) [1a 4 4 2fd05bd8] = 0 (0)
+[25.06] systrace> 80 mmap(197) [0 a00000 3 1002]
+[25.06] systrace: 80 mmap(197) [0 a00000 3 1002] = 0 (1af000)
+[25.06] systrace> 80 mmap(197) [0 1000 3 1002]
+[25.06] systrace: 80 mmap(197) [0 1000 3 1002] = 0 (baf000)
+[25.06] systrace> 80 sendmsg_nocancel(402) [1a 2fd05ccc 0 0]
+[25.06] systrace: 80 sendmsg_nocancel(402) [1a 2fd05ccc 0 0] = 0 (30)
+[25.07] systrace> 80 munmap(73) [1af000 a00000 a00000 0]
+[25.07] systrace: 80 munmap(73) [1af000 a00000 a00000 0] = 0 (0)
+[25.07] systrace> 80 recvmsg_nocancel(401) [1a 2fd04cd4 0 1f5fc09c]
+[25.07] systrace: 80 recvmsg_nocancel(401) [1a 2fd04cd4 0 1f5fc09c] = 0 (490)
+[25.07] systrace> 80 fcntl_nocancel(406) [3 2 1 2fd04bd4]
+[25.07] systrace: 80 fcntl_nocancel(406) [3 2 1 2fd04bd4] = 0 (0)
+[25.07] machmsg: 80 send id 402 to 60b reply 207 size 168 option 3 rcv 207: 0
+[25.07] machmsg: 80 received id 502 size 68 bits 80000012 retcode 0
+[25.07] systrace> 80 chmod(15) [158129 1b6 0 2fd04bd4]
+[25.07] systrace: 80 chmod path /var/run/mDNSResponder
+[25.07] systrace: 80 chmod(15) [158129 1b6 0 2fd04bd4] = 1 (0)
+[25.07] systrace> 80 kqueue(362) [158129 1b6 0 2fd04bd4]
+[25.07] systrace: 80 kqueue(362) [158129 1b6 0 2fd04bd4] = 0 (4)
+[25.07] systrace> 80 socketpair(135) [1 1 0 2fd05e20]
+[25.07] systrace: 80 socketpair(135) [1 1 0 2fd05e20] = 0 (0)
+[25.07] systrace> 80 kevent(363) [4 2fd05dc4 1 0]
+[25.08] machtrace: 80 thread_self_trap(-27) = 807
+[25.08] machtrace: 80 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[25.08] systrace> 80 __mac_syscall(381) [3ba3ef50 1 2fd05c90 1]
+[25.08] systrace: 80 __mac_syscall(381) [3ba3ef50 1 2fd05c90 1] = 103 (0)
+[25.08] systrace> 80 gettimeofday(116) [2fd051cc 0 3ae4d0a9 1]
+[25.08] systrace: 80 gettimeofday(116) [2fd051cc 0 3ae4d0a9 1] = 0 (16)
+[25.08] systrace> 80 __sysctl(202) [2fd05084 2 2fd05090 2fd05080]
+[25.08] systrace: 80 __sysctl(202) [2fd05084 2 2fd05090 2fd05080] = 0 (0)
+[25.08] systrace> 80 getuid(24) [2fd05084 2 2fd05090 2fd05080]
+[25.08] systrace: 80 getuid(24) [2fd05084 2 2fd05090 2fd05080] = 0 (41)
+[25.08] systrace> 80 getgid(47) [2fd05084 2 2fd05090 2fd05080]
+[25.08] systrace: 80 getgid(47) [2fd05084 2 2fd05090 2fd05080] = 0 (41)
+[25.08] machtrace: 80 _kernelrpc_mach_vm_allocate_trap(-10) = 0
+[25.08] machmsg: 80 send id 118 to 1003 reply 0 size 52 option 1 rcv 0: 0
+[25.08] systrace> 80 madvise(75) [1f8ad000 1000 5 1000]
+[25.08] systrace: 80 madvise(75) [1f8ad000 1000 5 1000] = 0 (0)
+[25.08] systrace> 80 write_nocancel(397) [2 2fd05974 f 3bd093e1]
+[25.08] systrace: 80 write fd 2: mDNSResponder: 
+[25.08] systrace: 80 write_nocancel(397) [2 2fd05974 f 3bd093e1] = 0 (f)
+[25.08] systrace> 80 write_nocancel(397) [2 1f556230 27 3bd093e1]
+[25.08] systrace: 80 write fd 2: sandbox_init() failed: Policy not found
+[25.08] systrace: 80 write_nocancel(397) [2 1f556230 27 3bd093e1] = 0 (27)
+[25.08] systrace> 80 write_nocancel(397) [2 3d847ff3 1 3bd093e1]
+[25.08] systrace: 80 write fd 2:  
+[25.08] systrace: 80 write_nocancel(397) [2 3d847ff3 1 3bd093e1] = 0 (1)
+[25.08] systrace> 80 exit(1) [47 a 1 3bd093e1]
+[25.08] procexit: pid 80 (mDNSResponder) status 0x4700
+[25.20] exectrace: execargs_alloc
+[25.20] exectrace: namei
+[25.20] exectrace: check_permissions
+[25.20] exectrace: read header
+[25.20] exectrace: imgact
+[25.20] exectrace: load_machfile
+[25.20] dyld_slide: 0x0004e000
+[25.20] dyld_slide: 0x0004e000
+[25.22] exec_mach_imgact: mach_header = 4f000, sp 2fdb1eac
+[25.28] vm_map_pmap_enter:map: 0xc156ca90, addr: 8b000, object: 0xc154bf88, offset: 0
+[25.32] [31mpowerd[81]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x339445d4 in map 0xc156ca90 (pmap 0xc124f7b0)[0m
+[25.32] Thread has ARM register state:
+[25.32]     r0: 0x000000c0  r1: 0x1ed78530  r2: 0x1ed79f10  r3: 0xe9eddb5b
+[25.32]     r4: 0x1ed7a440  r5: 0x1ed79f10  r6: 0x1ed78530  r7: 0x2fdb1d50
+[25.33]     r8: 0x3bee1950  r9: 0x0006f510 r10: 0x1ed7a350 r11: 0x1ed7a440
+[25.33]    r12: 0x3bebcb40  sp: 0x2fdb1d1c  lr: 0x33944557  pc: 0x339445d4
+[25.33]   cpsr: 0x20000010
+[25.33] dyld_all_image_info_addr: 0x2fe6fbf0   dyld_all_image_info_size: 0x00000054
+[25.34] user backtrace: pc 0x339445d4 lr 0x33944557: 0x33944557 0x345eb48f 0x345eb1af 0x345ea263 0x000530f9 0x000506eb 0x3bc9bb20
+[25.34] procexit: pid 81 (powerd) status 0x4 (signal)
+[26.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e68 cpsr 0x20000013 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000000
+[27.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e68 cpsr 0x20000013 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000001
+[28.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e44 cpsr 0x20000013 r0 0x00000001 r7 0xd32d3ea4 r12 0x00000000
+[29.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e68 cpsr 0x20000013 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000001
+[29.36] procexit: pid 76 (securityd) status 0x0
+[30.00] pcsample: pc 0x8011fc45 lr 0x80048ee9 sp 0xd32d3e68 cpsr 0x20000013 r0 0x00000001 r7 0xd32d3ec8 r12 0x00000001
+[35.13] exectrace: execargs_alloc
+[35.13] exectrace: namei
+[35.13] exectrace: check_permissions
+[35.13] exectrace: read header
+[35.14] exectrace: imgact
+[35.14] exectrace: load_machfile
+[35.14] dyld_slide: 0x00068000
+[35.14] dyld_slide: 0x00068000
+[35.16] exec_mach_imgact: mach_header = 69000, sp 2fd97e60
+[35.16] machtrace: 82 task_self_trap(-28) = a07
+[35.16] machtrace: 82 mach_reply_port(-26) = 907
+[35.16] systrace> 82 issetugid(327) [0 1d50c64c 2fd68ec4 2fd693c8]
+[35.16] systrace: 82 issetugid(327) [0 1d50c64c 2fd68ec4 2fd693c8] = 0 (0)
+[35.16] systrace> 82 geteuid(25) [0 1d50c64c 2fd68ec4 2fd693c8]
+[35.16] systrace: 82 geteuid(25) [0 1d50c64c 2fd68ec4 2fd693c8] = 0 (41)
+[35.16] systrace> 82 shared_region_check_np(294) [2fd958d0 2fe890ec 2fd68ec4 2fd693c8]
+[35.16] systrace: 82 shared_region_check_np(294) [2fd958d0 2fe890ec 2fd68ec4 2fd693c8] = 0 (0)
+[35.16] systrace> 82 stat64(338) [2fe85296 2fd9578c 2fe891a0 2fd693c8]
+[35.16] systrace: 82 stat64 path /System/Library/Caches/com.apple.dyld/enable-dylibs-to-override-cache
+[35.16] systrace: 82 stat64(338) [2fe85296 2fd9578c 2fe891a0 2fd693c8] = 2 (0)
+[35.17] systrace> 82 open(5) [2fe854ec 2 2fd977c0 2fe75609]
+[35.17] systrace: 82 open path /dev/dtracehelper
+[35.17] systrace: 82 open(5) [2fe854ec 2 2fd977c0 2fe75609] = 2 (0)
+[35.17] machtrace: 82 thread_self_trap(-27) = 807
+[35.17] machtrace: 82 task_self_trap(-28) = a07
+[35.17] machtrace: 82 mach_reply_port(-26) = 707
+[35.17] machmsg: 82 send id 3409 to a07 reply 707 size 36 option 3 rcv 707: 0
+[35.17] machmsg: 82 received id 3509 size 44 bits 80000012 retcode 0
+[35.17] machtrace: 82 task_self_trap(-28) = a07
+[35.17] machtrace: 82 mach_reply_port(-26) = 507
+[35.17] machtrace: 82 host_self_trap(-29) = 407
+[35.17] machtrace: 82 mach_reply_port(-26) = 307
+[35.17] machmsg: 82 send id 200 to 407 reply 307 size 40 option 3 rcv 307: 0
+[35.17] machmsg: 82 received id 300 size 72 bits 12 retcode 0
+[35.17] systrace> 82 __sysctl(202) [2fd97054 2 2fd9704c 2fd97050]
+[35.17] systrace: 82 __sysctl(202) [2fd97054 2 2fd9704c 2fd97050] = 0 (0)
+[35.17] machtrace: 82 thread_self_trap(-27) = 807
+[35.17] machtrace: 82 mach_reply_port(-26) = 207
+[35.17] machmsg: 82 send id 3616 to 807 reply 207 size 48 option 3 rcv 207: 0
+[35.17] machmsg: 82 received id 3716 size 36 bits 12 retcode 0
+[35.17] machtrace: 82 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[35.17] machtrace: 82 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[35.17] systrace> 82 bsdthread_register(366) [3bcbb1d0 3bcb089c 1000 3bcbb1dd]
+[35.17] systrace: 82 bsdthread_register(366) [3bcbb1d0 3bcb089c 1000 3bcbb1dd] = 0 (0)
+[35.17] systrace> 82 thread_selfid(372) [3bcbb1d0 3bcb089c 1000 3bcbb1dd]
+[35.17] systrace: 82 thread_selfid(372) [3bcbb1d0 3bcb089c 1000 3bcbb1dd] = 0 (bd)
+[35.17] machtrace: 82 host_self_trap(-29) = 107
+[35.17] machmsg: 82 send id 206 to 107 reply 207 size 36 option 3 rcv 207: 0
+[35.17] machmsg: 82 received id 306 size 44 bits 80000012 retcode 0
+[35.17] machmsg: 82 send id 3418 to a07 reply 207 size 40 option 3 rcv 207: 0
+[35.17] machmsg: 82 received id 3518 size 44 bits 80000012 retcode 0
+[35.17] machtrace: 82 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[35.17] systrace> 82 mmap(197) [0 2000 3 1002]
+[35.17] systrace: 82 mmap(197) [0 2000 3 1002] = 0 (100000)
+[35.17] systrace> 82 mprotect(74) [100000 44 1 3bcc97a9]
+[35.17] systrace: 82 mprotect(74) [100000 44 1 3bcc97a9] = 0 (0)
+[35.17] systrace> 82 mmap(197) [0 c000 3 1002]
+[35.17] systrace: 82 mmap(197) [0 c000 3 1002] = 0 (102000)
+[35.17] systrace> 82 mprotect(74) [102000 1000 0 1]
+[35.17] systrace: 82 mprotect(74) [102000 1000 0 1] = 0 (0)
+[35.17] systrace> 82 mprotect(74) [10d000 1000 0 1]
+[35.17] systrace: 82 mprotect(74) [10d000 1000 0 1] = 0 (0)
+[35.17] systrace> 82 mmap(197) [0 c000 3 1002]
+[35.17] systrace: 82 mmap(197) [0 c000 3 1002] = 0 (10e000)
+[35.17] systrace> 82 mprotect(74) [10e000 1000 0 1]
+[35.17] systrace: 82 mprotect(74) [10e000 1000 0 1] = 0 (0)
+[35.17] systrace> 82 mprotect(74) [119000 1000 0 1]
+[35.17] systrace: 82 mprotect(74) [119000 1000 0 1] = 0 (0)
+[35.17] systrace> 82 mmap(197) [0 1000 3 1002]
+[35.17] systrace: 82 mmap(197) [0 1000 3 1002] = 0 (11a000)
+[35.17] systrace> 82 mprotect(74) [11a000 1000 1 1002]
+[35.17] systrace: 82 mprotect(74) [11a000 1000 1 1002] = 0 (0)
+[35.17] systrace> 82 mprotect(74) [100000 44 3 1002]
+[35.17] systrace: 82 mprotect(74) [100000 44 3 1002] = 0 (0)
+[35.17] systrace> 82 mmap(197) [1dd00000 200000 3 1002]
+[35.17] systrace: 82 mmap(197) [1dd00000 200000 3 1002] = 0 (1dd00000)
+[35.18] systrace> 82 munmap(73) [1de00000 100000 3 1002]
+[35.18] systrace: 82 munmap(73) [1de00000 100000 3 1002] = 0 (0)
+[35.18] systrace> 82 mprotect(74) [100000 44 1 0]
+[35.18] systrace: 82 mprotect(74) [100000 44 1 0] = 0 (0)
+[35.18] systrace> 82 mmap(197) [0 1000 3 1002]
+[35.18] systrace: 82 mmap(197) [0 1000 3 1002] = 0 (11b000)
+[35.18] systrace> 82 mmap(197) [1dd00000 1000000 3 1002]
+[35.18] systrace: 82 mmap(197) [1dd00000 1000000 3 1002] = 0 (1de00000)
+[35.18] systrace> 82 munmap(73) [1de00000 200000 3 1002]
+[35.18] systrace: 82 munmap(73) [1de00000 200000 3 1002] = 0 (0)
+[35.18] systrace> 82 munmap(73) [1e800000 600000 3 1002]
+[35.18] systrace: 82 munmap(73) [1e800000 600000 3 1002] = 0 (0)
+[35.18] machmsg: 82 send id 3404 to a07 reply 207 size 24 option 3 rcv 207: 0
+[35.18] machmsg: 82 received id 3504 size 56 bits 80000012 retcode 0
+[35.18] machtrace: 82 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[35.18] machtrace: 82 _kernelrpc_mach_vm_deallocate_trap(-12) = 0
+[35.18] machmsg: 82 send id 3409 to a07 reply 207 size 36 option 3 rcv 207: 0
+[35.18] machmsg: 82 received id 3509 size 44 bits 80000012 retcode 0
+[35.18] machtrace: 82 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[35.18] machtrace: 82 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[35.18] systrace> 82 getpid(20) [1e800000 600000 3 1002]
+[35.18] systrace: 82 getpid(20) [1e800000 600000 3 1002] = 0 (52)
+[35.18] systrace> 82 __mac_syscall(381) [3bd9def8 2 2fd96f40 0]
+[35.18] systrace: 82 __mac_syscall(381) [3bd9def8 2 2fd96f40 0] = 103 (0)
+[35.19] machtrace: 82 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[35.19] machmsg: 82 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3318 size 36 bits 12 retcode 0
+[35.19] machtrace: 82 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[35.19] machtrace: 82 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[35.19] machmsg: 82 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3318 size 36 bits 12 retcode 0
+[35.19] machtrace: 82 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[35.19] machtrace: 82 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[35.19] machmsg: 82 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3318 size 36 bits 12 retcode 0
+[35.19] machmsg: 82 send id 3229 to a07 reply 207 size 44 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3329 size 36 bits 12 retcode 0
+[35.19] machtrace: 82 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[35.19] machmsg: 82 send id 3218 to a07 reply 207 size 60 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3318 size 36 bits 12 retcode 0
+[35.19] machmsg: 82 send id 3229 to a07 reply 207 size 44 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3329 size 36 bits 12 retcode 0
+[35.19] machtrace: 82 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[35.19] machmsg: 82 send id 3414 to a07 reply 207 size 36 option 3 rcv 207: 0
+[35.19] machmsg: 82 received id 3514 size 564 bits 80000012 retcode 0
+[35.19] systrace> 82 audit_session_self(428) [3bd9def8 2 2fd96f40 0]
+[35.19] systrace: 82 audit_session_self(428) [3bd9def8 2 2fd96f40 0] = 22 (0)
+[35.19] systrace> 82 geteuid(25) [3bd9def8 2 2fd96f40 0]
+[35.19] systrace: 82 geteuid(25) [3bd9def8 2 2fd96f40 0] = 0 (41)
+[35.19] systrace> 82 getegid(43) [3bd9def8 2 2fd96f40 0]
+[35.19] systrace: 82 getegid(43) [3bd9def8 2 2fd96f40 0] = 0 (41)
+[35.19] systrace> 82 getaudit_addr(357) [2fd96f38 30 54485244 0]
+[35.19] systrace: 82 getaudit_addr(357) [2fd96f38 30 54485244 0] = 0 (0)
+[35.19] systrace> 82 getuid(24) [2fd96f38 30 54485244 0]
+[35.19] systrace: 82 getuid(24) [2fd96f38 30 54485244 0] = 0 (41)
+[35.19] systrace> 82 geteuid(25) [2fd96f38 30 54485244 0]
+[35.19] systrace: 82 geteuid(25) [2fd96f38 30 54485244 0] = 0 (41)
+[35.19] systrace> 82 getrlimit(194) [1008 2fd96154 0 0]
+[35.19] systrace: 82 getrlimit(194) [8 2fd96154 0 0] = 0 (0)
+[35.19] systrace> 82 open_nocancel(398) [3bd4f842 0 1b6 fffffc80]
+[35.19] systrace: 82 open_nocancel path /etc/passwd
+[35.19] systrace: 82 open_nocancel(398) [3bd4f842 0 1b6 fffffc80] = 0 (3)
+[35.19] systrace> 82 fstat64(339) [3 2fd96144 0 fffffc80]
+[35.19] systrace: 82 fstat64(339) [3 2fd96144 0 fffffc80] = 0 (0)
+[35.19] systrace> 82 fstat64(339) [3 2fd950cc 2fd9514c fffffc80]
+[35.19] systrace: 82 fstat64(339) [3 2fd950cc 2fd9514c fffffc80] = 0 (0)
+[35.19] systrace> 82 read_nocancel(396) [3 1e164200 1000 3bd093d9]
+[35.19] systrace: 82 read_nocancel(396) [3 1e164200 1000 3bd093d9] = 0 (2d5)
+[35.19] systrace> 82 close_nocancel(399) [3 3bd093f1 1000 3bd093d9]
+[35.19] systrace: 82 close_nocancel(399) [3 3bd093f1 1000 3bd093d9] = 0 (0)
+[35.19] systrace> 82 issetugid(327) [3 3bd093f1 1000 3bd093d9]
+[35.19] systrace: 82 issetugid(327) [3 3bd093f1 1000 3bd093d9] = 0 (0)
+[35.19] systrace> 82 open(5) [33a53ed3 0 0 0]
+[35.19] systrace: 82 open path /dev/autofs_nowait
+[35.19] systrace: 82 open(5) [33a53ed3 0 0 0] = 2 (0)
+[35.19] systrace> 82 open(5) [2fd96304 0 0 54485244]
+[35.19] systrace: 82 open path /var/empty/.CFUserTextEncoding
+[35.19] systrace: 82 open(5) [2fd96304 0 0 54485244] = 2 (0)
+[35.19] systrace> 82 geteuid(25) [2fd96304 0 0 54485244]
+[35.19] systrace: 82 geteuid(25) [2fd96304 0 0 54485244] = 0 (41)
+[35.19] systrace> 82 getuid(24) [2fd96304 0 0 54485244]
+[35.19] systrace: 82 getuid(24) [2fd96304 0 0 54485244] = 0 (41)
+[35.19] machtrace: 82 mach_timebase_info_trap(-89) = 0
+[35.20] machtrace: 82 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[35.20] systrace> 82 open(5) [2fd9709c 0 1b6 2fd97518]
+[35.20] systrace: 82 open path /System/Library/CoreServices/SystemVersion.plist
+[35.20] systrace: 82 open(5) [2fd9709c 0 1b6 2fd97518] = 0 (3)
+[35.20] systrace> 82 fstat64(339) [3 2fd97000 1b6 2fd97518]
+[35.20] systrace: 82 fstat64(339) [3 2fd97000 1b6 2fd97518] = 0 (0)
+[35.20] systrace> 82 read(3) [3 1dd5f7a0 1a0 300000]
+[35.20] systrace: 82 read(3) [3 1dd5f7a0 1a0 300000] = 0 (1a0)
+[35.20] systrace> 82 close(6) [3 0 1a0 300000]
+[35.20] systrace: 82 close(6) [3 0 1a0 300000] = 0 (0)
+[35.20] systrace> 82 open_nocancel(398) [2fd9715c 1100004 7 3bee18c8]
+[35.20] systrace: 82 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[35.20] systrace: 82 open_nocancel(398) [2fd9715c 1100004 7 3bee18c8] = 2 (0)
+[35.20] systrace> 82 stat64(338) [2fd97628 2fd97528 0 3bee18c8]
+[35.20] systrace: 82 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[35.20] systrace: 82 stat64(338) [2fd97628 2fd97528 0 3bee18c8] = 2 (0)
+[35.20] systrace> 82 open_nocancel(398) [2fd9715c 1100004 7 3bee18c8]
+[35.20] systrace: 82 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[35.20] systrace: 82 open_nocancel(398) [2fd9715c 1100004 7 3bee18c8] = 2 (0)
+[35.20] systrace> 82 stat64(338) [2fd97628 2fd97528 0 3bee18c8]
+[35.20] systrace: 82 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[35.20] systrace: 82 stat64(338) [2fd97628 2fd97528 0 3bee18c8] = 2 (0)
+[35.20] systrace> 82 open_nocancel(398) [2fd9715c 1100004 7 3bee18c8]
+[35.20] systrace: 82 open_nocancel path /System/Library/CoreServices/SystemVersion.bundle
+[35.20] systrace: 82 open_nocancel(398) [2fd9715c 1100004 7 3bee18c8] = 2 (0)
+[35.20] systrace> 82 stat64(338) [2fd97628 2fd97528 0 3bee18c8]
+[35.20] systrace: 82 stat64 path /System/Library/CoreServices/SystemVersion.bundle
+[35.20] systrace: 82 stat64(338) [2fd97628 2fd97528 0 3bee18c8] = 2 (0)
+[35.20] machmsg: 82 send id 404 to 60b reply 207 size 188 option 3000003 rcv 207: 0
+[35.20] machmsg: 82 received id 504 size 44 bits 80000012 retcode 0
+[35.20] systrace> 82 getuid(24) [2fd97628 2fd97528 0 3bee18c8]
+[35.20] systrace: 82 getuid(24) [2fd97628 2fd97528 0 3bee18c8] = 0 (41)
+[35.20] systrace> 82 getgid(47) [2fd97628 2fd97528 0 3bee18c8]
+[35.20] systrace: 82 getgid(47) [2fd97628 2fd97528 0 3bee18c8] = 0 (41)
+[35.20] machmsg: 82 send id 404 to 60b reply 207 size 188 option 3000003 rcv 207: 0
+[35.20] machmsg: 82 received id 504 size 44 bits 80000012 retcode 0
+[35.20] machmsg: 82 send id 78945669 to 1103 reply 207 size 52 option 3 rcv 207: 0
+[35.20] machmsg: 82 received id 78945769 size 44 bits 12 retcode 0
+[35.20] machmsg: 82 send id 78945681 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[35.20] machmsg: 82 received id 78945781 size 48 bits 12 retcode 0
+[35.20] machmsg: 82 send id 78945679 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[35.20] machmsg: 82 received id 78945779 size 40 bits 12 retcode 0
+[35.20] machmsg: 82 send id 78945695 to 1103 reply 207 size 56 option 3 rcv 207: 0
+[35.21] machmsg: 82 received id 78945795 size 56 bits 12 retcode 0
+[35.21] systrace> 82 shm_open(266) [3bd9bef1 0 0 0]
+[35.21] systrace: 82 shm_open(266) [3bd9bef1 0 0 0] = 0 (3)
+[35.21] systrace> 82 mmap(197) [0 1000 1 1]
+[35.21] vm_map_pmap_enter:map: 0xc156ca90, addr: 11c000, object: 0xc154bf88, offset: 0
+[35.21] systrace: 82 mmap(197) [0 1000 1 1] = 0 (11c000)
+[35.21] systrace> 82 close_nocancel(399) [3 0 1 1]
+[35.21] systrace: 82 close_nocancel(399) [3 0 1 1] = 0 (0)
+[35.21] machmsg: 82 send id 78945694 to 1103 reply 0 size 56 option 1 rcv 0: 0
+[35.21] systrace> 82 geteuid(25) [3 0 1 1]
+[35.21] systrace: 82 geteuid(25) [3 0 1 1] = 0 (41)
+[35.21] machmsg: 82 send id 78945694 to 1103 reply 0 size 56 option 1 rcv 0: 0
+[35.21] machmsg: 82 send id 78945701 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[35.21] machmsg: 82 received id 78945801 size 56 bits 12 retcode 0
+[35.21] machmsg: 82 send id 78945701 to 1103 reply 207 size 36 option 3 rcv 207: 0
+[35.21] machmsg: 82 received id 78945801 size 56 bits 12 retcode 0
+[35.21] systrace> 82 gettimeofday(116) [2fd971cc 0 6f1f1d8 1]
+[35.21] systrace: 82 gettimeofday(116) [2fd971cc 0 6f1f1d8 1] = 0 (21)
+[35.21] systrace> 82 __sysctl(202) [2fd97084 2 2fd97090 2fd97080]
+[35.21] systrace: 82 __sysctl(202) [2fd97084 2 2fd97090 2fd97080] = 0 (0)
+[35.21] systrace> 82 getuid(24) [2fd97084 2 2fd97090 2fd97080]
+[35.21] systrace: 82 getuid(24) [2fd97084 2 2fd97090 2fd97080] = 0 (41)
+[35.21] systrace> 82 getgid(47) [2fd97084 2 2fd97090 2fd97080]
+[35.21] systrace: 82 getgid(47) [2fd97084 2 2fd97090 2fd97080] = 0 (41)
+[35.21] machtrace: 82 _kernelrpc_mach_vm_allocate_trap(-10) = 0
+[35.21] systrace> 82 madvise(75) [1e166000 1000 5 1000]
+[35.21] systrace: 82 madvise(75) [1e166000 1000 5 1000] = 0 (0)
+[35.21] systrace> 82 madvise(75) [1e167000 1000 5 1000]
+[35.21] systrace: 82 madvise(75) [1e167000 1000 5 1000] = 0 (0)
+[35.21] systrace> 82 madvise(75) [1e166000 1000 5 1000]
+[35.21] systrace: 82 madvise(75) [1e166000 1000 5 1000] = 0 (0)
+[35.21] systrace> 82 access(33) [3bd2fbc6 4 0 1000]
+[35.21] systrace: 82 access path /var/db/timezone/localtime
+[35.21] systrace: 82 access(33) [3bd2fbc6 4 0 1000] = 0 (0)
+[35.21] systrace> 82 open_nocancel(398) [3bd2fbc6 0 0 0]
+[35.21] systrace: 82 open_nocancel path /var/db/timezone/localtime
+[35.21] systrace: 82 open_nocancel(398) [3bd2fbc6 0 0 0] = 0 (3)
+[35.21] systrace> 82 fstat64(339) [3 2fd96ff0 0 0]
+[35.21] systrace: 82 fstat64(339) [3 2fd96ff0 0 0] = 0 (0)
+[35.21] systrace> 82 read_nocancel(396) [3 2fd950e8 1f08 0]
+[35.21] systrace: 82 read_nocancel(396) [3 2fd950e8 1f08 0] = 0 (3f9)
+[35.21] systrace> 82 close_nocancel(399) [3 0 1f08 0]
+[35.21] systrace: 82 close_nocancel(399) [3 0 1f08 0] = 0 (0)
+[35.21] machmsg: 82 send id 78945695 to 1103 reply 207 size 56 option 3 rcv 207: 0
+[35.21] machmsg: 82 received id 78945795 size 56 bits 12 retcode 0
+[35.21] machmsg: 82 send id 118 to 1003 reply 0 size 52 option 1 rcv 0: 0
+[35.21] systrace> 82 geteuid(25) [3 0 1f08 0]
+[35.21] systrace: 82 geteuid(25) [3 0 1f08 0] = 0 (41)
+[35.21] systrace> 82 sigaction(46) [1 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [1 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [2 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [2 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [d 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [d 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [f 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [f 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [1d 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [1d 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [1e 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [1e 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [1f 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [1f 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [10 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [10 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [17 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [17 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [1b 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [1b 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.21] systrace> 82 sigaction(46) [12 2fd97dac 2fd97dc4 2fd97dac]
+[35.21] systrace: 82 sigaction(46) [12 2fd97dac 2fd97dc4 2fd97dac] = 0 (0)
+[35.22] systrace> 82 dup(41) [19 19 2fd97dc4 2fd97dac]
+[35.22] systrace: 82 dup(41) [19 19 2fd97dc4 2fd97dac] = 0 (3)
+[35.22] systrace> 82 close_nocancel(399) [3 0 2fd97dc4 2fd97dac]
+[35.22] systrace: 82 close_nocancel(399) [3 0 2fd97dc4 2fd97dac] = 0 (0)
+[35.22] systrace> 82 fcntl_nocancel(406) [19 2 1 2fd97bec]
+[35.22] systrace: 82 fcntl_nocancel(406) [19 2 1 2fd97bec] = 0 (0)
+[35.22] machmsg: 82 send id 412 to 60b reply 207 size 24 option 3 rcv 207: 0
+[35.22] machmsg: 82 received id 512 size 164 bits 12 retcode 0
+[35.22] systrace> 82 socket(97) [1 1 0 6b]
+[35.22] systrace: 82 socket(97) [1 1 0 6b] = 0 (3)
+[35.22] systrace> 82 fcntl_nocancel(406) [3 2 1 2fd97bec]
+[35.22] systrace: 82 fcntl_nocancel(406) [3 2 1 2fd97bec] = 0 (0)
+[35.22] machmsg: 82 send id 416 to 60b reply 207 size 48 option 3 rcv 207: 0
+[35.22] machmsg: 82 received id 516 size 44 bits 12 retcode 0
+[35.22] systrace> 82 connect_nocancel(409) [3 2fd97bf0 6a 34]
+[35.22] systrace: 82 connect_nocancel(409) [3 2fd97bf0 6a 34] = 13 (0)
+[35.22] systrace> 82 close_nocancel(399) [3 ffffffff 6a 34]
+[35.22] systrace: 82 close_nocancel(399) [3 ffffffff 6a 34] = 0 (0)
+[35.22] systrace> 82 fcntl_nocancel(406) [ffffffff 4 4 2fd97bd8]
+[35.22] systrace: 82 fcntl_nocancel(406) [ffffffff 4 4 2fd97bd8] = 9 (0)
+[35.22] systrace> 82 fcntl_nocancel(406) [19 4 4 2fd97bd8]
+[35.22] systrace: 82 fcntl_nocancel(406) [19 4 4 2fd97bd8] = 0 (0)
+[35.22] systrace> 82 mmap(197) [0 a00000 3 1002]
+[35.22] systrace: 82 mmap(197) [0 a00000 3 1002] = 0 (11d000)
+[35.22] systrace> 82 mmap(197) [0 1000 3 1002]
+[35.22] systrace: 82 mmap(197) [0 1000 3 1002] = 0 (b1d000)
+[35.22] systrace> 82 sendmsg_nocancel(402) [19 2fd97ccc 0 0]
+[35.22] systrace: 82 sendmsg_nocancel(402) [19 2fd97ccc 0 0] = 0 (30)
+[35.22] systrace> 82 munmap(73) [11d000 a00000 a00000 0]
+[35.22] systrace: 82 munmap(73) [11d000 a00000 a00000 0] = 0 (0)
+[35.22] systrace> 82 recvmsg_nocancel(401) [19 2fd96cd4 0 1ddfc09c]
+[35.22] systrace: 82 recvmsg_nocancel(401) [19 2fd96cd4 0 1ddfc09c] = 0 (490)
+[35.22] systrace> 82 fcntl_nocancel(406) [3 2 1 2fd96bd4]
+[35.22] systrace: 82 fcntl_nocancel(406) [3 2 1 2fd96bd4] = 0 (0)
+[35.22] machmsg: 82 send id 402 to 60b reply 207 size 168 option 3 rcv 207: 0
+[35.22] machmsg: 82 received id 502 size 68 bits 80000012 retcode 0
+[35.22] systrace> 82 chmod(15) [c6129 1b6 0 2fd96bd4]
+[35.22] systrace: 82 chmod path /var/run/mDNSResponder
+[35.22] systrace: 82 chmod(15) [c6129 1b6 0 2fd96bd4] = 1 (0)
+[35.22] systrace> 82 kqueue(362) [c6129 1b6 0 2fd96bd4]
+[35.22] systrace: 82 kqueue(362) [c6129 1b6 0 2fd96bd4] = 0 (4)
+[35.22] systrace> 82 socketpair(135) [1 1 0 2fd97e20]
+[35.22] systrace: 82 socketpair(135) [1 1 0 2fd97e20] = 0 (0)
+[35.22] systrace> 82 kevent(363) [4 2fd97dc4 1 0]
+[35.23] machtrace: 82 thread_self_trap(-27) = 807
+[35.23] machtrace: 82 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[35.23] systrace> 82 __mac_syscall(381) [3ba3ef50 1 2fd97c90 1]
+[35.23] systrace: 82 __mac_syscall(381) [3ba3ef50 1 2fd97c90 1] = 103 (0)
+[35.23] systrace> 82 gettimeofday(116) [2fd971cc 0 87c73d6 1]
+[35.23] systrace: 82 gettimeofday(116) [2fd971cc 0 87c73d6 1] = 0 (21)
+[35.23] systrace> 82 __sysctl(202) [2fd97084 2 2fd97090 2fd97080]
+[35.23] systrace: 82 __sysctl(202) [2fd97084 2 2fd97090 2fd97080] = 0 (0)
+[35.23] systrace> 82 getuid(24) [2fd97084 2 2fd97090 2fd97080]
+[35.23] systrace: 82 getuid(24) [2fd97084 2 2fd97090 2fd97080] = 0 (41)
+[35.23] systrace> 82 getgid(47) [2fd97084 2 2fd97090 2fd97080]
+[35.23] systrace: 82 getgid(47) [2fd97084 2 2fd97090 2fd97080] = 0 (41)
+[35.23] machtrace: 82 _kernelrpc_mach_vm_allocate_trap(-10) = 0
+[35.23] machmsg: 82 send id 118 to 1003 reply 0 size 52 option 1 rcv 0: 0
+[35.24] systrace> 82 madvise(75) [1e16b000 1000 5 1000]
+[35.24] systrace: 82 madvise(75) [1e16b000 1000 5 1000] = 0 (0)
+[35.24] systrace> 82 write_nocancel(397) [2 2fd97974 f 3bd093e1]
+[35.24] systrace: 82 write fd 2: mDNSResponder: 
+[35.24] systrace: 82 write_nocancel(397) [2 2fd97974 f 3bd093e1] = 0 (f)
+[35.24] systrace> 82 write_nocancel(397) [2 1dd60ce0 27 3bd093e1]
+[35.24] systrace: 82 write fd 2: sandbox_init() failed: Policy not found
+[35.24] systrace: 82 write_nocancel(397) [2 1dd60ce0 27 3bd093e1] = 0 (27)
+[35.24] systrace> 82 write_nocancel(397) [2 3d847ff3 1 3bd093e1]
+[35.24] systrace: 82 write fd 2:  
+[35.24] systrace: 82 write_nocancel(397) [2 3d847ff3 1 3bd093e1] = 0 (1)
+[35.24] systrace> 82 exit(1) [47 a 1 3bd093e1]
+[35.24] procexit: pid 82 (mDNSResponder) status 0x4700
+[35.39] exectrace: execargs_alloc
+[35.39] exectrace: namei
+[35.39] exectrace: check_permissions
+[35.39] exectrace: read header
+[35.39] exectrace: imgact
+[35.39] exectrace: load_machfile
+[35.39] dyld_slide: 0x000f3000
+[35.39] dyld_slide: 0x000f3000
+[35.40] exec_mach_imgact: mach_header = f4000, sp 2fd0ceac
+[35.43] abort #45056 data pc 0x3b865d26 far 0x3d83b000 fsr 0x80f cpsr 0x20000030
+[35.47] vm_map_pmap_enter:map: 0xc02e2470, addr: 130000, object: 0xc154bf88, offset: 0
+[35.50] [31mpowerd[83]: [32musermode undefined instruction, EXC_BAD_INSTRUCTION at 0x339445d4 in map 0xc02e2470 (pmap 0xc1250674)[0m
+[35.51] Thread has ARM register state:
+[35.51]     r0: 0x000000c0  r1: 0x1fd48bc0  r2: 0x1fd4a4f0  r3: 0x6e9e2fef
+[35.51]     r4: 0x1fd4aa20  r5: 0x1fd4a4f0  r6: 0x1fd48bc0  r7: 0x2fd0cd50
+[35.51]     r8: 0x3bee1950  r9: 0x0011450c r10: 0x1fd4a930 r11: 0x1fd4aa20
+[35.51]    r12: 0x3bebcb40  sp: 0x2fd0cd1c  lr: 0x33944557  pc: 0x339445d4
+[35.51]   cpsr: 0x20000010
+[35.51] dyld_all_image_info_addr: 0x2ff14bf0   dyld_all_image_info_size: 0x00000054
+[35.51] user backtrace: pc 0x339445d4 lr 0x33944557: 0x33944557 0x345eb48f 0x345eb1af 0x345ea263 0x000f80f9 0x000f56eb 0x3bc9bb20
+[35.51] procexit: pid 83 (powerd) status 0x4 (signal)
+[40.00] 
+[40.00] PE_PXA988: pxa_save_after reached, saving the log and resetting

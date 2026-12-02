@@ -1,11 +1,69 @@
 diff --git a/xnu/bsd/dev/arm/unix_syscalls.c b/xnu/bsd/dev/arm/unix_syscalls.c
-index 72d840a..b50a273 100644
+index 72d840a..7ee4946 100644
 --- a/xnu/bsd/dev/arm/unix_syscalls.c
 +++ b/xnu/bsd/dev/arm/unix_syscalls.c
-@@ -439,6 +439,29 @@ void unix_syscall(arm_saved_state_t * state)
-         error = ios7lab_guarded_kqueue(p, (user_addr_t)state->r[first],
-                                       state->r[first + 1], &uthread->uu_rval[0]);
-     } else
+@@ -95,6 +95,9 @@
+ #if IOS7_COMPAT_PLATFORM
+ #include <sys/fcntl.h>
+ #endif
++#if BOARD_CONFIG_PXA988
++#include <sys/syscall.h>	/* pxa_systrace */
++#endif
+ 
+ #if BOARD_CONFIG_ARMPBA8
+ #include <pexpert/pexpert.h>
+@@ -431,6 +434,115 @@ void unix_syscall(arm_saved_state_t * state)
+         }
+     }
+ #endif
++#if BOARD_CONFIG_PXA988
++    /* pxa_systrace=<pid>: log that process's system calls to the RAM log (kprintf), at most
++     * pxa_systrace_max (default 3000); path arguments of the file calls as well. */
++    extern int pxa_systrace_want(int cur_pid, const char *cur_name);   /* osfmk/arm/model_dep.c */
++    boolean_t pxa_trace = FALSE;
++    if (pxa_systrace_want(p->p_pid, p->p_comm)) {
++        pxa_trace = TRUE;
++        kprintf("systrace> %d %s(%u) [%x %x %x %x]\n", p->p_pid, syscallnames[code >= NUM_SYSENT ? 63 : code],
++                code, (unsigned) uthread->uu_arg[0], (unsigned) uthread->uu_arg[1],
++                (unsigned) uthread->uu_arg[2], (unsigned) uthread->uu_arg[3]);
++        if (code == SYS_open || code == SYS_open_nocancel || code == SYS_stat64 || code == SYS_lstat64 ||
++            code == SYS_access || code == SYS_execve || code == SYS_stat || code == SYS_lstat ||
++            code == SYS_posix_spawn || code == SYS_readlink || code == SYS_chdir || code == SYS_unlink ||
++            code == SYS_chmod || code == SYS_chown || code == SYS_mkdir || code == SYS_rename ||
++            code == SYS_rmdir || code == SYS_getattrlist || code == SYS_setattrlist) {
++            char path[128];
++            size_t got = 0;
++            user_addr_t pa = (code == SYS_posix_spawn) ? (user_addr_t) uthread->uu_arg[1] : (user_addr_t) uthread->uu_arg[0];
++            if (copyinstr(pa, path, sizeof(path), &got) == 0)
++                kprintf("systrace: %d %s path %s\n", p->p_pid, syscallnames[code >= NUM_SYSENT ? 63 : code], path);
++        }
++        /* what the process writes to stdout/stderr (launchd daemons have none) */
++        if ((code == SYS_write || code == SYS_write_nocancel) &&
++            (uthread->uu_arg[0] == 1 || uthread->uu_arg[0] == 2)) {
++            char text[121];
++            unsigned int n = uthread->uu_arg[2] < 120 ? uthread->uu_arg[2] : 120, i;
++            if (copyin((user_addr_t) uthread->uu_arg[1], text, n) == 0) {
++                for (i = 0; i < n; i++)
++                    if (text[i] == '\n' || text[i] == '\r' || text[i] == 0)
++                        text[i] = ' ';
++                text[n] = 0;
++                kprintf("systrace: %d write fd %u: %s\n", p->p_pid, (unsigned) uthread->uu_arg[0], text);
++            }
++        }
++    }
++    /* pxa_io_name: only the paths of the file calls (osfmk/arm/model_dep.c) */
++    if (!pxa_trace && (code == SYS_open || code == SYS_open_nocancel || code == SYS_stat64 ||
++        code == SYS_lstat64 || code == SYS_access || code == SYS_stat || code == SYS_lstat ||
++        code == SYS_getattrlist || code == 441 /* guarded_open_np */)) {
++        extern int pxa_io_want(void);
++        if (pxa_io_want()) {
++            char path[128];
++            size_t got = 0;
++            if (copyinstr((user_addr_t) uthread->uu_arg[0], path, sizeof(path), &got) == 0)
++                kprintf("iopath: %d %s %s\n", p->p_pid, code == 441 ? "guarded_open" :
++                        syscallnames[code >= NUM_SYSENT ? 63 : code], path);
++        }
++    }
 +#endif
 +#if BOARD_CONFIG_PXA988
 +    /* Bring-up: a process sending itself a fatal signal (abort(), the soft-divide
@@ -29,9 +87,380 @@ index 72d840a..b50a273 100644
 +            kprintf("\n");
 +        }
 +    }
++#endif
++#if BOARD_CONFIG_PXA988
++    /* iOS 6 guarded file descriptors (beyond this kernel's syscall table, which ends at 439):
++     * guarded_open_np(path, guard, guardflags, flags, mode) = 441, guarded_close_np(fd, guard) = 442,
++     * change_fdguard_np(...) = 444. The guards are only a debugging aid, so they are ignored: plain
++     * open and close. securityd's SQLite opens its databases this way. */
++    unsigned int pxa_guarded = (!shift_args && (code == 441 || code == 442 || code == 444)) ? code : 0;
++    boolean_t pxa_sandbox_call = FALSE;
++    if (!shift_args && code == SYS___mac_syscall) {
++        char policy[16];
++        size_t got = 0;
++        /* only the calls that apply a profile (0, 1: sandbox_init); the check call (2) keeps
++         * failing with ENOPOLICY, as launchctl relies on (with it succeeding no job was loaded) */
++        if (state->r[1] <= 1 && copyinstr((user_addr_t) state->r[0], policy, sizeof(policy), &got) == 0 &&
++            strcmp(policy, "Sandbox") == 0)
++            pxa_sandbox_call = TRUE;
++    }
++    if (pxa_guarded == 441) {
++        struct open_nocancel_args oa;
++        bzero(&oa, sizeof(oa));
++        oa.path = (user_addr_t) state->r[0];
++        oa.flags = (int) state->r[3];
++        oa.mode = (int) state->r[4];
++        error = open_nocancel(p, &oa, &uthread->uu_rval[0]);
++    } else if (pxa_guarded == 442) {
++        struct close_nocancel_args ca;
++        bzero(&ca, sizeof(ca));
++        ca.fd = (int) state->r[0];
++        error = close_nocancel(p, &ca, &uthread->uu_rval[0]);
++    } else if (pxa_guarded == 444) {
++        error = 0;
++    } else if (pxa_sandbox_call) {
++        /* No Sandbox policy module on this kernel: sandbox_init() and friends would fail with
++         * ENOPOLICY and the daemon exits ("sandbox_init() failed: Policy not found"). Bring-up:
++         * applying a profile succeeds, and so nothing is sandboxed. */
++        error = 0;
++    } else
++#endif
+ #if IOS7_COMPAT_PLATFORM
+     if (lab_psynch_argument_error) {
+         error = lab_psynch_argument_error;
+@@ -441,6 +553,25 @@ void unix_syscall(arm_saved_state_t * state)
+     } else
  #endif
      error = (*(callp->sy_call)) (p, (void *) uthread->uu_arg, &(uthread->uu_rval[0]));
++#if BOARD_CONFIG_PXA988
++    if (pxa_trace)
++        kprintf("systrace: %d %s(%u) [%x %x %x %x] = %d (%x)\n", p->p_pid,
++                syscallnames[code >= NUM_SYSENT ? 63 : code], code,
++                (unsigned) uthread->uu_arg[0], (unsigned) uthread->uu_arg[1],
++                (unsigned) uthread->uu_arg[2], (unsigned) uthread->uu_arg[3],
++                error, (unsigned) uthread->uu_rval[0]);
++    {
++        /* unimplemented system call (nosys sends SIGSYS): say which one, and from where */
++        extern int nosys(struct proc *, struct nosys_args *, int32_t *);
++        static unsigned int pxa_nosys_logs;
++        if (!pxa_guarded && (void *) callp->sy_call == (void *) nosys && pxa_nosys_logs < 64) {
++            pxa_nosys_logs++;
++            printf("nosys: pid %d (%s) syscall %u [%x %x %x %x] pc 0x%08x lr 0x%08x\n", p->p_pid, p->p_comm,
++                   code, (unsigned) uthread->uu_arg[0], (unsigned) uthread->uu_arg[1],
++                   (unsigned) uthread->uu_arg[2], (unsigned) uthread->uu_arg[3], state->pc, state->lr);
++        }
++    }
++#endif
      AUDIT_SYSCALL_EXIT(code, p, uthread, error);
+ #if BOARD_CONFIG_ARMPBA8
+     if (lab_syslog_io_index)
+@@ -549,6 +680,12 @@ void unix_syscall_return(int error)
+ 
+     AUDIT_SYSCALL_EXIT(code, proc, uthread, error);
+ 
++    /* The error flag (carry), as in unix_syscall: without it an error returned through a
++     * continuation (__semwait_signal's ETIMEDOUT, EINTR, ...) looked like a success to user
++     * space; nanosleep() then never returned. */
++    if (error && error != EJUSTRETURN)
++        state->cpsr |= (1 << 29);
++
+     if (error == ERESTART) {
+         panic("unix_syscall: restarting syscall\n");
+     } else if(error != EJUSTRETURN) {
+diff --git a/xnu/bsd/kern/decmpfs.c b/xnu/bsd/kern/decmpfs.c
+index a2d649e..188dced 100644
+--- a/xnu/bsd/kern/decmpfs.c
++++ b/xnu/bsd/kern/decmpfs.c
+@@ -1765,6 +1765,278 @@ static decmpfs_registration Type1Reg =
+     .get_flags         = NULL  /* no flags */
+ };
+ 
++#pragma mark --- zlib compressors (types 3 and 4) ---
++
++/*
++ * goyawifi port: the zlib formats of Apple's AppleFSCompression kext, which is not part of this
++ * kernel. iOS 6's root filesystem stores most files this way (launchd included).
++ *
++ *   type 3: the zlib stream of the whole file follows the header in the com.apple.decmpfs xattr.
++ *   type 4: the data is in the resource fork:
++ *             0x00             big-endian uint32 headerSize (normally 0x100), totalSize, dataSize, flags
++ *             headerSize       big-endian uint32 dataSize, little-endian uint32 numBlocks,
++ *                              numBlocks x { little-endian uint32 offset, size }
++ *           block i holds file bytes [i * 64 KiB, (i + 1) * 64 KiB) as a zlib stream at
++ *           headerSize + 4 + offset.
++ *   A payload (type 3) or block (type 4) whose first byte has the low nibble 0xF is stored
++ *   uncompressed after that byte.
++ */
++#include <libkern/zlib.h>
++#include <kern/kalloc.h>
++
++enum { CMP_Type3 = 3, CMP_Type4 = 4 };
++#define CMP_ZLIB_BLOCK          0x10000
++#define CMP_ZLIB_MAX_BLOCK_IN   (CMP_ZLIB_BLOCK + CMP_ZLIB_BLOCK / 8 + 64)   /* incompressible block + slack */
++
++static voidpf
++decmpfs_zalloc(__unused voidpf opaque, uInt items, uInt size)
++{
++    vm_size_t n = (vm_size_t) items * size;
++    vm_size_t *p;
++
++    if (size && n / size != items)
++        return Z_NULL;
++    p = (vm_size_t *) kalloc(n + sizeof(vm_size_t));
++    if (!p)
++        return Z_NULL;
++    *p = n + sizeof(vm_size_t);
++    return (voidpf) (p + 1);
++}
++
++static void
++decmpfs_zfree(__unused voidpf opaque, voidpf ptr)
++{
++    vm_size_t *p = ((vm_size_t *) ptr) - 1;
++
++    if (ptr)
++        kfree(p, *p);
++}
++
++/* Inflate one payload into dst; *outlen = bytes produced. */
++static int
++decmpfs_zlib_inflate(const uint8_t *src, size_t srclen, uint8_t *dst, size_t dstlen, size_t *outlen)
++{
++    z_stream zs;
++    int zr;
++
++    *outlen = 0;
++    if (srclen == 0)
++        return 0;
++    if ((src[0] & 0x0F) == 0x0F) {           /* stored */
++        size_t n = srclen - 1;
++        if (n > dstlen)
++            n = dstlen;
++        memcpy(dst, src + 1, n);
++        *outlen = n;
++        return 0;
++    }
++    bzero(&zs, sizeof(zs));
++    zs.zalloc = decmpfs_zalloc;
++    zs.zfree = decmpfs_zfree;
++    if (inflateInit(&zs) != Z_OK)
++        return ENOMEM;
++    zs.next_in = (Bytef *) (uintptr_t) src;
++    zs.avail_in = (uInt) srclen;
++    zs.next_out = dst;
++    zs.avail_out = (uInt) dstlen;
++    zr = inflate(&zs, Z_FINISH);
++    *outlen = dstlen - zs.avail_out;
++    inflateEnd(&zs);
++    if (zr == Z_STREAM_END || (zr == Z_BUF_ERROR && zs.avail_out == 0))
++        return 0;
++    ErrorLog("decmpfs zlib: inflate %d (%lu in, %lu out)\n", zr, (unsigned long) srclen, (unsigned long) *outlen);
++    return EIO;
++}
++
++/* Copy src into the vectors, continuing at (*vi, *voff). */
++static void
++decmpfs_zlib_copy_out(const uint8_t *src, user_ssize_t len, int nvec, decmpfs_vector *vec, int *vi, user_ssize_t *voff)
++{
++    while (len > 0 && *vi < nvec) {
++        user_ssize_t room = vec[*vi].size - *voff;
++        user_ssize_t n = len < room ? len : room;
++        memcpy((uint8_t *) vec[*vi].buf + *voff, src, n);
++        src += n;
++        len -= n;
++        *voff += n;
++        if (*voff == vec[*vi].size) {
++            (*vi)++;
++            *voff = 0;
++        }
++    }
++}
++
++static int
++decmpfs_validate_compressed_file_Type3(__unused vnode_t vp, __unused vfs_context_t ctx, decmpfs_header *hdr)
++{
++    return (hdr->attr_size > sizeof(decmpfs_disk_header)) ? 0 : EINVAL;
++}
++
++static int
++decmpfs_fetch_uncompressed_data_Type3(__unused vnode_t vp, __unused vfs_context_t ctx, decmpfs_header *hdr, off_t offset, user_ssize_t size, int nvec, decmpfs_vector *vec, uint64_t *bytes_read)
++{
++    uint8_t *buf;
++    size_t produced = 0;
++    vm_size_t bufsize = (vm_size_t) hdr->uncompressed_size;
++    user_ssize_t avail, voff = 0;
++    int err, vi = 0;
++
++    if (hdr->attr_size <= sizeof(decmpfs_disk_header) || bufsize == 0 || bufsize > 16 * 1024 * 1024)
++        return EINVAL;
++    buf = (uint8_t *) kalloc(bufsize);
++    if (!buf)
++        return ENOMEM;
++    err = decmpfs_zlib_inflate(hdr->attr_bytes, hdr->attr_size - sizeof(decmpfs_disk_header), buf, bufsize, &produced);
++    if (!err) {
++        avail = (offset < (off_t) produced) ? (user_ssize_t) (produced - offset) : 0;
++        if (size > avail)
++            size = avail;
++        decmpfs_zlib_copy_out(buf + offset, size, nvec, vec, &vi, &voff);
++        if (bytes_read)
++            *bytes_read = size;
++    }
++    kfree(buf, bufsize);
++    return err;
++}
++
++/* Read len bytes of the (hidden) resource fork at off. */
++static int
++decmpfs_read_rsrc(vnode_t vp, off_t off, void *buf, size_t len)
++{
++    uio_t uio;
++    size_t sz = 0;
++    int err;
++
++    uio = uio_create(1, off, UIO_SYSSPACE, UIO_READ);
++    if (!uio)
++        return ENOMEM;
++    uio_addiov(uio, CAST_USER_ADDR_T(buf), len);
++    err = vn_getxattr(vp, XATTR_RESOURCEFORK_NAME, uio, &sz, XATTR_NOSECURITY, decmpfs_ctx);
++    if (!err && uio_resid(uio) != 0)
++        err = EIO;
++    uio_free(uio);
++    return err;
++}
++
++static int
++decmpfs_validate_compressed_file_Type4(__unused vnode_t vp, __unused vfs_context_t ctx, __unused decmpfs_header *hdr)
++{
++    return 0;
++}
++
++/* Fetch whole 64 KiB blocks: each one is a separate zlib stream. */
++static void
++decmpfs_adjust_fetch_region_Type4(__unused vnode_t vp, __unused vfs_context_t ctx, decmpfs_header *hdr, off_t *offset, user_ssize_t *size)
++{
++    off_t start = *offset & ~((off_t) CMP_ZLIB_BLOCK - 1);
++    off_t end = (*offset + *size + CMP_ZLIB_BLOCK - 1) & ~((off_t) CMP_ZLIB_BLOCK - 1);
++
++    if (end > (off_t) hdr->uncompressed_size)
++        end = (off_t) hdr->uncompressed_size;
++    if (end > start) {
++        *offset = start;
++        *size = (user_ssize_t) (end - start);
++    }
++}
++
++static int
++decmpfs_fetch_uncompressed_data_Type4(vnode_t vp, __unused vfs_context_t ctx, decmpfs_header *hdr, off_t offset, user_ssize_t size, int nvec, decmpfs_vector *vec, uint64_t *bytes_read)
++{
++    uint8_t head[16], ent[8];
++    uint8_t *in = NULL, *out = NULL;
++    uint32_t header_size, num_blocks, b, first, last;
++    user_ssize_t done = 0, voff = 0;
++    int err, vi = 0;
++
++    if (offset >= (off_t) hdr->uncompressed_size) {
++        if (bytes_read)
++            *bytes_read = 0;
++        return 0;
++    }
++    if (offset + size > (off_t) hdr->uncompressed_size)
++        size = (user_ssize_t) (hdr->uncompressed_size - offset);
++
++    err = decmpfs_read_rsrc(vp, 0, head, sizeof(head));
++    if (err)
++        goto out;
++    header_size = OSReadBigInt32(head, 0);
++    err = decmpfs_read_rsrc(vp, header_size, ent, sizeof(ent));
++    if (err)
++        goto out;
++    num_blocks = OSReadLittleInt32(ent, 4);
++    if ((uint64_t) num_blocks * CMP_ZLIB_BLOCK < hdr->uncompressed_size) {
++        ErrorLog("decmpfs type 4: %u blocks for %llu bytes\n", num_blocks, hdr->uncompressed_size);
++        err = EINVAL;
++        goto out;
++    }
++
++    in = (uint8_t *) kalloc(CMP_ZLIB_MAX_BLOCK_IN);
++    out = (uint8_t *) kalloc(CMP_ZLIB_BLOCK);
++    if (!in || !out) {
++        err = ENOMEM;
++        goto out;
++    }
++
++    first = (uint32_t) (offset / CMP_ZLIB_BLOCK);
++    last = (uint32_t) ((offset + size - 1) / CMP_ZLIB_BLOCK);
++    for (b = first; b <= last && !err; b++) {
++        uint32_t boff, bsize;
++        size_t produced = 0;
++        off_t bstart = (off_t) b * CMP_ZLIB_BLOCK, from, to;
++
++        err = decmpfs_read_rsrc(vp, (off_t) header_size + 8 + 8 * (off_t) b, ent, sizeof(ent));
++        if (err)
++            break;
++        boff = OSReadLittleInt32(ent, 0);
++        bsize = OSReadLittleInt32(ent, 4);
++        if (bsize == 0 || bsize > CMP_ZLIB_MAX_BLOCK_IN) {
++            ErrorLog("decmpfs type 4: block %u size %u\n", b, bsize);
++            err = EINVAL;
++            break;
++        }
++        err = decmpfs_read_rsrc(vp, (off_t) header_size + 4 + boff, in, bsize);
++        if (err)
++            break;
++        err = decmpfs_zlib_inflate(in, bsize, out, CMP_ZLIB_BLOCK, &produced);
++        if (err)
++            break;
++        from = (offset > bstart) ? offset - bstart : 0;
++        to = (offset + size < bstart + (off_t) produced) ? offset + size - bstart : (off_t) produced;
++        if (to > from) {
++            decmpfs_zlib_copy_out(out + from, (user_ssize_t) (to - from), nvec, vec, &vi, &voff);
++            done += (user_ssize_t) (to - from);
++        }
++    }
++out:
++    if (in)
++        kfree(in, CMP_ZLIB_MAX_BLOCK_IN);
++    if (out)
++        kfree(out, CMP_ZLIB_BLOCK);
++    if (bytes_read && !err)
++        *bytes_read = done;
++    return err;
++}
++
++static decmpfs_registration Type3Reg =
++{
++    .decmpfs_registration = DECMPFS_REGISTRATION_VERSION,
++    .validate          = decmpfs_validate_compressed_file_Type3,
++    .adjust_fetch      = NULL,
++    .fetch             = decmpfs_fetch_uncompressed_data_Type3,
++    .free_data         = NULL,
++    .get_flags         = NULL
++};
++
++static decmpfs_registration Type4Reg =
++{
++    .decmpfs_registration = DECMPFS_REGISTRATION_VERSION,
++    .validate          = decmpfs_validate_compressed_file_Type4,
++    .adjust_fetch      = decmpfs_adjust_fetch_region_Type4,
++    .fetch             = decmpfs_fetch_uncompressed_data_Type4,
++    .free_data         = NULL,
++    .get_flags         = NULL
++};
++
+ #pragma mark --- decmpfs initialization ---
+ 
+ void decmpfs_init()
+@@ -1780,7 +2052,9 @@ void decmpfs_init()
+     decompress_channel_mtx = lck_mtx_alloc_init(decmpfs_lockgrp, NULL);
+     
+     register_decmpfs_decompressor(CMP_Type1, &Type1Reg);
+-    
++    register_decmpfs_decompressor(CMP_Type3, &Type3Reg);   /* goyawifi: zlib, AppleFSCompression formats */
++    register_decmpfs_decompressor(CMP_Type4, &Type4Reg);
++
+     done = 1;
+ }
+ #endif /* HFS_COMPRESSION */
 diff --git a/xnu/bsd/kern/kern_exec.c b/xnu/bsd/kern/kern_exec.c
 index fc71733..f2553e7 100644
 --- a/xnu/bsd/kern/kern_exec.c
@@ -152,6 +581,46 @@ index 595c477..bf40048 100644
  #if BOARD_CONFIG_ARMPBA8
      int lab_preferences_exit_target = ios7lab_preferences_lifecycle_target(p);
      int lab_preferences_exit_pid = p->p_pid;
+diff --git a/xnu/bsd/kern/kern_sig.c b/xnu/bsd/kern/kern_sig.c
+index 044b123..350f93d 100644
+--- a/xnu/bsd/kern/kern_sig.c
++++ b/xnu/bsd/kern/kern_sig.c
+@@ -968,6 +968,15 @@ __posix_sem_syscall_return(kern_return_t kern_result)
+ 		error = ETIMEDOUT;
+ 	else
+ 		error = EINVAL;
++#if BOARD_CONFIG_PXA988
++	{
++		extern int pxa_systrace_want(int cur_pid, const char *cur_name);
++		proc_t cp = current_proc();
++		if (pxa_systrace_want(cp->p_pid, cp->p_comm))
++			kprintf("semwait: %d returns kr %d error %d now %llu\n", cp->p_pid, kern_result, error,
++			        mach_absolute_time());
++	}
++#endif
+ 	unix_syscall_return(error);
+ 	/* does not return */
+ }
+@@ -1099,8 +1108,18 @@ __semwait_signal_nocancel(__unused proc_t p, struct __semwait_signal_nocancel_ar
+ 	struct user_timespec ts;
+         boolean_t truncated_timeout = FALSE;
+ 	
++#if BOARD_CONFIG_PXA988
++	{
++		extern int pxa_systrace_want(int cur_pid, const char *cur_name);
++		proc_t cp = current_proc();
++		if (pxa_systrace_want(cp->p_pid, cp->p_comm))
++			kprintf("semwait: %d cond %x mutex %x timeout %d relative %d sec %llx nsec %d now %llu\n",
++			        cp->p_pid, uap->cond_sem, uap->mutex_sem, uap->timeout, uap->relative,
++			        (unsigned long long) uap->tv_sec, uap->tv_nsec, mach_absolute_time());
++	}
++#endif
+ 	if(uap->timeout) {
+-                
++
+ 		ts.tv_sec = uap->tv_sec;
+                 ts.tv_nsec = uap->tv_nsec;
+ 
 diff --git a/xnu/bsd/kern/pthread_synch.c b/xnu/bsd/kern/pthread_synch.c
 index 0c27a22..283b1a7 100644
 --- a/xnu/bsd/kern/pthread_synch.c
@@ -201,11 +670,158 @@ index 0c27a22..283b1a7 100644
          arm_thread_state_t state;
          arm_thread_state_t *ts = &state;
          uint32_t pthread_addr = (uint32_t)(tl->th_stackaddr +
+diff --git a/xnu/bsd/kern/sys_generic.c b/xnu/bsd/kern/sys_generic.c
+index 393ba8f..a602e01 100644
+--- a/xnu/bsd/kern/sys_generic.c
++++ b/xnu/bsd/kern/sys_generic.c
+@@ -1289,6 +1289,17 @@ done:
+ 		putbits(ex, 2);
+ #undef putbits
+ 	}
++#if defined(BOARD_CONFIG_PXA988)
++	{
++		static int pxa_select_logs;
++		if (p->p_pid == 1 && (error || *retval != 1) && pxa_select_logs < 40) {
++			pxa_select_logs++;
++			printf("pxaselect: pid 1 thread %p nd %d error %d retval %d pass %d in %x out %x tv %llx count %d\n",
++			    th_act, uap->nd, error, *retval, sel_pass, sel->ibits[0], sel->obits[0],
++			    (unsigned long long)uap->tv, sel->count);
++		}
++	}
++#endif
+ 	return(error);
+ }
+ 
+diff --git a/xnu/bsd/sys/user.h b/xnu/bsd/sys/user.h
+index 08f1ea3..4efc936 100644
+--- a/xnu/bsd/sys/user.h
++++ b/xnu/bsd/sys/user.h
+@@ -115,7 +115,8 @@ struct uthread {
+ #ifndef __arm__
+ 	u_int64_t uu_arg[8]; /* arguments to current system call */
+ #else
+-    u_int32_t uu_arg[8]; /* ARM uses a 32-bit syscall ABI */
++    u_int32_t uu_arg[16]; /* ARM uses a 32-bit syscall ABI; up to 12 words are fetched (r0-r11), the psynch
++                           * condvar calls have 11: with [8] they ran into uu_ap and uu_rval */
+ #endif
+ 	int	*uu_ap;			/* pointer to arglist */
+     int uu_rval[2];
+diff --git a/xnu/bsd/vm/vm_unix.c b/xnu/bsd/vm/vm_unix.c
+index 70ba0bf..3005109 100644
+--- a/xnu/bsd/vm/vm_unix.c
++++ b/xnu/bsd/vm/vm_unix.c
+@@ -102,7 +102,14 @@
+ static int ios7lab_cache_abi(void)
+ {
+     /* Runtime ABI selector is shared. */
++#if BOARD_CONFIG_PXA988
++    /* iOS 6 dyld already uses the 64-bit shared_file_mapping_np layout and a 64-bit
++     * shared_region_check_np result; take the wire-format path without enabling the
++     * other iOS 7 behaviours behind ios7lab_vmabi=1. */
++    return 1;
++#else
+     return ios7_compat_vmabi_enabled();
++#endif
+ }
+ #endif
+ 
+@@ -140,6 +147,12 @@ log_stack_execution_failure(addr64_t vaddr, vm_prot_t prot)
+ {
+ 	printf("Data/Stack execution not permitted: %s[pid %d] at virtual address 0x%qx, protections were %s\n", 
+ 		current_proc()->p_comm, current_proc()->p_pid, vaddr, prot_values[prot & VM_PROT_ALL]);
++#if defined(BOARD_CONFIG_PXA988)
++	{
++		extern void pxa_print_user_bt(thread_t thread);
++		pxa_print_user_bt(current_thread());
++	}
++#endif
+ }
+ 
+ int shared_region_unnest_logging = 1;
+@@ -1180,16 +1193,21 @@ shared_region_copyin_mappings(
+         typedef char ios7lab_mapping_wire_size[sizeof(wire[0]) == 32 ? 1 : -1];
+         unsigned int index;
+         if (mappings_count == 0 || mappings_count > 8 ||
+-            (uint64_t)user_mappings + mappings_count * sizeof(wire[0]) > 0xFFFFFFFFULL)
++            (uint64_t)user_mappings + mappings_count * sizeof(wire[0]) > 0xFFFFFFFFULL) {
++            printf("IOS7LAB cache mappings rejected: count %u at 0x%llx\n", mappings_count, (uint64_t)user_mappings);
+             return EINVAL;
++        }
+         error = copyin(user_mappings, wire, mappings_count * sizeof(wire[0]));
+         if (error)
+             return error;
+         for (index = 0; index < mappings_count; index++) {
+             if ((wire[index].address >> 32) || (wire[index].size >> 32) ||
+                 (wire[index].offset >> 32) ||
+-                wire[index].address + wire[index].size > 0x40000000ULL)
++                wire[index].address + wire[index].size > 0x40000000ULL) {
++                printf("IOS7LAB cache mapping %u rejected: va 0x%llx size 0x%llx offset 0x%llx\n", index,
++                       wire[index].address, wire[index].size, wire[index].offset);
+                 return EINVAL;
++            }
+             mappings[index].sfm_address = (mach_vm_address_t)wire[index].address;
+             mappings[index].sfm_size = (mach_vm_size_t)wire[index].size;
+             mappings[index].sfm_file_offset = (mach_vm_offset_t)wire[index].offset;
+@@ -1543,6 +1561,9 @@ shared_region_map_and_slide_np(
+ 
+ 	/* Is the process chrooted?? */
+ 	if (p->p_fd->fd_rdir != NULL) {
++#if BOARD_CONFIG_PXA988
++		printf("shared_region_map_and_slide_np: pid %d chrooted\n", p->p_pid);
++#endif
+ 		kr = EINVAL;
+ 		goto done;
+ 	}
+@@ -1579,13 +1600,19 @@ shared_region_map_and_slide_np(
+ 	}
+ 
+ 	if ( (kr = shared_region_copyin_mappings(p, uap->mappings, uap->count, mappings))) {
++#if BOARD_CONFIG_PXA988
++		printf("shared_region_map_and_slide_np: copyin_mappings failed %d\n", kr);
++#endif
+ 		goto done;
+ 	}
+ 
+ 
+ 	kr = _shared_region_map(p, uap->fd, mappings_count, mappings, &sr_file_control, &mapping_to_slide);
+ 	if (kr != KERN_SUCCESS) {
+-		return kr;
++#if BOARD_CONFIG_PXA988
++		printf("shared_region_map_and_slide_np: _shared_region_map failed %d\n", kr);
++#endif
++		goto done;
+ 	}
+ 
+ 	if (slide) {
+@@ -1597,10 +1624,22 @@ shared_region_map_and_slide_np(
+ 				sr_file_control);
+ 		if (kr  != KERN_SUCCESS) {
+ 			vm_shared_region_undo_mappings(NULL, 0, mappings, mappings_count);
+-			return kr;
++			goto done;
+ 		}
+ 	}
+ done:
++#if BOARD_CONFIG_PXA988
++	if (kr != KERN_SUCCESS) {
++		unsigned int i;
++		printf("shared_region_map_and_slide_np: pid %d (%s) fd %d count %u slide 0x%x: error %d\n",
++		    p->p_pid, p->p_comm, uap->fd, uap->count, slide, kr);
++		for (i = 0; mappings_count <= SFM_MAX_STACK && i < mappings_count; i++) {
++			uint32_t *w = (uint32_t *) &stack_mappings[i];
++			printf("  mapping %u (%u bytes): %08x %08x %08x %08x %08x %08x %08x %08x\n", i,
++			    (unsigned) sizeof(stack_mappings[i]), w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]);
++		}
++	}
++#endif
+ 	return kr;
+ }
+ 
 diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/AppleARMPE.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/AppleARMPE.cpp
-index 0c14785..95c2a15 100644
+index 0c14785..ade70d7 100644
 --- a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/AppleARMPE.cpp
 +++ b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/AppleARMPE.cpp
-@@ -1,126 +1,132 @@
+@@ -1,126 +1,140 @@
 -//
 -//  AppleARMPE.cpp
 -//  AppleARMPlatform
@@ -367,6 +983,10 @@ index 0c14785..95c2a15 100644
 +#endif
 +#if defined(BOARD_CONFIG_PXA988)
 +extern void ios7goya_register_sd(IOService *platform);
++extern void ios7goya_register_display(IOService *platform);
++extern void ios7goya_register_amfi(IOService *platform);
++extern void ios7goya_register_touch(IOService *platform);
++extern void ios7goya_register_keystore(IOService *platform);
 +#endif
 +#if BOARD_CONFIG_ARMPBA8
 +extern void ios7lab_register_display(IOService *platform);
@@ -421,7 +1041,11 @@ index 0c14785..95c2a15 100644
 +    ios7lab_register_sd(this);
 +#endif
 +#if defined(BOARD_CONFIG_PXA988)
++    ios7goya_register_display(this);
++    ios7goya_register_amfi(this);
++    ios7goya_register_keystore(this);
 +    ios7goya_register_sd(this);
++    ios7goya_register_touch(this);
 +#endif
 +#if defined(BOARD_CONFIG_QSD8250_LEO)
 +    ios7leo_register_display(this);
@@ -464,6 +1088,1095 @@ index 0c14785..95c2a15 100644
 +    
 +    return(true);
 +}
+diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaAMFI.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaAMFI.cpp
+new file mode 100644
+index 0000000..2a76fa2
+--- /dev/null
++++ b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaAMFI.cpp
+@@ -0,0 +1,163 @@
++/*
++ * PXA988 (SM-T110): minimal AppleMobileFileIntegrity service for the iOS 6 userland.
++ *
++ * iOS 6 Security.framework (SecTaskCopyValueForEntitlement) does not use csops: it
++ * opens the "AppleMobileFileIntegrity" IOService and calls
++ *   selector 0: scalar in = pid
++ *   selector 1: struct in = 32-byte audit token (pid in word 5)
++ * with a struct output of up to 0x1000 bytes, which it passes to IOCFUnserialize.
++ * So the reply is the XML text of the task's entitlements, NUL terminated.
++ * Without the service it fails with kIOReturnNoDevice, and backboardd refuses
++ * SpringBoard's check-in ("Entitlement com.apple.backboard.client required").
++ *
++ * The entitlements come from the process's code signature (cs_entitlements_blob_get,
++ * the same source as csops CS_OPS_ENTITLEMENTS_BLOB). Whitespace between tags is
++ * dropped so large entitlement lists fit in 4 KB.
++ */
++#if defined(BOARD_CONFIG_PXA988)
++#include <IOKit/IOService.h>
++#include <IOKit/IOUserClient.h>
++#include <IOKit/IOLib.h>
++#include <IOKit/IOMemoryDescriptor.h>
++extern "C" {
++#include <pexpert/pexpert.h>
++struct proc;
++extern struct proc *proc_find(int pid);
++extern int proc_rele(struct proc *p);
++extern int cs_entitlements_blob_get(struct proc *p, void **out_start, size_t *out_length);
++}
++
++enum { GOYA_AMFI_REPLY_MAX = 0x1000 };
++
++class IOS7GoyaAMFIClient : public IOUserClient {
++    OSDeclareDefaultStructors(IOS7GoyaAMFIClient);
++public:
++    virtual IOReturn clientClose(void) { terminate(); return kIOReturnSuccess; }
++    virtual IOReturn externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++        IOExternalMethodDispatch *dispatch = 0, OSObject *target = 0, void *reference = 0);
++};
++
++class AppleMobileFileIntegrity : public IOService {
++    OSDeclareDefaultStructors(AppleMobileFileIntegrity);
++public:
++    virtual IOReturn newUserClient(task_t task, void *security, UInt32 type,
++        OSDictionary *properties, IOUserClient **handler);
++};
++
++OSDefineMetaClassAndStructors(IOS7GoyaAMFIClient, IOUserClient);
++OSDefineMetaClassAndStructors(AppleMobileFileIntegrity, IOService);
++
++static unsigned int goya_amfi_logs;
++
++/* Copy XML, dropping whitespace runs that sit between '>' and '<'. Returns the length
++ * written (without the NUL), or 0 if it does not fit. */
++static size_t goya_amfi_compact(const char *in, size_t len, char *out, size_t max)
++{
++    size_t o = 0, i = 0;
++    while (i < len && in[i]) {
++        char c = in[i];
++        if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
++            size_t j = i;
++            while (j < len && (in[j] == ' ' || in[j] == '\t' || in[j] == '\n' || in[j] == '\r'))
++                j++;
++            bool betweenTags = (o == 0 || out[o - 1] == '>') && (j >= len || in[j] == '<');
++            if (betweenTags) { i = j; continue; }
++        }
++        if (o + 1 >= max) return 0;
++        out[o++] = c;
++        i++;
++    }
++    out[o] = 0;
++    return o;
++}
++
++IOReturn IOS7GoyaAMFIClient::externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++    IOExternalMethodDispatch *, OSObject *, void *)
++{
++    int pid = -1;
++    if (!args) return kIOReturnBadArgument;
++    if (selector == 0 && args->scalarInputCount >= 1)
++        pid = (int)args->scalarInput[0];
++    else if (selector == 1 && args->structureInput && args->structureInputSize >= 32)
++        pid = (int)((const uint32_t *)args->structureInput)[5];
++    else {
++        if (goya_amfi_logs++ < 32)
++            IOLog("goyaamfi: unsupported method %u in %u/%u out %u/%u\n", selector,
++                  args->scalarInputCount, args->structureInputSize,
++                  args->scalarOutputCount, args->structureOutputSize);
++        return kIOReturnUnsupported;
++    }
++    uint32_t outMax = args->structureOutputDescriptor ?
++        (uint32_t)args->structureOutputDescriptor->getLength() : args->structureOutputSize;
++    if (outMax > GOYA_AMFI_REPLY_MAX) outMax = GOYA_AMFI_REPLY_MAX;
++    if (outMax < 8) return kIOReturnBadArgument;
++
++    char *reply = (char *)IOMalloc(GOYA_AMFI_REPLY_MAX);
++    if (!reply) return kIOReturnNoMemory;
++    size_t n = 0;
++    IOReturn result = kIOReturnSuccess;
++    struct proc *p = proc_find(pid);
++    if (!p) {
++        result = kIOReturnNotFound;
++    } else {
++        void *start = 0;
++        size_t length = 0;
++        int error = cs_entitlements_blob_get(p, &start, &length);
++        if (error) {
++            result = kIOReturnError;
++        } else if (!start || length <= 8) {
++            n = strlcpy(reply, "<dict/>", outMax);
++        } else {
++            /* blob = { magic 0xfade7171, length } then the XML plist */
++            n = goya_amfi_compact((const char *)start + 8, length - 8, reply, outMax);
++            if (!n) result = kIOReturnNoSpace;
++        }
++        if (goya_amfi_logs++ < 64)
++            IOLog("goyaamfi: pid %d selector %u: blob %lu bytes, error %d -> reply %lu bytes, %x\n",
++                  pid, selector, (unsigned long)length, error, (unsigned long)n, result);
++        proc_rele(p);
++    }
++    if (result == kIOReturnSuccess) {
++        if (args->structureOutputDescriptor) {
++            args->structureOutputDescriptor->writeBytes(0, reply, n + 1);
++            args->structureOutputDescriptorSize = (uint32_t)(n + 1);
++        } else {
++            memcpy(args->structureOutput, reply, n + 1);
++            args->structureOutputSize = (uint32_t)(n + 1);
++        }
++    }
++    IOFree(reply, GOYA_AMFI_REPLY_MAX);
++    return result;
++}
++
++IOReturn AppleMobileFileIntegrity::newUserClient(task_t task, void *security, UInt32 type,
++    OSDictionary *properties, IOUserClient **handler)
++{
++    if (!handler) return kIOReturnBadArgument;
++    *handler = 0;
++    IOS7GoyaAMFIClient *client = new IOS7GoyaAMFIClient;
++    if (!client) return kIOReturnNoMemory;
++    if (!client->initWithTask(task, security, type, properties)) { client->release(); return kIOReturnNoMemory; }
++    if (!client->attach(this)) { client->release(); return kIOReturnError; }
++    if (!client->start(this)) { client->detach(this); client->release(); return kIOReturnError; }
++    *handler = client;
++    return kIOReturnSuccess;
++}
++
++void ios7goya_register_amfi(IOService *platform)
++{
++    AppleMobileFileIntegrity *amfi = new AppleMobileFileIntegrity;
++    if (!amfi || !amfi->init()) {
++        if (amfi) amfi->release();
++        return;
++    }
++    amfi->setName("AppleMobileFileIntegrity");
++    if (amfi->attach(platform)) {
++        if (amfi->start(platform)) {
++            amfi->registerService();
++            IOLog("goyaamfi: AppleMobileFileIntegrity published (entitlements from code signatures)\n");
++        } else amfi->detach(platform);
++    }
++    amfi->release();
++}
++#endif /* BOARD_CONFIG_PXA988 */
+diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp
+new file mode 100644
+index 0000000..fc3d611
+--- /dev/null
++++ b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp
+@@ -0,0 +1,802 @@
++/*
++ * PXA988 (SM-T110) display discovery service for the iOS 6 userland.
++ *
++ * Publishes an AppleCLCD / IOMobileFramebuffer service over the boot
++ * framebuffer that the UEFI GOP set up (PE_state.video, scanned out
++ * continuously by the LCD controller).  First stage: answer the discovery
++ * selectors (main display, display size, vsync) and log every call so the
++ * iOS 6 selector usage can be learnt from backboardd.
++ */
++#if defined(BOARD_CONFIG_PXA988)
++#include <IOKit/IOService.h>
++#include <IOKit/IOUserClient.h>
++#include <IOKit/IOLib.h>
++#include <IOKit/IOWorkLoop.h>
++#include <IOKit/IOTimerEventSource.h>
++#include <IOKit/IOBufferMemoryDescriptor.h>
++extern "C" {
++#include <pexpert/pexpert.h>
++#include <mach/mach_time.h>
++#include <kern/clock.h>
++}
++
++#define GOYA_FB_LOG_LIMIT 400
++#define GOYA_SURF_LOG_LIMIT 400
++extern "C" {
++extern void task_reference(task_t);
++extern void task_deallocate(task_t);
++}
++
++/* ------------------------------------------------------------------------
++ * IOSurface (IOCoreSurfaceRoot) for iOS 6.
++ * Wire format of Lookup/Create output (0x548 bytes, verified against the
++ * iOS 6 IOSurfaceClient getters): [0] mapped pixels, [2] mapped control
++ * page, [4] id, [5] alloc size, [6] width, [7] height, [8] rowbytes,
++ * [9] plane offset, [10] pixel format, [12] plane count,
++ * [14] bpe(16) | elemW(8) | elemH(8), [16] seed (control word 2).
++ * Surface 1 is the boot framebuffer itself.
++ * ---------------------------------------------------------------------- */
++enum { GOYA_MAX_SURFACES = 128, GOYA_PRIMARY_ID = 1, GOYA_INFO_BYTES = 0x548 };
++
++struct GoyaSurface {
++    uint32_t id, references;
++    uint32_t width, height, rowBytes, allocSize, pixelFormat, bytesPerElement;
++    bool primary;
++    IOMemoryDescriptor *pixels;
++    IOBufferMemoryDescriptor *control;
++};
++
++static IOLock *goyaSurfaceLock;
++static GoyaSurface goyaSurfaces[GOYA_MAX_SURFACES];
++static uint32_t goyaNextSurfaceID = GOYA_PRIMARY_ID;
++static uint32_t goyaSurfaceHeapBytes;
++static const uint32_t goyaSurfaceHeapLimit = 96U * 1024 * 1024;
++static unsigned int goya_surf_logs;
++
++static GoyaSurface *goya_surface_find(uint32_t id)
++{
++    for (unsigned i = 0; i < GOYA_MAX_SURFACES; ++i)
++        if (goyaSurfaces[i].id == id) return &goyaSurfaces[i];
++    return 0;
++}
++
++static bool goya_surface_init_primary(void)
++{
++    uint32_t bytes = (uint32_t)(PE_state.video.v_rowBytes * PE_state.video.v_height);
++    IOMemoryDescriptor *pixels = IOMemoryDescriptor::withPhysicalAddress(
++        (IOPhysicalAddress)PE_state.video.v_baseAddr, bytes, kIODirectionInOut);
++    IOBufferMemoryDescriptor *control = IOBufferMemoryDescriptor::withOptions(
++        kIODirectionInOut | kIOMemoryKernelUserShared, 4096, 4096);
++    if (!pixels || !control || !control->getBytesNoCopy()) {
++        if (pixels) pixels->release();
++        if (control) control->release();
++        return false;
++    }
++    bzero(control->getBytesNoCopy(), 4096);
++    ((uint32_t *)control->getBytesNoCopy())[2] = 1;
++    GoyaSurface *s = &goyaSurfaces[0];
++    s->id = GOYA_PRIMARY_ID;
++    s->references = 1;  /* never freed */
++    s->width = (uint32_t)PE_state.video.v_width;
++    s->height = (uint32_t)PE_state.video.v_height;
++    s->rowBytes = (uint32_t)PE_state.video.v_rowBytes;
++    s->allocSize = bytes;
++    s->pixelFormat = 0x42475241U; /* 'BGRA' */
++    s->bytesPerElement = 4;
++    s->primary = true;
++    s->pixels = pixels;
++    s->control = control;
++    return true;
++}
++
++extern "C" void pxa_console_screen_off(void);   /* osfmk/console/video_console.c */
++
++/* What the UI left in the framebuffer at a swap: a sample of every 8th pixel of every 4th row
++ * (19200 pixels): how many are not black, an XOR of them, and the centre pixel. Tells drawn
++ * frames from empty ones. The first 48 swaps. */
++static void goya_swap_pixels(unsigned int swap)
++{
++    static IOMemoryMap *map;
++    if (swap > 48) return;
++    GoyaSurface *s = &goyaSurfaces[0];
++    if (!map && s->pixels) map = s->pixels->map(kIOMapWriteCombineCache);
++    if (!map) return;
++    const uint8_t *base = (const uint8_t *)map->getVirtualAddress();
++    uint32_t lit = 0, x = 0, n = 0;
++    for (uint32_t y = 0; y < s->height; y += 4) {
++        const uint32_t *row = (const uint32_t *)(base + y * s->rowBytes);
++        for (uint32_t i = 0; i < s->width; i += 8, ++n) {
++            uint32_t p = row[i];
++            if (p & 0x00ffffff) ++lit;
++            x ^= p + i + y;
++        }
++    }
++    uint32_t centre = ((const uint32_t *)(base + (s->height / 2) * s->rowBytes))[s->width / 2];
++    IOLog("goyafb: swap %u pixels: %u of %u not black, xor %08x, centre %08x\n", swap, lit, n, x, centre);
++}
++
++static uint32_t goya_dict_u32(OSDictionary *d, const char *key, uint32_t fallback)
++{
++    OSNumber *n = d ? OSDynamicCast(OSNumber, d->getObject(key)) : 0;
++    return n ? n->unsigned32BitValue() : fallback;
++}
++
++class IOS7GoyaSurfaceClient : public IOUserClient {
++    OSDeclareDefaultStructors(IOS7GoyaSurfaceClient);
++    task_t ownerTask;
++    IOLock *clientLock;
++    struct Map { uint32_t id; IOMemoryMap *pixels, *control; } maps[GOYA_MAX_SURFACES];
++    Map *mapFor(uint32_t id, bool create);
++    void dropMap(Map *m, bool dropReference);
++    IOReturn describe(uint32_t id, IOExternalMethodArguments *args, bool takeReference);
++    IOReturn create(IOExternalMethodArguments *args);
++public:
++    virtual IOService *getService(void) { return getProvider(); }
++    virtual bool initWithTask(task_t task, void *security, UInt32 type, OSDictionary *properties);
++    virtual void free(void);
++    virtual IOReturn clientClose(void);
++    virtual IOReturn externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++        IOExternalMethodDispatch *dispatch = 0, OSObject *target = 0, void *reference = 0);
++};
++
++class IOCoreSurfaceRoot : public IOService {
++    OSDeclareDefaultStructors(IOCoreSurfaceRoot);
++public:
++    virtual IOReturn newUserClient(task_t task, void *security, UInt32 type,
++        OSDictionary *properties, IOUserClient **handler);
++};
++
++OSDefineMetaClassAndStructors(IOS7GoyaSurfaceClient, IOUserClient);
++OSDefineMetaClassAndStructors(IOCoreSurfaceRoot, IOService);
++
++bool IOS7GoyaSurfaceClient::initWithTask(task_t task, void *security, UInt32 type,
++    OSDictionary *properties)
++{
++    ownerTask = 0;
++    clientLock = 0;
++    bzero(maps, sizeof(maps));
++    if (!task || !IOUserClient::initWithTask(task, security, type, properties)) return false;
++    clientLock = IOLockAlloc();
++    if (!clientLock) return false;
++    task_reference(task);
++    ownerTask = task;
++    return true;
++}
++
++IOS7GoyaSurfaceClient::Map *IOS7GoyaSurfaceClient::mapFor(uint32_t id, bool create)
++{
++    Map *freeSlot = 0;
++    for (unsigned i = 0; i < GOYA_MAX_SURFACES; ++i) {
++        if (maps[i].id == id) return &maps[i];
++        if (!freeSlot && !maps[i].id) freeSlot = &maps[i];
++    }
++    if (!create || !freeSlot) return 0;
++    freeSlot->id = id;
++    return freeSlot;
++}
++
++void IOS7GoyaSurfaceClient::dropMap(Map *m, bool dropReference)
++{
++    uint32_t id = m->id;
++    if (m->pixels) m->pixels->release();
++    if (m->control) m->control->release();
++    bzero(m, sizeof(*m));
++    if (!dropReference) return;
++    IOMemoryDescriptor *pixels = 0;
++    IOBufferMemoryDescriptor *control = 0;
++    IOLockLock(goyaSurfaceLock);
++    GoyaSurface *s = goya_surface_find(id);
++    if (s && !s->primary && s->references && !--s->references) {
++        pixels = s->pixels;
++        control = s->control;
++        goyaSurfaceHeapBytes -= s->allocSize;
++        bzero(s, sizeof(*s));
++    }
++    IOLockUnlock(goyaSurfaceLock);
++    if (pixels) pixels->release();
++    if (control) control->release();
++}
++
++IOReturn IOS7GoyaSurfaceClient::describe(uint32_t id, IOExternalMethodArguments *args,
++    bool takeReference)
++{
++    if (!args->structureOutput || args->structureOutputSize < GOYA_INFO_BYTES)
++        return kIOReturnBadArgument;
++    GoyaSurface copy;
++    IOLockLock(goyaSurfaceLock);
++    GoyaSurface *s = goya_surface_find(id);
++    if (s) copy = *s;
++    IOLockUnlock(goyaSurfaceLock);
++    if (!s) return kIOReturnNotFound;
++
++    Map *m = mapFor(id, false);
++    bool fresh = !m;
++    if (fresh) {
++        m = mapFor(id, true);
++        if (!m) return kIOReturnNoResources;
++        if (takeReference && !copy.primary) {
++            IOLockLock(goyaSurfaceLock);
++            s = goya_surface_find(id);
++            if (s) ++s->references;
++            IOLockUnlock(goyaSurfaceLock);
++            if (!s) { bzero(m, sizeof(*m)); return kIOReturnNotFound; }
++        }
++    }
++    if (!m->pixels)
++        m->pixels = copy.pixels->createMappingInTask(ownerTask, 0, kIOMapAnywhere |
++            (copy.primary ? kIOMapWriteCombineCache : kIOMapCopybackCache));
++    if (!m->control)
++        m->control = copy.control->createMappingInTask(ownerTask, 0,
++            kIOMapAnywhere | kIOMapCopybackCache);
++    if (!m->pixels || !m->control) {
++        IOLog("goyasurf: map of surface %u into task failed\n", id);
++        dropMap(m, fresh && takeReference && !copy.primary);
++        return kIOReturnNoMemory;
++    }
++    uint32_t info[GOYA_INFO_BYTES / 4];
++    bzero(info, sizeof(info));
++    info[0] = (uint32_t)m->pixels->getAddress();
++    info[2] = (uint32_t)m->control->getAddress();
++    info[4] = id;
++    info[5] = copy.allocSize;
++    info[6] = copy.width;
++    info[7] = copy.height;
++    info[8] = copy.rowBytes;
++    info[10] = copy.pixelFormat;
++    info[14] = 0x01010000U | (copy.bytesPerElement & 0xffff);
++    info[15] = 1;
++    info[16] = ((uint32_t *)copy.control->getBytesNoCopy())[2];
++    memcpy(args->structureOutput, info, sizeof(info));
++    args->structureOutputSize = sizeof(info);
++    if (goya_surf_logs < GOYA_SURF_LOG_LIMIT)
++        IOLog("goyasurf: describe %u %ux%u row %u fmt %x -> pixels %08x control %08x\n",
++              id, copy.width, copy.height, copy.rowBytes, copy.pixelFormat, info[0], info[2]);
++    return kIOReturnSuccess;
++}
++
++IOReturn IOS7GoyaSurfaceClient::create(IOExternalMethodArguments *args)
++{
++    /* Input is an XML-serialized property dictionary. */
++    OSData *text = 0;
++    if (args->structureInputDescriptor) {
++        IOByteCount len = args->structureInputDescriptor->getLength();
++        if (len > 65536) return kIOReturnBadArgument;
++        void *buf = IOMalloc(len + 1);
++        if (!buf) return kIOReturnNoMemory;
++        args->structureInputDescriptor->readBytes(0, buf, len);
++        ((char *)buf)[len] = 0;
++        text = OSData::withBytes(buf, (unsigned)len + 1);
++        IOFree(buf, len + 1);
++    } else if (args->structureInput && args->structureInputSize) {
++        text = OSData::withBytes(args->structureInput, args->structureInputSize);
++        if (text) text->appendByte(0, 1);
++    }
++    if (!text) return kIOReturnBadArgument;
++    OSString *errorString = 0;
++    OSObject *obj = OSUnserializeXML((const char *)text->getBytesNoCopy(), &errorString);
++    if (goya_surf_logs < GOYA_SURF_LOG_LIMIT) {
++        char head[161];
++        unsigned n = text->getLength() < 160 ? text->getLength() : 160;
++        memcpy(head, text->getBytesNoCopy(), n);
++        head[n] = 0;
++        for (unsigned i = 0; i < n; ++i) if (head[i] == '\n') head[i] = ' ';
++        IOLog("goyasurf: create %u bytes: %s\n", text->getLength(), head);
++    }
++    text->release();
++    if (errorString) errorString->release();
++    OSDictionary *d = OSDynamicCast(OSDictionary, obj);
++    if (!d) {
++        if (obj) obj->release();
++        return kIOReturnBadArgument;
++    }
++    uint32_t width = goya_dict_u32(d, "IOSurfaceWidth", 0);
++    uint32_t height = goya_dict_u32(d, "IOSurfaceHeight", 0);
++    uint32_t bpe = goya_dict_u32(d, "IOSurfaceBytesPerElement", 4);
++    uint32_t row = goya_dict_u32(d, "IOSurfaceBytesPerRow", 0);
++    uint32_t format = goya_dict_u32(d, "IOSurfacePixelFormat", 0x42475241U);
++    uint32_t alloc = goya_dict_u32(d, "IOSurfaceAllocSize", 0);
++    obj->release();
++    if (!width || !height || width > 4096 || height > 4096 || !bpe || bpe > 16)
++        return kIOReturnBadArgument;
++    uint32_t minRow = width * bpe;
++    if (!row) row = (minRow + 63) & ~63U;
++    if (row < minRow || row > 65536) return kIOReturnBadArgument;
++    uint64_t needed = (uint64_t)row * height;
++    if (!alloc) alloc = (uint32_t)((needed + 4095) & ~4095ULL);
++    if (alloc < needed || alloc > 32U * 1024 * 1024) return kIOReturnBadArgument;
++
++    IOBufferMemoryDescriptor *pixels = IOBufferMemoryDescriptor::withOptions(
++        kIODirectionInOut | kIOMemoryKernelUserShared, alloc, 4096);
++    IOBufferMemoryDescriptor *control = IOBufferMemoryDescriptor::withOptions(
++        kIODirectionInOut | kIOMemoryKernelUserShared, 4096, 4096);
++    if (!pixels || !control || !pixels->getBytesNoCopy() || !control->getBytesNoCopy()) {
++        if (pixels) pixels->release();
++        if (control) control->release();
++        return kIOReturnNoMemory;
++    }
++    bzero(pixels->getBytesNoCopy(), alloc);
++    bzero(control->getBytesNoCopy(), 4096);
++    ((uint32_t *)control->getBytesNoCopy())[2] = 1;
++
++    uint32_t id = 0;
++    IOLockLock(goyaSurfaceLock);
++    if (goyaSurfaceHeapBytes + alloc <= goyaSurfaceHeapLimit) {
++        for (unsigned i = 0; i < GOYA_MAX_SURFACES; ++i) {
++            if (goyaSurfaces[i].id) continue;
++            do { ++goyaNextSurfaceID; } while (goyaNextSurfaceID <= GOYA_PRIMARY_ID ||
++                                              goya_surface_find(goyaNextSurfaceID));
++            id = goyaNextSurfaceID;
++            GoyaSurface *s = &goyaSurfaces[i];
++            s->id = id;
++            s->references = 1;
++            s->width = width;
++            s->height = height;
++            s->rowBytes = row;
++            s->allocSize = alloc;
++            s->pixelFormat = format;
++            s->bytesPerElement = bpe;
++            s->primary = false;
++            s->pixels = pixels;
++            s->control = control;
++            goyaSurfaceHeapBytes += alloc;
++            break;
++        }
++    }
++    IOLockUnlock(goyaSurfaceLock);
++    if (!id) {
++        pixels->release();
++        control->release();
++        IOLog("goyasurf: out of surfaces (heap %u)\n", goyaSurfaceHeapBytes);
++        return kIOReturnNoResources;
++    }
++    /* The creation reference becomes this client's mapping reference. */
++    Map *m = mapFor(id, true);
++    if (!m) return kIOReturnNoResources;
++    return describe(id, args, false);
++}
++
++void IOS7GoyaSurfaceClient::free(void)
++{
++    if (clientLock) {
++        for (unsigned i = 0; i < GOYA_MAX_SURFACES; ++i)
++            if (maps[i].id) dropMap(&maps[i], true);
++        IOLockFree(clientLock);
++        clientLock = 0;
++    }
++    if (ownerTask) { task_deallocate(ownerTask); ownerTask = 0; }
++    IOUserClient::free();
++}
++
++IOReturn IOS7GoyaSurfaceClient::clientClose(void)
++{
++    terminate();
++    return kIOReturnSuccess;
++}
++
++static void goya_log_call(const char *who, uint32_t selector, const IOExternalMethodArguments *args)
++{
++    char text[200];
++    int n = snprintf(text, sizeof(text), "%s: method %u in %u/%u%s out %u/%u", who,
++        selector, args->scalarInputCount, args->structureInputSize,
++        args->structureInputDescriptor ? "+md" : "",
++        args->scalarOutputCount, args->structureOutputSize);
++    for (uint32_t i = 0; i < args->scalarInputCount && i < 6 && n < (int)sizeof(text) - 24; ++i)
++        n += snprintf(text + n, sizeof(text) - n, " s%u=%llx", i,
++                      (unsigned long long)args->scalarInput[i]);
++    if (args->structureInput && args->structureInputSize) {
++        const uint32_t *w = (const uint32_t *)args->structureInput;
++        n += snprintf(text + n, sizeof(text) - n, " st=");
++        for (uint32_t i = 0; i < args->structureInputSize / 4 && i < 8 &&
++             n < (int)sizeof(text) - 12; ++i)
++            n += snprintf(text + n, sizeof(text) - n, "%x,", w[i]);
++    }
++    IOLog("%s\n", text);
++}
++
++IOReturn IOS7GoyaSurfaceClient::externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++    IOExternalMethodDispatch *, OSObject *, void *)
++{
++    if (!args) return kIOReturnBadArgument;
++    bool log = goya_surf_logs++ < GOYA_SURF_LOG_LIMIT;
++    if (log) goya_log_call("goyasurf", selector, args);
++    IOReturn result = kIOReturnUnsupported;
++    uint32_t id = 0;
++    if (args->scalarInputCount >= 1) id = (uint32_t)args->scalarInput[0];
++    else if (args->structureInput && args->structureInputSize >= 4)
++        id = *(const uint32_t *)args->structureInput;
++    IOLockLock(clientLock);
++    switch (selector) {
++    case 0:  /* Create */
++        result = create(args);
++        break;
++    case 6:  /* Lookup */
++        result = describe(id, args, true);
++        break;
++    case 1: { /* Release */
++        Map *m = mapFor(id, false);
++        if (m) { if (id != GOYA_PRIMARY_ID) dropMap(m, true); result = kIOReturnSuccess; }
++        else result = kIOReturnNotFound;
++        break;
++    }
++    case 2: case 3: case 4: case 5: { /* Lock / Unlock (plane): CPU-only, return seed */
++        IOLockLock(goyaSurfaceLock);
++        GoyaSurface *s = goya_surface_find(id);
++        uint32_t seed = 0;
++        if (s) {
++            uint32_t *state = (uint32_t *)s->control->getBytesNoCopy();
++            uint32_t options = args->structureInputSize >= 8 ?
++                ((const uint32_t *)args->structureInput)[1] : 0;
++            if ((selector == 3 || selector == 5) && !(options & 1)) ++state[2];
++            seed = state[2];
++            result = kIOReturnSuccess;
++        } else result = kIOReturnNotFound;
++        IOLockUnlock(goyaSurfaceLock);
++        __sync_synchronize();
++        if (result != kIOReturnSuccess) break;
++        if (args->scalarOutputCount >= 1) args->scalarOutput[0] = seed;
++        /* iOS 6 IOSurface reads the reply to a lock as the whole 0x548-byte info block (word 0 is
++         * the base address in the caller's task); a bare seed there made the base address 1 and
++         * Core Animation's software renderer wrote to address 1. */
++        if (args->structureOutput && args->structureOutputSize >= GOYA_INFO_BYTES)
++            result = describe(id, args, false);
++        else if (args->structureOutput && args->structureOutputSize >= 4) {
++            memcpy(args->structureOutput, &seed, 4);
++            args->structureOutputSize = 4;
++        }
++        break;
++    }
++    case 16: /* surface limits: offset align mask, row align mask, max row, max w, max h */
++        if (args->structureOutput && args->structureOutputSize >= 20) {
++            uint32_t caps[5] = {4095, 63, 65536, 4096, 4096};
++            memcpy(args->structureOutput, caps, sizeof(caps));
++            args->structureOutputSize = sizeof(caps);
++            result = kIOReturnSuccess;
++        }
++        break;
++    case 25: /* IsTiled */
++        if (args->scalarOutputCount >= 1) { args->scalarOutput[0] = 0; result = kIOReturnSuccess; }
++        break;
++    case 7: case 11: case 13: case 15: case 17: case 18: case 20: case 21: case 23: case 24:
++        /* SetYCbCrMatrix, SetValue, RemoveValue, BindAccel, use counts, notify,
++         * purgeable, SetTiled: accept and ignore. */
++        for (uint32_t i = 0; i < args->scalarOutputCount; ++i) args->scalarOutput[i] = 0;
++        result = kIOReturnSuccess;
++        break;
++    case 12: /* CopyValue: no stored values */
++        result = kIOReturnNotFound;
++        break;
++    default:
++        break;
++    }
++    IOLockUnlock(clientLock);
++    if (log) IOLog("goyasurf: method %u -> %x\n", selector, result);
++    return result;
++}
++
++IOReturn IOCoreSurfaceRoot::newUserClient(task_t task, void *security, UInt32 type,
++    OSDictionary *properties, IOUserClient **handler)
++{
++    if (goya_surf_logs < GOYA_SURF_LOG_LIMIT) IOLog("goyasurf: open type %u\n", (unsigned)type);
++    if (!handler) return kIOReturnBadArgument;
++    *handler = 0;
++    IOS7GoyaSurfaceClient *client = new IOS7GoyaSurfaceClient;
++    if (!client) return kIOReturnNoMemory;
++    if (!client->initWithTask(task, security, type, properties)) { client->release(); return kIOReturnNoMemory; }
++    if (!client->attach(this)) { client->release(); return kIOReturnError; }
++    if (!client->start(this)) { client->detach(this); client->release(); return kIOReturnError; }
++    *handler = client;
++    return kIOReturnSuccess;
++}
++
++class IOS7GoyaFramebufferClient : public IOUserClient {
++    OSDeclareDefaultStructors(IOS7GoyaFramebufferClient);
++    IOLock *lock;
++    uint32_t nextTransaction;
++    IOWorkLoop *vsyncWorkLoop;
++    IOTimerEventSource *vsyncTimer;
++    mach_port_t vsyncPort;
++    io_user_reference_t vsyncCallback, vsyncRefcon;
++    bool vsyncEnabled;
++    uint64_t vsyncCount;
++    static void vsyncTimerFired(OSObject *owner, IOTimerEventSource *sender);
++    void emitVsync(IOTimerEventSource *sender);
++    void stopVsync(void);
++public:
++    virtual IOService *getService(void) { return getProvider(); }
++    virtual bool initWithTask(task_t task, void *security, UInt32 type, OSDictionary *properties);
++    virtual void free(void);
++    virtual IOReturn clientClose(void);
++    virtual IOReturn registerNotificationPort(mach_port_t port, UInt32 type,
++        io_user_reference_t refCon);
++    virtual IOReturn clientMemoryForType(UInt32 type, IOOptionBits *options,
++        IOMemoryDescriptor **memory);
++    virtual IOReturn externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++        IOExternalMethodDispatch *dispatch = 0, OSObject *target = 0, void *reference = 0);
++};
++
++class IOMobileFramebuffer : public IOService {
++    OSDeclareDefaultStructors(IOMobileFramebuffer);
++public:
++    virtual IOReturn newUserClient(task_t task, void *security, UInt32 type,
++        OSDictionary *properties, IOUserClient **handler);
++};
++
++class AppleCLCD : public IOMobileFramebuffer {
++    OSDeclareDefaultStructors(AppleCLCD);
++};
++
++OSDefineMetaClassAndStructors(IOS7GoyaFramebufferClient, IOUserClient);
++OSDefineMetaClassAndStructors(IOMobileFramebuffer, IOService);
++OSDefineMetaClassAndStructors(AppleCLCD, IOMobileFramebuffer);
++
++static unsigned int goya_fb_logs;
++
++bool IOS7GoyaFramebufferClient::initWithTask(task_t task, void *security,
++    UInt32 type, OSDictionary *properties)
++{
++    lock = 0;
++    nextTransaction = 0;
++    vsyncWorkLoop = 0;
++    vsyncTimer = 0;
++    vsyncPort = MACH_PORT_NULL;
++    vsyncCallback = vsyncRefcon = 0;
++    vsyncEnabled = false;
++    vsyncCount = 0;
++    if (!IOUserClient::initWithTask(task, security, type, properties))
++        return false;
++    lock = IOLockAlloc();
++    vsyncWorkLoop = IOWorkLoop::workLoop();
++    vsyncTimer = IOTimerEventSource::timerEventSource(this,
++        &IOS7GoyaFramebufferClient::vsyncTimerFired);
++    if (!lock || !vsyncWorkLoop || !vsyncTimer ||
++        vsyncWorkLoop->addEventSource(vsyncTimer) != kIOReturnSuccess)
++        return false;
++    return true;
++}
++
++void IOS7GoyaFramebufferClient::stopVsync(void)
++{
++    if (!lock) return;
++    IOLockLock(lock);
++    vsyncEnabled = false;
++    if (vsyncTimer) vsyncTimer->cancelTimeout();
++    IOLockUnlock(lock);
++}
++
++void IOS7GoyaFramebufferClient::vsyncTimerFired(OSObject *owner, IOTimerEventSource *sender)
++{
++    IOS7GoyaFramebufferClient *client = OSDynamicCast(IOS7GoyaFramebufferClient, owner);
++    if (client) client->emitVsync(sender);
++}
++
++void IOS7GoyaFramebufferClient::emitVsync(IOTimerEventSource *sender)
++{
++    OSAsyncReference64 reference;
++    uint64_t now = mach_absolute_time();
++    AbsoluteTime intervalTime;
++    clock_interval_to_absolutetime_interval(16667, NSEC_PER_USEC, &intervalTime);
++    uint64_t interval = __OSAbsoluteTime(intervalTime);
++    io_user_reference_t values[6] = {
++        (uint32_t)now, (uint32_t)(now >> 32),
++        (uint32_t)now, (uint32_t)(now >> 32),
++        (uint32_t)interval, (uint32_t)(interval >> 32)
++    };
++    IOLockLock(lock);
++    if (!vsyncEnabled || !vsyncPort || !vsyncCallback) {
++        IOLockUnlock(lock);
++        return;
++    }
++    bzero(reference, sizeof(reference));
++    setAsyncReference64(reference, vsyncPort, vsyncCallback, vsyncRefcon);
++    ++vsyncCount;
++    IOLockUnlock(lock);
++    IOReturn result = sendAsyncResult64(reference, kIOReturnSuccess, values, 6);
++    static unsigned int logs;
++    if (logs++ < 8 || result != kIOReturnSuccess)
++        IOLog("goyafb: vsync %llu result %x\n", (unsigned long long)vsyncCount, result);
++    IOLockLock(lock);
++    if (vsyncEnabled && result == kIOReturnSuccess) sender->setTimeoutUS(16667);
++    else vsyncEnabled = false;
++    IOLockUnlock(lock);
++}
++
++IOReturn IOS7GoyaFramebufferClient::registerNotificationPort(mach_port_t port,
++    UInt32 type, io_user_reference_t refCon)
++{
++    IOLog("goyafb: notification port type %u port %x refcon %llx\n",
++          (unsigned)type, port, (unsigned long long)refCon);
++    if (type != 0) return kIOReturnUnsupported;
++    mach_port_t oldPort;
++    IOLockLock(lock);
++    oldPort = vsyncPort;
++    vsyncPort = port;
++    IOLockUnlock(lock);
++    if (oldPort) releaseNotificationPort(oldPort);
++    return kIOReturnSuccess;
++}
++
++IOReturn IOS7GoyaFramebufferClient::clientMemoryForType(UInt32 type, IOOptionBits *options,
++    IOMemoryDescriptor **memory)
++{
++    IOLog("goyafb: clientMemoryForType %u\n", (unsigned)type);
++    return kIOReturnUnsupported;
++}
++
++void IOS7GoyaFramebufferClient::free(void)
++{
++    stopVsync();
++    if (vsyncWorkLoop && vsyncTimer) vsyncWorkLoop->removeEventSource(vsyncTimer);
++    if (vsyncTimer) { vsyncTimer->release(); vsyncTimer = 0; }
++    if (vsyncWorkLoop) { vsyncWorkLoop->release(); vsyncWorkLoop = 0; }
++    if (vsyncPort) { releaseNotificationPort(vsyncPort); vsyncPort = MACH_PORT_NULL; }
++    if (lock) { IOLockFree(lock); lock = 0; }
++    IOUserClient::free();
++}
++
++IOReturn IOS7GoyaFramebufferClient::clientClose(void)
++{
++    IOLog("goyafb: client close\n");
++    stopVsync();
++    terminate();
++    return kIOReturnSuccess;
++}
++
++
++IOReturn IOS7GoyaFramebufferClient::externalMethod(uint32_t selector,
++    IOExternalMethodArguments *args, IOExternalMethodDispatch *, OSObject *, void *)
++{
++    IOReturn result = kIOReturnUnsupported;
++    if (!args) return kIOReturnBadArgument;
++    bool log = goya_fb_logs++ < GOYA_FB_LOG_LIMIT;
++    if (log) goya_log_call("goyafb", selector, args);
++
++    if (selector == 9 && args->scalarInputCount == 2) {
++        /* vsync notifications on/off: callback, refcon */
++        IOLockLock(lock);
++        vsyncCallback = (io_user_reference_t)args->scalarInput[0];
++        vsyncRefcon = (io_user_reference_t)args->scalarInput[1];
++        vsyncEnabled = vsyncPort && vsyncCallback;
++        bool enable = vsyncEnabled;
++        IOLockUnlock(lock);
++        if (enable) vsyncTimer->setTimeoutUS(16667);
++        else stopVsync();
++        result = kIOReturnSuccess;
++    } else if (selector == 4 && !args->scalarInputCount && args->scalarOutputCount == 1) {
++        /* SwapBegin: hand out a transaction id */
++        IOLockLock(lock);
++        if (!++nextTransaction) ++nextTransaction;
++        args->scalarOutput[0] = nextTransaction;
++        IOLockUnlock(lock);
++        result = kIOReturnSuccess;
++    } else if (selector == 8 && !args->scalarInputCount && args->scalarOutputCount == 2) {
++        args->scalarOutput[0] = PE_state.video.v_width;
++        args->scalarOutput[1] = PE_state.video.v_height;
++        result = kIOReturnSuccess;
++    } else if (selector == 18 && !args->scalarInputCount && args->scalarOutputCount == 1) {
++        args->scalarOutput[0] = 1;  /* main display */
++        result = kIOReturnSuccess;
++    } else if (selector == 3 && args->scalarOutputCount == 1) {
++        args->scalarOutput[0] = GOYA_PRIMARY_ID;  /* GetLayerDefaultSurface */
++        result = kIOReturnSuccess;
++    } else if ((selector == 7 || selector == 15) && args->scalarOutputCount == 1) {
++        args->scalarOutput[0] = 0;  /* GetID, SetDebugFlags (old flags) */
++        result = kIOReturnSuccess;
++    } else if (selector == 27 && args->structureOutput && args->structureOutputSize >= 3072) {
++        /* GetGammaTable: 3 x 256 uint32, identity ramp (10-bit) */
++        uint32_t *t = (uint32_t *)args->structureOutput;
++        for (unsigned c = 0; c < 3; ++c)
++            for (unsigned i = 0; i < 256; ++i) t[c * 256 + i] = (i << 2) | (i >> 6);
++        args->structureOutputSize = 3072;
++        result = kIOReturnSuccess;
++    } else if (selector == 28 && args->scalarOutputCount == 1) {
++        args->scalarOutput[0] = 170;  /* GetDotPitch: SM-T110 7" 1024x600 */
++        result = kIOReturnSuccess;
++    } else if (selector == 5) {
++        /* SwapEnd: 0xd8-byte swap record. Log the first ones to learn the layout. */
++        static unsigned int swaps;
++        if (args->structureInput && swaps++ < 4) {
++            const uint32_t *w = (const uint32_t *)args->structureInput;
++            unsigned words = args->structureInputSize / 4;
++            for (unsigned i = 0; i < words; i += 9) {
++                char line[120];
++                int n = snprintf(line, sizeof(line), "goyafb: swap[%u]", i);
++                for (unsigned j = i; j < i + 9 && j < words; ++j)
++                    n += snprintf(line + n, sizeof(line) - n, " %x", w[j]);
++                IOLog("%s\n", line);
++            }
++        }
++        if (swaps == 1) {
++            uint32_t off = 1;   /* goya_console_off=0 keeps the console text on screen */
++            (void) PE_parse_boot_argn("goya_console_off", &off, sizeof(off));
++            if (off) {
++                pxa_console_screen_off();
++                IOLog("goyafb: first swap, kernel console stops drawing\n");
++            }
++        }
++        goya_swap_pixels(swaps);
++        result = kIOReturnSuccess;
++    } else if (!args->scalarOutputCount && !args->structureOutputSize &&
++               (selector == 1 || selector == 2 || selector == 6 || selector == 12 ||
++                selector == 14 || selector == 17 || selector == 19 || selector == 20 ||
++                selector == 22 || selector == 30 || selector == 31 || selector == 33)) {
++        /* SwapSurface, WaitSurface, SwapWait, RequestPowerChange, SetFlags,
++         * SetGammaTable, SetWhiteOnBlackMode, SwapSignal, SetDisplayDevice,
++         * dithering, underrun colour, video power savings: accept. */
++        result = kIOReturnSuccess;
++    }
++    if (log) IOLog("goyafb: method %u -> %x\n", selector, result);
++    return result;
++}
++
++IOReturn IOMobileFramebuffer::newUserClient(task_t task, void *security, UInt32 type,
++    OSDictionary *properties, IOUserClient **handler)
++{
++    IOLog("goyafb: open type %u\n", (unsigned)type);
++    if (!handler) return kIOReturnBadArgument;
++    *handler = 0;
++    IOS7GoyaFramebufferClient *client = new IOS7GoyaFramebufferClient;
++    if (!client) return kIOReturnNoMemory;
++    if (!client->initWithTask(task, security, type, properties)) {
++        client->release();
++        return kIOReturnNoMemory;
++    }
++    if (!client->attach(this)) {
++        client->release();
++        return kIOReturnError;
++    }
++    if (!client->start(this)) {
++        client->detach(this);
++        client->release();
++        return kIOReturnError;
++    }
++    *handler = client;
++    return kIOReturnSuccess;
++}
++
++void ios7goya_register_display(IOService *platform)
++{
++    int enabled = 1;
++    PE_parse_boot_argn("goya_display", &enabled, sizeof(enabled));
++    if (!enabled) return;
++    if (!PE_state.video.v_baseAddr || !PE_state.video.v_width || !PE_state.video.v_height) {
++        IOLog("goyafb: no boot framebuffer, display service not published\n");
++        return;
++    }
++    goyaSurfaceLock = IOLockAlloc();
++    if (goyaSurfaceLock && goya_surface_init_primary()) {
++        IOCoreSurfaceRoot *surfaces = new IOCoreSurfaceRoot;
++        if (surfaces && surfaces->init() && surfaces->attach(platform)) {
++            if (surfaces->start(platform)) {
++                surfaces->setName("IOCoreSurfaceRoot");
++                surfaces->registerService();
++                IOLog("goyasurf: IOCoreSurfaceRoot published, surface 1 = framebuffer\n");
++            } else surfaces->detach(platform);
++        }
++        if (surfaces) surfaces->release();
++    } else IOLog("goyasurf: primary surface setup failed\n");
++    IOMobileFramebuffer *display = new AppleCLCD;
++    if (!display || !display->init()) {
++        if (display) display->release();
++        return;
++    }
++    display->setName("AppleCLCD");
++    display->setProperty("IOGoyaBackend", "PXA988 boot framebuffer");
++    display->setProperty("DisplayWidth", (unsigned long long)PE_state.video.v_width, 32);
++    display->setProperty("DisplayHeight", (unsigned long long)PE_state.video.v_height, 32);
++    if (!display->attach(platform)) {
++        display->release();
++        return;
++    }
++    if (!display->start(platform)) {
++        display->detach(platform);
++        display->release();
++        return;
++    }
++    display->registerService();
++    IOLog("goyafb: AppleCLCD published %lux%lu rowbytes %lu depth %lu base %lx\n",
++          PE_state.video.v_width, PE_state.video.v_height,
++          PE_state.video.v_rowBytes, PE_state.video.v_depth,
++          (unsigned long)PE_state.video.v_baseAddr);
++    display->release();
++}
++#endif /* BOARD_CONFIG_PXA988 */
+diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaKeyStore.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaKeyStore.cpp
+new file mode 100644
+index 0000000..ccdb837
+--- /dev/null
++++ b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaKeyStore.cpp
+@@ -0,0 +1,106 @@
++/*
++ * PXA988 (SM-T110): stand-in AppleKeyStore service for the iOS 6 userland.
++ *
++ * MobileKeyBag.framework opens the "AppleKeyStore" IOService (IOServiceOpen type 0),
++ * calls selector 0 once, then uses selectors 1..23 through IOConnectCallMethod.
++ * Without the service every call fails with kIOReturnNoDevice, keybagd cannot load
++ * the system bag and SpringBoard asks for a passcode.
++ *
++ * This device has no passcode and no data protection, so the answers are:
++ *   selector 17 (MKBGetDeviceLockState): scalar 3 = kMobileKeyBagDisabled (no passcode)
++ *   everything else: success with zeroed scalar outputs and an empty structure output.
++ * Each selector is logged the first few times so the replies can be refined.
++ */
++#if defined(BOARD_CONFIG_PXA988)
++#include <IOKit/IOService.h>
++#include <IOKit/IOUserClient.h>
++#include <IOKit/IOLib.h>
++#include <IOKit/IOMemoryDescriptor.h>
++extern "C" {
++#include <pexpert/pexpert.h>
++extern int proc_selfpid(void);
++}
++
++enum { GOYA_KS_LOCK_STATE_SEL = 17, GOYA_KS_LOCK_DISABLED = 3, GOYA_KS_SELECTORS = 64 };
++
++class IOS7GoyaKeyStoreClient : public IOUserClient {
++    OSDeclareDefaultStructors(IOS7GoyaKeyStoreClient);
++public:
++    virtual IOReturn clientClose(void) { terminate(); return kIOReturnSuccess; }
++    virtual IOReturn externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++        IOExternalMethodDispatch *dispatch = 0, OSObject *target = 0, void *reference = 0);
++};
++
++class AppleKeyStore : public IOService {
++    OSDeclareDefaultStructors(AppleKeyStore);
++public:
++    virtual IOReturn newUserClient(task_t task, void *security, UInt32 type,
++        OSDictionary *properties, IOUserClient **handler);
++};
++
++OSDefineMetaClassAndStructors(IOS7GoyaKeyStoreClient, IOUserClient);
++OSDefineMetaClassAndStructors(AppleKeyStore, IOService);
++
++static uint8_t goya_ks_logs[GOYA_KS_SELECTORS];
++static unsigned int goya_ks_lock_state = GOYA_KS_LOCK_DISABLED;
++
++IOReturn IOS7GoyaKeyStoreClient::externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++    IOExternalMethodDispatch *, OSObject *, void *)
++{
++    if (!args) return kIOReturnBadArgument;
++    unsigned idx = selector < GOYA_KS_SELECTORS ? selector : GOYA_KS_SELECTORS - 1;
++    if (goya_ks_logs[idx] < 4) {
++        goya_ks_logs[idx]++;
++        IOLog("goyakeystore: pid %d selector %u in %u/%u (s0 %llx) out %u/%u%s\n",
++              proc_selfpid(), selector, args->scalarInputCount, args->structureInputSize,
++              args->scalarInputCount ? (unsigned long long)args->scalarInput[0] : 0ULL,
++              args->scalarOutputCount,
++              args->structureOutputDescriptor ? (uint32_t)args->structureOutputDescriptor->getLength()
++                                              : args->structureOutputSize,
++              args->structureOutputDescriptor ? " (descriptor)" : "");
++    }
++    for (uint32_t i = 0; i < args->scalarOutputCount; i++)
++        args->scalarOutput[i] = 0;
++    if (selector == GOYA_KS_LOCK_STATE_SEL && args->scalarOutputCount >= 1)
++        args->scalarOutput[0] = goya_ks_lock_state;
++    if (args->structureOutputDescriptor)
++        args->structureOutputDescriptorSize = 0;
++    else
++        args->structureOutputSize = 0;
++    return kIOReturnSuccess;
++}
++
++IOReturn AppleKeyStore::newUserClient(task_t task, void *security, UInt32 type,
++    OSDictionary *properties, IOUserClient **handler)
++{
++    if (!handler) return kIOReturnBadArgument;
++    *handler = 0;
++    IOS7GoyaKeyStoreClient *client = new IOS7GoyaKeyStoreClient;
++    if (!client) return kIOReturnNoMemory;
++    if (!client->initWithTask(task, security, type, properties)) { client->release(); return kIOReturnNoMemory; }
++    if (!client->attach(this)) { client->release(); return kIOReturnError; }
++    if (!client->start(this)) { client->detach(this); client->release(); return kIOReturnError; }
++    *handler = client;
++    return kIOReturnSuccess;
++}
++
++void ios7goya_register_keystore(IOService *platform)
++{
++    unsigned int state;
++    if (PE_parse_boot_argn("goya_lockstate", &state, sizeof(state)))
++        goya_ks_lock_state = state;
++    AppleKeyStore *ks = new AppleKeyStore;
++    if (!ks || !ks->init()) {
++        if (ks) ks->release();
++        return;
++    }
++    ks->setName("AppleKeyStore");
++    if (ks->attach(platform)) {
++        if (ks->start(platform)) {
++            ks->registerService();
++            IOLog("goyakeystore: AppleKeyStore published (lock state %u)\n", goya_ks_lock_state);
++        } else ks->detach(platform);
++    }
++    ks->release();
++}
++#endif /* BOARD_CONFIG_PXA988 */
 diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaSDHC.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaSDHC.cpp
 new file mode 100644
 index 0000000..25b77fe
@@ -719,6 +2432,811 @@ index 0000000..25b77fe
 +    if (attached && device->start(platform)) device->registerService();
 +    else if (attached) device->detach(platform);
 +    device->release();
++}
++#endif /* BOARD_CONFIG_PXA988 */
+diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaTouch.cpp b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaTouch.cpp
+new file mode 100644
+index 0000000..05eaf42
+--- /dev/null
++++ b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaTouch.cpp
+@@ -0,0 +1,799 @@
++#if defined(BOARD_CONFIG_PXA988)
++/*
++ * IOS7GoyaTouch: the SM-T110's Zinitix BT532 touchscreen as an iOS 6 IOHID digitizer service.
++ *
++ * Hardware side: goyatouch (WinRT/drivers/goyatouch), the Windows RT driver that runs on this tablet.
++ * TWSI1 (0xD4010800, PXA i2c-pxa layout) polled at 400 kHz, chip at 7-bit address 0x20, protocol from
++ * Linux drivers/input/touchscreen/zinitix.c (point mode 0, 5 fingers). TSP_INT (GPIO94, active low) is
++ * read as "data ready" every 10 ms; no interrupt.
++ *
++ * iOS side: the shape of the HD2 port's IOS7LeoHIDTouch (an IOHIDEventService with HIDServiceSupport,
++ * digitizer usage 13/4 and the IOHIDLib plug-in types; a user client with a shared IODataQueue, mapped
++ * as memory type 0, a type 0 notification port and selectors 0 open / 1 close / 2 copy event), with
++ * the iOS 6 serialisation read from IOKit's IOHIDEventCreateWithData (10B329):
++ *   header  { uint64 timestamp; uint32 options; uint32 eventCount }                     16 bytes
++ *   event   { uint32 size, type; uint64 timestamp; uint32 options; uint8 depth, pad[3];
++ *             uint64 senderID; ... }                                                     base 32 bytes
++ *   digitizer (type 11, 104 bytes): x y z (IOFixed, 0..1), index, transducerType, identity,
++ *             eventMask, childEventMask, buttons, pressure, auxPressure, twist, orientationType,
++ *             quality, density, irregularity, majorRadius, minorRadius
++ * A report is a hand (collection) event with one finger child.
++ *
++ * Boot-args:
++ *   goya_touch=0        no driver
++ *   goya_touch_map=<n>  coordinate fix-ups after the panel mapping: 1 swap x/y, 2 mirror x, 4 mirror y
++ */
++#include <IOKit/IOService.h>
++#include <IOKit/IOUserClient.h>
++#include <IOKit/IOLib.h>
++#include <IOKit/IOMemoryDescriptor.h>
++#ifdef enqueue
++#undef enqueue
++#endif
++#include <IOKit/IOSharedDataQueue.h>
++#include <IOKit/IODataQueueShared.h>
++#include <IOKit/IOWorkLoop.h>
++#include <IOKit/IOTimerEventSource.h>
++#include <libkern/c++/OSArray.h>
++#include <libkern/c++/OSNumber.h>
++#include <libkern/c++/OSString.h>
++extern "C" {
++#include <pexpert/pexpert.h>
++#include <mach/mach_time.h>
++extern int proc_selfpid(void);
++}
++
++/* ---- hardware ---------------------------------------------------------------------------- */
++#define TWSI1_PAGE        0xD4010000U
++#define TWSI1_OFF         0x800
++#define APBC_PAGE         0xD4015000U
++#define APBC_TWSI1_OFF    0x060
++#define MFPR_PAGE         0xD401E000U
++#define MFPR_TWSI1_OFF    0x208          /* GPIO87 (SCL), GPIO88 (SDA) */
++#define MFPR_GPIO94_OFF   0x224
++#define MFPR_TWSI1_MASK   0x038F
++#define MFPR_TWSI1_VAL    0x028D         /* AF5 = TWSI1 */
++#define GPIO_PAGE         0xD4019000U
++#define GPIO_BANK2        0x008
++#define GPIO_GPLR         0x00
++#define GPIO_GCDR         0x60
++#define GPIO94_BIT        (1U << 30)
++
++#define I2C_IBMR   0x00
++#define I2C_IDBR   0x08
++#define I2C_ICR    0x10
++#define I2C_ISR    0x18
++#define ICR_START  (1U << 0)
++#define ICR_STOP   (1U << 1)
++#define ICR_ACKNAK (1U << 2)
++#define ICR_TB     (1U << 3)
++#define ICR_MA     (1U << 4)
++#define ICR_SCLE   (1U << 5)
++#define ICR_IUE    (1U << 6)
++#define ICR_GCD    (1U << 7)
++#define ICR_UR     (1U << 14)
++#define ICR_FM     (1U << 15)
++#define ISR_ACKNAK (1U << 1)
++#define ISR_ALD    (1U << 5)
++#define ISR_ITE    (1U << 6)
++#define ISR_IRF    (1U << 7)
++#define ISR_BED    (1U << 10)
++#define APBC_APBCLK (1U << 0)
++#define APBC_FNCLK  (1U << 1)
++#define APBC_RST    (1U << 2)
++
++#define Z_ADDR           0x20
++#define RAW_MAX_X        600            /* panel: 600 x 1024, inverted-x, swapped-x-y => 1024 x 600 */
++#define RAW_MAX_Y        1024
++#define NFINGERS         5
++#define POLL_MS          10
++#define Z_SWRESET        0x0000
++#define Z_WAKEUP         0x0001
++#define Z_CLEAR_INT      0x0003
++#define Z_CALIBRATE      0x0006
++#define Z_TOUCH_MODE     0x0010
++#define Z_CHIP_REVISION  0x0011
++#define Z_FW_VERSION     0x0012
++#define Z_DATA_VERSION   0x0013
++#define Z_FINGER_NUM     0x0015
++#define Z_INIT_MODE      0x0019
++#define Z_POINT_STATUS   0x0080
++#define Z_ICON_STATUS    0x00aa
++#define Z_BUTTON_NUM     0x00b0
++#define Z_X_RES          0x00c0
++#define Z_Y_RES          0x00c1
++#define Z_INT_ENABLE     0x00f0
++#define Z_PERIODIC_INT   0x00f1
++#define Z_VENDOR_ENABLE  0xc000
++#define Z_PROGRAM_START  0xc001
++#define Z_NVM_INIT       0xc002
++#define Z_INTN_CLEAR     0xc004
++#define Z_CHIP_CODE      0xcc00
++#define BIT_PT_CNT_CHANGE (1u << 0)
++#define BIT_DOWN          (1u << 1)
++#define BIT_MOVE          (1u << 2)
++#define BIT_UP            (1u << 3)
++#define BIT_PT_EXIST      (1u << 11)
++#define BIT_MUST_ZERO     (1u << 13)
++#define BIT_ICON_EVENT    (1u << 15)
++#define SUB_BIT_EXIST     0x01
++#define Z_INT_MASK        (BIT_PT_CNT_CHANGE | BIT_DOWN | BIT_MOVE | BIT_UP | BIT_ICON_EVENT)
++#define Z_RETRIES         8
++
++enum { ZOK = 0, ZNAK = -1, ZBUS = -2, ZTIMEOUT = -3 };
++
++/* ---- iOS 6 serialised IOHIDEvent ------------------------------------------------------------ */
++struct __attribute__((packed)) GoyaHIDHeader {
++    uint64_t timeStamp;
++    uint32_t options, eventCount;
++};
++struct __attribute__((packed)) GoyaHIDDigitizer {
++    uint32_t size, type;
++    uint64_t timeStamp;
++    uint32_t options;
++    uint8_t depth, reserved[3];
++    uint64_t senderID;
++    int32_t x, y, z;
++    uint32_t index, transducerType, identity, eventMask, childEventMask, buttons;
++    int32_t pressure, auxiliaryPressure, twist;
++    uint32_t orientationType;
++    int32_t quality, density, irregularity, majorRadius, minorRadius;
++};
++struct __attribute__((packed)) GoyaHIDPacket {
++    GoyaHIDHeader header;
++    GoyaHIDDigitizer hand, finger;
++};
++typedef char GoyaHIDHeader16[(sizeof(GoyaHIDHeader) == 16) ? 1 : -1];
++typedef char GoyaHIDDigitizer104[(sizeof(GoyaHIDDigitizer) == 104) ? 1 : -1];
++
++static unsigned int goya_touch_logs;
++#define TLOG(...) do { if (goya_touch_logs < 200) { goya_touch_logs++; IOLog("goyatouch: " __VA_ARGS__); } } while (0)
++
++class IOS7GoyaHIDQueue : public IOSharedDataQueue {
++    OSDeclareDefaultStructors(IOS7GoyaHIDQueue)
++public:
++    /* Notify on every report (the reader drains everything per notification); the stock enqueue only
++     * notifies when the queue was empty. */
++    virtual Boolean enqueue(void *data, UInt32 bytes) {
++        Boolean ok = IOSharedDataQueue::enqueue(data, bytes);
++        __asm__ volatile("dmb sy" ::: "memory");
++        if (ok) sendDataAvailableNotification();
++        return ok;
++    }
++    void discardAll(void) { if (dataQueue) { dataQueue->head = dataQueue->tail = 0; OSMemoryBarrier(); } }
++};
++OSDefineMetaClassAndStructors(IOS7GoyaHIDQueue, IOSharedDataQueue)
++
++class IOS7GoyaTouchClient;
++
++/* The class name is what IOHIDLib's IOHIDEventServiceClass expects to find. */
++class IOHIDEventService : public IOService {
++    OSDeclareDefaultStructors(IOHIDEventService)
++    IOMemoryMap *twsiMap, *apbcMap, *mfprMap, *gpioMap;
++    volatile uint8_t *twsi, *apbc, *mfpr, *gpio;
++    IOLock *lock;
++    IOWorkLoop *loop;
++    IOTimerEventSource *timer;
++    IOS7GoyaHIDQueue *queue;
++    IOMemoryDescriptor *queueMemory;
++    IOS7GoyaTouchClient *consumer;
++    GoyaHIDPacket lastPacket;
++    bool opened, lastValid, initialized, down;
++    uint32_t mapFlags, initTries, nextInit, tick, failRun, lastX, lastY, chipCode;
++    uint32_t reports, enqueued, queueFails, reportLogs;
++    uint32_t polls, intLowPolls, statusReads, statusLogs, nonZero;
++    bool blind;
++
++    uint32_t rd(uint32_t off) { return *(volatile uint32_t *)(twsi + TWSI1_OFF + off); }
++    void wr(uint32_t off, uint32_t v) { *(volatile uint32_t *)(twsi + TWSI1_OFF + off) = v; __asm__ volatile("dsb sy" ::: "memory"); }
++    volatile uint32_t *clockReg(void) { return (volatile uint32_t *)(apbc + APBC_TWSI1_OFF); }
++    bool intLow(void) { return !(*(volatile uint32_t *)(gpio + GPIO_BANK2 + GPIO_GPLR) & GPIO94_BIT); }
++
++    void i2cReset(void);
++    int i2cWait(uint32_t bit);
++    int i2cTx(uint8_t data, uint32_t flags);
++    int i2cRx(uint8_t *data, bool last);
++    void i2cRecover(void);
++    int i2cWrite(const uint8_t *buf, uint32_t len);
++    int i2cRead(uint8_t *buf, uint32_t len);
++    int zSend(const uint8_t *d, uint32_t len);
++    int zReadData(uint16_t reg, uint8_t *out, uint32_t len);
++    int zReadU16(uint16_t reg, uint16_t *v);
++    int zWriteU16(uint16_t reg, uint16_t val);
++    int zCmd(uint16_t reg);
++    int zInitChip(void);
++    void setPins(void);
++    void pollOnce(void);
++    void report(bool fingerDown, uint32_t x, uint32_t y);
++    static void tickAction(OSObject *, IOTimerEventSource *);
++    bool publishProperties(void);
++public:
++    virtual bool init(OSDictionary *dictionary = 0);
++    virtual bool start(IOService *provider);
++    virtual void free(void);
++    virtual IOReturn newUserClient(task_t, void *, UInt32, OSDictionary *, IOUserClient **);
++    bool claim(IOS7GoyaTouchClient *);
++    void unclaim(IOS7GoyaTouchClient *);
++    IOReturn method(uint32_t, IOExternalMethodArguments *);
++    IOReturn setPort(IOS7GoyaTouchClient *, mach_port_t, UInt32);
++    IOReturn mapQueue(UInt32, IOOptionBits *, IOMemoryDescriptor **);
++};
++OSDefineMetaClassAndStructors(IOHIDEventService, IOService)
++
++class IOS7GoyaTouchClient : public IOUserClient {
++    OSDeclareDefaultStructors(IOS7GoyaTouchClient)
++    IOHIDEventService *service;
++    mach_port_t notification;
++public:
++    virtual bool initWithTask(task_t, void *, UInt32, OSDictionary *);
++    virtual bool start(IOService *);
++    virtual IOReturn clientClose(void);
++    virtual IOService *getService(void) { return service; }
++    virtual IOReturn registerNotificationPort(mach_port_t, UInt32, io_user_reference_t);
++    virtual IOReturn registerNotificationPort(mach_port_t, UInt32, UInt32);
++    virtual IOReturn clientMemoryForType(UInt32, IOOptionBits *, IOMemoryDescriptor **);
++    virtual IOReturn externalMethod(uint32_t, IOExternalMethodArguments *, IOExternalMethodDispatch *,
++                                    OSObject *, void *);
++};
++OSDefineMetaClassAndStructors(IOS7GoyaTouchClient, IOUserClient)
++
++/* ---- polled PXA I2C master (goyatouch) ------------------------------------------------------ */
++void IOHIDEventService::i2cReset(void)
++{
++    volatile uint32_t *c = clockReg();
++    uint32_t v = *c;
++    if ((v & (APBC_APBCLK | APBC_FNCLK | APBC_RST)) != (APBC_APBCLK | APBC_FNCLK)) {
++        *c = (v & ~APBC_RST) | APBC_APBCLK | APBC_FNCLK;
++        IODelay(10);
++    }
++    wr(I2C_ICR, ICR_UR);
++    wr(I2C_ISR, 0x7FF);
++    wr(I2C_ICR, 0);
++    wr(I2C_ICR, ICR_GCD | ICR_SCLE | ICR_FM);
++    wr(I2C_ICR, rd(I2C_ICR) | ICR_IUE);
++    IODelay(100);
++}
++
++int IOHIDEventService::i2cWait(uint32_t bit)
++{
++    for (unsigned n = 0; n < 3000; n++) {
++        uint32_t isr = rd(I2C_ISR);
++        if (isr & (ISR_BED | ISR_ALD)) {
++            wr(I2C_ISR, ISR_BED | ISR_ALD);
++            return ((isr & ISR_BED) && (isr & ISR_ACKNAK) && !(isr & ISR_ALD)) ? ZNAK : ZBUS;
++        }
++        if (isr & bit) { wr(I2C_ISR, bit); return ZOK; }
++        IODelay(10);
++    }
++    return ZTIMEOUT;
++}
++
++int IOHIDEventService::i2cTx(uint8_t data, uint32_t flags)
++{
++    wr(I2C_IDBR, data);
++    wr(I2C_ICR, (rd(I2C_ICR) & ~(ICR_START | ICR_STOP | ICR_ACKNAK | ICR_TB)) | flags | ICR_TB | ICR_IUE | ICR_SCLE);
++    int st = i2cWait(ISR_ITE);
++    if (st == ZOK && (rd(I2C_ISR) & ISR_ACKNAK)) st = ZNAK;
++    return st;
++}
++
++int IOHIDEventService::i2cRx(uint8_t *data, bool last)
++{
++    uint32_t f = ICR_TB | ICR_IUE | ICR_SCLE | (last ? (ICR_ACKNAK | ICR_STOP) : 0);
++    wr(I2C_ICR, (rd(I2C_ICR) & ~(ICR_START | ICR_STOP | ICR_ACKNAK | ICR_TB)) | f);
++    int st = i2cWait(ISR_IRF);
++    if (st == ZOK) *data = (uint8_t)rd(I2C_IDBR);
++    return st;
++}
++
++void IOHIDEventService::i2cRecover(void)
++{
++    wr(I2C_ICR, (rd(I2C_ICR) & ~(ICR_START | ICR_TB | ICR_ACKNAK)) | ICR_STOP | ICR_MA);
++    IODelay(50);
++    i2cReset();
++}
++
++int IOHIDEventService::i2cWrite(const uint8_t *buf, uint32_t len)
++{
++    int st = i2cTx((uint8_t)(Z_ADDR << 1), ICR_START);
++    for (uint32_t i = 0; st == ZOK && i < len; i++)
++        st = i2cTx(buf[i], (i == len - 1) ? ICR_STOP : 0);
++    if (st != ZOK) i2cRecover();
++    return st;
++}
++
++int IOHIDEventService::i2cRead(uint8_t *buf, uint32_t len)
++{
++    int st = i2cTx((uint8_t)((Z_ADDR << 1) | 1), ICR_START);
++    for (uint32_t i = 0; st == ZOK && i < len; i++)
++        st = i2cRx(&buf[i], i == len - 1);
++    if (st != ZOK) i2cRecover();
++    return st;
++}
++
++/* ---- Zinitix protocol ------------------------------------------------------------------------ */
++int IOHIDEventService::zSend(const uint8_t *d, uint32_t len)
++{
++    int st = ZBUS;
++    for (int i = 0; i < Z_RETRIES; i++) {
++        st = i2cWrite(d, len);
++        if (st == ZOK) return st;
++        IODelay(1000);
++    }
++    return st;
++}
++
++int IOHIDEventService::zReadData(uint16_t reg, uint8_t *out, uint32_t len)
++{
++    uint8_t r[2] = { (uint8_t)reg, (uint8_t)(reg >> 8) };
++    int st = zSend(r, 2);              /* a combined transfer does not work with this chip */
++    if (st != ZOK) return st;
++    IODelay(50);
++    st = i2cRead(out, len);
++    IODelay(15);
++    return st;
++}
++
++int IOHIDEventService::zReadU16(uint16_t reg, uint16_t *v)
++{
++    uint8_t b[2];
++    int st = zReadData(reg, b, 2);
++    if (st == ZOK) *v = (uint16_t)(b[0] | (b[1] << 8));
++    return st;
++}
++
++int IOHIDEventService::zWriteU16(uint16_t reg, uint16_t val)
++{
++    uint8_t p[4] = { (uint8_t)reg, (uint8_t)(reg >> 8), (uint8_t)val, (uint8_t)(val >> 8) };
++    int st = zSend(p, 4);
++    IODelay(15);
++    return st;
++}
++
++int IOHIDEventService::zCmd(uint16_t reg)
++{
++    uint8_t p[2] = { (uint8_t)reg, (uint8_t)(reg >> 8) };
++    int st = zSend(p, 2);
++    IODelay(15);
++    return st;
++}
++
++#define ZCHK(x) do { int _s = (x); if (_s != ZOK) return _s; } while (0)
++
++/* zinitix_start() + power-on sequence + zinitix_init_touch() for the BT532 (mode 0), as goyatouch */
++int IOHIDEventService::zInitChip(void)
++{
++    uint16_t code = 0, rev = 0, fw = 0, dv = 0, ie = 0;
++    i2cReset();
++    IOSleep(15);
++    zCmd(Z_WAKEUP);
++    IOSleep(20);
++    ZCHK(zWriteU16(Z_VENDOR_ENABLE, 1));
++    ZCHK(zReadU16(Z_CHIP_CODE, &code));
++    ZCHK(zCmd(Z_INTN_CLEAR));
++    ZCHK(zWriteU16(Z_NVM_INIT, 1));
++    IOSleep(2);
++    ZCHK(zWriteU16(Z_PROGRAM_START, 1));
++    IOSleep(20);
++    ZCHK(zCmd(Z_SWRESET));
++    IOSleep(15);
++    ZCHK(zReadU16(Z_CHIP_REVISION, &rev));
++    ZCHK(zReadU16(Z_FW_VERSION, &fw));
++    ZCHK(zReadU16(Z_DATA_VERSION, &dv));
++    chipCode = code;
++    ZCHK(zWriteU16(Z_INT_ENABLE, 0));
++    ZCHK(zCmd(Z_SWRESET));
++    IOSleep(15);
++    ZCHK(zWriteU16(Z_X_RES, RAW_MAX_X - 1));
++    ZCHK(zWriteU16(Z_Y_RES, RAW_MAX_Y - 1));
++    ZCHK(zWriteU16(Z_BUTTON_NUM, 4));
++    ZCHK(zWriteU16(Z_FINGER_NUM, NFINGERS));
++    ZCHK(zWriteU16(Z_INIT_MODE, 0));
++    ZCHK(zWriteU16(Z_TOUCH_MODE, 0));
++    ZCHK(zCmd(Z_CALIBRATE));
++    ZCHK(zWriteU16(Z_INT_ENABLE, Z_INT_MASK));
++    for (int i = 0; i < 10; i++) { zCmd(Z_CLEAR_INT); IODelay(15); }
++    ZCHK(zWriteU16(Z_PERIODIC_INT, 100));
++    zReadU16(Z_INT_ENABLE, &ie);
++    TLOG("chip %04x revision %04x firmware %04x data %04x, INT_ENABLE %04x\n", code, rev, fw, dv, ie);
++    return ZOK;
++}
++
++/* GPIO87/88 to TWSI1 (AF5), GPIO94 as a pulled-up GPIO input (TSP_INT) */
++void IOHIDEventService::setPins(void)
++{
++    volatile uint32_t *m = (volatile uint32_t *)(mfpr + MFPR_TWSI1_OFF);
++    for (int i = 0; i < 2; i++)
++        if ((m[i] & MFPR_TWSI1_MASK) != MFPR_TWSI1_VAL) m[i] = (m[i] & ~MFPR_TWSI1_MASK) | MFPR_TWSI1_VAL;
++    volatile uint32_t *g = (volatile uint32_t *)(mfpr + MFPR_GPIO94_OFF);
++    *g = (*g & ~(7U | 0xE000U)) | 0xC000U;
++    *(volatile uint32_t *)(gpio + GPIO_BANK2 + GPIO_GCDR) = GPIO94_BIT;
++    __asm__ volatile("dsb sy" ::: "memory");
++}
++
++/* ---- reports ------------------------------------------------------------------------------- */
++void IOHIDEventService::report(bool fingerDown, uint32_t x, uint32_t y)
++{
++    /* x 0..1023, y 0..599 on the 1024 x 600 framebuffer */
++    uint32_t nx = x * 65536U / 1023U, ny = y * 65536U / 599U;
++    if (mapFlags & 1) { uint32_t t = nx; nx = ny; ny = t; }
++    if (mapFlags & 2) nx = 65536U - nx;
++    if (mapFlags & 4) ny = 65536U - ny;
++    uint64_t now = mach_absolute_time(), sender = getRegistryEntryID();
++    uint32_t options = 1U | 16U | 0x80000U | (fingerDown ? 0x30000U : 0U);  /* absolute, display integrated, range+touch */
++    uint32_t mask = 4U | (fingerDown != down ? 3U : 0U);                      /* position, range+touch changes */
++    if (fingerDown && !down) mask |= 1U << 5;                                 /* identity */
++
++    GoyaHIDPacket p;
++    bzero(&p, sizeof(p));
++    p.header.timeStamp = now;
++    p.header.options = options | 2U;
++    p.header.eventCount = 2;
++    GoyaHIDDigitizer &h = p.hand;
++    h.size = sizeof(h); h.type = 11; h.timeStamp = now; h.options = options | 2U; h.senderID = sender;
++    h.x = (int32_t)nx; h.y = (int32_t)ny;
++    h.transducerType = 3; h.eventMask = h.childEventMask = mask;
++    GoyaHIDDigitizer &f = p.finger;
++    f = h;
++    f.options = options; f.depth = 1; f.index = 1; f.identity = 1; f.transducerType = 2; f.childEventMask = 0;
++    f.pressure = fingerDown ? 65536 : 0; f.orientationType = 2;
++    f.quality = f.density = f.irregularity = 65536;
++    f.majorRadius = f.minorRadius = 5 * 65536;
++
++    reports++;
++    IOLockLock(lock);
++    lastPacket = p;
++    lastValid = true;
++    bool ok = false;
++    if (opened && queue) {
++        ok = queue->enqueue(&p, sizeof(p));
++        if (ok) enqueued++; else queueFails++;
++    }
++    IOLockUnlock(lock);
++    if (reportLogs < 40) {
++        reportLogs++;
++        TLOG("%s x %u y %u (%05x %05x) %s\n", fingerDown ? (down ? "move" : "down") : "up", x, y, nx, ny,
++             !opened ? "no reader" : ok ? "queued" : "queue full");
++    }
++    down = fingerDown;
++    lastX = x; lastY = y;
++}
++
++void IOHIDEventService::pollOnce(void)
++{
++    uint8_t raw[4 + 6 * NFINGERS];
++    bool low = intLow();
++    polls++;
++    if (low) intLowPolls++;
++    if (polls % 500 == 0 && statusLogs < 40) {     /* every 5 s */
++        statusLogs++;
++        TLOG("status: %u polls, INT low in %u, now %s, %u reports, %u queued, %u status reads%s\n", polls,
++             intLowPolls, low ? "low" : "high", reports, enqueued, statusReads, blind ? ", INT ignored" : "");
++    }
++    /* Talk to the chip only when it asks (INT low), like goyatouch. If the line has never been seen low
++     * 3 s after the init, read the status every 30 ms regardless. */
++    if (!blind && !intLowPolls && polls == 300) {
++        blind = true;
++        TLOG("TSP_INT never low since the init: reading the status every 30 ms\n");
++    }
++    if (!low && !(blind && polls % 3 == 0)) return;
++    statusReads++;
++    if (zReadData(Z_POINT_STATUS, raw, sizeof(raw)) != ZOK) {
++        if (++failRun >= 3) {
++            TLOG("status reads keep failing, re-initialising\n");
++            failRun = 0;
++            if (down) report(false, lastX, lastY);
++            initialized = false;
++            initTries = 0;
++        }
++        return;
++    }
++    failRun = 0;
++    uint16_t status = (uint16_t)(raw[0] | (raw[1] << 8));
++    if (status != 0 && nonZero++ < 20)
++        TLOG("point status %04x, finger 0: %02x%02x %02x%02x w %02x sub %02x\n", status,
++             raw[5], raw[4], raw[7], raw[6], raw[8], raw[9]);
++    if (status == 0) { if (low) zCmd(Z_CLEAR_INT); return; }  /* periodic heartbeat */
++    if (status == 0xFFFF || (status & BIT_MUST_ZERO)) { zCmd(Z_CLEAR_INT); return; }
++    if (status & BIT_ICON_EVENT) { uint16_t icon; zReadU16(Z_ICON_STATUS, &icon); }
++    bool fingerDown = false;
++    uint32_t x = lastX, y = lastY;
++    if (status & BIT_PT_EXIST) {
++        for (int i = 0; i < NFINGERS; i++) {
++            const uint8_t *q = raw + 4 + i * 6;           /* x(2) y(2) width sub_status */
++            uint32_t rx = q[0] | (q[1] << 8), ry = q[2] | (q[3] << 8);
++            if (!(q[5] & SUB_BIT_EXIST)) continue;
++            if (rx > RAW_MAX_X - 1 || ry > RAW_MAX_Y - 1) continue;
++            x = ry;                                         /* screen x = raw y */
++            y = RAW_MAX_X - 1 - rx;                         /* screen y = max - raw x */
++            fingerDown = true;
++            break;
++        }
++    }
++    zCmd(Z_CLEAR_INT);
++    if (fingerDown || down)
++        if (fingerDown != down || x != lastX || y != lastY) report(fingerDown, x, y);
++}
++
++void IOHIDEventService::tickAction(OSObject *owner, IOTimerEventSource *source)
++{
++    IOHIDEventService *s = OSDynamicCast(IOHIDEventService, owner);
++    if (s) {
++        s->tick++;
++        if (!s->initialized) {
++            if ((int32_t)(s->tick - s->nextInit) >= 0) {
++                s->nextInit = s->tick + (s->initTries < 20 ? 50 : 500);
++                s->initTries++;
++                int st = s->zInitChip();
++                if (st == ZOK) {
++                    s->initialized = true;
++                    TLOG("chip answering (try %u)\n", s->initTries);
++                } else if (s->initTries <= 3 || s->initTries % 20 == 0) {
++                    TLOG("init try %u failed %d (ISR %04x, lines %u)\n", s->initTries, st,
++                         s->rd(I2C_ISR) & 0xFFFF, s->rd(I2C_IBMR) & 3);
++                }
++            }
++        } else {
++            s->pollOnce();
++        }
++    }
++    source->setTimeoutMS(POLL_MS);
++}
++
++/* ---- IOService ------------------------------------------------------------------------------ */
++bool IOHIDEventService::init(OSDictionary *dictionary)
++{
++    if (!IOService::init(dictionary)) return false;
++    twsiMap = apbcMap = mfprMap = gpioMap = 0;
++    twsi = apbc = mfpr = gpio = 0;
++    lock = 0; loop = 0; timer = 0; queue = 0; queueMemory = 0; consumer = 0;
++    bzero(&lastPacket, sizeof(lastPacket));
++    opened = lastValid = initialized = down = false;
++    mapFlags = initTries = nextInit = tick = failRun = lastX = lastY = chipCode = 0;
++    reports = enqueued = queueFails = reportLogs = 0;
++    polls = intLowPolls = statusReads = statusLogs = nonZero = 0;
++    blind = false;
++    return true;
++}
++
++static IOMemoryMap *goya_touch_map(uint32_t page, volatile uint8_t **out)
++{
++    IOMemoryDescriptor *d = IOMemoryDescriptor::withPhysicalAddress(page, PAGE_SIZE, kIODirectionInOut);
++    if (!d) return 0;
++    IOMemoryMap *m = d->map(kIOMapInhibitCache);
++    d->release();
++    if (m) *out = (volatile uint8_t *)m->getVirtualAddress();
++    return m;
++}
++
++bool IOHIDEventService::publishProperties(void)
++{
++    setName("IOS7GoyaTouch");
++    setProperty("HIDServiceSupport", true);
++    setProperty("IOGoyaBackend", "Zinitix BT532 on TWSI1, polled");
++    setProperty("PrimaryUsagePage", 13, 32);
++    setProperty("PrimaryUsage", 4, 32);
++    setProperty("Built-In", true);
++    setProperty("DisplayIntegrated", true);
++    setProperty("Transport", "I2C");
++    setProperty("Product", "Zinitix BT532");
++    setProperty("Manufacturer", "Zinitix");
++    setProperty("VendorID", (unsigned long long)0, 32);
++    setProperty("ProductID", 0x532, 32);
++    setProperty("ReportInterval", POLL_MS * 1000, 32);
++    setProperty("QueueSize", 16384, 32);
++    OSDictionary *pair = OSDictionary::withCapacity(2);
++    OSArray *pairs = OSArray::withCapacity(1);
++    OSNumber *page = OSNumber::withNumber(13, 32), *usage = OSNumber::withNumber(4, 32);
++    OSDictionary *plugins = OSDictionary::withCapacity(4);
++    OSString *path = OSString::withCString("IOHIDFamily.kext/PlugIns/IOHIDLib.plugin");
++    bool ok = pair && pairs && page && usage && plugins && path;
++    if (ok) {
++        pair->setObject("DeviceUsagePage", page);
++        pair->setObject("DeviceUsage", usage);
++        pairs->setObject(pair);
++        setProperty("DeviceUsagePairs", pairs);
++        plugins->setObject("7DDEECA8-A7B4-11DA-8A0E-0014519758EF", path);
++        plugins->setObject("FA12FA38-6F1A-11D4-BA0C-0005028F18D5", path);
++        plugins->setObject("0516B563-B15B-11DA-96EB-0014519758EF", path);
++        plugins->setObject("40A57A4E-26A0-11D8-9295-000A958A2C78", path);
++        setProperty("IOCFPlugInTypes", plugins);
++    }
++    if (pair) pair->release();
++    if (pairs) pairs->release();
++    if (page) page->release();
++    if (usage) usage->release();
++    if (plugins) plugins->release();
++    if (path) path->release();
++    return ok;
++}
++
++bool IOHIDEventService::start(IOService *provider)
++{
++    if (!IOService::start(provider)) return false;
++    (void) PE_parse_boot_argn("goya_touch_map", &mapFlags, sizeof(mapFlags));
++    lock = IOLockAlloc();
++    queue = new IOS7GoyaHIDQueue;
++    if (!lock || !queue || !queue->initWithCapacity(16384)) return false;
++    queueMemory = queue->getMemoryDescriptor();
++    if (!queueMemory) return false;
++    twsiMap = goya_touch_map(TWSI1_PAGE, &twsi);
++    apbcMap = goya_touch_map(APBC_PAGE, &apbc);
++    mfprMap = goya_touch_map(MFPR_PAGE, &mfpr);
++    gpioMap = goya_touch_map(GPIO_PAGE, &gpio);
++    if (!twsi || !apbc || !mfpr || !gpio) { TLOG("register mapping failed\n"); return false; }
++    setPins();
++    if (!publishProperties()) return false;
++    loop = IOWorkLoop::workLoop();
++    timer = IOTimerEventSource::timerEventSource(this, tickAction);
++    if (!loop || !timer || loop->addEventSource(timer) != kIOReturnSuccess) return false;
++    timer->setTimeoutMS(POLL_MS);
++    TLOG("started, map %u\n", mapFlags);
++    return true;
++}
++
++void IOHIDEventService::free(void)
++{
++    if (timer) { timer->cancelTimeout(); if (loop) loop->removeEventSource(timer); timer->release(); }
++    if (loop) loop->release();
++    if (queueMemory) queueMemory->release();
++    if (queue) queue->release();
++    if (twsiMap) twsiMap->release();
++    if (apbcMap) apbcMap->release();
++    if (mfprMap) mfprMap->release();
++    if (gpioMap) gpioMap->release();
++    if (lock) IOLockFree(lock);
++    IOService::free();
++}
++
++bool IOHIDEventService::claim(IOS7GoyaTouchClient *client)
++{
++    IOLockLock(lock);
++    bool ok = client && !consumer;
++    if (ok) consumer = client;
++    IOLockUnlock(lock);
++    return ok;
++}
++
++void IOHIDEventService::unclaim(IOS7GoyaTouchClient *client)
++{
++    IOLockLock(lock);
++    if (consumer == client) {
++        consumer = 0;
++        opened = false;
++        queue->discardAll();
++        queue->setNotificationPort(MACH_PORT_NULL);
++    }
++    IOLockUnlock(lock);
++}
++
++IOReturn IOHIDEventService::setPort(IOS7GoyaTouchClient *client, mach_port_t port, UInt32 type)
++{
++    if (type) return kIOReturnUnsupported;
++    IOLockLock(lock);
++    if (consumer != client) { IOLockUnlock(lock); return kIOReturnNotAttached; }
++    queue->setNotificationPort(port);
++    IOLockUnlock(lock);
++    TLOG("notification port set by pid %d\n", proc_selfpid());
++    return kIOReturnSuccess;
++}
++
++IOReturn IOHIDEventService::mapQueue(UInt32 type, IOOptionBits *options, IOMemoryDescriptor **memory)
++{
++    if (type || !options || !memory || !queueMemory) return kIOReturnBadArgument;
++    queueMemory->retain();
++    *options = 0;
++    *memory = queueMemory;
++    TLOG("queue mapped by pid %d (%lu bytes)\n", proc_selfpid(), (unsigned long)queueMemory->getLength());
++    return kIOReturnSuccess;
++}
++
++IOReturn IOHIDEventService::method(uint32_t selector, IOExternalMethodArguments *args)
++{
++    if (!args) return kIOReturnBadArgument;
++    TLOG("method %u in %u/%u out %u/%u s0 %llx s1 %llx\n", selector, args->scalarInputCount,
++         args->structureInputSize, args->scalarOutputCount, args->structureOutputSize,
++         args->scalarInputCount > 0 ? (unsigned long long)args->scalarInput[0] : 0ULL,
++         args->scalarInputCount > 1 ? (unsigned long long)args->scalarInput[1] : 0ULL);
++    if (selector == 0 || selector == 1) {               /* open (options) / close */
++        IOLockLock(lock);
++        opened = (selector == 0);
++        if (!opened) queue->discardAll();
++        IOLockUnlock(lock);
++        return kIOReturnSuccess;
++    }
++    if (selector == 2 && args->structureOutput && args->structureOutputSize >= sizeof(lastPacket)) {
++        IOLockLock(lock);
++        bool have = lastValid;
++        if (have) { memcpy(args->structureOutput, &lastPacket, sizeof(lastPacket)); args->structureOutputSize = sizeof(lastPacket); }
++        IOLockUnlock(lock);
++        return have ? kIOReturnSuccess : kIOReturnNotFound;
++    }
++    if (selector == 3) return kIOReturnSuccess;         /* setElementValue */
++    return kIOReturnUnsupported;
++}
++
++IOReturn IOHIDEventService::newUserClient(task_t task, void *security, UInt32 type,
++                                          OSDictionary *properties, IOUserClient **handler)
++{
++    TLOG("user client type %u for pid %d\n", (unsigned)type, proc_selfpid());
++    if (type || !handler) return kIOReturnBadArgument;
++    *handler = 0;
++    IOS7GoyaTouchClient *client = new IOS7GoyaTouchClient;
++    if (!client) return kIOReturnNoMemory;
++    if (!client->initWithTask(task, security, type, properties)) { client->release(); return kIOReturnNoMemory; }
++    if (!client->attach(this)) { client->release(); return kIOReturnError; }
++    if (!client->start(this)) { client->detach(this); client->release(); return kIOReturnExclusiveAccess; }
++    *handler = client;
++    return kIOReturnSuccess;
++}
++
++/* ---- user client ---------------------------------------------------------------------------- */
++bool IOS7GoyaTouchClient::initWithTask(task_t task, void *security, UInt32 type, OSDictionary *properties)
++{
++    service = 0;
++    notification = MACH_PORT_NULL;
++    return IOUserClient::initWithTask(task, security, type, properties);
++}
++
++bool IOS7GoyaTouchClient::start(IOService *provider)
++{
++    if (!IOUserClient::start(provider)) return false;
++    IOHIDEventService *s = OSDynamicCast(IOHIDEventService, provider);
++    if (!s || !s->claim(this)) return false;
++    service = s;
++    return true;
++}
++
++IOReturn IOS7GoyaTouchClient::clientClose(void)
++{
++    if (service) { service->unclaim(this); service = 0; }
++    if (notification) { releaseNotificationPort(notification); notification = MACH_PORT_NULL; }
++    terminate();
++    return kIOReturnSuccess;
++}
++
++IOReturn IOS7GoyaTouchClient::registerNotificationPort(mach_port_t port, UInt32 type, io_user_reference_t)
++{
++    if (!service) return kIOReturnNotAttached;
++    IOReturn r = service->setPort(this, port, type);
++    if (r == kIOReturnSuccess) {
++        if (notification) releaseNotificationPort(notification);
++        notification = port;
++    }
++    return r;
++}
++
++IOReturn IOS7GoyaTouchClient::registerNotificationPort(mach_port_t port, UInt32 type, UInt32 refCon)
++{
++    return registerNotificationPort(port, type, (io_user_reference_t)refCon);
++}
++
++IOReturn IOS7GoyaTouchClient::clientMemoryForType(UInt32 type, IOOptionBits *options, IOMemoryDescriptor **memory)
++{
++    return service ? service->mapQueue(type, options, memory) : kIOReturnNotAttached;
++}
++
++IOReturn IOS7GoyaTouchClient::externalMethod(uint32_t selector, IOExternalMethodArguments *args,
++                                             IOExternalMethodDispatch *, OSObject *, void *)
++{
++    return service ? service->method(selector, args) : kIOReturnNotAttached;
++}
++
++void ios7goya_register_touch(IOService *platform)
++{
++    uint32_t enable = 1;
++    (void) PE_parse_boot_argn("goya_touch", &enable, sizeof(enable));
++    if (!enable) return;
++    IOHIDEventService *s = new IOHIDEventService;
++    if (!s) return;
++    bool attached = s->init() && s->attach(platform);
++    if (attached && s->start(platform)) {
++        s->registerService();
++        TLOG("IOHIDEventService published (digitizer 13/4)\n");
++    } else if (attached) {
++        s->detach(platform);
++    }
++    s->release();
 +}
 +#endif /* BOARD_CONFIG_PXA988 */
 diff --git a/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/goya_sdcore.inc b/xnu/iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/goya_sdcore.inc
@@ -1573,15 +4091,119 @@ index 0000000..69e6c24
 +    }
 +    return st;
 +}
+diff --git a/xnu/iokit/Kernel/IOUserClient.cpp b/xnu/iokit/Kernel/IOUserClient.cpp
+index 52ec197..9e61ca8 100644
+--- a/xnu/iokit/Kernel/IOUserClient.cpp
++++ b/xnu/iokit/Kernel/IOUserClient.cpp
+@@ -1684,6 +1684,26 @@ kern_return_t is_io_service_match_property_table_ool(
+     return( kr );
+ }
+ 
++#if defined(BOARD_CONFIG_PXA988)
++/* pxa_io_name=<process>: what that process looks up and opens in IOKit (osfmk/arm/model_dep.c). */
++extern "C" int pxa_io_want(void);
++static void pxa_io_log_text(const char *what, const char *text, kern_return_t kr)
++{
++    char buf[241];
++    unsigned i, o = 0;
++    for (i = 0; text && text[i] && o < 240; i++) {
++        char c = text[i];
++        if (c == '\n' || c == '\r' || c == '\t')
++            c = ' ';
++        if (c == ' ' && (o == 0 || buf[o - 1] == ' ' || buf[o - 1] == '>'))
++            continue;
++        buf[o++] = (c < 32 || c > 126) ? '.' : c;
++    }
++    buf[o] = 0;
++    IOLog("iokit: %d %s -> %x: %s\n", proc_selfpid(), what, kr, buf);
++}
++#endif
++
+ /* Routine io_service_get_matching_services */
+ kern_return_t is_io_service_get_matching_services(
+ 	mach_port_t master_port,
+@@ -1708,6 +1728,16 @@ kern_return_t is_io_service_get_matching_services(
+ /* IOS7LEO_WAIT_END */
+         *existing = IOService::getMatchingServices( dict );
+ 	kr = kIOReturnSuccess;
++#if defined(BOARD_CONFIG_PXA988)
++        if (pxa_io_want()) {
++            OSIterator * it = OSDynamicCast(OSIterator, (OSObject *) *existing);
++            unsigned n = 0;
++            if (it) { while (it->getNextObject()) n++; it->reset(); }
++            char what[32];
++            snprintf(what, sizeof(what), "matching(%u found)", n);
++            pxa_io_log_text(what, matching, kr);
++        }
++#endif
+ /* IOS7LEO_WAIT_BEGIN */
+ #if defined(BOARD_CONFIG_QSD8250_LEO)
+         ios7leo_wait_note(leo_wait,1,1,kr,*existing != 0,0,0);
+@@ -1772,6 +1802,10 @@ kern_return_t is_io_service_get_matching_service(
+ /* IOS7LEO_WAIT_END */
+         *service = IOService::copyMatchingService( dict );
+ 	kr = *service ? kIOReturnSuccess : kIOReturnNotFound;
++#if defined(BOARD_CONFIG_PXA988)
++        if (pxa_io_want())
++            pxa_io_log_text("matching1", matching, kr);
++#endif
+ /* IOS7LEO_WAIT_BEGIN */
+ #if defined(BOARD_CONFIG_QSD8250_LEO)
+         ios7leo_wait_note(leo_wait,2,1,kr,*service != 0,0,0);
+@@ -1846,6 +1880,10 @@ static kern_return_t internal_io_service_add_notification(
+ 
+     if( master_port != master_device_port)
+         return( kIOReturnNotPrivileged);
++#if defined(BOARD_CONFIG_PXA988)
++    if (pxa_io_want())
++        pxa_io_log_text(notification_type, matching, 0);
++#endif
+ 
+     do {
+         err = kIOReturnNoResources;
+@@ -2738,6 +2776,12 @@ kern_return_t is_io_service_open_extended(
+     }
+     while (false);
+ 
++#if defined(BOARD_CONFIG_PXA988)
++    if (pxa_io_want())
++        IOLog("iokit: %d open %s \"%s\" type %u -> %x client %s\n", proc_selfpid(),
++              service->getMetaClass()->getClassName(), service->getName(), connect_type, res,
++              client ? client->getMetaClass()->getClassName() : "-");
++#endif
+     *connection = client;
+     *result = res;
+ 
+@@ -3197,6 +3241,16 @@ kern_return_t is_io_connect_method
+     if (frontierCandidate && ret == kIOReturnSuccess) ios7leo_frontier_arm();
+ #endif
+ /* IOS7LEO_FRONTIER_END */
++#if defined(BOARD_CONFIG_PXA988)
++    {
++        /* the Goya display, surface and AMFI clients log their own calls */
++        const char * cn = client->getMetaClass()->getClassName();
++        if (strncmp(cn, "IOS7Goya", 8) != 0 && pxa_io_want())
++            IOLog("iokit: %d method %s %u in %u/%u/%llu out %u/%u -> %x\n", proc_selfpid(), cn, selector,
++                  scalar_inputCnt, inband_inputCnt, (unsigned long long) ool_input_size,
++                  *scalar_outputCnt, *inband_outputCnt, ret);
++    }
++#endif
+     return (ret);
+ }
+ 
 diff --git a/xnu/iokit/conf/files.arm b/xnu/iokit/conf/files.arm
-index ce77489..4bbce75 100644
+index ce77489..0109688 100644
 --- a/xnu/iokit/conf/files.arm
 +++ b/xnu/iokit/conf/files.arm
-@@ -40,6 +40,7 @@ iokit/Kernel/Storage/IOMediaBSDClient.cpp optional iokitcpp
+@@ -40,6 +40,11 @@ iokit/Kernel/Storage/IOMediaBSDClient.cpp optional iokitcpp
  iokit/Kernel/Storage/IOPartitionScheme.cpp optional iokitcpp
  iokit/Kernel/Storage/IOStorage.cpp optional iokitcpp
  iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7LabPL181.cpp optional iokitcpp
 +iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaSDHC.cpp optional iokitcpp
++iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaDisplay.cpp optional iokitcpp
++iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaAMFI.cpp optional iokitcpp
++iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaTouch.cpp optional iokitcpp
++iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7GoyaKeyStore.cpp optional iokitcpp
  
  # Retained actual018 read-only Leo SD/HFS source objects
  iokit/Drivers/KernelBuiltIn/ARM/AppleARMPlatform/IOS7LeoSDCC2.cpp optional iokitcpp
@@ -1633,11 +4255,49 @@ index 9536b3f..ef30450 100644
  /* ARMv7 Cortex-A8-compatible architectural path; Scorpion is not Cortex-A8 hardware. */
  #ifdef BOARD_CONFIG_QSD8250_LEO
  #define __ARM_PROCESSOR_CLASS_CORTEX_A8__ 1
+diff --git a/xnu/osfmk/arm/arm_init.c b/xnu/osfmk/arm/arm_init.c
+index dba9c80..90a5c53 100644
+--- a/xnu/osfmk/arm/arm_init.c
++++ b/xnu/osfmk/arm/arm_init.c
+@@ -229,6 +229,17 @@ void arm_init(boot_args * args)
+      * VFP/float initialization. 
+      */
+     init_vfp();
++#if defined(BOARD_CONFIG_PXA988)
++    {
++        /* VFP context switching is lazy: a thread's registers are loaded when its first VFP/NEON
++         * instruction traps (FPEXC.EN clear) and saved when it is switched out. The UEFI loader
++         * leaves FPEXC.EN set, so nothing ever trapped and every thread shared the live
++         * registers: launchd's select() set built from d8/d9 = 0 came back as 0xffffffff, and
++         * its "Bug" log flood overflowed its log buffer. Start with VFP disabled. */
++        uint32_t fpexc_was = vfp_enable_exception(FALSE);
++        kprintf("init_vfp: FPEXC was %08x, VFP now off until a thread uses it\n", fpexc_was);
++    }
++#endif
+ #ifdef BOARD_CONFIG_QSD8250_LEO
+     {
+         unsigned int fpsid, mvfr0, cpacr;
 diff --git a/xnu/osfmk/arm/arm_vm_init.c b/xnu/osfmk/arm/arm_vm_init.c
-index 94e02ae..41a2af0 100644
+index 94e02ae..206c40d 100644
 --- a/xnu/osfmk/arm/arm_vm_init.c
 +++ b/xnu/osfmk/arm/arm_vm_init.c
-@@ -349,6 +349,15 @@ void arm_vm_init(uint32_t mem_limit, boot_args * args)
+@@ -194,8 +194,15 @@ void l2_map_linear_range(uint32_t pa_cache_start, uint32_t phys_start,
+         *ptv |= L2_SMALL_PAGE;
+         *ptv |= L2_ACCESS_PRW;
+ 
++#if BOARD_CONFIG_PXA988
++        /* Write-back, write-allocate (TEX 001, C, B), shareable, like Linux on SMP
++         * Cortex-A9 (ACTLR.SMP is set; TTBR walks are WB-WA shareable to match). The Cortex-A9's L1 data cache treats Write-Through memory as Non-cacheable, so
++ * the old write-through attributes ran all of RAM uncached. */
++        *ptv |= (1 << 6) | (1 << 3) | (1 << 2) | L2_S_BIT;
++#else
+         /* Writethrough, no write allocate. */
+         *ptv |= (MMU_TEXCB_CA_WT_NWA << 2);
++#endif
+ 
+         pte_iter += sizeof(unsigned int);
+         phys_iter += PAGE_SIZE;
+@@ -349,6 +356,15 @@ void arm_vm_init(uint32_t mem_limit, boot_args * args)
       */
      first_avail = managedCachePA + l2_size(0x40000000);
  
@@ -1653,7 +4313,7 @@ index 94e02ae..41a2af0 100644
      /*
       * Configure tables for identity mapping.. 
       */
-@@ -401,6 +410,23 @@ void arm_vm_init(uint32_t mem_limit, boot_args * args)
+@@ -401,6 +417,23 @@ void arm_vm_init(uint32_t mem_limit, boot_args * args)
  #endif
      avail_end = gPhysBase + gMemSize;
  
@@ -1678,7 +4338,7 @@ index 94e02ae..41a2af0 100644
       * Clean caches and flush TLBs.. 
       */
 diff --git a/xnu/osfmk/arm/armv/cpufunc-v7.s b/xnu/osfmk/arm/armv/cpufunc-v7.s
-index c7f423b..c400de5 100644
+index c7f423b..ac21e9b 100644
 --- a/xnu/osfmk/arm/armv/cpufunc-v7.s
 +++ b/xnu/osfmk/arm/armv/cpufunc-v7.s
 @@ -48,10 +48,16 @@ END(arm_wait)
@@ -1686,9 +4346,9 @@ index c7f423b..c400de5 100644
  ENTRY(arm_context_switch)
  	dsb				@ data synchronization barrier
 +#if BOARD_CONFIG_PXA988
-+	/* Same walk attributes as the kernel tables (set_mmu_ttb): page tables are
-+	 * written through write-through mappings; keep all walks alike. */
-+	orr	r0, r0, #0x18
++	/* Same walk attributes as the kernel tables (set_mmu_ttb): Normal WB-WA,
++	 * shareable, like the write-back kernel map the tables are written through. */
++	orr	r0, r0, #0x6A
 +#else
  	mrc	p15, 0, r2, c0, c0, 5	@ get MPIDR
  	cmp	r2, #0
@@ -1763,10 +4423,10 @@ index 1ad87db..85c8976 100644
      orr     r3, r3, #3
  #else
 diff --git a/xnu/osfmk/arm/ios7_compat.h b/xnu/osfmk/arm/ios7_compat.h
-index 3fd735c..e626041 100644
+index 3fd735c..afab233 100644
 --- a/xnu/osfmk/arm/ios7_compat.h
 +++ b/xnu/osfmk/arm/ios7_compat.h
-@@ -2,9 +2,9 @@
+@@ -2,17 +2,26 @@
  #define _ARM_IOS7_COMPAT_H_
  
  /* Selected software ABI adapters only. This never changes board identity. */
@@ -1778,7 +4438,16 @@ index 3fd735c..e626041 100644
  #include <pexpert/pexpert.h>
  #endif
  
-@@ -12,7 +12,7 @@ static inline int ios7_compat_vmabi_enabled(void)
++/* iOS 7 address layout (shared region from 0x2c000000, user stack below 0x2be00000).
++ * PXA988 runs iOS 6, whose dyld sits at 0x2fe00000, so it keeps the iOS 6 layout and
++ * uses only the 64-bit wire ABI adapters. */
++#if BOARD_CONFIG_PXA988
++#define IOS7_COMPAT_IOS7_LAYOUT 0
++#else
++#define IOS7_COMPAT_IOS7_LAYOUT 1
++#endif
++
+ static inline int ios7_compat_vmabi_enabled(void)
  {
  #if BOARD_CONFIG_QSD8250_LEO
      return 1;
@@ -1803,8 +4472,35 @@ index 73afd65..e282d52 100644
      mrc     p15, 0, r4, c15, c0, 0
      orr     r4, r4, #1
      mcr     p15, 0, r4, c15, c0, 0
+diff --git a/xnu/osfmk/arm/machine_routines_asm.s b/xnu/osfmk/arm/machine_routines_asm.s
+index a732180..9536c28 100644
+--- a/xnu/osfmk/arm/machine_routines_asm.s
++++ b/xnu/osfmk/arm/machine_routines_asm.s
+@@ -273,12 +273,20 @@ EnterARM(current_thread)
+  *
+  * Set the current TTB control register for a split.
+  */
++#if BOARD_CONFIG_PXA988
++/* Table walks Normal WB-WA, shareable (IRGN 01, S, NOS, RGN 01), as the WB-WA shareable
++ * kernel map that the tables are written through (arm_vm_init.c). With ACTLR.SMP set the
++ * A9's walks are coherent with its L1 data cache, so PTE writes need no cache cleaning. */
++#define PXA_TTB_FLAGS 0x6A
++#else
++#define PXA_TTB_FLAGS 0x18
++#endif
+ EnterARM(set_mmu_ttb)
+-    orr     r0, r0, #0x18
++    orr     r0, r0, #PXA_TTB_FLAGS
+     mcr     p15, 0, r0, c2, c0, 0
+     bx      lr
+ EnterARM(set_mmu_ttb_alt)
+-    orr     r0, r0, #0x18
++    orr     r0, r0, #PXA_TTB_FLAGS
+     mcr     p15, 0, r0, c2, c0, 1
+     bx      lr
+ EnterARM(set_mmu_ttbcr)
 diff --git a/xnu/osfmk/arm/model_dep.c b/xnu/osfmk/arm/model_dep.c
-index c7e98bf..8e175bc 100644
+index c7e98bf..66acebc 100644
 --- a/xnu/osfmk/arm/model_dep.c
 +++ b/xnu/osfmk/arm/model_dep.c
 @@ -405,6 +405,13 @@ Debugger(
@@ -1821,11 +4517,180 @@ index c7e98bf..8e175bc 100644
      }
  
      /* Enter KDP if necessary. */
+@@ -711,8 +718,168 @@ uint32_t ios7leo_frontier_take(uint8_t *payload,uint32_t maximum,uint32_t *lost,
+  * mach_syscall_trace
+  */
+ extern const char *mach_syscall_name_table[];
++#if BOARD_CONFIG_PXA988
++/* pxa_systrace=<pid> or pxa_systrace_name=<process name>: TRUE if that process's BSD calls, Mach
++ * traps and messages are traced, at most pxa_systrace_max (default 3000) times in all. */
++int pxa_systrace_want(int cur_pid, const char *cur_name)
++{
++    static int pid = -2;
++    static unsigned int left;
++    static char name[17], name2[17];
++    static uint64_t after;
++    if (pid == -2) {
++        int v = -1, m = 3000;
++        uint32_t secs = 0;
++        (void) PE_parse_boot_argn("pxa_systrace", &v, sizeof(v));
++        (void) PE_parse_boot_argn("pxa_systrace_max", &m, sizeof(m));
++        if (!PE_parse_boot_argn("pxa_systrace_name", name, sizeof(name) - 1))
++            name[0] = 0;
++        /* pxa_systrace_name2: a second process; pxa_systrace_after=<s>: nothing before that uptime */
++        if (!PE_parse_boot_argn("pxa_systrace_name2", name2, sizeof(name2) - 1))
++            name2[0] = 0;
++        if (PE_parse_boot_argn("pxa_systrace_after", &secs, sizeof(secs)) && secs)
++            nanoseconds_to_absolutetime((uint64_t) secs * NSEC_PER_SEC, &after);
++        left = (unsigned int) m;
++        pid = v;
++        {
++            extern void pxa_threads_dump_arm(void);
++            pxa_threads_dump_arm();
++        }
++    }
++    if (!left)
++        return 0;
++    if (!(pid >= 0 && cur_pid == pid) && !(name[0] && cur_name && strncmp(cur_name, name, 16) == 0) &&
++        !(name2[0] && cur_name && strncmp(cur_name, name2, 16) == 0))
++        return 0;
++    if (after && mach_absolute_time() < after)
++        return 0;
++    left--;
++    return 1;
++}
++extern void proc_selfname(char *buf, int size);
++int pxa_systrace_mach(void)
++{
++    char comm[17] = {0};
++    proc_selfname(comm, sizeof(comm));
++    return pxa_systrace_want(proc_selfpid(), comm);
++}
++
++/* pxa_asl_name=<process name> ("*" = every process): log the text of that process's ASL messages
++ * (mach_msg id 118, first out-of-line buffer) without the syscall trace. Cheap on log space. */
++int pxa_asl_mach(void)
++{
++    static int parsed;
++    static char name[17];
++    char comm[17] = {0};
++    if (!parsed) {
++        if (!PE_parse_boot_argn("pxa_asl_name", name, sizeof(name) - 1))
++            name[0] = 0;
++        parsed = 1;
++    }
++    if (!name[0])
++        return 0;
++    if (name[0] == '*' && name[1] == 0)
++        return 1;
++    proc_selfname(comm, sizeof(comm));
++    return strncmp(comm, name, 16) == 0;
++}
++
++/* pxa_io_name=<process name> ("*" = every process): log that process's IOKit lookups, opens and
++ * external methods (iokit/Kernel/IOUserClient.cpp) and the paths of its file calls
++ * (bsd/dev/arm/unix_syscalls.c), at most pxa_io_max (default 1500) lines. Much cheaper than
++ * pxa_systrace_name. */
++int pxa_io_want(void)
++{
++    static int parsed;
++    static unsigned int left;
++    static char name[17];
++    char comm[17] = {0};
++    if (!parsed) {
++        int m = 1500;
++        if (!PE_parse_boot_argn("pxa_io_name", name, sizeof(name) - 1))
++            name[0] = 0;
++        (void) PE_parse_boot_argn("pxa_io_max", &m, sizeof(m));
++        left = (unsigned int) m;
++        parsed = 1;
++    }
++    if (!name[0] || !left)
++        return 0;
++    if (!(name[0] == '*' && name[1] == 0)) {
++        proc_selfname(comm, sizeof(comm));
++        if (strncmp(comm, name, 16) != 0)
++            return 0;
++    }
++    left--;
++    return 1;
++}
++
++/* pxa_threads_name=<process name>: about 4 s before pxa_save_after saves the log, print every
++ * thread of the processes with that name: run state, wait event, continuation, user pc/lr/sp
++ * and the user r7 frame chain (read from that task's map). Shows where a quiet process waits. */
++#include <kern/processor.h>
++#include <kern/thread_call.h>
++extern int proc_name_kdp(task_t t, char *buf, int size);
++extern int proc_pid(void *p);
++static char pxa_threads_name[17];
++
++static void pxa_dump_threads(__unused thread_call_param_t p0, __unused thread_call_param_t p1)
++{
++    task_t task;
++    lck_mtx_lock(&tasks_threads_lock);
++    queue_iterate(&tasks, task, task_t, tasks) {
++        char comm[17] = {0};
++        thread_t th;
++        if (!task->bsd_info)
++            continue;
++        proc_name_kdp(task, comm, sizeof(comm));
++        if (strncmp(comm, pxa_threads_name, 16) != 0)
++            continue;
++        printf("threads: %s pid %d\n", comm, proc_pid(task->bsd_info));
++        queue_iterate(&task->threads, th, thread_t, task_threads) {
++            arm_saved_state_t *st = &th->machine.user_regs;
++            uint32_t fp = st->r[7], frame[2];
++            int depth;
++            printf("threads:  tid %llu state %x event %llx cont %p pc 0x%08x lr 0x%08x sp 0x%08x r12 %d:",
++                   th->thread_id, th->state, (unsigned long long) th->wait_event, th->continuation,
++                   st->pc, st->lr, st->sp, (int) st->r[12]);
++            for (depth = 0; depth < 24 && fp && !(fp & 3); depth++) {
++                if (vm_map_read_user(task->map, (vm_map_address_t) fp, frame, sizeof(frame)) != KERN_SUCCESS)
++                    break;
++                printf(" 0x%08x", frame[1]);
++                if (frame[0] <= fp)
++                    break;
++                fp = frame[0];
++            }
++            printf("\n");
++        }
++    }
++    lck_mtx_unlock(&tasks_threads_lock);
++}
++
++void pxa_threads_dump_arm(void)
++{
++    static thread_call_t call;
++    uint32_t save_after = 0;
++    uint64_t deadline;
++    if (call || !PE_parse_boot_argn("pxa_threads_name", pxa_threads_name, sizeof(pxa_threads_name) - 1))
++        return;
++    if (!PE_parse_boot_argn("pxa_save_after", &save_after, sizeof(save_after)) || save_after < 10)
++        return;
++    call = thread_call_allocate(pxa_dump_threads, NULL);
++    nanoseconds_to_absolutetime((uint64_t) (save_after - 4) * NSEC_PER_SEC, &deadline);
++    thread_call_enter_delayed(call, deadline);
++}
++#endif
+ void mach_syscall_trace(arm_saved_state_t * state)
+ {
++#if BOARD_CONFIG_PXA988
++    {
++        int32_t t = (int32_t) state->r[12];
++        /* mach_msg is logged by mach_msg_overwrite_trap / mach_msg_receive_results. */
++        if (t < 0 && t > -128 && t != -3 && t != -31 && t != -32 && pxa_systrace_mach())
++            kprintf("machtrace: %d %s(%d) = %x\n", proc_selfpid(), mach_syscall_name_table[-t], (int) t, state->r[0]);
++    }
++#endif
+ #if BOARD_CONFIG_ARMPBA8
+     static unsigned int lab_time_logs = 0;
+     if ((int32_t)state->r[12] == -3 && lab_time_logs++ < 6)
 diff --git a/xnu/osfmk/arm/pmap.c b/xnu/osfmk/arm/pmap.c
-index 34f49e5..9ff4e0f 100644
+index 34f49e5..391aa83 100644
 --- a/xnu/osfmk/arm/pmap.c
 +++ b/xnu/osfmk/arm/pmap.c
-@@ -202,7 +202,7 @@ uint32_t virt_begin, virt_end;  /* Virtual Address Space. */
+@@ -202,9 +202,16 @@ uint32_t virt_begin, virt_end;  /* Virtual Address Space. */
  uint32_t avail_start, vm_first_phys;
  vm_page_t commpage;
  
@@ -1833,8 +4698,33 @@ index 34f49e5..9ff4e0f 100644
 +#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
  /* PC lab compatibility alias for original iOS 7 ARMv7 userspace. */
  #define IOS7LAB_COMMPAGE_ALIAS 0xFFFF4000U
++#if BOARD_CONFIG_PXA988
++/* goyawifi: iOS 6 (Darwin 13) dyld and libSystem read the commpage at 0xFFFF1000. */
++#define IOS6_COMMPAGE_ALIAS 0xFFFF1000U
++#define IS_COMMPAGE_ALIAS(va) ((va) == IOS7LAB_COMMPAGE_ALIAS || (va) == IOS6_COMMPAGE_ALIAS)
++#else
++#define IS_COMMPAGE_ALIAS(va) ((va) == IOS7LAB_COMMPAGE_ALIAS)
++#endif
  #endif
-@@ -1311,6 +1311,15 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
+ uint64_t pmap_nesting_size_min = 0x8000000;
+ uint64_t pmap_nesting_size_max = 0x8000000;
+@@ -1219,8 +1226,15 @@ unsigned int pmap_get_cache_attributes(ppnum_t pn) {
+         /* No cache, strongly ordered memory. */
+         template |= 0;
+     else
++#if BOARD_CONFIG_PXA988
++        /* Write-back, write-allocate inner and outer, shareable (as the kernel's linear
++         * map, arm_vm_init.c). The Cortex-A9's L1 data cache treats Write-Through memory as Non-cacheable, so
++ * the old write-through attributes ran all of RAM uncached. */
++        template |= (ARM_CACHEBIT_WB_WA_BUFFERED << 2) | (ARM_L2_4KB_TEX(ARM_L2_TEX_100 | ARM_CACHEBIT_WB_WA_BUFFERED)) | L2_S_BIT;
++#else
+         /* Assume writethrough, no write allocate for now. */
+         template |= (ARM_CACHEBIT_WT_NWA_BUFFERED << 2) | (ARM_L2_4KB_TEX(ARM_L2_TEX_100 | ARM_CACHEBIT_WT_NWA_BUFFERED));
++#endif
+ 
+     return template;
+ }
+@@ -1311,6 +1325,15 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
       * Do this now to overlap with other processors responding.
       */
      if (flush_self) {
@@ -1850,7 +4740,7 @@ index 34f49e5..9ff4e0f 100644
          if (pmap_asid_ncpus) {
              pmap_asid_validate_cpu(pmap, my_cpu);
              if (pmap_is_shared)
-@@ -1320,6 +1329,7 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
+@@ -1320,6 +1343,7 @@ pmap_flush_tlbs(pmap_t  pmap, vm_map_offset_t startv, vm_map_offset_t endv)
          }
          else
              arm_tlb_flushID();
@@ -1858,7 +4748,30 @@ index 34f49e5..9ff4e0f 100644
      }
  
      if (__improbable((pmap == kernel_pmap) && (flush_self != TRUE))) {
-@@ -2000,6 +2010,27 @@ vm_offset_t io_map(vm_offset_t phys_addr, vm_size_t size, unsigned int flags)
+@@ -1641,7 +1665,7 @@ static pt_entry_t leo_pte_build(pmap_t map,vm_map_offset_t va,ppnum_t pn,vm_prot
+     pt_entry_t value=((pn<<PAGE_SHIFT)&L2_ADDR_MASK)|L2_SMALL_PAGE;
+     value|=pmap_vm_prot_to_page_flags(map,prot,wired,0);
+     if(va==_COMM_PAGE_BASE_ADDRESS)value|=L2_ACCESS_USER;
+-    if(map==kernel_pmap&&va==IOS7LAB_COMMPAGE_ALIAS)value|=L2_ACCESS_USER|L2_ACCESS_APX|L2_NX_BIT;
++    if(map==kernel_pmap&&IS_COMMPAGE_ALIAS(va))value|=L2_ACCESS_USER|L2_ACCESS_APX|L2_NX_BIT;
+     return value|pmap_get_cache_attributes(pn);
+ }
+ void pmap_expand(pmap_t,vm_offset_t);
+@@ -1753,8 +1777,13 @@ void pmap_change_wiring(pmap_t map, vm_map_offset_t va, boolean_t wired)
+         /*
+          * Unwiring the mapping.
+          */
++#if BOARD_CONFIG_PXA988
++        if (map->pm_stats.wired_count >= 1)  /* per-page wired bit: saturate */
++            OSAddAtomic(-1, &map->pm_stats.wired_count);
++#else
+         assert(map->pm_stats.wired_count >= 1);
+         OSAddAtomic(-1, &map->pm_stats.wired_count);
++#endif
+         phys_attribute_clear(pa >> PAGE_SHIFT, PMAP_OSPTE_TYPE_WIRED);
+         pmap_ledger_debit(map, task_ledgers.wired_mem, PAGE_SIZE);
+     }
+@@ -2000,6 +2029,27 @@ vm_offset_t io_map(vm_offset_t phys_addr, vm_size_t size, unsigned int flags)
          (void) kmem_alloc_pageable(kernel_map, &start, round_page(size));
          (void) pmap_map(start, phys_addr, phys_addr + round_page(size), VM_PROT_READ | VM_PROT_WRITE, flags);
      }
@@ -1886,7 +4799,16 @@ index 34f49e5..9ff4e0f 100644
  
      return (start);
  }
-@@ -2660,7 +2691,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
+@@ -2248,7 +2298,7 @@ void pmap_copy_part_page(ppnum_t src, vm_offset_t src_offset, ppnum_t dst, vm_of
+     assert((((dst << PAGE_SHIFT) & PAGE_MASK) + dst_offset + len) <= PAGE_SIZE);
+     assert((((src << PAGE_SHIFT) & PAGE_MASK) + src_offset + len) <= PAGE_SIZE);
+ 
+-    ovbcopy((void *)(phys_to_virt(src << PAGE_SHIFT) + src_offset), (void *)(phys_to_virt(dst << PAGE_SHIFT) + src_offset), len);
++    ovbcopy((void *)(phys_to_virt(src << PAGE_SHIFT) + src_offset), (void *)(phys_to_virt(dst << PAGE_SHIFT) + dst_offset), len);
+ }
+ 
+ /**
+@@ -2660,7 +2710,14 @@ void pmap_bootstrap(__unused uint64_t msize, vm_offset_t * __first_avail, __unus
      /*
       * Make sure we don't go to the ARM Vector Table.
       */
@@ -1901,7 +4823,7 @@ index 34f49e5..9ff4e0f 100644
  
      /*
       * Set the available page amount. 
-@@ -2845,7 +2883,7 @@ void pmap_create_sharedpage(void)
+@@ -2845,7 +2902,7 @@ void pmap_create_sharedpage(void)
       * Memset it.
       */
      memset((void *) _COMM_PAGE_BASE_ADDRESS, 0x00, PAGE_SIZE);
@@ -1910,24 +4832,133 @@ index 34f49e5..9ff4e0f 100644
      /* Retain the control ABI at 0x40000000 and expose the same data read-only
       * at the address used by the original iOS 7 dyld. Offset 0x90 remains
       * zero: Cortex-A8 must take mach_absolute_time's syscall fallback,
-@@ -3239,7 +3277,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+@@ -2860,6 +2917,16 @@ void pmap_create_sharedpage(void)
+     assert((lab_pte & (L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT)) ==
+            (L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT));
+     kprintf("IOS7LAB commpage alias 0xffff4000: same page, user read-only, XN\n");
++#if BOARD_CONFIG_PXA988
++    /* The same page again for iOS 6: the field offsets (CPU capabilities +0x20, CPU count +0x22,
++     * time-of-day data +0x40) match; zeroed fields send libSystem to its syscall fallbacks. */
++    if (pmap_extract(kernel_pmap, IOS6_COMMPAGE_ALIAS) != 0)
++        panic("iOS 6 commpage alias 0x%08x already mapped", IOS6_COMMPAGE_ALIAS);
++    pmap_enter(kernel_pmap, (vm_map_offset_t) IOS6_COMMPAGE_ALIAS,
++               commpage->phys_page, VM_PROT_READ, 0, FALSE, TRUE);
++    lab_pte = *(uint32_t *)pmap_pte(kernel_pmap, IOS6_COMMPAGE_ALIAS);
++    kprintf("iOS 6 commpage alias 0xffff1000: pte 0x%08x\n", lab_pte);
++#endif
+ #endif
+     return;
+ }
+@@ -3160,8 +3227,31 @@ void pmap_expand(pmap_t map, vm_offset_t v)
+  * Create a translation entry for a PA->VA mappings with additional options.
+  * Called from vm_fault.
+  */
++#if BOARD_CONFIG_PXA988
++/* With write-back caches, a page the kernel just filled (from a file, or a copy) may
++ * still be dirty in the D-cache, and the I-cache may hold lines from the page's
++ * previous use: clean the page to the point of unification and invalidate the
++ * I-cache and branch predictor before user code can run from it. */
++static void pxa_sync_exec_page(ppnum_t pn)
++{
++    vm_offset_t kva = phys_to_virt(pn << PAGE_SHIFT);
++    vm_offset_t off;
++    for (off = 0; off < PAGE_SIZE; off += 32)
++        __asm__ __volatile__("mcr p15, 0, %0, c7, c11, 1" :: "r"(kva + off) : "memory");
++    __asm__ __volatile__("dsb" ::: "memory");
++    __asm__ __volatile__("mcr p15, 0, %0, c7, c5, 0" :: "r"(0) : "memory");  /* ICIALLU */
++    __asm__ __volatile__("mcr p15, 0, %0, c7, c5, 6" :: "r"(0) : "memory");  /* BPIALL */
++    __asm__ __volatile__("dsb" ::: "memory");
++    __asm__ __volatile__("isb" ::: "memory");
++}
++#endif
++
+ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm_prot_t prot, vm_prot_t fault_type, unsigned int flags, boolean_t wired, unsigned int options)
+ {
++#if BOARD_CONFIG_PXA988
++    if (pmap != kernel_pmap && (prot & VM_PROT_EXECUTE) && pmap_initialized && pmap_valid_page(pa))
++        pxa_sync_exec_page(pa);
++#endif
+ #if BOARD_CONFIG_QSD8250_LEO
+     return leo_enter(pmap,va,pa,prot,wired);
+ #else
+@@ -3239,8 +3329,8 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
  
          if (va == _COMM_PAGE_BASE_ADDRESS)
              template_pte |= L2_ACCESS_USER;
 -#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
+-        if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
 +#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
-         if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
++        if (pmap == kernel_pmap && IS_COMMPAGE_ALIAS(va))
              template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
  #endif
-@@ -3431,7 +3469,7 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+ 
+@@ -3255,8 +3345,13 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+                 phys_attribute_set(pa, PMAP_OSPTE_TYPE_WIRED);
+                 pmap_ledger_credit(pmap, task_ledgers.wired_mem, PAGE_SIZE);
+             } else {
++#if BOARD_CONFIG_PXA988
++                if (pmap->pm_stats.wired_count >= 1)  /* per-page wired bit: saturate */
++                    OSAddAtomic(-1, &pmap->pm_stats.wired_count);
++#else
+                 assert(pmap->pm_stats.wired_count >= 1);
+                 OSAddAtomic(-1, &pmap->pm_stats.wired_count);
++#endif
+                 pmap_ledger_debit(pmap, task_ledgers.wired_mem, PAGE_SIZE);
+             }
+         }
+@@ -3303,11 +3398,21 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
+                 OSAddAtomic(-1, &pmap->pm_stats.resident_count);
+             }
+ 
++#if BOARD_CONFIG_PXA988
++            /* The replaced page is pai, not the new pa; and the wired bit is per physical
++             * page, so this pmap may never have counted it (see pmap_remove_range). */
++            if (phys_attribute_test(pai, PMAP_OSPTE_TYPE_WIRED)) {
++                if (pmap->pm_stats.wired_count >= 1)
++                    OSAddAtomic(-1, &pmap->pm_stats.wired_count);
++                phys_attribute_clear(pai, PMAP_OSPTE_TYPE_WIRED);
++            }
++#else
+             if (phys_attribute_test(pa, PMAP_OSPTE_TYPE_WIRED)) {
+                 assert(pmap->pm_stats.wired_count >= 1);
+                 OSAddAtomic(-1, &pmap->pm_stats.wired_count);
+                 phys_attribute_clear(pa, PMAP_OSPTE_TYPE_WIRED);
+             }
++#endif
+ 
+             if (pv_h->pmap == PMAP_NULL) {
+                 panic("pmap_enter_options: null pv_list\n");
+@@ -3431,8 +3536,8 @@ kern_return_t pmap_enter_options(pmap_t pmap, vm_map_offset_t va, ppnum_t pa, vm
       */
      if (va == _COMM_PAGE_BASE_ADDRESS)
          template_pte |= L2_ACCESS_USER;
 -#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO
+-    if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
 +#if BOARD_CONFIG_ARMPBA8 || BOARD_CONFIG_QSD8250_LEO || BOARD_CONFIG_PXA988
-     if (pmap == kernel_pmap && va == IOS7LAB_COMMPAGE_ALIAS)
++    if (pmap == kernel_pmap && IS_COMMPAGE_ALIAS(va))
          template_pte |= L2_ACCESS_USER | L2_ACCESS_APX | L2_NX_BIT;
  #endif
+ 
+@@ -3777,6 +3882,19 @@ void pmap_remove_range(pmap_t pmap, vm_map_offset_t start_vaddr, pt_entry_t * sp
+     assert(pmap->pm_stats.resident_count >= num_removed);
+     OSAddAtomic(-num_removed, &pmap->pm_stats.resident_count);
+ 
++#if BOARD_CONFIG_PXA988
++    /* The wired bit is a physical-page attribute, not per mapping: a page wired in one
++     * pmap (or by the kernel) and also mapped here looks wired when removed from this
++     * pmap. pm_stats.wired_count is accounting only (vm_page wire counts do the real
++     * wiring), so clamp instead of panicking. */
++    if (pmap->pm_stats.wired_count < num_unwired) {
++        static unsigned int pxa_wired_clamps;
++        if (pxa_wired_clamps++ < 8)
++            (kprintf)("pmap_remove_range: pmap %p wired_count %d < unwired %d, clamped\n",
++                      pmap, (int) pmap->pm_stats.wired_count, num_unwired);
++        num_unwired = pmap->pm_stats.wired_count;
++    }
++#endif
+     if (pmap->pm_stats.wired_count < num_unwired)
+         panic("pmap_remove_range: wired_count");
+     assert(pmap->pm_stats.wired_count >= num_unwired);
 diff --git a/xnu/osfmk/arm/rtclock.c b/xnu/osfmk/arm/rtclock.c
 index ce5bd91..9e6d28c 100644
 --- a/xnu/osfmk/arm/rtclock.c
@@ -1956,11 +4987,88 @@ index ce5bd91..9e6d28c 100644
      uint64_t now = mach_absolute_time();
  #else
      uint64_t now = pe_arm_get_timebase(NULL);
+diff --git a/xnu/osfmk/arm/status.c b/xnu/osfmk/arm/status.c
+index da76501..38bbc49 100644
+--- a/xnu/osfmk/arm/status.c
++++ b/xnu/osfmk/arm/status.c
+@@ -63,7 +63,7 @@
+ static mach_vm_offset_t ios7lab_user_stack(void)
+ {
+     /* Runtime ABI selector is shared. */
+-    if (ios7_compat_vmabi_enabled())
++    if (ios7_compat_vmabi_enabled() && IOS7_COMPAT_IOS7_LAYOUT)
+         return 0x2BE00000U;
+     return USRSTACK;
+ }
 diff --git a/xnu/osfmk/arm/trap.c b/xnu/osfmk/arm/trap.c
-index 503e14e..bfb943f 100644
+index 503e14e..aef25a3 100644
 --- a/xnu/osfmk/arm/trap.c
 +++ b/xnu/osfmk/arm/trap.c
-@@ -321,6 +321,17 @@ void sleh_abort(void *context, int reason)
+@@ -67,6 +67,55 @@ extern int proc_pid(struct proc *p);
+ #define ANSI_COLOR_CYAN    "\x1b[36m"
+ #define ANSI_COLOR_RESET   "\x1b[0m"
+ 
++#if BOARD_CONFIG_PXA988
++/*
++ * goyawifi: when a user process dies on a trap, print dyld's error message if it set one
++ * (dyld_all_image_infos.errorMessage, offset 32 on 32-bit). dyld halts with an undefined
++ * instruction after "Library not loaded" and similar errors, and pid 1 has no stderr.
++ */
++static void
++pxa_print_dyld_error(thread_t thread)
++{
++    uint32_t msgp = 0;
++    char msg[256];
++    size_t done = 0;
++
++    if (!thread || !thread->task || !thread->task->all_image_info_addr)
++        return;
++    if (copyin((user_addr_t) (thread->task->all_image_info_addr + 32), &msgp, sizeof(msgp)) || !msgp)
++        return;
++    if (copyinstr((user_addr_t) msgp, msg, sizeof(msg), &done) && done == 0)
++        return;
++    msg[sizeof(msg) - 1] = 0;
++    printf("dyld error message: %s\n", msg);
++}
++/* The user backtrace (pc, lr, then the r7 frame chain) of a thread that died on a trap. */
++void
++pxa_print_user_bt(thread_t thread)
++{
++    arm_saved_state_t *st;
++    uint32_t fp, frame[2];
++    int depth;
++
++    if (!thread)
++        return;
++    st = &thread->machine.user_regs;
++    fp = st->r[7];
++    printf("user backtrace: pc 0x%08x lr 0x%08x:", st->pc, st->lr);
++    for (depth = 0; depth < 24 && fp && !(fp & 3); depth++) {
++        if (copyin((user_addr_t) fp, frame, sizeof(frame)))
++            break;
++        printf(" 0x%08x", frame[1]);
++        if (frame[0] <= fp)
++            break;
++        fp = frame[0];
++    }
++    printf("\n");
++}
++#define PXA_PRINT_DYLD_ERROR(t) do { pxa_print_dyld_error(t); pxa_print_user_bt(t); } while (0)
++#else
++#define PXA_PRINT_DYLD_ERROR(t) do { } while (0)
++#endif
+ 
+ /* IOS7LEO_DYLD_BEGIN */
+ #if defined(BOARD_CONFIG_QSD8250_LEO)
+@@ -74,6 +123,7 @@ extern int proc_pid(struct proc *p);
+ #include <kern/misc_protos.h>
+ #include <libkern/OSAtomic.h>
+ #include <sys/errno.h>
++
+ static volatile UInt32 ios7leo_dyld_phase;
+ static task_t ios7leo_dyld_task;
+ static arm_saved_state_t ios7leo_dyld_state;
+@@ -321,6 +371,17 @@ void sleh_abort(void *context, int reason)
          sleh_fatal_exception(arm_ctx, "sleh_abort: weird abort");
      }
  
@@ -1978,6 +5086,59 @@ index 503e14e..bfb943f 100644
      /*
       * We do not want anything entering sleh_abort recursively.
       */
+@@ -521,7 +582,13 @@ void sleh_abort(void *context, int reason)
+                  */
+                 if((arm_ctx->pc & 0xfff) >= 0xff0)
+                     vm_fault(map, vm_map_trunc_page(arm_ctx->pc) + PAGE_SIZE,
++#if defined(BOARD_CONFIG_PXA988)
++                             /* READ only: the next page is often __DATA (a stub at the end of
++                              * __TEXT); asking for EXECUTE there logs a false NX failure. */
++                             VM_PROT_READ, FALSE,
++#else
+                              (VM_PROT_EXECUTE | VM_PROT_READ), FALSE,
++#endif
+                              THREAD_UNINT, NULL, vm_map_trunc_page(0));
+ 
+                 if ((code != KERN_SUCCESS) && (code != KERN_ABORTED)) {
+@@ -565,6 +632,7 @@ void sleh_abort(void *context, int reason)
+                            arm_ctx->lr, arm_ctx->pc, arm_ctx->cpsr);
+                     printf("dyld_all_image_info_addr: 0x%08x   dyld_all_image_info_size: 0x%08x\n",
+                             thread->task->all_image_info_addr, thread->task->all_image_info_size);
++                            PXA_PRINT_DYLD_ERROR(thread);
+ 
+                 } else {
+                     /*
+@@ -642,6 +710,14 @@ void sleh_abort(void *context, int reason)
+                          proc_name_address(thread->task->bsd_info),
+                          proc_pid(thread->task->bsd_info), dfar, map, map->pmap,
+                          ifsr_to_human(dfsr));
++#if defined(BOARD_CONFIG_PXA988)
++                    {
++                        extern void pxa_vm_map_describe(vm_map_t, vm_map_offset_t, kern_return_t);
++                        printf("fault: dfsr %x (%s), thread %p\n", dfsr,
++                               (dfsr & 0x800) ? "write" : "read", thread);
++                        pxa_vm_map_describe(map, vm_map_trunc_page(dfar), code);
++                    }
++#endif
+ #if BOARD_CONFIG_QSD8250_LEO
+                     {
+                         const abort_information_context_t *diag =
+@@ -668,6 +744,7 @@ void sleh_abort(void *context, int reason)
+                            arm_ctx->lr, arm_ctx->pc, arm_ctx->cpsr);
+                     printf("dyld_all_image_info_addr: 0x%08x   dyld_all_image_info_size: 0x%08x\n",
+                             thread->task->all_image_info_addr, thread->task->all_image_info_size);
++                            PXA_PRINT_DYLD_ERROR(thread);
+                 } else {
+                     /*
+                      * Retry execution of instruction.
+@@ -918,6 +995,7 @@ void sleh_undef(arm_saved_state_t * state)
+                arm_ctx->pc, arm_ctx->cpsr);
+         printf("dyld_all_image_info_addr: 0x%08x   dyld_all_image_info_size: 0x%08x\n",
+             thread->task->all_image_info_addr, thread->task->all_image_info_size);
++            PXA_PRINT_DYLD_ERROR(thread);
+ /* IOS7LEO_DYLD_BEGIN */
+ #if defined(BOARD_CONFIG_QSD8250_LEO)
+         }
 diff --git a/xnu/osfmk/arm/traps_lo.s b/xnu/osfmk/arm/traps_lo.s
 index a26efe8..70eeab4 100644
 --- a/xnu/osfmk/arm/traps_lo.s
@@ -2029,7 +5190,7 @@ index a8e5b12..91595ea 100644
  	/* The console device output routines are assumed to be
  	 * non-reentrant.
 diff --git a/xnu/osfmk/console/video_console.c b/xnu/osfmk/console/video_console.c
-index dbf42f0..e13f30e 100644
+index dbf42f0..8f3158f 100644
 --- a/xnu/osfmk/console/video_console.c
 +++ b/xnu/osfmk/console/video_console.c
 @@ -267,6 +267,7 @@ static void gc_clear_line(unsigned int xx, unsigned int yy, int which);
@@ -2040,7 +5201,23 @@ index dbf42f0..e13f30e 100644
  static void gc_hide_cursor(unsigned int xx, unsigned int yy);
  static void gc_initialize(struct vc_info * info);
  static boolean_t gc_is_tab_stop(unsigned int column);
-@@ -911,8 +912,7 @@ gc_putc_normal(unsigned char ch)
+@@ -361,6 +362,15 @@ clear_screen:
+ 	gc_ops.clear_screen(xx, yy, top, bottom, which);
+ }
+ 
++#if BOARD_CONFIG_PXA988
++/* The UI owns the framebuffer from its first swap (IOS7GoyaDisplay.cpp): stop drawing console
++ * text over it. printf/IOLog still reach the RAM log; a panic (debug_mode) still draws. */
++void pxa_console_screen_off(void)
++{
++	gc_enabled = FALSE;
++}
++#endif
++
+ static void
+ gc_enable( boolean_t enable )
+ {
+@@ -911,8 +921,7 @@ gc_putc_normal(unsigned char ch)
  	case 0x0c:
  	case '\n':		/* Line feed		 */
  		if (gc_y >= gc_scrreg_bottom -1 ) {
@@ -2050,7 +5227,7 @@ index dbf42f0..e13f30e 100644
  		} else {
  			gc_y++;
  		}
-@@ -940,8 +940,7 @@ gc_putc_normal(unsigned char ch)
+@@ -940,8 +949,7 @@ gc_putc_normal(unsigned char ch)
  			if (gc_hanging_cursor) {
  				gc_x = 0;
  				if (gc_y >= gc_scrreg_bottom -1 ) {
@@ -2060,7 +5237,7 @@ index dbf42f0..e13f30e 100644
  				} else {
  					gc_y++;
  				}
-@@ -1250,6 +1249,32 @@ gc_scroll_up(int num, unsigned int top, unsigned int bottom)
+@@ -1250,6 +1258,32 @@ gc_scroll_up(int num, unsigned int top, unsigned int bottom)
  	}
  }
  
@@ -2093,7 +5270,7 @@ index dbf42f0..e13f30e 100644
  static void
  gc_show_cursor(unsigned int xx, unsigned int yy)
  {
-@@ -2646,7 +2671,11 @@ initialize_screen(PE_Video * boot_vinfo, unsigned int op)
+@@ -2646,7 +2680,11 @@ initialize_screen(PE_Video * boot_vinfo, unsigned int op)
      
  		    if ((lastVideoPhys != new_vinfo.v_physaddr) || (fbsize > lastVideoSize))		/* Did framebuffer change location or get bigger? */
  		    {
@@ -2105,6 +5282,241 @@ index dbf42f0..e13f30e 100644
  			    newVideoVirt = io_map_spec((vm_map_offset_t)new_vinfo.v_physaddr, fbsize, flags);	/* Allocate address space for framebuffer */
      		    }
  		}
+diff --git a/xnu/osfmk/ipc/mach_kernelrpc.c b/xnu/osfmk/ipc/mach_kernelrpc.c
+index cd0605f..cd5b861 100644
+--- a/xnu/osfmk/ipc/mach_kernelrpc.c
++++ b/xnu/osfmk/ipc/mach_kernelrpc.c
+@@ -351,6 +351,53 @@ done:
+ #endif
+ /* IOS7LEO_VM_RANGE054_END */
+ 
++#if BOARD_CONFIG_PXA988
++/* iOS 6 userland (ios7lab_vmabi=1): the VM traps take 64-bit addresses and sizes as
++ * low/high register words, like iOS 7. This kernel's VM is 32-bit, so high words must be 0. */
++#include "ios7lab_vm_range_wire.h"
++static int pxa_vm_deallocate64(struct ios7lab_vm_range_wire *wire)
++{
++    uint32_t address = 0, size = 0;
++    task_t task = port_name_to_task(wire->target);
++    int rv = MACH_SEND_INVALID_DEST;
++    if (task != current_task())
++        goto done;
++    if (!ios7lab_vm_range32(wire, &address, &size)) {
++        rv = KERN_INVALID_ARGUMENT;
++        goto done;
++    }
++    rv = mach_vm_deallocate(task->map, (mach_vm_address_t)address, (mach_vm_size_t)size);
++done:
++    if (task)
++        task_deallocate(task);
++    return rv;
++}
++static int pxa_vm_protect64(struct ios7lab_vm_protect_wire *wire)
++{
++    struct ios7lab_vm_range_wire range;
++    uint32_t address = 0, size = 0;
++    task_t task = port_name_to_task(wire->target);
++    int rv = MACH_SEND_INVALID_DEST;
++    range.target = wire->target;
++    range.address_low = wire->address_low;
++    range.address_high = wire->address_high;
++    range.size_low = wire->size_low;
++    range.size_high = wire->size_high;
++    if (task != current_task())
++        goto done;
++    if (!ios7lab_vm_range32(&range, &address, &size)) {
++        rv = KERN_INVALID_ARGUMENT;
++        goto done;
++    }
++    rv = mach_vm_protect(task->map, (mach_vm_address_t)address, (mach_vm_size_t)size,
++        (boolean_t)wire->set_maximum, (vm_prot_t)wire->new_protection);
++done:
++    if (task)
++        task_deallocate(task);
++    return rv;
++}
++#endif
++
+ /* IOS7LEO_VM_BEGIN */
+ #if BOARD_CONFIG_QSD8250_LEO
+ #include <mach/vm_statistics.h>
+@@ -409,6 +456,10 @@ _kernelrpc_mach_vm_allocate_trap(struct _kernelrpc_mach_vm_allocate_trap_args *a
+     int lab_abi = 0;
+     if (PE_parse_boot_argn("ios7lab_vmabi", &lab_abi, sizeof(lab_abi)) && lab_abi == 1)
+         return ios7lab_vm_allocate((struct ios7lab_vm_allocate_wire *)args);
++#endif
++#if BOARD_CONFIG_PXA988
++    if (ios7_compat_vmabi_enabled())
++        return ios7lab_vm_allocate((struct ios7lab_vm_allocate_wire *)args);
+ #endif
+ 	mach_vm_offset_t addr;
+ 	task_t task = port_name_to_task(args->target);
+@@ -435,6 +486,10 @@ _kernelrpc_mach_vm_deallocate_trap(struct _kernelrpc_mach_vm_deallocate_args *ar
+ {
+ #if BOARD_CONFIG_QSD8250_LEO
+     return ios7leo_vm_deallocate64((struct ios7lab_vm_range_wire *)args);
++#endif
++#if BOARD_CONFIG_PXA988
++    if (ios7_compat_vmabi_enabled())
++        return pxa_vm_deallocate64((struct ios7lab_vm_range_wire *)args);
+ #endif
+ 	task_t task = port_name_to_task(args->target);
+ 	int rv = MACH_SEND_INVALID_DEST;
+@@ -455,6 +510,10 @@ _kernelrpc_mach_vm_protect_trap(struct _kernelrpc_mach_vm_protect_args *args)
+ {
+ #if BOARD_CONFIG_QSD8250_LEO
+     return ios7leo_vm_protect64((struct ios7lab_vm_protect_wire *)args);
++#endif
++#if BOARD_CONFIG_PXA988
++    if (ios7_compat_vmabi_enabled())
++        return pxa_vm_protect64((struct ios7lab_vm_protect_wire *)args);
+ #endif
+ 	task_t task = port_name_to_task(args->target);
+ 	int rv = MACH_SEND_INVALID_DEST;
+diff --git a/xnu/osfmk/ipc/mach_msg.c b/xnu/osfmk/ipc/mach_msg.c
+index f2f34aa..e041eb2 100644
+--- a/xnu/osfmk/ipc/mach_msg.c
++++ b/xnu/osfmk/ipc/mach_msg.c
+@@ -397,6 +397,12 @@ mach_msg_send(
+  *		MACH_RCV_HEADER_ERROR
+  */
+ 
++#if BOARD_CONFIG_PXA988
++extern int pxa_systrace_mach(void);
++extern int pxa_asl_mach(void);
++extern int pxa_io_want(void);
++extern int proc_selfpid(void);
++#endif
+ mach_msg_return_t
+ mach_msg_receive_results(void)
+ {
+@@ -411,6 +417,22 @@ mach_msg_receive_results(void)
+ 	ipc_kmsg_t        kmsg = self->ith_kmsg;
+ 	mach_port_seqno_t seqno = self->ith_seqno;
+ 	mach_msg_trailer_size_t trailer_size;
++#if BOARD_CONFIG_PXA988
++	if (mr == MACH_MSG_SUCCESS && kmsg->ikm_header->msgh_id == 0x10000000 && pxa_io_want())
++		kprintf("xpcmsg: %d received size %u bits %x from %x\n", proc_selfpid(),
++		    kmsg->ikm_header->msgh_size, kmsg->ikm_header->msgh_bits,
++		    (unsigned) kmsg->ikm_header->msgh_remote_port);
++	if (pxa_systrace_mach()) {
++		if (mr == MACH_MSG_SUCCESS) {
++			mach_msg_header_t *h = kmsg->ikm_header;
++			int ret = (!(h->msgh_bits & MACH_MSGH_BITS_COMPLEX) && h->msgh_size >= sizeof(*h) + 12) ?
++			    *(int *)((char *)(h + 1) + 8) : 0;
++			kprintf("machmsg: %d received id %d size %u bits %x retcode %x\n", proc_selfpid(),
++			    h->msgh_id, h->msgh_size, h->msgh_bits, ret);
++		} else
++			kprintf("machmsg: %d receive failed %x\n", proc_selfpid(), mr);
++	}
++#endif
+ #if BOARD_CONFIG_QSD8250_LEO
+     uint32_t leo_rpc060_receive_seq=leo_rpc060_receive_begin(self,mr,mr==MACH_MSG_SUCCESS?kmsg->ikm_header:0);
+ #endif
+@@ -621,6 +643,85 @@ mach_msg_overwrite_trap(
+ 		mr = ipc_kmsg_get(msg_addr, send_size, &kmsg);
+ #if BOARD_CONFIG_QSD8250_LEO
+         leo_rpc060_note(leo_rpc060_seq,mr==MACH_MSG_SUCCESS?LEO_RPC060_HEADER:LEO_RPC060_DONE,(uint32_t)mr,mr==MACH_MSG_SUCCESS?kmsg->ikm_header:0);
++#endif
++#if BOARD_CONFIG_PXA988
++		if (pxa_systrace_mach())
++			kprintf("machmsg: %d send id %d to %x reply %x size %u option %x rcv %x: %x\n", proc_selfpid(),
++			    mr == MACH_MSG_SUCCESS ? kmsg->ikm_header->msgh_id : -1,
++			    mr == MACH_MSG_SUCCESS ? (unsigned) kmsg->ikm_header->msgh_remote_port : 0,
++			    mr == MACH_MSG_SUCCESS ? (unsigned) kmsg->ikm_header->msgh_local_port : 0,
++			    send_size, option, rcv_name, mr);
++		/* and the start of the first out-of-line buffer (ASL log messages: id 118), still in user
++		 * space at this point; 32-bit descriptors: address, size, flags (type in the top byte) */
++		if (mr == MACH_MSG_SUCCESS && kmsg->ikm_header->msgh_id == 118 && pxa_systrace_mach()) {
++			uint32_t *d = (uint32_t *) ((char *) kmsg->ikm_header + sizeof(mach_msg_header_t));
++			kprintf("machmsg: %d body bits %x size %u: %x %x %x %x %x %x %x\n", proc_selfpid(),
++			    kmsg->ikm_header->msgh_bits, kmsg->ikm_header->msgh_size, d[0], d[1], d[2], d[3], d[4], d[5], d[6]);
++		}
++		/* pxa_io_name: that process's XPC messages (id 0x10000000) with their readable text */
++		if (mr == MACH_MSG_SUCCESS && kmsg->ikm_header->msgh_id == 0x10000000 && pxa_io_want()) {
++			char text[241];
++			const unsigned char *b = (const unsigned char *) kmsg->ikm_header;
++			uint32_t n = kmsg->ikm_header->msgh_size, j, o = 0;
++			for (j = sizeof(mach_msg_header_t); j < n && o < 240; j++)
++				if (b[j] >= 32 && b[j] < 127)
++					text[o++] = (char) b[j];
++				else if (o && text[o - 1] != '.')
++					text[o++] = '.';
++			text[o] = 0;
++			kprintf("xpcmsg: %d send to %x reply %x size %u bits %x: %s\n", proc_selfpid(),
++			    (unsigned) kmsg->ikm_header->msgh_remote_port, (unsigned) kmsg->ikm_header->msgh_local_port,
++			    n, kmsg->ikm_header->msgh_bits, text);
++		}
++		/* launchd (pid 1): big out-of-line replies (its log queue drain) with the start of the data */
++		if (mr == MACH_MSG_SUCCESS && proc_selfpid() == 1 &&
++		    (kmsg->ikm_header->msgh_bits & MACH_MSGH_BITS_COMPLEX) &&
++		    send_size >= sizeof(mach_msg_header_t) + 4 + 12) {
++			uint32_t *d = (uint32_t *) ((char *) kmsg->ikm_header + sizeof(mach_msg_header_t));
++			uint32_t addr = d[1], size = d[2], flags = d[3];
++			if ((flags >> 24) == MACH_MSG_OOL_DESCRIPTOR && addr && size >= 16384) {
++				unsigned char raw[512];
++				char text[161];
++				uint32_t len = size < sizeof(raw) ? size : sizeof(raw), j, o = 0;
++				if (copyin((user_addr_t) addr, raw, len) == 0) {
++					for (j = 0; j < len && o < 160; j++)
++						if (raw[j] >= 32 && raw[j] < 127)
++							text[o++] = (char) raw[j];
++						else if (o && text[o - 1] != '.')
++							text[o++] = '.';
++				}
++				text[o] = 0;
++				kprintf("launchdool: id %d to %x ool %08x size %u: %s\n", kmsg->ikm_header->msgh_id,
++				    (unsigned) kmsg->ikm_header->msgh_remote_port, addr, size, text);
++			}
++		}
++		if (mr == MACH_MSG_SUCCESS && (kmsg->ikm_header->msgh_bits & MACH_MSGH_BITS_COMPLEX) &&
++		    send_size >= sizeof(mach_msg_header_t) + 4 + 12 &&
++		    ((kmsg->ikm_header->msgh_id == 118 && pxa_asl_mach()) || pxa_systrace_mach())) {
++			uint32_t *d = (uint32_t *) ((char *) kmsg->ikm_header + sizeof(mach_msg_header_t));
++			uint32_t n = d[0], i;
++			for (i = 0; i < n && i < 4 && (char *) &d[1 + 3 * i + 3] <= (char *) kmsg->ikm_header + send_size; i++) {
++				uint32_t addr = d[1 + 3 * i], size = d[2 + 3 * i], flags = d[3 + 3 * i];
++				if ((flags >> 24) == MACH_MSG_OOL_DESCRIPTOR && addr && size) {
++					/* up to 2 KB: an uncaught-exception message with its throw stack is ~1.5 KB */
++					char *text = (char *) kalloc(2049), part[161];
++					uint32_t len = size < 2048 ? size : 2048, j;
++					if (text && copyin((user_addr_t) addr, text, len) == 0) {
++						for (j = 0; j < len; j++)
++							if (text[j] < 32 || text[j] > 126)
++								text[j] = '.';
++						text[len] = 0;
++						for (j = 0; j < len; j += 160) {
++							strlcpy(part, text + j, sizeof(part));
++							kprintf("machmsg: %d ool %u bytes @%u: %s\n", proc_selfpid(), size, j, part);
++						}
++					}
++					if (text)
++						kfree(text, 2049);
++					break;
++				}
++			}
++		}
+ #endif
+ 		if (mr != MACH_MSG_SUCCESS)
+ 			return mr;
+diff --git a/xnu/osfmk/ipc/mach_port.c b/xnu/osfmk/ipc/mach_port.c
+index 89c0d26..e8dafe5 100644
+--- a/xnu/osfmk/ipc/mach_port.c
++++ b/xnu/osfmk/ipc/mach_port.c
+@@ -1762,6 +1762,13 @@ mach_port_set_attributes(
+ 			return kr;
+ 		break;
+ 	}
++#if BOARD_CONFIG_PXA988
++	/* iOS 6 libxpc marks its ports MACH_PORT_TEMPOWNER (4) / MACH_PORT_IMPORTANCE_RECEIVER (5):
++	 * importance donation, which this kernel does not have. Accept them as no-ops. */
++	case 4:
++	case 5:
++		break;
++#endif
+         default:
+ 		return KERN_INVALID_ARGUMENT;
+                 /*NOTREACHED*/
 diff --git a/xnu/osfmk/kern/printf.c b/xnu/osfmk/kern/printf.c
 index a3afa74..67554fc 100644
 --- a/xnu/osfmk/kern/printf.c
@@ -2146,6 +5558,122 @@ index 6cfd45a..b6fc29d 100644
  /* This ARM pmap uses a 1 GiB TTBR0 split. Ordinary user allocations must
   * stay below the kernel-owned commpage at 0x40000000. */
  #define VM_MAX_ADDRESS		((vm_address_t) 0x40000000)
+diff --git a/xnu/osfmk/vm/vm_map.c b/xnu/osfmk/vm/vm_map.c
+index dd9eeee..412f8b6 100644
+--- a/xnu/osfmk/vm/vm_map.c
++++ b/xnu/osfmk/vm/vm_map.c
+@@ -13283,3 +13283,47 @@ vm_map_entry_should_cow_for_true_share(
+ 	return TRUE;
+ }
+ #endif /* !CONFIG_EMBEDDED */
++
++#if defined(BOARD_CONFIG_PXA988)
++/* Debug: describe the map entries around a user address that failed to fault. */
++static void
++pxa_vm_map_entry_print(const char *what, vm_map_entry_t e)
++{
++	printf("  %s %08llx-%08llx prot %x/%x inh %d %s obj %p off %llx%s%s wired %d alias %d\n",
++	       what, (unsigned long long)e->vme_start, (unsigned long long)e->vme_end,
++	       e->protection, e->max_protection, e->inheritance,
++	       e->is_sub_map ? "submap" : "object", e->object.vm_object,
++	       (unsigned long long)e->offset, e->needs_copy ? " needs_copy" : "",
++	       e->is_shared ? " shared" : "", e->wired_count, e->alias);
++}
++
++void
++pxa_vm_map_describe(vm_map_t map, vm_map_offset_t addr, kern_return_t code)
++{
++	vm_map_entry_t entry, e;
++	int n;
++
++	if (map == VM_MAP_NULL)
++		return;
++	printf("fault map %p addr %08llx: vm_fault returned %d, map %08llx-%08llx, %d entries\n",
++	       map, (unsigned long long)addr, code, (unsigned long long)vm_map_min(map),
++	       (unsigned long long)vm_map_max(map), map->hdr.nentries);
++	printf("  pages: free %u (target %u, min %u, reserved %u) active %u inactive %u wired %u\n",
++	       vm_page_free_count, vm_page_free_target, vm_page_free_min, vm_page_free_reserved,
++	       vm_page_active_count, vm_page_inactive_count, vm_page_wire_count);
++	vm_map_lock_read(map);
++	if (vm_map_lookup_entry(map, addr, &entry))
++		pxa_vm_map_entry_print("hit ", entry);
++	else
++		printf("  no entry contains it\n");
++	/* the entries around it: back up three, then print seven */
++	e = entry;
++	if (e == vm_map_to_entry(map))
++		e = e->vme_next;
++	for (n = 0; n < 3 && e != vm_map_to_entry(map) && e->vme_prev != vm_map_to_entry(map); n++)
++		e = e->vme_prev;
++	for (n = 0; n < 7 && e != vm_map_to_entry(map); n++, e = e->vme_next)
++		pxa_vm_map_entry_print(e == entry ? "*   " : "    ", e);
++	vm_map_unlock_read(map);
++}
++#endif
+diff --git a/xnu/osfmk/vm/vm_shared_region.c b/xnu/osfmk/vm/vm_shared_region.c
+index 09fc707..e1b0ff5 100644
+--- a/xnu/osfmk/vm/vm_shared_region.c
++++ b/xnu/osfmk/vm/vm_shared_region.c
+@@ -108,6 +108,7 @@
+ 
+ #include <vm/vm_map.h>
+ #include <vm/vm_shared_region.h>
++#include <pexpert/pexpert.h>
+ 
+ #include <vm/vm_protos.h>
+ 
+@@ -167,6 +168,9 @@ static void post_sys_powersource_internal(int i, int internal);
+ void
+ vm_shared_region_init(void)
+ {
++#if BOARD_CONFIG_PXA988
++	(void) PE_parse_boot_argn("sr_trace", &shared_region_trace_level, sizeof(shared_region_trace_level));
++#endif
+ 	SHARED_REGION_TRACE_DEBUG(
+ 		("shared_region: -> init\n"));
+ 
+@@ -626,7 +630,7 @@ vm_shared_region_create(
+ #if IOS7_COMPAT_PLATFORM
+             {
+                 /* Runtime ABI selector is shared. */
+-                if (ios7_compat_vmabi_enabled()) {
++                if (ios7_compat_vmabi_enabled() && IOS7_COMPAT_IOS7_LAYOUT) {
+                     /* Original iOS7 cache starts at 0x2c000000. Keep the
+                      * existing aligned nesting range at 0x30000000;
+                      * vm_shared_region_enter handles the 64 MiB prefix. */
+diff --git a/xnu/osfmk/vm/vm_shared_region.h b/xnu/osfmk/vm/vm_shared_region.h
+index 7986b76..744e808 100644
+--- a/xnu/osfmk/vm/vm_shared_region.h
++++ b/xnu/osfmk/vm/vm_shared_region.h
+@@ -58,6 +58,19 @@ extern int shared_region_trace_level;
+ #define SHARED_REGION_TRACE_ERROR_LVL		1 /* trace abnormal events */
+ #define SHARED_REGION_TRACE_INFO_LVL		2 /* trace all events */
+ #define SHARED_REGION_TRACE_DEBUG_LVL		3 /* extra traces for debug */
++#if BOARD_CONFIG_PXA988
++/* Bring-up: real traces, level chosen with the sr_trace=<n> boot-arg. */
++#define SHARED_REGION_TRACE(level, args)		\
++	MACRO_BEGIN					\
++	if (shared_region_trace_level >= (level)) {	\
++		printf args;				\
++	}						\
++	MACRO_END
++#define SHARED_REGION_TRACE_NONE(args)
++#define SHARED_REGION_TRACE_ERROR(args)	SHARED_REGION_TRACE(SHARED_REGION_TRACE_ERROR_LVL, args)
++#define SHARED_REGION_TRACE_INFO(args)	SHARED_REGION_TRACE(SHARED_REGION_TRACE_INFO_LVL, args)
++#define SHARED_REGION_TRACE_DEBUG(args)	SHARED_REGION_TRACE(SHARED_REGION_TRACE_DEBUG_LVL, args)
++#else
+ #define SHARED_REGION_TRACE(level, args)		\
+ 	MACRO_BEGIN					\
+ 	MACRO_END
+@@ -74,6 +87,8 @@ MACRO_END
+ MACRO_BEGIN				\
+ MACRO_END
+ 
++#endif
++
+ typedef struct vm_shared_region *vm_shared_region_t;
+ 
+ #ifdef MACH_KERNEL_PRIVATE
 diff --git a/xnu/pexpert/arm/common/pe_bringup.c b/xnu/pexpert/arm/common/pe_bringup.c
 index 56bb735..3c1daee 100644
 --- a/xnu/pexpert/arm/common/pe_bringup.c

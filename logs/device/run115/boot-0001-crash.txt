@@ -1,0 +1,3557 @@
+goyalog: Windows boot 1, crash after 90 s, stop code 0x54494D45
+boot log 190058 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8317772 bytes, DeviceTree.bin 6816, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B3BB4C (entry 0x1741E8E0), ramdisk 0x17B3C000, devicetree 0x1933C000, boot_args 0x1933DC00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=90 ios7lab_vmabi=1"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x8203dc00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011c000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Wed Dec  2 17:22:19 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80665000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32650
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.01] Initializing serial KDP
+[0.01] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=90 ios7lab_vmabi=1'
+[0.01] iBoot version: 
+[0.01] PE_init_iokit: starting IOKit now!
+[0.01] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.01] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.05] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[0.05] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[0.05] 	The Regents of the University of California. All rights reserved.
+[0.05] 
+[0.05] MAC Framework successfully initialized
+[0.09] using 3343 buffer headers and 3343 cluster IO buffer headers
+[0.09] AppleARMPE::start: Welcome to the NeXT generation.
+[0.09] goyasurf: IOCoreSurfaceRoot published, surface 1 = framebuffer
+[0.10] goyafb: AppleCLCD published 1024x600 rowbytes 4096 depth 32 base 17000000
+[0.10] goyaamfi: AppleMobileFileIntegrity published (entitlements from code signatures)
+[0.10] goyakeystore: AppleKeyStore published (lock state 3)
+[0.10] IOMemoryMap::getVirtualAddress(0x10cd294000) called on 64b map; use ::getAddress()
+[0.10] Backtrace 0x80581af7 0x80583119 0x80566a4d 0x804ea1d5 0x804e9ca7 0x804eae29 0x804eaa8b
+[0.10]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd295000) called on 64b map; use ::getAddress()
+[0.11] Backtrace 0x80581b07 0x80583119 0x80566a4d 0x804ea1d5 0x804e9ca7 0x804eae29 0x804eaa8b
+[0.11]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[0.13] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[0.13] IOMemoryMap::getVirtualAddress(0x10cd296000) called on 64b map; use ::getAddress()
+[0.13] Backtrace 0x8058c477 0x8058c273 0x8058d0fb 0x80566a53 0x804ea1d5 0x804e9ca7 0x804eae29
+[0.14]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0x10cd29d000) called on 64b map; use ::getAddress()
+[0.14] Backtrace 0x8058c477 0x8058c283 0x8058d0fb 0x80566a53 0x804ea1d5 0x804e9ca7 0x804eae29
+[0.14]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0x10cd29e000) called on 64b map; use ::getAddress()
+[0.14] Backtrace 0x8058c477 0x8058c293 0x8058d0fb 0x80566a53 0x804ea1d5 0x804e9ca7 0x804eae29
+[0.15]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0x10cd2a5000) called on 64b map; use ::getAddress()
+[0.15] Backtrace 0x8058c477 0x8058c2a3 0x8058d0fb 0x80566a53 0x804ea1d5 0x804e9ca7 0x804eae29
+[0.16]          can't perform kext scan: no kext summarygoyatouch: started, map 0
+[0.16] goyatouch: IOHIDEventService published (digitizer 13/4)
+[0.16] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[0.16] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[0.16] AppleARMCPU::start: registered processor with Mach subsystem.
+[0.16] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[1.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd32d3c48 cpsr 0x20000113 r0 0x00000001 r7 0xd32d3ca8 r12 0x00000001
+[2.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd32d3c48 cpsr 0x20000113 r0 0x00000001 r7 0xd32d3ca8 r12 0x00000000
+[2.10] MAC Framework enabling singlelabel support:  ->  ()
+[2.10] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[2.10] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[2.10] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[2.10] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[2.10] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[2.10] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[2.10] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[2.10] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[2.12] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[2.12] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[2.12] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[2.12] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[2.16] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[2.16] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[2.16] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[2.16] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[2.16] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[2.16] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[2.16] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[2.16] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[2.16] mbinit: done [40 MB total pool size, (27/13) split]
+[2.17] Pthread support ABORTS when sync kernel primitives misused
+[2.17] bsd_autoconf: calling kminit
+[2.18] lo0: attached
+[2.18] lo0: attached v2 protocol 30
+[2.18] gif0: attached
+[2.18] stf0: attached
+[2.19] Added memory device md0/rmd0 (02000000/0D000000) at 000000008083C000 for 0000000001800000
+[2.19] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[2.20] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[2.20] BSD root: disk0s2, major 14, minor 2
+[2.20] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[2.21] jnl: unknown-dev: replay_journal: from: 4046848 to: 4405760 (joffset 0x14000)
+[2.28] goyasdhc: CMD23 accepted (card status 00000900): multi-block writes announce their length
+[2.37] jnl: unknown-dev: journal replay done.
+[2.38] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[2.39] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[2.39] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[2.40] ml_static_mfree: Released 0x146 pages at VA 0x806f6000, size:0x145b4c, last ppn: 0x17b3b
+[2.40] abort #1 data pc 0x8011a73c far 0x806f6000 fsr 0x807 cpsr 0x600001d3
+[2.40] abort #2 data pc 0x8011a73c far 0x806f7000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #3 data pc 0x8011a73c far 0x806f8000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #4 data pc 0x8011a73c far 0x806f9000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #5 data pc 0x8011a73c far 0x806fa000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #6 data pc 0x8011a73c far 0x806fb000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #7 data pc 0x8011a73c far 0x806fc000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #8 data pc 0x8011a73c far 0x806fd000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #9 data pc 0x8011a73c far 0x806fe000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #10 data pc 0x8011a73c far 0x806ff000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #11 data pc 0x8011a73c far 0x80700000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #12 data pc 0x8011a73c far 0x80701000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #13 data pc 0x8011a73c far 0x80702000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #14 data pc 0x8011a73c far 0x80703000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #15 data pc 0x8011a73c far 0x80704000 fsr 0x807 cpsr 0x200001d3
+[2.40] abort #16 data pc 0x8011a73c far 0x80705000 fsr 0x807 cpsr 0x200001d3
+[2.43] Serial keyboard started
+[2.43] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[2.43] attempting to start init of /sbin/launchd
+[2.43] exectrace: copyout name
+[2.43] exectrace: copyout argv
+[2.43] exectrace: execve
+[2.43] exectrace: exec_activate_image
+[2.43] exectrace: execargs_alloc
+[2.43] exectrace: namei
+[2.43] exectrace: check_permissions
+[2.44] exectrace: read header
+[2.46] exectrace: imgact
+[2.46] exectrace: load_machfile
+[2.46] dyld_slide: 0x00082000
+[2.49] dyld_slide: 0x00082000
+[2.51] exec_mach_imgact: mach_header = 83000, sp 2fd7df54
+[2.54] goyatouch: chip f400 revision 0001 firmware 0002 data 0013, INT_ENABLE 800f
+[2.55] goyatouch: chip answering (try 1)
+[2.73] IOS7LAB cache mapping 0 va=3201e000 size=09518000 offset=00000000 max=5 init=5
+[2.73] IOS7LAB cache mapping 1 va=3b536000 size=01aa6000 offset=09518000 max=23 init=23
+[2.73] IOS7LAB cache mapping 2 va=3cfdc000 size=01b48000 offset=0afbe000 max=1 init=1
+[2.73] IOS7LAB cache mapping 3 va=3eb24000 size=00125000 offset=0ea37000 max=1 init=1
+[2.89] Succesfully init slide_info with start_address: 0x9518000 region_size: 27942912 slide_header_size: 405504
+[3.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc1275218
+[4.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc1275218
+[5.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc1275218
+[6.00] PE_PXA988: watchdog runs at 256 ticks/s (1024 ticks in 3997 ms)
+[6.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc1275218
+[7.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc1275218
+[8.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc1275218
+[8.40] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.41] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.46] com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+[8.46] com.apple.launchd                1        com.apple.launchd                                                1         *** Verbose boot, will log to /dev/console. ***
+[8.49] exectrace: execargs_alloc
+[8.49] exectrace: namei
+[8.49] exectrace: check_permissions
+[8.49] exectrace: read header
+[8.50] exectrace: imgact
+[8.50] exectrace: load_machfile
+[8.50] dyld_slide: 0x000de000
+[8.50] dyld_slide: 0x000de000
+[8.52] exec_mach_imgact: mach_header = df000, sp 2fd21f0c
+[8.62] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.62] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.83] lo0: attached v2 protocol 2
+[8.83] lo0: attached v2 protocol 30
+[8.84] exectrace: exec_activate_image
+[8.84] exectrace: execargs_alloc
+[8.84] exectrace: namei
+[8.84] exectrace: exec_activate_image
+[8.84] exectrace: execargs_alloc
+[8.84] exectrace: namei
+[8.84] exectrace: exec_activate_image
+[8.84] exectrace: execargs_alloc
+[8.84] exectrace: namei
+[8.84] exectrace: exec_activate_image
+[8.84] exectrace: execargs_alloc
+[8.84] exectrace: namei
+[8.85] exectrace: check_permissions
+[8.85] exectrace: read header
+[8.85] exectrace: imgact
+[8.85] exectrace: load_machfile
+[8.85] dyld_slide: 0x0005b000
+[8.85] dyld_slide: 0x0005b000
+[8.85] exec_mach_imgact: mach_header = 5c000, sp 2fda4f14
+[8.88] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.88] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.89] exectrace: exec_activate_image
+[8.89] exectrace: execargs_alloc
+[8.89] exectrace: namei
+[8.89] exectrace: check_permissions
+[8.89] exectrace: read header
+[8.91] exectrace: imgact
+[8.91] exectrace: load_machfile
+[8.91] dyld_slide: 0x000aa000
+[8.92] dyld_slide: 0x000aa000
+[8.94] exec_mach_imgact: mach_header = ab000, sp 2fd55ef8
+[8.97] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[8.97] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.01] pcsample: pc 0x3b4d45bc lr 0x3b440499 sp 0x2fd52750 cpsr 0x00000010 r0 0x00000000 r7 0x2fd546e0 r12 0x00000021
+[9.01] ** /dev/rdisk0s2 (NO WRITE)
+[9.01] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[9.05] ** Root file system
+[9.06]    Executing fsck_hfs (version diskdev_cmds-558.1~378).
+[9.08] procexit: pid 12 (fsck_hfs) status 0x0
+[9.09] abort #4096 data pc 0x3b42fe32 far 0xec48c fsr 0x80f cpsr 0x30
+[9.12] procexit: pid 11 (fsck) status 0x0
+[9.14] exectrace: exec_activate_image
+[9.14] exectrace: execargs_alloc
+[9.14] exectrace: namei
+[9.14] exectrace: exec_activate_image
+[9.14] exectrace: execargs_alloc
+[9.14] exectrace: namei
+[9.14] exectrace: exec_activate_image
+[9.14] exectrace: execargs_alloc
+[9.14] exectrace: namei
+[9.14] exectrace: exec_activate_image
+[9.14] exectrace: execargs_alloc
+[9.14] exectrace: namei
+[9.14] exectrace: check_permissions
+[9.14] exectrace: read header
+[9.15] exectrace: imgact
+[9.15] exectrace: load_machfile
+[9.15] dyld_slide: 0x0006d000
+[9.15] dyld_slide: 0x0006d000
+[9.15] exec_mach_imgact: mach_header = 6e000, sp 2fd92f08
+[9.17] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.17] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.18] exectrace: exec_activate_image
+[9.18] exectrace: execargs_alloc
+[9.18] exectrace: namei
+[9.18] exectrace: check_permissions
+[9.18] exectrace: read header
+[9.19] exectrace: imgact
+[9.19] exectrace: load_machfile
+[9.19] dyld_slide: 0x000b1000
+[9.19] dyld_slide: 0x000b1000
+[9.21] exec_mach_imgact: mach_header = b2000, sp 2fd4eed4
+[9.24] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.24] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.26] hfs: Removed 0 orphaned / unlinked files and 2 directories 
+[9.26] procexit: pid 15 (mount_hfs) status 0x0
+[9.29] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[9.29] procexit: pid 14 (mount) status 0x0
+[9.32] exectrace: exec_activate_image
+[9.32] exectrace: execargs_alloc
+[9.32] exectrace: namei
+[9.32] exectrace: check_permissions
+[9.32] exectrace: read header
+[9.32] exectrace: imgact
+[9.32] exectrace: load_machfile
+[9.32] dyld_slide: 0x0001a000
+[9.32] dyld_slide: 0x0001a000
+[9.32] exec_mach_imgact: mach_header = 1b000, sp 2fde5ee0
+[9.35] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.35] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.35] procexit: pid 16 (FinishRestoreFro) status 0x0
+[9.37] exectrace: exec_activate_image
+[9.37] exectrace: execargs_alloc
+[9.37] exectrace: namei
+[9.37] exectrace: check_permissions
+[9.37] exectrace: read header
+[9.38] exectrace: imgact
+[9.38] exectrace: load_machfile
+[9.38] dyld_slide: 0x00081000
+[9.38] dyld_slide: 0x00081000
+[9.38] exec_mach_imgact: mach_header = 82000, sp 2fd7eef0
+[9.40] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.40] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[9.48] FIPS User Space Integrity Check Success
+[10.00] pcsample: pc 0x3b3d6430 lr 0x0000000c sp 0x2fd7ba9c cpsr 0x30000010 r0 0x0000000e r7 0x2fd7bac4 r12 0xaa33d71d
+[10.11] procexit: pid 13 (fsck_hfs) status 0x0
+[10.55] FIPS USER Space POST Success!
+[10.55] procexit: pid 17 (cc_fips_test) status 0x0
+[10.58] exectrace: exec_activate_image
+[10.58] exectrace: execargs_alloc
+[10.58] exectrace: namei
+[10.58] exectrace: check_permissions
+[10.58] exectrace: read header
+[10.58] exectrace: imgact
+[10.58] exectrace: load_machfile
+[10.58] dyld_slide: 0x0005e000
+[10.58] dyld_slide: 0x0005e000
+[10.58] exec_mach_imgact: mach_header = 1000, sp 2fdffeec
+[10.59] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[10.60] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[10.60] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[10.66] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.66] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.78] exectrace: exec_activate_image
+[10.78] exectrace: execargs_alloc
+[10.78] exectrace: namei
+[10.78] exectrace: check_permissions
+[10.78] exectrace: read header
+[10.79] exectrace: imgact
+[10.79] exectrace: load_machfile
+[10.79] dyld_slide: 0x0001e000
+[10.79] dyld_slide: 0x0001e000
+[10.81] exec_mach_imgact: mach_header = 1000, sp 2fdffeb8
+[10.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.85] disk0s3: ioctl(_IOR,'d',80,8) is unsupported.
+[10.86] procexit: pid 20 (dd) status 0x0
+[10.88] procexit: pid 19 (bash) status 0x0
+[10.91] exectrace: exec_activate_image
+[10.91] exectrace: execargs_alloc
+[10.91] exectrace: namei
+[10.91] exectrace: check_permissions
+[10.91] exectrace: read header
+[10.91] exectrace: imgact
+[10.91] exectrace: load_machfile
+[10.92] dyld_slide: 0x0005c000
+[10.92] dyld_slide: 0x0005c000
+[10.94] exec_mach_imgact: mach_header = 1000, sp 2fdffe90
+[10.96] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.96] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[10.98] procexit: pid 21 (dd) status 0x0
+[11.00] pcsample: pc 0x80120ce5 lr 0x8002d6c9 sp 0xd6533ce8 cpsr 0x60000053 r0 0x00000000 r7 0xd6533d04 r12 0xc1274114
+[11.01] exectrace: exec_activate_image
+[11.01] exectrace: execargs_alloc
+[11.01] exectrace: namei
+[11.01] exectrace: check_permissions
+[11.01] exectrace: read header
+[11.01] exectrace: imgact
+[11.01] exectrace: load_machfile
+[11.01] dyld_slide: 0x0002a000
+[11.01] dyld_slide: 0x0002a000
+[11.03] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[11.03] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[11.03] IOS7LAB vm_allocate64 size=00000000:00008000 flags=1 result=0 address=000b9000
+[11.04] IOS7LAB vm_allocate64 size=00000000:00034000 flags=1 result=0 address=000c1000
+[11.06] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.06] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.07] overlay: applying (2026-12-02 14:34)
+[11.08] exectrace: exec_activate_image
+[11.08] exectrace: execargs_alloc
+[11.08] exectrace: namei
+[11.08] exectrace: check_permissions
+[11.08] exectrace: read header
+[11.09] exectrace: imgact
+[11.09] exectrace: load_machfile
+[11.09] dyld_slide: 0x0001f000
+[11.09] dyld_slide: 0x0001f000
+[11.11] exec_mach_imgact: mach_header = 20000, sp 2fde0ec4
+[11.12] abort #8192 data pc 0x2fe2b352 far 0x3b4d2018 fsr 0x7 cpsr 0x20000030
+[11.13] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.14] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.14] procexit: pid 23 (mkdir) status 0x0
+[11.17] exectrace: exec_activate_image
+[11.17] exectrace: execargs_alloc
+[11.17] exectrace: namei
+[11.17] exectrace: check_permissions
+[11.17] exectrace: read header
+[11.18] exectrace: imgact
+[11.18] exectrace: load_machfile
+[11.18] dyld_slide: 0x000dd000
+[11.18] dyld_slide: 0x000dd000
+[11.20] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[11.22] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.22] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.23] procexit: pid 24 (xxd) status 0x0
+[11.26] exectrace: exec_activate_image
+[11.26] exectrace: execargs_alloc
+[11.26] exectrace: namei
+[11.26] exectrace: check_permissions
+[11.26] exectrace: read header
+[11.27] exectrace: imgact
+[11.27] exectrace: load_machfile
+[11.27] dyld_slide: 0x00039000
+[11.27] dyld_slide: 0x00039000
+[11.29] exec_mach_imgact: mach_header = 3a000, sp 2fdc6ea0
+[11.32] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.32] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.32] procexit: pid 25 (mv) status 0x0
+[11.35] exectrace: exec_activate_image
+[11.35] exectrace: execargs_alloc
+[11.35] exectrace: namei
+[11.35] exectrace: check_permissions
+[11.35] exectrace: read header
+[11.36] exectrace: imgact
+[11.36] exectrace: load_machfile
+[11.36] dyld_slide: 0x00088000
+[11.36] dyld_slide: 0x00088000
+[11.38] exec_mach_imgact: mach_header = 1000, sp 2fdffeb4
+[11.41] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.41] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[11.43] procexit: pid 26 (chmod) status 0x0
+[11.45] overlay: /private/etc/syslog.conf
+[11.47] exectrace: exec_activate_image
+[11.47] exectrace: execargs_alloc
+[11.47] exectrace: namei
+[11.47] exectrace: check_permissions
+[11.47] exectrace: read header
+[11.47] exectrace: imgact
+[11.47] exectrace: load_machfile
+[11.47] dyld_slide: 0x000b1000
+[11.47] dyld_slide: 0x000b1000
+[11.49] exec_mach_imgact: mach_header = b2000, sp 2fd4ea88
+[11.53] procexit: pid 27 (rm) status 0x0
+[11.56] exectrace: exec_activate_image
+[11.56] exectrace: execargs_alloc
+[11.56] exectrace: namei
+[11.56] exectrace: check_permissions
+[11.56] exectrace: read header
+[11.57] exectrace: imgact
+[11.57] exectrace: load_machfile
+[11.57] dyld_slide: 0x000a6000
+[11.57] dyld_slide: 0x000a6000
+[11.59] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.64] procexit: pid 28 (cp) status 0x0
+[11.66] overlay: job com.apple.syslogd
+[11.67] exectrace: exec_activate_image
+[11.67] exectrace: execargs_alloc
+[11.67] exectrace: namei
+[11.67] exectrace: check_permissions
+[11.67] exectrace: read header
+[11.67] exectrace: imgact
+[11.67] exectrace: load_machfile
+[11.67] dyld_slide: 0x00028000
+[11.67] dyld_slide: 0x00028000
+[11.69] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[11.73] procexit: pid 29 (cp) status 0x0
+[11.75] overlay: job com.apple.notifyd
+[11.76] exectrace: exec_activate_image
+[11.76] exectrace: execargs_alloc
+[11.76] exectrace: namei
+[11.76] exectrace: check_permissions
+[11.76] exectrace: read header
+[11.76] exectrace: imgact
+[11.76] exectrace: load_machfile
+[11.76] dyld_slide: 0x000c5000
+[11.76] dyld_slide: 0x000c5000
+[11.78] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[11.82] procexit: pid 30 (cp) status 0x0
+[11.84] overlay: job com.apple.xpcd
+[11.85] exectrace: exec_activate_image
+[11.85] exectrace: execargs_alloc
+[11.85] exectrace: namei
+[11.85] exectrace: check_permissions
+[11.85] exectrace: read header
+[11.85] exectrace: imgact
+[11.85] exectrace: load_machfile
+[11.85] dyld_slide: 0x000b3000
+[11.85] dyld_slide: 0x000b3000
+[11.87] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[11.91] procexit: pid 31 (cp) status 0x0
+[11.93] overlay: job com.apple.distnoted.xpc.daemon
+[11.93] abort #12288 data pc 0x2fe2b0b8 far 0x2fe4b268 fsr 0x7 cpsr 0x20000010
+[11.94] exectrace: exec_activate_image
+[11.94] exectrace: execargs_alloc
+[11.94] exectrace: namei
+[11.94] exectrace: check_permissions
+[11.94] exectrace: read header
+[11.94] exectrace: imgact
+[11.94] exectrace: load_machfile
+[11.94] dyld_slide: 0x00094000
+[11.94] dyld_slide: 0x00094000
+[11.96] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.00] procexit: pid 32 (cp) status 0x0
+[12.02] pcsample: pc 0x80120ce5 lr 0x8002d6c9 sp 0xd6533ce8 cpsr 0x60000053 r0 0x00000000 r7 0xd6533d04 r12 0xc12746c0
+[12.02] overlay: job com.apple.configd
+[12.03] exectrace: exec_activate_image
+[12.03] exectrace: execargs_alloc
+[12.03] exectrace: namei
+[12.03] exectrace: check_permissions
+[12.03] exectrace: read header
+[12.03] exectrace: imgact
+[12.03] exectrace: load_machfile
+[12.03] dyld_slide: 0x00051000
+[12.03] dyld_slide: 0x00051000
+[12.05] exec_mach_imgact: mach_header = 1000, sp 2fdffe74
+[12.09] procexit: pid 33 (cp) status 0x0
+[12.11] overlay: job com.apple.UserEventAgent-System
+[12.12] exectrace: exec_activate_image
+[12.12] exectrace: execargs_alloc
+[12.12] exectrace: namei
+[12.12] exectrace: check_permissions
+[12.12] exectrace: read header
+[12.12] exectrace: imgact
+[12.12] exectrace: load_machfile
+[12.12] dyld_slide: 0x000f1000
+[12.12] dyld_slide: 0x000f1000
+[12.14] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.17] procexit: pid 34 (cp) status 0x0
+[12.19] overlay: job com.apple.mDNSResponder
+[12.20] exectrace: exec_activate_image
+[12.20] exectrace: execargs_alloc
+[12.20] exectrace: namei
+[12.20] exectrace: check_permissions
+[12.20] exectrace: read header
+[12.20] exectrace: imgact
+[12.20] exectrace: load_machfile
+[12.20] dyld_slide: 0x000c6000
+[12.20] dyld_slide: 0x000c6000
+[12.22] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.26] procexit: pid 35 (cp) status 0x0
+[12.28] overlay: job com.apple.fseventsd
+[12.29] exectrace: exec_activate_image
+[12.29] exectrace: execargs_alloc
+[12.29] exectrace: namei
+[12.29] exectrace: check_permissions
+[12.29] exectrace: read header
+[12.29] exectrace: imgact
+[12.29] exectrace: load_machfile
+[12.29] dyld_slide: 0x00025000
+[12.29] dyld_slide: 0x00025000
+[12.31] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[12.35] procexit: pid 36 (cp) status 0x0
+[12.37] overlay: job com.apple.lsd
+[12.38] exectrace: exec_activate_image
+[12.38] exectrace: execargs_alloc
+[12.38] exectrace: namei
+[12.38] exectrace: check_permissions
+[12.38] exectrace: read header
+[12.38] exectrace: imgact
+[12.38] exectrace: load_machfile
+[12.38] dyld_slide: 0x00085000
+[12.38] dyld_slide: 0x00085000
+[12.40] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.43] procexit: pid 37 (cp) status 0x0
+[12.45] overlay: job com.apple.securityd
+[12.46] exectrace: exec_activate_image
+[12.46] exectrace: execargs_alloc
+[12.46] exectrace: namei
+[12.46] exectrace: check_permissions
+[12.46] exectrace: read header
+[12.46] exectrace: imgact
+[12.46] exectrace: load_machfile
+[12.46] dyld_slide: 0x0007a000
+[12.46] dyld_slide: 0x0007a000
+[12.48] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[12.52] procexit: pid 38 (cp) status 0x0
+[12.54] overlay: job com.apple.sandboxd
+[12.55] exectrace: exec_activate_image
+[12.55] exectrace: execargs_alloc
+[12.55] exectrace: namei
+[12.55] exectrace: check_permissions
+[12.55] exectrace: read header
+[12.55] exectrace: imgact
+[12.55] exectrace: load_machfile
+[12.55] dyld_slide: 0x00092000
+[12.55] dyld_slide: 0x00092000
+[12.57] exec_mach_imgact: mach_header = 1000, sp 2fdffe84
+[12.61] procexit: pid 39 (cp) status 0x0
+[12.63] overlay: job com.apple.powerd
+[12.64] exectrace: exec_activate_image
+[12.64] exectrace: execargs_alloc
+[12.64] exectrace: namei
+[12.64] exectrace: check_permissions
+[12.64] exectrace: read header
+[12.64] exectrace: imgact
+[12.64] exectrace: load_machfile
+[12.64] dyld_slide: 0x00045000
+[12.64] dyld_slide: 0x00045000
+[12.66] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.67] abort #16384 data pc 0x2fe52582 far 0x3cf20064 fsr 0x7 cpsr 0x80000030
+[12.70] procexit: pid 40 (cp) status 0x0
+[12.72] overlay: job com.apple.mobile.keybagd
+[12.73] exectrace: exec_activate_image
+[12.73] exectrace: execargs_alloc
+[12.73] exectrace: namei
+[12.73] exectrace: check_permissions
+[12.73] exectrace: read header
+[12.73] exectrace: imgact
+[12.73] exectrace: load_machfile
+[12.73] dyld_slide: 0x00041000
+[12.73] dyld_slide: 0x00041000
+[12.75] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[12.78] procexit: pid 41 (cp) status 0x0
+[12.81] overlay: job com.apple.mobile.lockdown
+[12.81] exectrace: exec_activate_image
+[12.81] exectrace: execargs_alloc
+[12.81] exectrace: namei
+[12.81] exectrace: check_permissions
+[12.81] exectrace: read header
+[12.81] exectrace: imgact
+[12.81] exectrace: load_machfile
+[12.81] dyld_slide: 0x000f8000
+[12.82] dyld_slide: 0x000f8000
+[12.83] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[12.87] procexit: pid 42 (cp) status 0x0
+[12.89] overlay: job com.apple.ReportCrash
+[12.90] exectrace: exec_activate_image
+[12.90] exectrace: execargs_alloc
+[12.90] exectrace: namei
+[12.90] exectrace: check_permissions
+[12.90] exectrace: read header
+[12.90] exectrace: imgact
+[12.90] exectrace: load_machfile
+[12.90] dyld_slide: 0x00052000
+[12.90] dyld_slide: 0x00052000
+[12.92] exec_mach_imgact: mach_header = 1000, sp 2fdffe78
+[12.96] procexit: pid 43 (cp) status 0x0
+[12.98] overlay: job com.apple.CrashHousekeeping
+[12.99] exectrace: exec_activate_image
+[12.99] exectrace: execargs_alloc
+[12.99] exectrace: namei
+[12.99] exectrace: check_permissions
+[12.99] exectrace: read header
+[12.99] exectrace: imgact
+[12.99] exectrace: load_machfile
+[12.99] dyld_slide: 0x000f8000
+[12.99] dyld_slide: 0x000f8000
+[13.01] exec_mach_imgact: mach_header = 1000, sp 2fdffe80
+[13.01] pcsample: pc 0x2fef9028 lr 0x00000000 sp 0x2fdffe80 cpsr 0x00000010 r0 0x00000000 r7 0x00000000 r12 0x00000000
+[13.05] procexit: pid 44 (cp) status 0x0
+[13.07] overlay: job com.apple.backboardd
+[13.08] exectrace: exec_activate_image
+[13.08] exectrace: execargs_alloc
+[13.08] exectrace: namei
+[13.08] exectrace: check_permissions
+[13.08] exectrace: read header
+[13.08] exectrace: imgact
+[13.08] exectrace: load_machfile
+[13.08] dyld_slide: 0x00064000
+[13.08] dyld_slide: 0x00064000
+[13.10] exec_mach_imgact: mach_header = 1000, sp 2fdffe7c
+[13.14] procexit: pid 45 (cp) status 0x0
+[13.16] overlay: job com.apple.SpringBoard
+[13.17] exectrace: exec_activate_image
+[13.17] exectrace: execargs_alloc
+[13.17] exectrace: namei
+[13.17] exectrace: check_permissions
+[13.17] exectrace: read header
+[13.17] exectrace: imgact
+[13.17] exectrace: load_machfile
+[13.17] dyld_slide: 0x000bf000
+[13.17] dyld_slide: 0x000bf000
+[13.19] exec_mach_imgact: mach_header = 1000, sp 2fdffec8
+[13.23] procexit: pid 46 (touch) status 0x0
+[13.27] exectrace: exec_activate_image
+[13.27] exectrace: execargs_alloc
+[13.27] exectrace: namei
+[13.27] exectrace: check_permissions
+[13.27] exectrace: read header
+[13.28] exectrace: imgact
+[13.28] exectrace: load_machfile
+[13.28] dyld_slide: 0x00080000
+[13.28] dyld_slide: 0x00080000
+[13.30] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.33] exectrace: exec_activate_image
+[13.33] exectrace: execargs_alloc
+[13.33] exectrace: namei
+[13.33] exectrace: check_permissions
+[13.33] exectrace: read header
+[13.33] exectrace: imgact
+[13.33] exectrace: load_machfile
+[13.33] dyld_slide: 0x00069000
+[13.33] dyld_slide: 0x00069000
+[13.35] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.38] exectrace: exec_activate_image
+[13.38] exectrace: execargs_alloc
+[13.38] exectrace: namei
+[13.38] exectrace: check_permissions
+[13.38] exectrace: read header
+[13.38] exectrace: imgact
+[13.38] exectrace: load_machfile
+[13.38] dyld_slide: 0x000b0000
+[13.38] dyld_slide: 0x000b0000
+[13.40] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[13.41] abort #20480 data pc 0x3b42d794 far 0xf849c fsr 0x80f cpsr 0x40000030
+[13.53] procexit: pid 51 (sync) status 0x0
+[13.55] overlay: done
+[13.55] procexit: pid 22 (bash) status 0x0
+[13.57] rc.goya.boot: starting report, update and getty
+[13.59] exectrace: exec_activate_image
+[13.59] exectrace: execargs_alloc
+[13.59] exectrace: namei
+[13.59] exectrace: check_permissions
+[13.59] exectrace: read header
+[13.59] exectrace: imgact
+[13.59] exectrace: load_machfile
+[13.59] dyld_slide: 0x000a8000
+[13.59] dyld_slide: 0x000a8000
+[13.61] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.61] procexit: pid 18 (bash) status 0x0
+[13.67] exectrace: exec_activate_image
+[13.67] exectrace: execargs_alloc
+[13.67] exectrace: namei
+[13.67] exectrace: check_permissions
+[13.67] exectrace: read header
+[13.67] exectrace: imgact
+[13.67] exectrace: load_machfile
+[13.67] dyld_slide: 0x0007a000
+[13.67] dyld_slide: 0x0007a000
+[13.69] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[13.72] IOS7LAB vm_allocate64 size=00000000:01400000 flags=14000001 result=0 address=000c5000
+[13.73] launchdool: id 520 to 185f ool 000c5000 size 20971520: <./private/var/db/launchd.db/com.apple.launchd/overrides.plist.
+[13.73] pmap_remove_range: pmap 0xc1251b60 wired_count 0 < unwired 1, clamped
+[13.75] IOS7LAB vm_allocate64 size=00000000:00030000 flags=1 result=0 address=00089000
+[13.80] 
+[13.80] ==== goyawifi report ====
+[13.82] exectrace: exec_activate_image
+[13.82] exectrace: execargs_alloc
+[13.82] exectrace: namei
+[13.82] exectrace: check_permissions
+[13.82] exectrace: read header
+[13.82] exectrace: imgact
+[13.82] exectrace: load_machfile
+[13.83] dyld_slide: 0x00062000
+[13.83] dyld_slide: 0x00062000
+[13.83] pmap_remove_range: pmap 0xc1251a64 wired_count 0 < unwired 3, clamped
+[13.85] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[13.91] Darwin localhost 13.0.0 Darwin Kernel Version 13.0.0: Wed Dec  2 17:22:19 CET 2026; jakaco:obj/DEBUG_ARM_PXA988 iPad2,1 arm K93AP Darwin
+[13.91] procexit: pid 56 (uname) status 0x0
+[14.01] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd6533e4c cpsr 0x60000153 r0 0x00000000 r7 0xd6533fb4 r12 0xc1224114
+[14.02] exectrace: exec_activate_image
+[14.02] exectrace: execargs_alloc
+[14.02] exectrace: namei
+[14.02] exectrace: check_permissions
+[14.02] exectrace: read header
+[14.02] exectrace: imgact
+[14.02] exectrace: load_machfile
+[14.02] dyld_slide: 0x00021000
+[14.02] dyld_slide: 0x00021000
+[14.04] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[14.09] ProductName:    iPhone OS
+[14.09] ProductVersion: 6.1.3
+[14.09] BuildVersion:   10B329
+[14.09] procexit: pid 57 (sw_vers) status 0x0
+[14.13] exectrace: exec_activate_image
+[14.13] exectrace: execargs_alloc
+[14.13] exectrace: namei
+[14.13] exectrace: check_permissions
+[14.13] exectrace: read header
+[14.13] exectrace: imgact
+[14.13] exectrace: load_machfile
+[14.13] dyld_slide: 0x000cf000
+[14.13] dyld_slide: 0x000cf000
+[14.15] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[14.19] hw.machine: iPad2,1
+[14.19] hw.model: K93AP
+[14.19] hw.ncpu: 1
+[14.19] hw.physmem: 684720128
+[14.19] hw.memsize: 684720128
+[14.19] hw.pagesize: 4096
+[14.20] hw.cachelinesize: 32
+[14.20] kern.osversion: 10B329
+[14.20] procexit: pid 58 (sysctl) status 0x0
+[14.25] launchdool: id 520 to 1877 ool 000c5000 size 20971520: System.
+[14.32] abort #24576 prefetch pc 0x3b5316b0 far 0x3b5316b0 fsr 0x7 cpsr 0x60000030
+[14.32] exectrace: exec_activate_image
+[14.32] exectrace: execargs_alloc
+[14.32] exectrace: namei
+[14.32] exectrace: check_permissions
+[14.32] exectrace: read header
+[14.33] exectrace: imgact
+[14.33] exectrace: load_machfile
+[14.33] dyld_slide: 0x00041000
+[14.33] dyld_slide: 0x00041000
+[14.35] exec_mach_imgact: mach_header = 1000, sp 2fdffed0
+[14.38] 16:00  0 users, load averages: 0.94 0.21 0.08
+[14.38] procexit: pid 59 (uptime) status 0x0
+[14.40] ---- mounts
+[14.42] exectrace: exec_activate_image
+[14.42] exectrace: execargs_alloc
+[14.42] exectrace: namei
+[14.42] exectrace: check_permissions
+[14.42] exectrace: read header
+[14.42] exectrace: imgact
+[14.42] exectrace: load_machfile
+[14.42] dyld_slide: 0x000dd000
+[14.42] dyld_slide: 0x000dd000
+[14.44] exec_mach_imgact: mach_header = de000, sp 2fd22ed8
+[14.47] /dev/disk0s2 on / (hfs, local, journaled, noatime)
+[14.47] devfs on /dev (devfs, local, nobrowse)
+[14.47] procexit: pid 60 (mount) status 0x0
+[14.51] exectrace: exec_activate_image
+[14.51] exectrace: execargs_alloc
+[14.51] exectrace: namei
+[14.51] exectrace: check_permissions
+[14.51] exectrace: read header
+[14.51] exectrace: imgact
+[14.51] exectrace: load_machfile
+[14.51] dyld_slide: 0x00019000
+[14.51] dyld_slide: 0x00019000
+[14.53] exec_mach_imgact: mach_header = 1000, sp 2fdffee4
+[14.58] Filesystem           1K-blocks      Used Available Use% Mounted on
+[14.58] /dev/disk0s2           2097152   1107048    969136  54% /
+[14.58] devfs                       18        18         0 100% /dev
+[14.58] procexit: pid 61 (df) status 0x0
+[14.65] ---- storage
+[14.67] exectrace: exec_activate_image
+[14.67] exectrace: execargs_alloc
+[14.67] exectrace: namei
+[14.67] exectrace: check_permissions
+[14.67] exectrace: read header
+[14.67] exectrace: imgact
+[14.67] exectrace: load_machfile
+[14.67] dyld_slide: 0x000cd000
+[14.68] dyld_slide: 0x000cd000
+[14.70] exec_mach_imgact: mach_header = 1000, sp 2fdffe54
+[14.75] exectrace: execargs_alloc
+[14.75] exectrace: namei
+[14.75] exectrace: check_permissions
+[14.75] exectrace: read header
+[14.76] exectrace: imgact
+[14.76] exectrace: load_machfile
+[14.76] dyld_slide: 0x00079000
+[14.76] dyld_slide: 0x00079000
+[14.78] exec_mach_imgact: mach_header = 7a000, sp 2fd86ee4
+[15.01] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc1280e74
+[15.17] abort #28672 data pc 0x965a8 far 0x2fd7b048 fsr 0x807 cpsr 0x60000030
+[15.18] exectrace: execargs_alloc
+[15.18] exectrace: namei
+[15.18] exectrace: check_permissions
+[15.18] exectrace: read header
+[15.20] exectrace: imgact
+[15.20] exectrace: load_machfile
+[15.20] dyld_slide: 0x000ad000
+[15.20] dyld_slide: 0x000ad000
+[15.22] exec_mach_imgact: mach_header = ae000, sp 2fd52edc
+[15.24] exectrace: execargs_alloc
+[15.24] exectrace: namei
+[15.24] exectrace: check_permissions
+[15.24] exectrace: read header
+[15.26] exectrace: imgact
+[15.26] exectrace: load_machfile
+[15.26] dyld_slide: 0x000aa000
+[15.26] dyld_slide: 0x000aa000
+[15.28] exec_mach_imgact: mach_header = ab000, sp 2fd55e84
+[15.31] exectrace: execargs_alloc
+[15.31] exectrace: namei
+[15.31] exectrace: check_permissions
+[15.31] exectrace: read header
+[15.32] exectrace: imgact
+[15.32] exectrace: load_machfile
+[15.32] dyld_slide: 0x000ad000
+[15.32] dyld_slide: 0x000ad000
+[15.33] exec_mach_imgact: mach_header = ae000, sp 2fd52ee8
+[15.33] exectrace: execargs_alloc
+[15.33] exectrace: namei
+[15.34] exectrace: check_permissions
+[15.34] exectrace: read header
+[15.35] exectrace: imgact
+[15.35] exectrace: load_machfile
+[15.35] dyld_slide: 0x000bc000
+[15.36] dyld_slide: 0x000bc000
+[15.37] exec_mach_imgact: mach_header = bd000, sp 2fd43edc
+[15.40] exectrace: execargs_alloc
+[15.40] exectrace: namei
+[15.40] exectrace: check_permissions
+[15.40] exectrace: read header
+[15.41] exectrace: imgact
+[15.41] exectrace: load_machfile
+[15.41] dyld_slide: 0x000d6000
+[15.41] dyld_slide: 0x000d6000
+[15.43] exec_mach_imgact: mach_header = d7000, sp 2fd29ed8
+[15.43] exectrace: execargs_alloc
+[15.43] exectrace: namei
+[15.43] exectrace: check_permissions
+[15.43] exectrace: read header
+[15.45] exectrace: imgact
+[15.45] exectrace: load_machfile
+[15.45] dyld_slide: 0x0006c000
+[15.46] dyld_slide: 0x0006c000
+[15.47] exec_mach_imgact: mach_header = 6d000, sp 2fd93e60
+[15.47] procexit: pid 48 (sleep) status 0x0
+[15.49] goya: sleep 2 woke
+[15.49] procexit: pid 47 (bash) status 0x0
+[15.53] exectrace: execargs_alloc
+[15.53] exectrace: namei
+[15.53] exectrace: check_permissions
+[15.53] exectrace: read header
+[15.55] exectrace: imgact
+[15.55] exectrace: load_machfile
+[15.55] dyld_slide: 0x00079000
+[15.56] dyld_slide: 0x00079000
+[15.58] exec_mach_imgact: mach_header = 7a000, sp 2fd86eac
+[15.58] exectrace: execargs_alloc
+[15.58] exectrace: namei
+[15.58] exectrace: check_permissions
+[15.58] exectrace: read header
+[15.59] exectrace: imgact
+[15.59] exectrace: load_machfile
+[15.59] dyld_slide: 0x00019000
+[15.60] dyld_slide: 0x00019000
+[15.62] exec_mach_imgact: mach_header = 1a000, sp 2fde6ee4
+[15.65] exectrace: execargs_alloc
+[15.65] exectrace: namei
+[15.65] exectrace: check_permissions
+[15.65] exectrace: read header
+[15.67] exectrace: imgact
+[15.67] exectrace: load_machfile
+[15.67] dyld_slide: 0x00093000
+[15.67] dyld_slide: 0x00093000
+[15.69] exec_mach_imgact: mach_header = 94000, sp 2fd6cee8
+[15.69] exectrace: execargs_alloc
+[15.69] exectrace: namei
+[15.69] exectrace: check_permissions
+[15.69] exectrace: read header
+[15.70] exectrace: imgact
+[15.70] exectrace: load_machfile
+[15.70] dyld_slide: 0x00084000
+[15.71] dyld_slide: 0x00084000
+[15.72] exec_mach_imgact: mach_header = 85000, sp 2fd7bee4
+[15.83] launchdool: id 520 to 1887 ool 000ca000 size 20971520: System.
+[15.89] vm_map_pmap_enter:map: 0xc02e2010, addr: 43000, object: 0xc158b4fc, offset: 0
+[15.89] brw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/disk0
+[15.89] brw-r----- 1 root operator 14, 1 Dec 31 16:00 /dev/disk0s1
+[15.89] brw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/disk0s2
+[15.89] brw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/disk0s3
+[15.89] crw-r----- 1 root operator 14, 0 Dec 31 16:00 /dev/rdisk0
+[15.89] crw-r----- 1 root operator 14, 1 Dec 31 16:00 /dev/rdisk0s1
+[15.90] crw-r----- 1 root operator 14, 2 Dec 31 16:00 /dev/rdisk0s2
+[15.90] crw-r----- 1 root operator 14, 3 Dec 31 16:00 /dev/rdisk0s3
+[15.90] procexit: pid 63 (ls) status 0x0
+[16.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd653be4c cpsr 0x60000153 r0 0x00000000 r7 0xd653bfb4 r12 0xc127db68
+[16.20] exectrace: exec_activate_image
+[16.20] exectrace: execargs_alloc
+[16.20] exectrace: namei
+[16.20] exectrace: check_permissions
+[16.20] exectrace: read header
+[16.20] exectrace: imgact
+[16.20] exectrace: load_machfile
+[16.20] dyld_slide: 0x0008d000
+[16.21] dyld_slide: 0x0008d000
+[16.22] exec_mach_imgact: mach_header = 8e000, sp 2fd72ec0
+[16.24] vm_map_pmap_enter:map: 0xc1588a90, addr: b0000, object: 0xc158b4fc, offset: 0
+[16.27] vm_map_pmap_enter:map: 0xc1588d10, addr: ff000, object: 0xc158b4fc, offset: 0
+[16.28] IOS7LAB iokit method64 selector=0 native_request_bytes=68
+[16.29] goyakeystore: pid 69 selector 0 in 0/0 (s0 0) out 0/0
+[16.29] IOS7LAB iokit method64 selector=14 native_request_bytes=68
+[16.29] goyakeystore: pid 69 selector 14 in 0/0 (s0 0) out 1/0
+[16.32] vm_map_pmap_enter:map: 0xc1588e50, addr: 104000, object: 0xc158b4fc, offset: 0
+[16.42] vm_map_pmap_enter:map: 0xc1588b30, addr: e4000, object: 0xc158b4fc, offset: 0
+[16.45] abort #32768 data pc 0x3316cab2 far 0x3d02c0cf fsr 0x7 cpsr 0x40000030
+[16.65] disk0: ioctl(_IOR,'d',80,8) is unsupported.
+[16.65] Disk: /dev/rdisk0	geometry: 3880/255/63 [62333952 sectors]
+[16.66] Signature: 0xAA55
+[16.66]          Starting       Ending
+[16.66]  #: id  cyl  hd sec -  cyl  hd sec [     start -       size]
+[16.66] ------------------------------------------------------------------------
+[16.66]  1: 0C 1023 254  63 - 1023 254  63 [      8192 -    4194304] Win95 FAT32L
+[16.66]  2: AF 1023 254  63 - 1023 254  63 [   4202496 -    4194304] HFS+        
+[16.66]  3: DA 1023 254  63 - 1023 254  63 [  16777216 -     131072] <Unknown ID>
+[16.66]  4: 00    0   0   0 -    0   0   0 [         0 -          0] unused      
+[16.66] procexit: pid 74 (fdisk) status 0x0
+[16.94] MBR partition table and signature:
+[16.96] exectrace: exec_activate_image
+[16.96] exectrace: execargs_alloc
+[16.96] exectrace: namei
+[16.96] exectrace: check_permissions
+[16.96] exectrace: read header
+[16.96] exectrace: imgact
+[16.96] exectrace: load_machfile
+[16.96] dyld_slide: 0x00003000
+[16.96] dyld_slide: 0x00003000
+[16.98] exec_mach_imgact: mach_header = 1000, sp 2fdffebc
+[16.99] exectrace: exec_activate_image
+[16.99] exectrace: execargs_alloc
+[16.99] exectrace: namei
+[16.99] exectrace: check_permissions
+[16.99] exectrace: read header
+[16.99] exectrace: imgact
+[16.99] exectrace: load_machfile
+[16.99] dyld_slide: 0x000ae000
+[16.99] dyld_slide: 0x000ae000
+[17.01] exec_mach_imgact: mach_header = 1000, sp 2fdffec0
+[17.01] pcsample: pc 0x2feaf028 lr 0x00000000 sp 0x2fdffec0 cpsr 0x00000010 r0 0x00000000 r7 0x00000000 r12 0x00000000
+[17.06] vm_map_pmap_enter:map: 0xc1588c70, addr: 120000, object: 0xc158b4fc, offset: 0
+[17.25] procexit: pid 75 (dd) status 0x0
+[17.31] 00001be: 00fe ffff 0cfe ffff 0020 0000 0000 4000  ......... ....@.
+[17.32] 00001ce: 00fe ffff affe ffff 0020 4000 0000 4000  ......... @...@.
+[17.32] 00001de: 00fe ffff dafe ffff 0000 0001 0000 0200  ................
+[17.32] 00001ee: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+[17.32] 00001fe: 55aa                                     U.
+[17.33] procexit: pid 76 (xxd) status 0x0
+[17.60] raw read, 10 MiB:
+[17.63] exectrace: exec_activate_image
+[17.63] exectrace: execargs_alloc
+[17.63] exectrace: namei
+[17.64] exectrace: check_permissions
+[17.64] exectrace: read header
+[17.64] exectrace: imgact
+[17.64] exectrace: load_machfile
+[17.64] dyld_slide: 0x00020000
+[17.64] dyld_slide: 0x00020000
+[17.65] exec_mach_imgact: mach_header = 1000, sp 2fdffe94
+[17.96] vm_map_pmap_enter:map: 0xc02e2330, addr: 111000, object: 0xc158b4fc, offset: 0
+[17.98] exectrace: exec_activate_image
+[17.98] exectrace: execargs_alloc
+[17.98] exectrace: namei
+[17.98] exectrace: check_permissions
+[17.98] exectrace: read header
+[17.98] exectrace: imgact
+[17.98] exectrace: load_machfile
+[17.98] dyld_slide: 0x0002f000
+[17.98] dyld_slide: 0x0002f000
+[18.00] exec_mach_imgact: mach_header = 1000, sp 2fdffea4
+[18.00] pcsample: pc 0x2fe30028 lr 0x00000000 sp 0x2fdffea4 cpsr 0x00000010 r0 0x00000000 r7 0x00000000 r12 0x00000000
+[18.01] abort #36864 data pc 0x2fe3b352 far 0x3b515018 fsr 0x7 cpsr 0x20000030
+[18.44] vm_map_pmap_enter:map: 0xc1588bd0, addr: c6000, object: 0xc158b4fc, offset: 0
+[18.65] vm_map_pmap_enter:map: 0xc02e26f0, addr: bb000, object: 0xc158b4fc, offset: 0
+[18.70] launchdool: id 537 to 4d9f ool 000ca000 size 10485760: Label.com.apple.mobile.lockdown.LimitLoadToSessionType.System.OnDemand.LastExitStatus.PID.G.
+[19.01] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc128031c
+[19.14] exectrace: execargs_alloc
+[19.14] exectrace: namei
+[19.14] exectrace: check_permissions
+[19.14] exectrace: read header
+[19.16] exectrace: imgact
+[19.16] exectrace: load_machfile
+[19.16] dyld_slide: 0x000ef000
+[19.17] dyld_slide: 0x000ef000
+[19.18] exec_mach_imgact: mach_header = f0000, sp 2fd10e78
+[19.45] vm_map_pmap_enter:map: 0xc02e2510, addr: b6000, object: 0xc158b4fc, offset: 0
+[19.84] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[19.84] goyaamfi: pid 71 selector 1: blob 822 bytes, error 0 -> reply 764 bytes, 0
+[20.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd65abe4c cpsr 0x60000153 r0 0x00000000 r7 0xd65abfb4 r12 0xc1280e74
+[20.05] IOS7LAB iokit method64 selector=0 native_request_bytes=84
+[20.06] vm_map_pmap_enter:map: 0xc1588db0, addr: 166000, object: 0xc158b4fc, offset: 0
+[20.06] IOS7LAB iokit method64 selector=0 native_request_bytes=68
+[20.06] goyakeystore: pid 79 selector 0 in 0/0 (s0 0) out 0/0
+[20.07] IOS7LAB iokit method64 selector=0 native_request_bytes=68
+[20.07] goyakeystore: pid 79 selector 0 in 0/0 (s0 0) out 0/0
+[20.07] IOS7LAB iokit method64 selector=17 native_request_bytes=68
+[20.07] goyakeystore: pid 79 selector 17 in 0/0 (s0 0) out 1/0
+[20.19] IOS7LAB iokit method64 selector=9 native_request_bytes=76
+[21.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc16077c4
+[21.60] goyafb: open type 0
+[21.65] IOS7LAB iokit method64 selector=7 native_request_bytes=68
+[21.65] goyafb: method 7 in 0/0 out 1/0
+[21.66] goyafb: method 7 -> 0
+[21.66] IOS7LAB iokit method64 selector=15 native_request_bytes=84
+[21.66] goyafb: method 15 in 2/0 out 1/0 s0=0 s1=10
+[21.66] goyafb: method 15 -> 0
+[21.76] IOS7LAB iokit method64 selector=22 native_request_bytes=76
+[21.76] goyafb: method 22 in 1/0 out 0/0 s0=0
+[21.76] goyafb: method 22 -> 0
+[21.76] IOS7LAB iokit method64 selector=8 native_request_bytes=68
+[21.76] goyafb: method 8 in 0/0 out 2/0
+[21.76] goyafb: method 8 -> 0
+[21.77] IOS7LAB iokit method64 selector=33 native_request_bytes=76
+[21.77] goyafb: method 33 in 1/0 out 0/0 s0=0
+[21.77] goyafb: method 33 -> 0
+[21.77] IOS7LAB iokit method64 selector=27 native_request_bytes=68
+[21.77] goyafb: method 27 in 0/0 out 0/3072
+[21.77] goyafb: method 27 -> 0
+[21.77] IOS7LAB iokit method64 selector=17 native_request_bytes=3140
+[21.77] goyafb: method 17 in 0/3072 out 0/0 st=0,4,1008,200c,3010,4014,5018,601c,
+[21.78] goyafb: method 17 -> 0
+[21.81] abort #40960 data pc 0x2feb9378 far 0x3b419018 fsr 0x7 cpsr 0x60000030
+[21.85] IOS7LAB iokit method64 selector=19 native_request_bytes=76
+[21.85] goyafb: method 19 in 1/0 out 0/0 s0=0
+[21.85] goyafb: method 19 -> 0
+[21.85] IOS7LAB iokit method64 selector=3 native_request_bytes=68
+[21.85] goyafb: method 3 in 0/0 out 1/0
+[21.85] goyafb: method 3 -> 0
+[21.85] goyasurf: open type 0
+[21.86] IOS7LAB iokit method64 selector=16 native_request_bytes=68
+[21.86] goyasurf: method 16 in 0/0 out 0/20
+[21.86] goyasurf: method 16 -> 0
+[21.86] IOS7LAB iokit method64 selector=6 native_request_bytes=76
+[21.86] goyasurf: method 6 in 1/0 out 0/1352 s0=1
+[21.86] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[21.86] goyasurf: method 6 -> 0
+[21.86] IOS7LAB iokit method64 selector=25 native_request_bytes=76
+[21.86] goyasurf: method 25 in 1/0 out 1/0 s0=1
+[21.86] goyasurf: method 25 -> 0
+[22.01] pcsample: pc 0x3b4d4570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[22.34] goyatouch: status: 500 polls, INT low in 13, now high, 0 reports, 0 queued, 13 status reads
+[23.00] pcsample: pc 0x80120ce5 lr 0x80118ed9 sp 0xd653be4c cpsr 0x60000153 r0 0x00000000 r7 0xd653bfb4 r12 0xc15e65bc
+[24.00] pcsample: pc 0x80120ce5 lr 0x80119111 sp 0xd660be4c cpsr 0x60000153 r0 0x00000000 r7 0xd660bfb4 r12 0xc17237c4
+[24.91] vm_map_pmap_enter:map: 0xc1588ef0, addr: d1000, object: 0xc158b4fc, offset: 0
+[25.01] pcsample: pc 0x3b4d4570 lr 0x00002555 sp 0x2fdffd68 cpsr 0x00000010 r0 0x00010000 r7 0x2fdffd78 r12 0x00000003
+[25.11] 160+0 records in
+[25.11] 160+0 records out
+[25.11] 10485760 bytes (10 MB) copied, 7.08937 s, 1.5 MB/s
+[25.12] procexit: pid 78 (dd) status 0x0
+[25.14] 
+[25.14] real	0m7.196s
+[25.14] user	0m1.538s
+[25.14] sys	0m0.000s
+[25.14] procexit: pid 77 (bash) status 0x0
+[25.16] ---- processes
+[25.18] exectrace: exec_activate_image
+[25.18] exectrace: execargs_alloc
+[25.18] exectrace: namei
+[25.18] exectrace: check_permissions
+[25.18] exectrace: read header
+[25.18] exectrace: imgact
+[25.18] exectrace: load_machfile
+[25.18] dyld_slide: 0x000c9000
+[25.18] dyld_slide: 0x000c9000
+[25.20] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[25.26]   PID   TT  STAT      TIME COMMAND
+[25.27]     1   ??  Ss     0:06.19 /sbin/launchd
+[25.27]    10   ??  Ss     0:00.74 /bin/launchctl bootstrap -S System
+[25.27]    49   ??  S      0:00.01 /bin/sh /tmp/goya-overlay.sh
+[25.27]    50   ??  S      0:00.05 sleep 45
+[25.27]    52   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[25.27]    53   ??  S      0:00.05 sleep 30
+[25.27]    54   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[25.27]    55   ??  S      0:00.11 /bin/sh /etc/rc.goya
+[25.28]    62   ??  Ss     0:02.30 /usr/libexec/UserEventAgent (System)
+[25.28]    64   ??  Ss     0:00.17 /usr/sbin/notifyd
+[25.28]    65   ??  Ss     0:01.20 /usr/libexec/backboardd
+[25.29]    66   ??  Us     0:00.09 /usr/libexec/CrashHousekeeping
+[25.29]    67   ??  Ss     0:00.64 /usr/sbin/mDNSResponder -launchd
+[25.29]    68   ??  Ss     0:00.25 /usr/sbin/syslogd
+[25.29]    69   ??  Ss     0:00.13 /usr/libexec/keybagd -t 15
+[25.29]    70   ??  Ss     0:00.53 /System/Library/CoreServices/powerd.bundle/powerd
+[25.29]    71   ??  Ss     0:00.83 /usr/libexec/lockdownd
+[25.29]    72   ??  Ss     0:01.72 /usr/libexec/configd
+[25.29]    73   ??  Ss     0:00.10 /usr/libexec/fseventsd
+[25.30]    79   ??  Ss     0:00.24 /usr/libexec/securityd
+[25.30]    80   ??  R      0:00.07 ps ax
+[25.30] procexit: pid 80 (ps) status 0x0
+[25.32] ---- IOKit
+[25.33] exectrace: exec_activate_image
+[25.33] exectrace: execargs_alloc
+[25.33] exectrace: namei
+[25.33] exectrace: check_permissions
+[25.33] exectrace: read header
+[25.33] exectrace: imgact
+[25.33] exectrace: load_machfile
+[25.33] dyld_slide: 0x00092000
+[25.34] dyld_slide: 0x00092000
+[25.36] exec_mach_imgact: mach_header = 1000, sp 2fdffecc
+[25.40] +-o Root  <class IORegistryEntry, retain 6>
+[25.40]   +-o K93AP  <class IOPlatformExpertDevice, registered, matched, active, busy 0, retain 12>
+[25.40]     +-o AppleARMPE  <class AppleARMPE, registered, matched, active, busy 0, retain 15>
+[25.41]     | +-o IOPMrootDomain  <class IOPMrootDomain, registered, matched, active, busy 0, retain 16>
+[25.42]     | | +-o IORootParent  <class IORootParent, !registered, !matched, active, busy 0, retain 7>
+[25.42]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.42]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.42]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.42]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.43]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.43]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.43]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.43]     | | +-o RootDomainUserClient  <class RootDomainUserClient, !registered, !matched, active, busy 0, retain 5>
+[25.44]     | +-o cpu0@0  <class IOPlatformDevice, registered, matched, active, busy 0, retain 8>
+[25.44]     | | +-o AppleARMCPU  <class AppleARMCPU, registered, matched, active, busy 0, retain 7>
+[25.44]     | |   +-o AppleARMGrandCentral  <class AppleARMGrandCentral, registered, matched, active, busy 0, retain 7>
+[25.44]     | +-o arm-io  <class IOPlatformDevice, registered, matched, active, busy 0, retain 21>
+[25.44]     | | +-o AppleARMIO  <class AppleARMIO, registered, matched, active, busy 0, retain 19>
+[25.45]     | |   +-o lcd-panel  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.45]     | |   +-o lcd-controller@17000000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.45]     | |   +-o watchdog@D4080000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.45]     | |   +-o i2c2@D4037000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.47]     | |   +-o i2c1@D4010800  <class AppleARMIODevice, registered, matched, active, busy 0, retain 8>
+[25.47]     | |   +-o touchscreen@20  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.47]     | |   +-o sdhci3@D4281000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.47]     | |   +-o sdhci1@D4280000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.48]     | |   +-o pinmux@D401E000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.48]     | |   +-o gpio0@D4019000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.48]     | |   +-o uart1@D4017000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.48]     | |   +-o icu@D4282000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.49]     | |   +-o timer0@D4014000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.49]     | |   +-o interrupt-controller@D1DFF000  <class AppleARMIODevice, registered, matched, active, busy 0, retain 7>
+[25.49]     | +-o cpus  <class IOPlatformDevice, registered, matched, active, busy 0, retain 8>
+[25.49]     | +-o IOCoreSurfaceRoot  <class IOCoreSurfaceRoot, registered, matched, active, busy 0, retain 6>
+[25.49]     | | +-o IOS7GoyaSurfaceClient  <class IOS7GoyaSurfaceClient, !registered, !matched, active, busy 0, retain 5>
+[25.50]     | +-o AppleCLCD  <class AppleCLCD, registered, matched, active, busy 0, retain 6>
+[25.50]     | | +-o IOS7GoyaFramebufferClient  <class IOS7GoyaFramebufferClient, !registered, !matched, active, busy 0, retain 5>
+[25.50]     | +-o AppleMobileFileIntegrity  <class AppleMobileFileIntegrity, registered, matched, active, busy 0, retain 5>
+[25.50]     | +-o AppleKeyStore  <class AppleKeyStore, registered, matched, active, busy 0, retain 8>
+[25.51]     | | +-o IOS7GoyaKeyStoreClient  <class IOS7GoyaKeyStoreClient, !registered, !matched, active, busy 0, retain 5>
+[25.52]     | | +-o IOS7GoyaKeyStoreClient  <class IOS7GoyaKeyStoreClient, !registered, !matched, active, busy 0, retain 5>
+[25.52]     | | +-o IOS7GoyaKeyStoreClient  <class IOS7GoyaKeyStoreClient, !registered, !matched, active, busy 0, retain 5>
+[25.53]     | +-o IOS7GoyaSDHC  <class IOS7GoyaSDHC, registered, matched, active, busy 0, retain 6>
+[25.53]     | | +-o IOBlockStorageDriver  <class IOBlockStorageDriver, registered, matched, active, busy 0, retain 8>
+[25.53]     | |   +-o Samsung SM-T110 microSD Media  <class IOMedia, registered, matched, active, busy 0, retain 10>
+[25.53]     | |     +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[25.53]     | |     +-o IOFDiskPartitionScheme  <class IOFDiskPartitionScheme, !registered, !matched, active, busy 0, retain 8>
+[25.54]     | |       +-o Untitled 1@1  <class IOMedia, registered, matched, active, busy 0, retain 8>
+[25.54]     | |       | +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[25.54]     | |       +-o Untitled 2@2  <class IOMedia, registered, matched, active, busy 0, retain 9>
+[25.54]     | |       | +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 7>
+[25.55]     | |       +-o Untitled 3@3  <class IOMedia, registered, matched, active, busy 0, retain 8>
+[25.55]     | |         +-o IOMediaBSDClient  <class IOMediaBSDClient, registered, matched, active, busy 0, retain 6>
+[25.55]     | +-o IOS7GoyaTouch  <class IOHIDEventService, registered, matched, active, busy 0, retain 5>
+[25.55]     +-o IOResources  <class IOResources, registered, matched, active, busy 0, retain 6>
+[25.55] procexit: pid 81 (ioreg) status 0x0
+[25.58] ==== end of report ====
+[25.58] 
+[25.58] Keys: Vol Up / Vol Down pick a command, Home = Enter. First pick is 'root' at login:.
+[25.59] 
+[25.59] procexit: pid 55 (bash) status 0x0
+[25.59] pmap_remove_range: pmap 0xc125108c wired_count 0 < unwired 1, clamped
+[25.59] pmap_remove_range: pmap 0xc125108c wired_count 0 < unwired 2, clamped
+[25.59] pmap_remove_range: pmap 0xc125108c wired_count 0 < unwired 3, clamped
+[25.62] exectrace: exec_activate_image
+[25.62] exectrace: execargs_alloc
+[25.62] exectrace: namei
+[25.62] exectrace: check_permissions
+[25.62] exectrace: read header
+[25.63] exectrace: imgact
+[25.63] exectrace: load_machfile
+[25.63] dyld_slide: 0x000ba000
+[25.63] dyld_slide: 0x000ba000
+[25.65] exec_mach_imgact: mach_header = 1000, sp 2fdffea4
+[25.65] abort #45056 prefetch pc 0x2febe150 far 0x2febe150 fsr 0x7 cpsr 0x60000030
+[25.67] pmap_remove_range: pmap 0xc1250f90 wired_count 0 < unwired 1, clamped
+[25.69] vm_map_pmap_enter:map: 0xc02e2010, addr: 27000, object: 0xc158b4fc, offset: 0
+[25.70] 
+[25.70] Darwin/BSD (Unknown) (console)
+[25.70] 
+[25.70] login: procexit: pid 66 (CrashHousekeepin) status 0x0
+[26.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd653be44 cpsr 0x20000013 r0 0x00000001 r7 0xd653bea4 r12 0x00000000
+[27.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd653be44 cpsr 0x20000013 r0 0x00000001 r7 0xd653bea4 r12 0x00000001
+[28.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd653be44 cpsr 0x20000013 r0 0x00000001 r7 0xd653bea4 r12 0x00000000
+[29.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd653bc50 cpsr 0x20000013 r0 0x00000001 r7 0xd653bcb0 r12 0x00000001
+[30.00] pcsample: pc 0x80120c45 lr 0x800493d1 sp 0xd653be44 cpsr 0x20000013 r0 0x00000001 r7 0xd653bea4 r12 0x00000001
+[30.67] procexit: pid 79 (securityd) status 0x0
+[37.23] goyatouch: status: 1000 polls, INT low in 23, now high, 0 reports, 0 queued, 23 status reads
+[43.65] procexit: pid 53 (sleep) status 0x0
+[43.68] exectrace: exec_activate_image
+[43.68] exectrace: execargs_alloc
+[43.68] exectrace: namei
+[43.68] exectrace: check_permissions
+[43.68] exectrace: read header
+[43.68] exectrace: imgact
+[43.68] exectrace: load_machfile
+[43.68] dyld_slide: 0x0007b000
+[43.68] dyld_slide: 0x0007b000
+[43.69] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[43.72] procexit: pid 83 (sync) status 0x0
+[43.75] exectrace: exec_activate_image
+[43.75] exectrace: execargs_alloc
+[43.75] exectrace: namei
+[43.75] exectrace: check_permissions
+[43.75] exectrace: read header
+[43.75] exectrace: imgact
+[43.75] exectrace: load_machfile
+[43.75] dyld_slide: 0x000cb000
+[43.75] dyld_slide: 0x000cb000
+[43.77] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[46.64] procexit: pid 69 (keybagd) status 0x0
+[51.71] goyatouch: status: 1500 polls, INT low in 33, now high, 0 reports, 0 queued, 33 status reads
+[52.68] vm_map_pmap_enter:map: 0xc02e21f0, addr: 3f0000, object: 0xc158b4fc, offset: 0
+[52.74] launchdool: id 520 to 50bf ool 000ca000 size 20971520: *.0x1d54cf50.anonymous.getty.
+[52.82] goyatouch: user client type 0 for pid 65
+[52.82] goyatouch: queue mapped by pid 65 (16424 bytes)
+[52.99] goyatouch: notification port set by pid 65
+[52.99] IOS7LAB iokit method64 selector=0 native_request_bytes=76
+[53.00] goyatouch: method 0 in 1/0 out 0/0 s0 0 s1 0
+[53.00] IOS7LAB named_map64 result=0 reply_bytes=44
+[53.00] IOS7LAB named_map64 result=0 reply_bytes=44
+[53.01] IOS7LAB iokit method64 selector=2 native_request_bytes=140
+[53.01] goyatouch: method 2 in 2/56 out 0/56 s0 3 s1 0
+[53.01] IOS7LAB iokit method64 selector=2 native_request_bytes=140
+[53.01] goyatouch: method 2 in 2/56 out 0/56 s0 3 s1 0
+[53.01] IOS7LAB iokit method64 selector=2 native_request_bytes=140
+[53.02] goyatouch: method 2 in 2/56 out 0/56 s0 3 s1 0
+[53.02] IOS7LAB iokit method64 selector=2 native_request_bytes=140
+[53.02] goyatouch: method 2 in 2/56 out 0/56 s0 3 s1 0
+[53.02] IOS7LAB iokit method64 selector=2 native_request_bytes=140
+[53.02] goyatouch: method 2 in 2/56 out 0/56 s0 3 s1 0
+[53.24] launchdool: id 520 to 50ff ool 000ca000 size 20971520: *.0x1d54cf50.anonymous.getty.
+[53.28] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.29] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.30] launchdool: id 520 to 18eb ool 000ca000 size 20971520: *.0x1d54cf50.anonymous.getty.
+[53.30] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.30] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.31] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.31] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.31] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.32] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.32] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.33] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.33] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.33] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.33] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.33] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.34] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.34] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.34] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.34] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.34] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.34] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.35] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.35] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.35] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.35] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.35] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.36] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.36] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.36] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.37] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.37] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.37] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.37] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.40] exectrace: execargs_alloc
+[53.40] exectrace: namei
+[53.41] exectrace: check_permissions
+[53.41] exectrace: read header
+[53.42] exectrace: imgact
+[53.42] exectrace: load_machfile
+[53.42] dyld_slide: 0x00018000
+[53.44] dyld_slide: 0x00018000
+[53.45] exec_mach_imgact: mach_header = 19000, sp 2fde7e40
+[53.54] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.54] pxaselect: pid 1 thread 0xc127631c nd 4 error 0 retval 4 pass 1 in ffffffff out f tv 0 count 4
+[53.91] launchdool: id 521 to 1803 ool 000ca000 size 189000: U.w.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x4.com.apple.launchd.com.apple.launchd.System.`.U.e.P.Bug: 10B329: launchd + 16783 [
+[55.06] abort #49152 data pc 0x3afdeca6 far 0x3b56c128 fsr 0x7 cpsr 0x80000030
+[57.32] launchdool: id 521 to 1807 ool 000ca000 size 2149000: 0.U.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x4.com.apple.launchd.com.apple.launchd.System.U.=.P.Bug: 10B329: launchd + 16783 [10
+[57.82] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[57.82] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[57.83] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[57.83] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[58.01] abort #53248 data pc 0x3b422a2c far 0x24e040 fsr 0x80f cpsr 0x60000030
+[58.49] procexit: pid 50 (sleep) status 0x0
+[58.51] ==== late diagnostics
+[58.53] exectrace: exec_activate_image
+[58.53] exectrace: execargs_alloc
+[58.53] exectrace: namei
+[58.53] exectrace: check_permissions
+[58.53] exectrace: read header
+[58.53] exectrace: imgact
+[58.53] exectrace: load_machfile
+[58.53] dyld_slide: 0x00079000
+[58.53] dyld_slide: 0x00079000
+[58.54] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[58.59]   PID   TT  STAT      TIME COMMAND
+[58.59]     1   ??  Rs     0:08.31 /sbin/launchd
+[58.60]    10   ??  Ss     0:00.74 /bin/launchctl bootstrap -S System
+[58.60]    49   ??  S      0:00.01 /bin/sh /tmp/goya-overlay.sh
+[58.81]    52   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[58.82]    54   ??  S      0:00.01 /bin/sh /etc/rc.goya.boot
+[58.82]    62   ??  Ss     0:02.31 /usr/libexec/UserEventAgent (System)
+[58.82]    64   ??  Ss     0:00.20 /usr/sbin/notifyd
+[58.82]    65   ??  Ss     0:01.81 /usr/libexec/backboardd
+[58.82]    67   ??  Ss     0:00.66 /usr/sbin/mDNSResponder -launchd
+[58.82]    68   ??  Rs     0:01.30 /usr/sbin/syslogd
+[58.82]    70   ??  Ss     0:00.53 /System/Library/CoreServices/powerd.bundle/powerd
+[58.83]    71   ??  Ss     0:00.92 /usr/libexec/lockdownd
+[58.83]    72   ??  Ss     0:01.75 /usr/libexec/configd
+[58.83]    73   ??  Ss     0:00.10 /usr/libexec/fseventsd
+[58.83]    84   ??  S      0:00.05 sleep 30
+[58.83]    85   ??  Rs     0:01.92 /System/Library/CoreServices/SpringBoard.app/SpringBoard
+[58.83]    86   ??  R      0:00.04 ps ax
+[58.84]    82   ??  Ss+    0:00.07 /usr/libexec/getty std.9600 console
+[58.84] procexit: pid 86 (ps) status 0x0
+[58.89] launchdool: id 521 to 181b ool 000ca000 size 324000: 0.U.GPO.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x4.com.apple.launchd.com.apple.launchd.System.U.PO.P.Bug: 10B329: launchd + 1678
+[59.05] ---- /var/log/syslog
+[59.06] exectrace: exec_activate_image
+[59.06] exectrace: execargs_alloc
+[59.06] exectrace: namei
+[59.06] exectrace: check_permissions
+[59.06] exectrace: read header
+[59.06] exectrace: imgact
+[59.06] exectrace: load_machfile
+[59.06] dyld_slide: 0x000ff000
+[59.07] dyld_slide: 0x000ff000
+[59.08] exec_mach_imgact: mach_header = 100000, sp 2fd00ecc
+[59.14] launchdool: id 521 to 181f ool 000ca000 size 60000: 0.U._.b.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x4.com.apple.launchd.com.apple.launchd.System.U.b.P.Bug: 10B329: launchd + 16783
+[59.27] procexit: pid 87 (cat) status 0x0
+[59.29] ---- crash reports
+[59.31] exectrace: exec_activate_image
+[59.31] exectrace: execargs_alloc
+[59.31] exectrace: namei
+[59.31] exectrace: check_permissions
+[59.31] exectrace: read header
+[59.31] exectrace: imgact
+[59.31] exectrace: load_machfile
+[59.31] dyld_slide: 0x00009000
+[59.31] dyld_slide: 0x00009000
+[59.33] exec_mach_imgact: mach_header = 1000, sp 2fdffe98
+[59.34] abort #57344 data pc 0x3b41786c far 0x3cfbb270 fsr 0x80f cpsr 0x10
+[59.35] launchdool: id 521 to 182f ool 000ca000 size 21200: 0.U.8(g.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x4.com.apple.launchd.com.apple.launchd.System.U.(g.P.Bug: 10B329: launchd + 1678
+[59.43] vm_map_pmap_enter:map: 0xc02e2150, addr: 33e000, object: 0xc158b4fc, offset: 0
+[59.50] /var/logs/CrashReporter:
+[59.56] total 0
+[59.56] vm_map_pmap_enter:map: 0xc1588d10, addr: 43000, object: 0xc158b4fc, offset: 0
+[59.56] drwxr-xr-x 2 root wheel 68 Dec 31 16:00 Baseband
+[59.56] drwxr-xr-x 2 root wheel 68 Dec 31 16:00 Panics
+[59.56] 
+[59.56] /var/mobile/Library/Logs/CrashReporter:
+[59.57] total 0
+[59.57] procexit: pid 88 (ls) status 0x0
+[59.58] ==== end of late diagnostics
+[59.58] procexit: pid 49 (bash) status 0x0
+[59.68] launchdool: id 521 to 1833 ool 000ca000 size 81400: U.m.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.`.m.P.Bug: 10B329: launchd + 16783 [10
+[60.64] launchdool: id 521 to 1837 ool 000ca000 size 290600: @Ha.pn.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.0.U.h.p.P.Bug: 10B329: launchd + 16
+[60.88] launchdool: id 521 to 183b ool 000ca000 size 65800: 0.U.@~.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.U.PA~.P.Bug: 10B329: launchd + 1678
+[61.06] launchdool: id 521 to 1847 ool 000ca000 size 62800: 0.U.aw.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.U.x.P.Bug: 10B329: launchd + 16783 
+[61.23] launchdool: id 521 to 184b ool 000ca000 size 20200: 0.U.K.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.U.P.Bug: 10B329: launchd + 16783 [10
+[61.24] IOS7LAB iokit method64 selector=12 native_request_bytes=76
+[61.24] goyafb: method 12 in 1/0 out 0/0 s0=1
+[61.24] goyafb: method 12 -> 0
+[61.24] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[61.24] goyafb: method 6 in 3/0 out 0/0 s0=0 s1=80000003 s2=0
+[61.24] goyafb: method 6 -> 0
+[61.25] goyafb: notification port type 0 port c16a9ed4 refcon 0
+[61.25] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.25] goyafb: method 4 in 0/0 out 1/0
+[61.25] goyafb: method 4 -> 0
+[61.25] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.26] goyafb: method 5 in 0/216 out 0/0 st=1,1,0,0,0,0,400,258,
+[61.26] goyafb: swap[0] 1 1 0 0 0 0 400 258 0
+[61.26] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.26] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.26] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.26] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.26] goyafb: swap[45] 0 80000007 80000007 ff000000 0 0 0 0 0
+[61.26] goyafb: first swap, kernel console stops drawing
+[61.26] IOMemoryMap::getVirtualAddress(0x10d68f2000) called on 64b map; use ::getAddress()
+[61.26] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[61.26]          can't perform kext scan: no kext summarygoyafb: swap 1 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[61.26] goyafb: method 5 -> 0
+[61.83] launchdool: id 521 to 184f ool 000ca000 size 28000: N`.0.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.0.U.C6.P.Bug: 10B329: launchd + 16783
+[61.83] IOS7LAB iokit method64 selector=9 native_request_bytes=84
+[61.83] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[61.83] goyafb: method 9 -> 0
+[61.83] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[61.83] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[61.85] goyafb: vsync 1 result 0
+[61.86] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.86] goyafb: method 4 in 0/0 out 1/0
+[61.86] goyafb: method 4 -> 0
+[61.86] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.86] goyafb: method 5 in 0/216 out 0/0 st=2,1,0,0,0,0,400,258,
+[61.86] goyafb: swap[0] 2 1 0 0 0 0 400 258 0
+[61.86] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.86] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.86] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.86] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.86] goyafb: swap[45] 0 1 1 ff000000 0 0 0 0 0
+[61.86] IOMemoryMap::getVirtualAddress(0xdd68f2000) called on 64b map; use ::getAddress()
+[61.86] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[61.86]          can't perform kext scan: no kext summarygoyafb: swap 2 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[61.86] goyafb: method 5 -> 0
+[61.87] goyafb: vsync 2 result 0
+[61.88] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[61.88] goyafb: method 6 in 3/0 out 0/0 s0=1 s1=80000000 s2=3e8
+[61.88] goyafb: method 6 -> 0
+[61.88] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.88] goyafb: method 4 in 0/0 out 1/0
+[61.88] goyafb: method 4 -> 0
+[61.88] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.88] goyafb: method 5 in 0/216 out 0/0 st=3,1,0,0,0,0,400,258,
+[61.88] goyafb: swap[0] 3 1 0 0 0 0 400 258 0
+[61.88] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.88] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.88] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.88] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.88] goyafb: swap[45] 0 1 1 ff000000 0 0 0 0 0
+[61.88] IOMemoryMap::getVirtualAddress(0xdd68f2000) called on 64b map; use ::getAddress()
+[61.88] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[61.88]          can't perform kext scan: no kext summarygoyafb: swap 3 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[61.88] goyafb: method 5 -> 0
+[61.90] goyafb: vsync 3 result 0
+[61.90] IOS7LAB iokit method64 selector=9 native_request_bytes=84
+[61.90] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[61.90] goyafb: method 9 -> 0
+[61.90] IOS7LAB iokit method64 selector=6 native_request_bytes=92
+[61.90] goyafb: method 6 in 3/0 out 0/0 s0=2 s1=80000000 s2=3e8
+[61.90] goyafb: method 6 -> 0
+[61.90] IOS7LAB iokit method64 selector=4 native_request_bytes=68
+[61.90] goyafb: method 4 in 0/0 out 1/0
+[61.90] goyafb: method 4 -> 0
+[61.90] IOS7LAB iokit method64 selector=5 native_request_bytes=284
+[61.90] goyafb: method 5 in 0/216 out 0/0 st=4,1,0,0,0,0,400,258,
+[61.90] goyafb: swap[0] 4 1 0 0 0 0 400 258 0
+[61.90] goyafb: swap[9] 0 0 0 0 0 0 0 0 0
+[61.90] goyafb: swap[18] 400 258 0 0 0 0 0 0 0
+[61.90] goyafb: swap[27] 0 1 0 0 0 0 0 0 0
+[61.90] goyafb: swap[36] 400 258 0 0 0 0 0 0 0
+[61.90] goyafb: swap[45] 0 1 1 ff000000 0 0 0 0 0
+[61.90] IOMemoryMap::getVirtualAddress(0xdd68f2000) called on 64b map; use ::getAddress()
+[61.90] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[61.90]          can't perform kext scan: no kext summarygoyafb: swap 4 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[61.91] goyafb: method 5 -> 0
+[61.93] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[61.93] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[61.95] IOS7LAB named_map64 result=0 reply_bytes=44
+[61.95] IOS7LAB named_map64 result=0 reply_bytes=44
+[62.05] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[62.05] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[62.06] launchdool: id 520 to 5093 ool 000ca000 size 20971520: *.0x1d54cf50.anonymous.getty.
+[62.09] exectrace: execargs_alloc
+[62.09] exectrace: namei
+[62.09] exectrace: check_permissions
+[62.09] exectrace: read header
+[62.10] exectrace: imgact
+[62.10] exectrace: load_machfile
+[62.10] dyld_slide: 0x000b9000
+[62.10] dyld_slide: 0x000b9000
+[62.12] exec_mach_imgact: mach_header = ba000, sp 2fd46ee0
+[62.28] launchdool: id 521 to 1867 ool 000ca000 size 75800: U.u.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x3.com.apple.launchd.com.apple.launchd.System.`.v.P.Bug: 10B329: launchd + 16783 [10
+[62.30] exectrace: execargs_alloc
+[62.30] exectrace: namei
+[62.30] exectrace: check_permissions
+[62.30] exectrace: read header
+[62.30] exectrace: imgact
+[62.30] exectrace: load_machfile
+[62.30] dyld_slide: 0x00089000
+[62.30] dyld_slide: 0x00089000
+[62.32] exec_mach_imgact: mach_header = 8a000, sp 2fd76e90
+[62.36] vm_map_pmap_enter:map: 0xc1588d10, addr: df000, object: 0xc158b4fc, offset: 0
+[62.47] vm_map_pmap_enter:map: 0xc02e2290, addr: aa000, object: 0xc158b4fc, offset: 0
+[63.11] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[63.11] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[63.12] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[63.12] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[63.13] IOS7LAB iokit method64 selector=1 native_request_bytes=100
+[63.13] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[63.14] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[63.15] abort #61440 data pc 0x3b42d662 far 0x1ed78000 fsr 0x807 cpsr 0x20000030
+[63.16] IOS7LAB named_map64 result=0 reply_bytes=44
+[63.16] IOS7LAB named_map64 result=0 reply_bytes=44
+[63.22] vm_map_pmap_enter:map: 0xc02e2150, addr: 2322000, object: 0xc15a5448, offset: 0
+[63.26] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[63.26] goyafb: method 9 -> 0
+[63.26] goyakeystore: pid 85 selector 0 in 0/0 (s0 0) out 0/0
+[63.26] goyakeystore: pid 85 selector 17 in 0/0 (s0 0) out 1/0
+[63.26] goyakeystore: pid 85 selector 17 in 0/0 (s0 0) out 1/0
+[63.26] goyakeystore: pid 85 selector 17 in 0/0 (s0 0) out 1/0
+[63.29] goyafb: vsync 4 result 0
+[63.29] goyafb: method 6 in 3/0 out 0/0 s0=3 s1=80000000 s2=3e8
+[63.29] goyafb: method 6 -> 0
+[63.29] goyafb: method 4 in 0/0 out 1/0
+[63.29] goyafb: method 4 -> 0
+[63.29] goyafb: method 5 in 0/216 out 0/0 st=5,1,0,0,0,0,400,258,
+[63.29] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[63.29] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[63.29]          can't perform kext scan: no kext summarygoyafb: swap 5 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[63.29] goyafb: method 5 -> 0
+[63.30] goyafb: vsync 5 result 0
+[63.30] goyafb: method 6 in 3/0 out 0/0 s0=4 s1=80000000 s2=3e8
+[63.30] goyafb: method 6 -> 0
+[63.30] goyafb: method 4 in 0/0 out 1/0
+[63.30] goyafb: method 4 -> 0
+[63.30] goyafb: method 5 in 0/216 out 0/0 st=6,1,0,0,0,0,400,258,
+[63.30] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[63.30] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[63.30]          can't perform kext scan: no kext summarygoyafb: swap 6 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[63.31] goyafb: method 5 -> 0
+[63.33] goyafb: vsync 6 result 0
+[63.33] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[63.33] goyafb: method 9 -> 0
+[63.33] goyafb: method 6 in 3/0 out 0/0 s0=5 s1=80000000 s2=3e8
+[63.33] goyafb: method 6 -> 0
+[63.33] goyafb: method 4 in 0/0 out 1/0
+[63.33] goyafb: method 4 -> 0
+[63.33] goyafb: method 5 in 0/216 out 0/0 st=7,1,0,0,0,0,400,258,
+[63.33] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[63.33] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[63.33]          can't perform kext scan: no kext summarygoyafb: swap 7 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[63.34] goyafb: method 5 -> 0
+[63.96] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[63.96] goyafb: method 9 -> 0
+[63.98] goyafb: vsync 7 result 0
+[63.98] goyafb: method 6 in 3/0 out 0/0 s0=6 s1=80000000 s2=3e8
+[63.98] goyafb: method 6 -> 0
+[63.98] goyafb: method 4 in 0/0 out 1/0
+[63.98] goyafb: method 4 -> 0
+[63.98] goyafb: method 5 in 0/216 out 0/0 st=8,1,0,0,0,0,400,258,
+[63.98] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[63.98] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[63.98]          can't perform kext scan: no kext summarygoyafb: swap 8 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[63.99] goyafb: method 5 -> 0
+[64.02] goyafb: vsync 8 result 0
+[64.02] goyafb: method 6 in 3/0 out 0/0 s0=7 s1=80000000 s2=3e8
+[64.02] goyafb: method 6 -> 0
+[64.02] goyafb: method 4 in 0/0 out 1/0
+[64.02] goyafb: method 4 -> 0
+[64.02] goyafb: method 5 in 0/216 out 0/0 st=9,1,0,0,0,0,400,258,
+[64.02] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[64.02] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[64.02]          can't perform kext scan: no kext summarygoyafb: swap 9 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[64.02] goyafb: method 5 -> 0
+[64.04] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[64.04] goyafb: method 9 -> 0
+[64.04] goyafb: method 6 in 3/0 out 0/0 s0=8 s1=80000000 s2=3e8
+[64.04] goyafb: method 6 -> 0
+[64.04] goyafb: method 4 in 0/0 out 1/0
+[64.04] goyafb: method 4 -> 0
+[64.04] goyafb: method 5 in 0/216 out 0/0 st=a,1,0,0,0,0,400,258,
+[64.04] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[64.04] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[64.04]          can't perform kext scan: no kext summarygoyafb: swap 10 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[64.04] goyafb: method 5 -> 0
+[64.22] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.27] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.28] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.28] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.30] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.31] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.31] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.31] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.35] goyafb: open type 0
+[64.35] goyafb: method 18 in 0/0 out 1/0
+[64.35] goyafb: method 18 -> 0
+[64.35] goyafb: method 8 in 0/0 out 2/0
+[64.35] goyafb: method 8 -> 0
+[64.35] goyafb: method 28 in 0/0 out 1/0
+[64.35] goyafb: method 28 -> 0
+[64.35] goyafb: client close
+[64.54] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.55] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.71] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.72] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.73] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.73] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[64.75] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[64.75] goyafb: method 9 -> 0
+[64.78] goyafb: method 6 in 3/0 out 0/0 s0=9 s1=80000000 s2=3e8
+[64.78] goyafb: method 6 -> 0
+[64.78] goyafb: method 4 in 0/0 out 1/0
+[64.78] goyafb: method 4 -> 0
+[64.78] goyafb: method 5 in 0/216 out 0/0 st=b,1,0,0,0,0,400,258,
+[64.78] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[64.78] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[64.78]          can't perform kext scan: no kext summarygoyafb: swap 11 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[64.78] goyafb: method 5 -> 0
+[64.80] goyafb: method 6 in 3/0 out 0/0 s0=a s1=80000000 s2=3e8
+[64.80] goyafb: method 6 -> 0
+[64.80] goyafb: method 4 in 0/0 out 1/0
+[64.80] goyafb: method 4 -> 0
+[64.80] goyafb: method 5 in 0/216 out 0/0 st=c,1,0,0,0,0,400,258,
+[64.80] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[64.80] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[64.80]          can't perform kext scan: no kext summarygoyafb: swap 12 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[64.80] goyafb: method 5 -> 0
+[64.82] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[64.82] goyafb: method 9 -> 0
+[64.82] goyafb: method 6 in 3/0 out 0/0 s0=b s1=80000000 s2=3e8
+[64.82] goyafb: method 6 -> 0
+[64.82] goyafb: method 4 in 0/0 out 1/0
+[64.82] goyafb: method 4 -> 0
+[64.82] goyafb: method 5 in 0/216 out 0/0 st=d,1,0,0,0,0,400,258,
+[64.82] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[64.82] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[64.82]          can't perform kext scan: no kext summarygoyafb: swap 13 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[64.82] goyafb: method 5 -> 0
+[65.06] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.40] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.56] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.56] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.56] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.56] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.57] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.59] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.59] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.64] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.79] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.79] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.79] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] IOS7LAB remap64 result=0 reply_bytes=52
+[65.89] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[65.89] goyafb: method 9 -> 0
+[65.91] IOS7LAB remap64 result=0 reply_bytes=52
+[65.91] IOS7LAB remap64 result=0 reply_bytes=52
+[65.91] IOS7LAB remap64 result=0 reply_bytes=52
+[65.94] goyafb: method 6 in 3/0 out 0/0 s0=c s1=80000000 s2=3e8
+[65.94] goyafb: method 6 -> 0
+[65.96] goyasurf: method 0 in 0/561 out 0/1352 st=6369643c,6b3c3e74,493e7965,7275534f,65636166,74646957,6b2f3c68,3c3e7965,
+[65.96] goyasurf: create 562 bytes: <dict><key>IOSurfaceWidth</key><integer size="32">0x400</integer><key>IOSurfaceMemoryRegion</key><string>PurpleGfxMem</string><key>IOSurfaceIsGlobal</key><true/
+[65.97] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[65.97] goyasurf: method 0 -> 0
+[65.97] goyasurf: method 25 in 1/0 out 1/0 s0=2
+[65.97] goyasurf: method 25 -> 0
+[65.98] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,1e38805c,
+[65.98] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[65.98] goyasurf: method 2 -> 0
+[66.62] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[66.62] goyasurf: method 3 -> 0
+[66.62] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[66.62] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[66.62] goyasurf: method 2 -> 0
+[66.62] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[66.62] goyasurf: method 3 -> 0
+[66.62] goyafb: method 4 in 0/0 out 1/0
+[66.62] goyafb: method 4 -> 0
+[66.62] goyafb: method 5 in 0/216 out 0/0 st=e,2,0,0,0,0,400,258,
+[66.62] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[66.62] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[66.62]          can't perform kext scan: no kext summarygoyafb: swap 14 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[66.62] goyafb: method 5 -> 0
+[66.62] goyafb: method 6 in 3/0 out 0/0 s0=d s1=80000000 s2=3e8
+[66.62] goyafb: method 6 -> 0
+[66.62] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[66.62] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[66.62] goyasurf: method 2 -> 0
+[66.62] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[66.62] goyasurf: method 3 -> 0
+[66.62] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[66.62] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[66.62] goyasurf: method 2 -> 0
+[66.62] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[66.62] goyasurf: method 3 -> 0
+[66.62] goyafb: method 4 in 0/0 out 1/0
+[66.62] goyafb: method 4 -> 0
+[66.62] goyafb: method 5 in 0/216 out 0/0 st=f,2,0,0,0,0,400,258,
+[66.62] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[66.62] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[66.62]          can't perform kext scan: no kext summarygoyafb: swap 15 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[66.63] goyafb: method 5 -> 0
+[66.65] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[66.65] goyafb: method 9 -> 0
+[66.65] goyafb: method 6 in 3/0 out 0/0 s0=e s1=80000000 s2=3e8
+[66.65] goyafb: method 6 -> 0
+[66.65] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[66.65] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[66.65] goyasurf: method 2 -> 0
+[66.65] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[66.65] goyasurf: method 3 -> 0
+[66.65] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[66.65] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[66.65] goyasurf: method 2 -> 0
+[66.65] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[66.65] goyasurf: method 3 -> 0
+[66.65] goyafb: method 4 in 0/0 out 1/0
+[66.65] goyafb: method 4 -> 0
+[66.65] goyafb: method 5 in 0/216 out 0/0 st=10,2,0,0,0,0,400,258,
+[66.65] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[66.65] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[66.66]          can't perform kext scan: no kext summarygoyafb: swap 16 pixels: 724 of 19200 not black, xor 00000268, centre 00000000
+[66.66] goyafb: method 5 -> 0
+[66.67] vm_map_pmap_enter:map: 0xc02e2150, addr: 22ac000, object: 0xc15a5448, offset: 0
+[67.54] goyatouch: status: 2000 polls, INT low in 43, now high, 0 reports, 0 queued, 43 status reads
+[67.63] abort #65536 prefetch pc 0x3b2170dc far 0x3b2170dc fsr 0x7 cpsr 0x60000030
+[68.20] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[68.20] goyafb: method 9 -> 0
+[68.23] goyafb: method 6 in 3/0 out 0/0 s0=f s1=80000000 s2=3e8
+[68.23] goyafb: method 6 -> 0
+[68.24] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[68.24] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.24] goyasurf: method 2 -> 0
+[68.45] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[68.45] goyasurf: method 3 -> 0
+[68.45] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[68.45] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.45] goyasurf: method 2 -> 0
+[68.45] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[68.45] goyasurf: method 3 -> 0
+[68.45] goyafb: method 4 in 0/0 out 1/0
+[68.45] goyafb: method 4 -> 0
+[68.45] goyafb: method 5 in 0/216 out 0/0 st=11,1,0,0,0,0,400,258,
+[68.45] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[68.45] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[68.45]          can't perform kext scan: no kext summarygoyafb: swap 17 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[68.45] goyafb: method 5 -> 0
+[68.45] goyafb: method 6 in 3/0 out 0/0 s0=10 s1=80000000 s2=3e8
+[68.45] goyafb: method 6 -> 0
+[68.45] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[68.45] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.45] goyasurf: method 2 -> 0
+[68.45] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[68.45] goyasurf: method 3 -> 0
+[68.45] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[68.45] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.45] goyasurf: method 2 -> 0
+[68.45] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[68.45] goyasurf: method 3 -> 0
+[68.45] goyafb: method 4 in 0/0 out 1/0
+[68.45] goyafb: method 4 -> 0
+[68.45] goyafb: method 5 in 0/216 out 0/0 st=12,1,0,0,0,0,400,258,
+[68.45] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[68.45] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[68.45]          can't perform kext scan: no kext summarygoyafb: swap 18 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[68.46] goyafb: method 5 -> 0
+[68.46] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[68.46] goyafb: method 9 -> 0
+[68.46] goyafb: method 6 in 3/0 out 0/0 s0=11 s1=80000000 s2=3e8
+[68.46] goyafb: method 6 -> 0
+[68.46] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[68.46] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.46] goyasurf: method 2 -> 0
+[68.46] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[68.46] goyasurf: method 3 -> 0
+[68.46] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[68.46] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.46] goyasurf: method 2 -> 0
+[68.46] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[68.46] goyasurf: method 3 -> 0
+[68.46] goyafb: method 4 in 0/0 out 1/0
+[68.46] goyafb: method 4 -> 0
+[68.46] goyafb: method 5 in 0/216 out 0/0 st=13,1,0,0,0,0,400,258,
+[68.46] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[68.46] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[68.46]          can't perform kext scan: no kext summarygoyafb: swap 19 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[68.46] goyafb: method 5 -> 0
+[68.47] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[68.47] goyafb: method 9 -> 0
+[68.47] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[68.49] goyafb: method 6 in 3/0 out 0/0 s0=12 s1=80000000 s2=3e8
+[68.49] goyafb: method 6 -> 0
+[68.49] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[68.49] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.49] goyasurf: method 2 -> 0
+[68.49] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[68.49] goyasurf: method 3 -> 0
+[68.49] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[68.49] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.49] goyasurf: method 2 -> 0
+[68.49] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[68.49] goyasurf: method 3 -> 0
+[68.49] goyafb: method 4 in 0/0 out 1/0
+[68.49] goyafb: method 4 -> 0
+[68.49] goyafb: method 5 in 0/216 out 0/0 st=14,1,0,0,0,0,400,258,
+[68.49] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[68.49] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[68.49]          can't perform kext scan: no kext summarygoyafb: swap 20 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[68.49] goyafb: method 5 -> 0
+[68.51] goyafb: method 6 in 3/0 out 0/0 s0=13 s1=80000000 s2=3e8
+[68.51] goyafb: method 6 -> 0
+[68.51] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[68.51] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.51] goyasurf: method 2 -> 0
+[68.51] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[68.51] goyasurf: method 3 -> 0
+[68.51] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[68.51] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.51] goyasurf: method 2 -> 0
+[68.51] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[68.51] goyasurf: method 3 -> 0
+[68.51] goyafb: method 4 in 0/0 out 1/0
+[68.51] goyafb: method 4 -> 0
+[68.51] goyafb: method 5 in 0/216 out 0/0 st=15,1,0,0,0,0,400,258,
+[68.51] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[68.51] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[68.51]          can't perform kext scan: no kext summarygoyafb: swap 21 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[68.51] goyafb: method 5 -> 0
+[68.52] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[68.53] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[68.53] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[68.53] goyafb: method 9 -> 0
+[68.53] goyafb: method 6 in 3/0 out 0/0 s0=14 s1=80000000 s2=3e8
+[68.53] goyafb: method 6 -> 0
+[68.53] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[68.53] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.53] goyasurf: method 2 -> 0
+[68.53] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[68.53] goyasurf: method 3 -> 0
+[68.53] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[68.53] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[68.53] goyasurf: method 2 -> 0
+[68.53] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[68.53] goyasurf: method 3 -> 0
+[68.53] goyafb: method 4 in 0/0 out 1/0
+[68.53] goyafb: method 4 -> 0
+[68.53] goyafb: method 5 in 0/216 out 0/0 st=16,1,0,0,0,0,400,258,
+[68.53] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[68.53] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[68.53]          can't perform kext scan: no kext summarygoyafb: swap 22 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[68.53] goyafb: method 5 -> 0
+[68.54] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[68.78] pmap_remove_range: pmap 0xc1251188 wired_count 0 < unwired 1, clamped
+[68.84] procexit: pid 10 (launchctl) status 0x0
+[68.91] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[68.98] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[68.98] goyafb: method 9 -> 0
+[69.01] launchdool: id 521 to 188f ool 000ca000 size 21200: `.P.Bug: 10B329: launchd + 16783 [10FF8D45-0402-39D1-B479-CDDF29E6B50E]: 0x2.com.apple.launchd.com.apple.launchd.System.`.P.Bug: 10B329: launchd + 16783 [10FF8D
+[69.01] goyafb: method 6 in 3/0 out 0/0 s0=15 s1=80000000 s2=3e8
+[69.01] goyafb: method 6 -> 0
+[69.01] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.01] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.01] goyasurf: method 2 -> 0
+[69.01] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.01] goyasurf: method 3 -> 0
+[69.01] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.01] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.01] goyasurf: method 2 -> 0
+[69.01] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.01] goyasurf: method 3 -> 0
+[69.01] goyafb: method 4 in 0/0 out 1/0
+[69.01] goyafb: method 4 -> 0
+[69.01] goyafb: method 5 in 0/216 out 0/0 st=17,2,0,0,0,0,400,258,
+[69.01] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.01] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.01]          can't perform kext scan: no kext summarygoyafb: swap 23 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[69.02] goyafb: method 5 -> 0
+[69.04] goyafb: method 6 in 3/0 out 0/0 s0=16 s1=80000000 s2=3e8
+[69.04] goyafb: method 6 -> 0
+[69.05] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.05] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.05] goyasurf: method 2 -> 0
+[69.05] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.05] goyasurf: method 3 -> 0
+[69.05] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.05] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.05] goyasurf: method 2 -> 0
+[69.05] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.05] goyasurf: method 3 -> 0
+[69.05] goyafb: method 4 in 0/0 out 1/0
+[69.05] goyafb: method 4 -> 0
+[69.05] goyafb: method 5 in 0/216 out 0/0 st=18,2,0,0,0,0,400,258,
+[69.05] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.05] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.05]          can't perform kext scan: no kext summarygoyafb: swap 24 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[69.05] goyafb: method 5 -> 0
+[69.06] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[69.06] goyafb: method 9 -> 0
+[69.06] goyafb: method 6 in 3/0 out 0/0 s0=17 s1=80000000 s2=3e8
+[69.06] goyafb: method 6 -> 0
+[69.07] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.07] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.07] goyasurf: method 2 -> 0
+[69.07] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.07] goyasurf: method 3 -> 0
+[69.07] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.07] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.07] goyasurf: method 2 -> 0
+[69.07] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.07] goyasurf: method 3 -> 0
+[69.07] goyafb: method 4 in 0/0 out 1/0
+[69.07] goyafb: method 4 -> 0
+[69.07] goyafb: method 5 in 0/216 out 0/0 st=19,2,0,0,0,0,400,258,
+[69.07] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.07] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.07]          can't perform kext scan: no kext summarygoyafb: swap 25 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[69.07] goyafb: method 5 -> 0
+[69.07] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[69.07] goyafb: method 9 -> 0
+[69.09] goyafb: method 6 in 3/0 out 0/0 s0=18 s1=80000000 s2=3e8
+[69.09] goyafb: method 6 -> 0
+[69.10] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[69.10] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.10] goyasurf: method 2 -> 0
+[69.10] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[69.10] goyasurf: method 3 -> 0
+[69.10] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[69.10] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.10] goyasurf: method 2 -> 0
+[69.10] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[69.10] goyasurf: method 3 -> 0
+[69.10] goyafb: method 4 in 0/0 out 1/0
+[69.10] goyafb: method 4 -> 0
+[69.10] goyafb: method 5 in 0/216 out 0/0 st=1a,1,0,0,0,0,400,258,
+[69.10] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.10] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.10]          can't perform kext scan: no kext summarygoyafb: swap 26 pixels: 19200 of 19200 not black, xor 0016962e, centre ff2b4a60
+[69.10] goyafb: method 5 -> 0
+[69.11] goyafb: method 6 in 3/0 out 0/0 s0=19 s1=80000000 s2=3e8
+[69.11] goyafb: method 6 -> 0
+[69.12] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[69.12] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.12] goyasurf: method 2 -> 0
+[69.12] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[69.12] goyasurf: method 3 -> 0
+[69.12] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[69.12] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.12] goyasurf: method 2 -> 0
+[69.12] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[69.12] goyasurf: method 3 -> 0
+[69.12] goyafb: method 4 in 0/0 out 1/0
+[69.12] goyafb: method 4 -> 0
+[69.12] goyafb: method 5 in 0/216 out 0/0 st=1b,1,0,0,0,0,400,258,
+[69.12] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.12] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.12]          can't perform kext scan: no kext summarygoyafb: swap 27 pixels: 19200 of 19200 not black, xor 0016962e, centre ff2b4a60
+[69.12] goyafb: method 5 -> 0
+[69.13] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[69.13] goyafb: method 9 -> 0
+[69.13] goyafb: method 6 in 3/0 out 0/0 s0=1a s1=80000000 s2=3e8
+[69.13] goyafb: method 6 -> 0
+[69.14] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[69.14] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.14] goyasurf: method 2 -> 0
+[69.14] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[69.14] goyasurf: method 3 -> 0
+[69.14] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[69.14] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.14] goyasurf: method 2 -> 0
+[69.14] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[69.14] goyasurf: method 3 -> 0
+[69.14] goyafb: method 4 in 0/0 out 1/0
+[69.14] goyafb: method 4 -> 0
+[69.14] goyafb: method 5 in 0/216 out 0/0 st=1c,1,0,0,0,0,400,258,
+[69.14] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.14] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.14]          can't perform kext scan: no kext summarygoyafb: swap 28 pixels: 19200 of 19200 not black, xor 0016962e, centre ff2b4a60
+[69.14] goyafb: method 5 -> 0
+[69.14] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[69.14] goyafb: method 9 -> 0
+[69.16] goyafb: method 6 in 3/0 out 0/0 s0=1b s1=80000000 s2=3e8
+[69.16] goyafb: method 6 -> 0
+[69.17] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.17] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.17] goyasurf: method 2 -> 0
+[69.17] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.17] goyasurf: method 3 -> 0
+[69.17] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.17] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.17] goyasurf: method 2 -> 0
+[69.17] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.17] goyasurf: method 3 -> 0
+[69.17] goyafb: method 4 in 0/0 out 1/0
+[69.17] goyafb: method 4 -> 0
+[69.17] goyafb: method 5 in 0/216 out 0/0 st=1d,2,0,0,0,0,400,258,
+[69.17] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.17] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.17]          can't perform kext scan: no kext summarygoyafb: swap 29 pixels: 19200 of 19200 not black, xor 0016962e, centre ff2b4a60
+[69.17] goyafb: method 5 -> 0
+[69.18] goyafb: method 6 in 3/0 out 0/0 s0=1c s1=80000000 s2=3e8
+[69.18] goyafb: method 6 -> 0
+[69.19] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.19] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.19] goyasurf: method 2 -> 0
+[69.19] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.19] goyasurf: method 3 -> 0
+[69.19] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.19] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.19] goyasurf: method 2 -> 0
+[69.19] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.19] goyasurf: method 3 -> 0
+[69.19] goyafb: method 4 in 0/0 out 1/0
+[69.19] goyafb: method 4 -> 0
+[69.19] goyafb: method 5 in 0/216 out 0/0 st=1e,2,0,0,0,0,400,258,
+[69.19] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.19] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.19]          can't perform kext scan: no kext summarygoyafb: swap 30 pixels: 19200 of 19200 not black, xor 0016962e, centre ff2b4a60
+[69.19] goyafb: method 5 -> 0
+[69.20] goyafb: method 6 in 3/0 out 0/0 s0=1d s1=80000000 s2=3e8
+[69.20] goyafb: method 6 -> 0
+[69.21] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[69.21] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.21] goyasurf: method 2 -> 0
+[69.21] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[69.21] goyasurf: method 3 -> 0
+[69.21] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[69.21] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.21] goyasurf: method 2 -> 0
+[69.21] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[69.21] goyasurf: method 3 -> 0
+[69.21] goyafb: method 4 in 0/0 out 1/0
+[69.21] goyafb: method 4 -> 0
+[69.21] goyafb: method 5 in 0/216 out 0/0 st=1f,1,0,0,0,0,400,258,
+[69.21] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.21] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.21]          can't perform kext scan: no kext summarygoyafb: swap 31 pixels: 19200 of 19200 not black, xor 003ded5e, centre ff2b4a60
+[69.21] goyafb: method 5 -> 0
+[69.22] goyafb: method 6 in 3/0 out 0/0 s0=1e s1=80000000 s2=3e8
+[69.22] goyafb: method 6 -> 0
+[69.23] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[69.23] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.23] goyasurf: method 2 -> 0
+[69.23] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[69.23] goyasurf: method 3 -> 0
+[69.23] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[69.23] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.23] goyasurf: method 2 -> 0
+[69.23] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[69.23] goyasurf: method 3 -> 0
+[69.23] goyafb: method 4 in 0/0 out 1/0
+[69.23] goyafb: method 4 -> 0
+[69.23] goyafb: method 5 in 0/216 out 0/0 st=20,1,0,0,0,0,400,258,
+[69.23] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.23] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.23]          can't perform kext scan: no kext summarygoyafb: swap 32 pixels: 19200 of 19200 not black, xor 003ded5e, centre ff2b4a60
+[69.23] goyafb: method 5 -> 0
+[69.24] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[69.24] goyafb: method 9 -> 0
+[69.24] goyafb: method 6 in 3/0 out 0/0 s0=1f s1=80000000 s2=3e8
+[69.24] goyafb: method 6 -> 0
+[69.25] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[69.25] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.25] goyasurf: method 2 -> 0
+[69.25] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[69.25] goyasurf: method 3 -> 0
+[69.25] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[69.25] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[69.25] goyasurf: method 2 -> 0
+[69.25] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[69.25] goyasurf: method 3 -> 0
+[69.25] goyafb: method 4 in 0/0 out 1/0
+[69.25] goyafb: method 4 -> 0
+[69.25] goyafb: method 5 in 0/216 out 0/0 st=21,1,0,0,0,0,400,258,
+[69.25] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.25] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.25]          can't perform kext scan: no kext summarygoyafb: swap 33 pixels: 19200 of 19200 not black, xor 003ded5e, centre ff2b4a60
+[69.25] goyafb: method 5 -> 0
+[69.27] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[69.27] goyafb: method 9 -> 0
+[69.28] goyafb: method 6 in 3/0 out 0/0 s0=20 s1=80000000 s2=3e8
+[69.28] goyafb: method 6 -> 0
+[69.29] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.29] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.29] goyasurf: method 2 -> 0
+[69.29] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.29] goyasurf: method 3 -> 0
+[69.29] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.29] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.29] goyasurf: method 2 -> 0
+[69.29] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.29] goyasurf: method 3 -> 0
+[69.29] goyafb: method 4 in 0/0 out 1/0
+[69.29] goyafb: method 4 -> 0
+[69.29] goyafb: method 5 in 0/216 out 0/0 st=22,2,0,0,0,0,400,258,
+[69.29] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.29] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.29]          can't perform kext scan: no kext summarygoyafb: swap 34 pixels: 19200 of 19200 not black, xor 003ded5e, centre ff2b4a60
+[69.29] goyafb: method 5 -> 0
+[69.30] goyafb: method 6 in 3/0 out 0/0 s0=21 s1=80000000 s2=3e8
+[69.30] goyafb: method 6 -> 0
+[69.31] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.31] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.31] goyasurf: method 2 -> 0
+[69.31] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.31] goyasurf: method 3 -> 0
+[69.31] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.31] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.31] goyasurf: method 2 -> 0
+[69.31] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.31] goyasurf: method 3 -> 0
+[69.31] goyafb: method 4 in 0/0 out 1/0
+[69.31] goyafb: method 4 -> 0
+[69.31] goyafb: method 5 in 0/216 out 0/0 st=23,2,0,0,0,0,400,258,
+[69.31] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.31] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.31]          can't perform kext scan: no kext summarygoyafb: swap 35 pixels: 19200 of 19200 not black, xor 003ded5e, centre ff2b4a60
+[69.31] goyafb: method 5 -> 0
+[69.32] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[69.32] goyafb: method 9 -> 0
+[69.32] goyafb: method 6 in 3/0 out 0/0 s0=22 s1=80000000 s2=3e8
+[69.32] goyafb: method 6 -> 0
+[69.33] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[69.33] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.33] goyasurf: method 2 -> 0
+[69.33] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[69.33] goyasurf: method 3 -> 0
+[69.33] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[69.33] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[69.33] goyasurf: method 2 -> 0
+[69.33] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[69.33] goyasurf: method 3 -> 0
+[69.33] goyafb: method 4 in 0/0 out 1/0
+[69.33] goyafb: method 4 -> 0
+[69.33] goyafb: method 5 in 0/216 out 0/0 st=24,2,0,0,0,0,400,258,
+[69.33] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[69.33] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[69.33]          can't perform kext scan: no kext summarygoyafb: swap 36 pixels: 19200 of 19200 not black, xor 003ded5e, centre ff2b4a60
+[69.33] goyafb: method 5 -> 0
+[70.61] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[70.61] goyafb: method 9 -> 0
+[70.64] goyafb: method 6 in 3/0 out 0/0 s0=23 s1=80000000 s2=3e8
+[70.64] goyafb: method 6 -> 0
+[70.64] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.64] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.64] goyasurf: method 2 -> 0
+[70.64] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.64] goyasurf: method 3 -> 0
+[70.64] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.64] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.64] goyasurf: method 2 -> 0
+[70.64] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.64] goyasurf: method 3 -> 0
+[70.64] goyafb: method 4 in 0/0 out 1/0
+[70.64] goyafb: method 4 -> 0
+[70.64] goyafb: method 5 in 0/216 out 0/0 st=25,1,0,0,0,0,400,258,
+[70.64] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.64] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.64]          can't perform kext scan: no kext summarygoyafb: swap 37 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[70.65] goyafb: method 5 -> 0
+[70.66] goyafb: method 6 in 3/0 out 0/0 s0=24 s1=80000000 s2=3e8
+[70.66] goyafb: method 6 -> 0
+[70.66] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.66] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.66] goyasurf: method 2 -> 0
+[70.66] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.66] goyasurf: method 3 -> 0
+[70.66] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.66] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.66] goyasurf: method 2 -> 0
+[70.66] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.66] goyasurf: method 3 -> 0
+[70.66] goyafb: method 4 in 0/0 out 1/0
+[70.66] goyafb: method 4 -> 0
+[70.66] goyafb: method 5 in 0/216 out 0/0 st=26,1,0,0,0,0,400,258,
+[70.66] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.66] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.66]          can't perform kext scan: no kext summarygoyafb: swap 38 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[70.66] goyafb: method 5 -> 0
+[70.68] goyafb: method 6 in 3/0 out 0/0 s0=25 s1=80000000 s2=3e8
+[70.68] goyafb: method 6 -> 0
+[70.68] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.68] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.68] goyasurf: method 2 -> 0
+[70.68] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.68] goyasurf: method 3 -> 0
+[70.68] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.68] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.68] goyasurf: method 2 -> 0
+[70.68] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.68] goyasurf: method 3 -> 0
+[70.68] goyafb: method 4 in 0/0 out 1/0
+[70.68] goyafb: method 4 -> 0
+[70.68] goyafb: method 5 in 0/216 out 0/0 st=27,2,0,0,0,0,400,258,
+[70.68] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.68] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.68]          can't perform kext scan: no kext summarygoyafb: swap 39 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[70.68] goyafb: method 5 -> 0
+[70.70] goyafb: method 6 in 3/0 out 0/0 s0=26 s1=80000000 s2=3e8
+[70.70] goyafb: method 6 -> 0
+[70.70] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.70] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.70] goyasurf: method 2 -> 0
+[70.70] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.70] goyasurf: method 3 -> 0
+[70.70] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.70] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.70] goyasurf: method 2 -> 0
+[70.70] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.70] goyasurf: method 3 -> 0
+[70.70] goyafb: method 4 in 0/0 out 1/0
+[70.70] goyafb: method 4 -> 0
+[70.70] goyafb: method 5 in 0/216 out 0/0 st=28,2,0,0,0,0,400,258,
+[70.70] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.70] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.70]          can't perform kext scan: no kext summarygoyafb: swap 40 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[70.70] goyafb: method 5 -> 0
+[70.72] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[70.72] goyafb: method 9 -> 0
+[70.72] goyafb: method 6 in 3/0 out 0/0 s0=27 s1=80000000 s2=3e8
+[70.72] goyafb: method 6 -> 0
+[70.72] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.72] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.72] goyasurf: method 2 -> 0
+[70.72] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.72] goyasurf: method 3 -> 0
+[70.72] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.72] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.72] goyasurf: method 2 -> 0
+[70.72] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.72] goyasurf: method 3 -> 0
+[70.72] goyafb: method 4 in 0/0 out 1/0
+[70.72] goyafb: method 4 -> 0
+[70.72] goyafb: method 5 in 0/216 out 0/0 st=29,2,0,0,0,0,400,258,
+[70.72] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.72] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.72]          can't perform kext scan: no kext summarygoyafb: swap 41 pixels: 19200 of 19200 not black, xor 0036ade0, centre ff2b4a60
+[70.72] goyafb: method 5 -> 0
+[70.73] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[70.73] goyafb: method 9 -> 0
+[70.75] goyafb: method 6 in 3/0 out 0/0 s0=28 s1=80000000 s2=3e8
+[70.75] goyafb: method 6 -> 0
+[70.75] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.75] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.75] goyasurf: method 2 -> 0
+[70.75] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.75] goyasurf: method 3 -> 0
+[70.75] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.75] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.75] goyasurf: method 2 -> 0
+[70.75] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.75] goyasurf: method 3 -> 0
+[70.75] goyafb: method 4 in 0/0 out 1/0
+[70.75] goyafb: method 4 -> 0
+[70.75] goyafb: method 5 in 0/216 out 0/0 st=2a,1,0,0,0,0,400,258,
+[70.75] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.75] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.75]          can't perform kext scan: no kext summarygoyafb: swap 42 pixels: 19200 of 19200 not black, xor 00e53ed9, centre ff2b4a60
+[70.76] goyafb: method 5 -> 0
+[70.77] goyafb: method 6 in 3/0 out 0/0 s0=29 s1=80000000 s2=3e8
+[70.77] goyafb: method 6 -> 0
+[70.77] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.77] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.77] goyasurf: method 2 -> 0
+[70.77] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.77] goyasurf: method 3 -> 0
+[70.77] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.77] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.77] goyasurf: method 2 -> 0
+[70.77] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.77] goyasurf: method 3 -> 0
+[70.77] goyafb: method 4 in 0/0 out 1/0
+[70.77] goyafb: method 4 -> 0
+[70.77] goyafb: method 5 in 0/216 out 0/0 st=2b,1,0,0,0,0,400,258,
+[70.77] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.77] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.77]          can't perform kext scan: no kext summarygoyafb: swap 43 pixels: 19200 of 19200 not black, xor 00e53ed9, centre ff2b4a60
+[70.77] goyafb: method 5 -> 0
+[70.79] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[70.79] goyafb: method 9 -> 0
+[70.79] goyafb: method 6 in 3/0 out 0/0 s0=2a s1=80000000 s2=3e8
+[70.79] goyafb: method 6 -> 0
+[70.79] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.79] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.79] goyasurf: method 2 -> 0
+[70.79] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.79] goyasurf: method 3 -> 0
+[70.79] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.79] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.79] goyasurf: method 2 -> 0
+[70.79] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.79] goyasurf: method 3 -> 0
+[70.79] goyafb: method 4 in 0/0 out 1/0
+[70.79] goyafb: method 4 -> 0
+[70.79] goyafb: method 5 in 0/216 out 0/0 st=2c,1,0,0,0,0,400,258,
+[70.79] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.79] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.79]          can't perform kext scan: no kext summarygoyafb: swap 44 pixels: 19200 of 19200 not black, xor 00e53ed9, centre ff2b4a60
+[70.79] goyafb: method 5 -> 0
+[70.80] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[70.80] goyafb: method 9 -> 0
+[70.82] goyafb: method 6 in 3/0 out 0/0 s0=2b s1=80000000 s2=3e8
+[70.82] goyafb: method 6 -> 0
+[70.82] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.82] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.82] goyasurf: method 2 -> 0
+[70.82] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.82] goyasurf: method 3 -> 0
+[70.82] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.82] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.82] goyasurf: method 2 -> 0
+[70.82] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.82] goyasurf: method 3 -> 0
+[70.82] goyafb: method 4 in 0/0 out 1/0
+[70.82] goyafb: method 4 -> 0
+[70.82] goyafb: method 5 in 0/216 out 0/0 st=2d,2,0,0,0,0,400,258,
+[70.82] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.82] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.82]          can't perform kext scan: no kext summarygoyafb: swap 45 pixels: 19200 of 19200 not black, xor 00e53ed9, centre ff2b4a60
+[70.82] goyafb: method 5 -> 0
+[70.84] goyafb: method 6 in 3/0 out 0/0 s0=2c s1=80000000 s2=3e8
+[70.84] goyafb: method 6 -> 0
+[70.84] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.84] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.84] goyasurf: method 2 -> 0
+[70.84] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.84] goyasurf: method 3 -> 0
+[70.84] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.84] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.84] goyasurf: method 2 -> 0
+[70.84] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.84] goyasurf: method 3 -> 0
+[70.84] goyafb: method 4 in 0/0 out 1/0
+[70.84] goyafb: method 4 -> 0
+[70.84] goyafb: method 5 in 0/216 out 0/0 st=2e,2,0,0,0,0,400,258,
+[70.84] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.84] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.84]          can't perform kext scan: no kext summarygoyafb: swap 46 pixels: 19200 of 19200 not black, xor 00e53ed9, centre ff2b4a60
+[70.84] goyafb: method 5 -> 0
+[70.86] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[70.86] goyafb: method 9 -> 0
+[70.86] goyafb: method 6 in 3/0 out 0/0 s0=2d s1=80000000 s2=3e8
+[70.86] goyafb: method 6 -> 0
+[70.86] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.86] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.86] goyasurf: method 2 -> 0
+[70.86] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.86] goyasurf: method 3 -> 0
+[70.86] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.86] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.86] goyasurf: method 2 -> 0
+[70.86] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.86] goyasurf: method 3 -> 0
+[70.86] goyafb: method 4 in 0/0 out 1/0
+[70.86] goyafb: method 4 -> 0
+[70.86] goyafb: method 5 in 0/216 out 0/0 st=2f,2,0,0,0,0,400,258,
+[70.86] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.86] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.86]          can't perform kext scan: no kext summarygoyafb: swap 47 pixels: 19200 of 19200 not black, xor 00e53ed9, centre ff2b4a60
+[70.86] goyafb: method 5 -> 0
+[70.87] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[70.87] goyafb: method 9 -> 0
+[70.89] goyafb: method 6 in 3/0 out 0/0 s0=2e s1=80000000 s2=3e8
+[70.89] goyafb: method 6 -> 0
+[70.89] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.89] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.89] goyasurf: method 2 -> 0
+[70.89] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.89] goyasurf: method 3 -> 0
+[70.89] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.89] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.89] goyasurf: method 2 -> 0
+[70.89] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.89] goyasurf: method 3 -> 0
+[70.89] goyafb: method 4 in 0/0 out 1/0
+[70.89] goyafb: method 4 -> 0
+[70.89] goyafb: method 5 in 0/216 out 0/0 st=30,1,0,0,0,0,400,258,
+[70.89] IOMemoryMap::getVirtualAddress(0x806efb58d68f2000) called on 64b map; use ::getAddress()
+[70.89] Backtrace 0x80587c55 0x80587aed 0x8053d19b 0x800fb0cb 0x80034eef 0x80019d05 0x8002a435
+[70.89]          can't perform kext scan: no kext summarygoyafb: swap 48 pixels: 19200 of 19200 not black, xor 0098b02b, centre ff2b4a60
+[70.90] goyafb: method 5 -> 0
+[70.91] goyafb: method 6 in 3/0 out 0/0 s0=2f s1=80000000 s2=3e8
+[70.91] goyafb: method 6 -> 0
+[70.91] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.91] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.91] goyasurf: method 2 -> 0
+[70.91] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.91] goyasurf: method 3 -> 0
+[70.91] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.91] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.91] goyasurf: method 2 -> 0
+[70.91] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.91] goyasurf: method 3 -> 0
+[70.91] goyafb: method 4 in 0/0 out 1/0
+[70.91] goyafb: method 4 -> 0
+[70.91] goyafb: method 5 in 0/216 out 0/0 st=31,1,0,0,0,0,400,258,
+[70.91] goyafb: method 5 -> 0
+[70.93] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[70.93] goyafb: method 9 -> 0
+[70.93] goyafb: method 6 in 3/0 out 0/0 s0=30 s1=80000000 s2=3e8
+[70.93] goyafb: method 6 -> 0
+[70.93] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[70.93] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.93] goyasurf: method 2 -> 0
+[70.93] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[70.93] goyasurf: method 3 -> 0
+[70.93] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[70.93] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[70.93] goyasurf: method 2 -> 0
+[70.93] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[70.93] goyasurf: method 3 -> 0
+[70.93] goyafb: method 4 in 0/0 out 1/0
+[70.93] goyafb: method 4 -> 0
+[70.93] goyafb: method 5 in 0/216 out 0/0 st=32,1,0,0,0,0,400,258,
+[70.93] goyafb: method 5 -> 0
+[70.93] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[70.93] goyafb: method 9 -> 0
+[70.96] goyafb: method 6 in 3/0 out 0/0 s0=31 s1=80000000 s2=3e8
+[70.96] goyafb: method 6 -> 0
+[70.96] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.96] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.96] goyasurf: method 2 -> 0
+[70.96] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.96] goyasurf: method 3 -> 0
+[70.96] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.96] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.96] goyasurf: method 2 -> 0
+[70.96] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.96] goyasurf: method 3 -> 0
+[70.96] goyafb: method 4 in 0/0 out 1/0
+[70.96] goyafb: method 4 -> 0
+[70.96] goyafb: method 5 in 0/216 out 0/0 st=33,2,0,0,0,0,400,258,
+[70.96] goyafb: method 5 -> 0
+[70.98] goyafb: method 6 in 3/0 out 0/0 s0=32 s1=80000000 s2=3e8
+[70.98] goyafb: method 6 -> 0
+[70.98] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[70.98] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.98] goyasurf: method 2 -> 0
+[70.98] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[70.98] goyasurf: method 3 -> 0
+[70.98] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[70.98] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[70.98] goyasurf: method 2 -> 0
+[70.98] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[70.98] goyasurf: method 3 -> 0
+[70.98] goyafb: method 4 in 0/0 out 1/0
+[70.98] goyafb: method 4 -> 0
+[70.98] goyafb: method 5 in 0/216 out 0/0 st=34,2,0,0,0,0,400,258,
+[70.98] goyafb: method 5 -> 0
+[71.00] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.00] goyafb: method 9 -> 0
+[71.00] goyafb: method 6 in 3/0 out 0/0 s0=33 s1=80000000 s2=3e8
+[71.00] goyafb: method 6 -> 0
+[71.00] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.00] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.00] goyasurf: method 2 -> 0
+[71.00] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.00] goyasurf: method 3 -> 0
+[71.00] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.00] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.00] goyasurf: method 2 -> 0
+[71.00] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.00] goyasurf: method 3 -> 0
+[71.00] goyafb: method 4 in 0/0 out 1/0
+[71.00] goyafb: method 4 -> 0
+[71.00] goyafb: method 5 in 0/216 out 0/0 st=35,2,0,0,0,0,400,258,
+[71.00] goyafb: method 5 -> 0
+[71.00] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.00] goyafb: method 9 -> 0
+[71.03] goyafb: method 6 in 3/0 out 0/0 s0=34 s1=80000000 s2=3e8
+[71.03] goyafb: method 6 -> 0
+[71.03] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.03] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.03] goyasurf: method 2 -> 0
+[71.03] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.03] goyasurf: method 3 -> 0
+[71.03] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.03] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.03] goyasurf: method 2 -> 0
+[71.03] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.03] goyasurf: method 3 -> 0
+[71.03] goyafb: method 4 in 0/0 out 1/0
+[71.03] goyafb: method 4 -> 0
+[71.03] goyafb: method 5 in 0/216 out 0/0 st=36,1,0,0,0,0,400,258,
+[71.03] goyafb: method 5 -> 0
+[71.05] goyafb: method 6 in 3/0 out 0/0 s0=35 s1=80000000 s2=3e8
+[71.05] goyafb: method 6 -> 0
+[71.05] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.05] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.05] goyasurf: method 2 -> 0
+[71.05] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.05] goyasurf: method 3 -> 0
+[71.05] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.05] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.05] goyasurf: method 2 -> 0
+[71.05] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.05] goyasurf: method 3 -> 0
+[71.05] goyafb: method 4 in 0/0 out 1/0
+[71.05] goyafb: method 4 -> 0
+[71.05] goyafb: method 5 in 0/216 out 0/0 st=37,1,0,0,0,0,400,258,
+[71.05] goyafb: method 5 -> 0
+[71.07] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.07] goyafb: method 9 -> 0
+[71.07] goyafb: method 6 in 3/0 out 0/0 s0=36 s1=80000000 s2=3e8
+[71.07] goyafb: method 6 -> 0
+[71.07] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.07] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.07] goyasurf: method 2 -> 0
+[71.07] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.07] goyasurf: method 3 -> 0
+[71.07] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.07] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.07] goyasurf: method 2 -> 0
+[71.07] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.07] goyasurf: method 3 -> 0
+[71.07] goyafb: method 4 in 0/0 out 1/0
+[71.07] goyafb: method 4 -> 0
+[71.07] goyafb: method 5 in 0/216 out 0/0 st=38,1,0,0,0,0,400,258,
+[71.07] goyafb: method 5 -> 0
+[71.07] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.07] goyafb: method 9 -> 0
+[71.10] goyafb: method 6 in 3/0 out 0/0 s0=37 s1=80000000 s2=3e8
+[71.10] goyafb: method 6 -> 0
+[71.10] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.10] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.10] goyasurf: method 2 -> 0
+[71.10] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.10] goyasurf: method 3 -> 0
+[71.10] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.10] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.10] goyasurf: method 2 -> 0
+[71.10] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.10] goyasurf: method 3 -> 0
+[71.10] goyafb: method 4 in 0/0 out 1/0
+[71.10] goyafb: method 4 -> 0
+[71.10] goyafb: method 5 in 0/216 out 0/0 st=39,2,0,0,0,0,400,258,
+[71.10] goyafb: method 5 -> 0
+[71.12] goyafb: method 6 in 3/0 out 0/0 s0=38 s1=80000000 s2=3e8
+[71.12] goyafb: method 6 -> 0
+[71.12] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.12] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.12] goyasurf: method 2 -> 0
+[71.12] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.12] goyasurf: method 3 -> 0
+[71.12] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.12] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.12] goyasurf: method 2 -> 0
+[71.12] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.12] goyasurf: method 3 -> 0
+[71.12] goyafb: method 4 in 0/0 out 1/0
+[71.12] goyafb: method 4 -> 0
+[71.12] goyafb: method 5 in 0/216 out 0/0 st=3a,2,0,0,0,0,400,258,
+[71.12] goyafb: method 5 -> 0
+[71.14] goyafb: method 6 in 3/0 out 0/0 s0=39 s1=80000000 s2=3e8
+[71.14] goyafb: method 6 -> 0
+[71.14] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.14] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.14] goyasurf: method 2 -> 0
+[71.14] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.14] goyasurf: method 3 -> 0
+[71.14] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.14] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.14] goyasurf: method 2 -> 0
+[71.14] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.14] goyasurf: method 3 -> 0
+[71.14] goyafb: method 4 in 0/0 out 1/0
+[71.14] goyafb: method 4 -> 0
+[71.14] goyafb: method 5 in 0/216 out 0/0 st=3b,1,0,0,0,0,400,258,
+[71.14] goyafb: method 5 -> 0
+[71.16] goyafb: method 6 in 3/0 out 0/0 s0=3a s1=80000000 s2=3e8
+[71.16] goyafb: method 6 -> 0
+[71.16] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.16] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.16] goyasurf: method 2 -> 0
+[71.16] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.16] goyasurf: method 3 -> 0
+[71.16] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.16] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.16] goyasurf: method 2 -> 0
+[71.16] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.16] goyasurf: method 3 -> 0
+[71.16] goyafb: method 4 in 0/0 out 1/0
+[71.16] goyafb: method 4 -> 0
+[71.16] goyafb: method 5 in 0/216 out 0/0 st=3c,1,0,0,0,0,400,258,
+[71.16] goyafb: method 5 -> 0
+[71.18] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.18] goyafb: method 9 -> 0
+[71.18] goyafb: method 6 in 3/0 out 0/0 s0=3b s1=80000000 s2=3e8
+[71.18] goyafb: method 6 -> 0
+[71.18] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.18] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.18] goyasurf: method 2 -> 0
+[71.18] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.18] goyasurf: method 3 -> 0
+[71.18] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.18] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.18] goyasurf: method 2 -> 0
+[71.18] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.18] goyasurf: method 3 -> 0
+[71.18] goyafb: method 4 in 0/0 out 1/0
+[71.18] goyafb: method 4 -> 0
+[71.18] goyafb: method 5 in 0/216 out 0/0 st=3d,1,0,0,0,0,400,258,
+[71.18] goyafb: method 5 -> 0
+[71.20] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.20] goyafb: method 9 -> 0
+[71.23] goyafb: method 6 in 3/0 out 0/0 s0=3c s1=80000000 s2=3e8
+[71.23] goyafb: method 6 -> 0
+[71.23] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.23] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.23] goyasurf: method 2 -> 0
+[71.23] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.23] goyasurf: method 3 -> 0
+[71.23] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.23] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.23] goyasurf: method 2 -> 0
+[71.23] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.23] goyasurf: method 3 -> 0
+[71.23] goyafb: method 4 in 0/0 out 1/0
+[71.23] goyafb: method 4 -> 0
+[71.23] goyafb: method 5 in 0/216 out 0/0 st=3e,2,0,0,0,0,400,258,
+[71.23] goyafb: method 5 -> 0
+[71.25] goyafb: method 6 in 3/0 out 0/0 s0=3d s1=80000000 s2=3e8
+[71.25] goyafb: method 6 -> 0
+[71.25] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.25] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.25] goyasurf: method 2 -> 0
+[71.25] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.25] goyasurf: method 3 -> 0
+[71.25] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.25] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.25] goyasurf: method 2 -> 0
+[71.25] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.25] goyasurf: method 3 -> 0
+[71.25] goyafb: method 4 in 0/0 out 1/0
+[71.25] goyafb: method 4 -> 0
+[71.25] goyafb: method 5 in 0/216 out 0/0 st=3f,2,0,0,0,0,400,258,
+[71.25] goyafb: method 5 -> 0
+[71.27] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.27] goyafb: method 9 -> 0
+[71.27] goyafb: method 6 in 3/0 out 0/0 s0=3e s1=80000000 s2=3e8
+[71.27] goyafb: method 6 -> 0
+[71.27] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.27] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.27] goyasurf: method 2 -> 0
+[71.27] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.27] goyasurf: method 3 -> 0
+[71.27] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.27] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.27] goyasurf: method 2 -> 0
+[71.27] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.27] goyasurf: method 3 -> 0
+[71.27] goyafb: method 4 in 0/0 out 1/0
+[71.27] goyafb: method 4 -> 0
+[71.27] goyafb: method 5 in 0/216 out 0/0 st=40,2,0,0,0,0,400,258,
+[71.27] goyafb: method 5 -> 0
+[71.27] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.27] goyafb: method 9 -> 0
+[71.30] goyafb: method 6 in 3/0 out 0/0 s0=3f s1=80000000 s2=3e8
+[71.30] goyafb: method 6 -> 0
+[71.30] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.30] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.30] goyasurf: method 2 -> 0
+[71.30] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.30] goyasurf: method 3 -> 0
+[71.30] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.30] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.30] goyasurf: method 2 -> 0
+[71.30] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.30] goyasurf: method 3 -> 0
+[71.30] goyafb: method 4 in 0/0 out 1/0
+[71.30] goyafb: method 4 -> 0
+[71.30] goyafb: method 5 in 0/216 out 0/0 st=41,1,0,0,0,0,400,258,
+[71.30] goyafb: method 5 -> 0
+[71.32] goyafb: method 6 in 3/0 out 0/0 s0=40 s1=80000000 s2=3e8
+[71.32] goyafb: method 6 -> 0
+[71.32] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.32] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.32] goyasurf: method 2 -> 0
+[71.32] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.32] goyasurf: method 3 -> 0
+[71.32] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.32] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.32] goyasurf: method 2 -> 0
+[71.32] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.32] goyasurf: method 3 -> 0
+[71.32] goyafb: method 4 in 0/0 out 1/0
+[71.32] goyafb: method 4 -> 0
+[71.32] goyafb: method 5 in 0/216 out 0/0 st=42,1,0,0,0,0,400,258,
+[71.32] goyafb: method 5 -> 0
+[71.34] goyafb: method 6 in 3/0 out 0/0 s0=41 s1=80000000 s2=3e8
+[71.34] goyafb: method 6 -> 0
+[71.34] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.34] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.34] goyasurf: method 2 -> 0
+[71.34] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.34] goyasurf: method 3 -> 0
+[71.34] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.34] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.34] goyasurf: method 2 -> 0
+[71.34] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.34] goyasurf: method 3 -> 0
+[71.34] goyafb: method 4 in 0/0 out 1/0
+[71.34] goyafb: method 4 -> 0
+[71.34] goyafb: method 5 in 0/216 out 0/0 st=43,2,0,0,0,0,400,258,
+[71.34] goyafb: method 5 -> 0
+[71.36] goyafb: method 6 in 3/0 out 0/0 s0=42 s1=80000000 s2=3e8
+[71.36] goyafb: method 6 -> 0
+[71.36] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.36] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.36] goyasurf: method 2 -> 0
+[71.36] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.36] goyasurf: method 3 -> 0
+[71.36] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.36] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.36] goyasurf: method 2 -> 0
+[71.36] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.36] goyasurf: method 3 -> 0
+[71.36] goyafb: method 4 in 0/0 out 1/0
+[71.36] goyafb: method 4 -> 0
+[71.36] goyafb: method 5 in 0/216 out 0/0 st=44,2,0,0,0,0,400,258,
+[71.36] goyafb: method 5 -> 0
+[71.38] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.38] goyafb: method 9 -> 0
+[71.38] goyafb: method 6 in 3/0 out 0/0 s0=43 s1=80000000 s2=3e8
+[71.38] goyafb: method 6 -> 0
+[71.38] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.38] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.38] goyasurf: method 2 -> 0
+[71.38] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.38] goyasurf: method 3 -> 0
+[71.38] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.38] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.38] goyasurf: method 2 -> 0
+[71.38] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.38] goyasurf: method 3 -> 0
+[71.38] goyafb: method 4 in 0/0 out 1/0
+[71.38] goyafb: method 4 -> 0
+[71.38] goyafb: method 5 in 0/216 out 0/0 st=45,2,0,0,0,0,400,258,
+[71.38] goyafb: method 5 -> 0
+[71.40] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.40] goyafb: method 9 -> 0
+[71.43] goyafb: method 6 in 3/0 out 0/0 s0=44 s1=80000000 s2=3e8
+[71.43] goyafb: method 6 -> 0
+[71.43] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.43] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.43] goyasurf: method 2 -> 0
+[71.43] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.43] goyasurf: method 3 -> 0
+[71.43] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.43] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.43] goyasurf: method 2 -> 0
+[71.43] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.43] goyasurf: method 3 -> 0
+[71.43] goyafb: method 4 in 0/0 out 1/0
+[71.43] goyafb: method 4 -> 0
+[71.43] goyafb: method 5 in 0/216 out 0/0 st=46,1,0,0,0,0,400,258,
+[71.43] goyafb: method 5 -> 0
+[71.45] goyafb: method 6 in 3/0 out 0/0 s0=45 s1=80000000 s2=3e8
+[71.45] goyafb: method 6 -> 0
+[71.45] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.45] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.45] goyasurf: method 2 -> 0
+[71.45] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.45] goyasurf: method 3 -> 0
+[71.45] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.45] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.45] goyasurf: method 2 -> 0
+[71.45] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.45] goyasurf: method 3 -> 0
+[71.45] goyafb: method 4 in 0/0 out 1/0
+[71.45] goyafb: method 4 -> 0
+[71.45] goyafb: method 5 in 0/216 out 0/0 st=47,1,0,0,0,0,400,258,
+[71.45] goyafb: method 5 -> 0
+[71.47] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.47] goyafb: method 9 -> 0
+[71.47] goyafb: method 6 in 3/0 out 0/0 s0=46 s1=80000000 s2=3e8
+[71.47] goyafb: method 6 -> 0
+[71.47] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.47] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.47] goyasurf: method 2 -> 0
+[71.47] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.47] goyasurf: method 3 -> 0
+[71.47] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.47] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.47] goyasurf: method 2 -> 0
+[71.47] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.47] goyasurf: method 3 -> 0
+[71.47] goyafb: method 4 in 0/0 out 1/0
+[71.47] goyafb: method 4 -> 0
+[71.47] goyafb: method 5 in 0/216 out 0/0 st=48,1,0,0,0,0,400,258,
+[71.47] goyafb: method 5 -> 0
+[71.47] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.47] goyafb: method 9 -> 0
+[71.50] goyafb: method 6 in 3/0 out 0/0 s0=47 s1=80000000 s2=3e8
+[71.50] goyafb: method 6 -> 0
+[71.50] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.50] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.50] goyasurf: method 2 -> 0
+[71.50] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.50] goyasurf: method 3 -> 0
+[71.50] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.50] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.50] goyasurf: method 2 -> 0
+[71.50] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.50] goyasurf: method 3 -> 0
+[71.50] goyafb: method 4 in 0/0 out 1/0
+[71.50] goyafb: method 4 -> 0
+[71.50] goyafb: method 5 in 0/216 out 0/0 st=49,2,0,0,0,0,400,258,
+[71.50] goyafb: method 5 -> 0
+[71.52] goyafb: method 6 in 3/0 out 0/0 s0=48 s1=80000000 s2=3e8
+[71.52] goyafb: method 6 -> 0
+[71.52] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.52] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.52] goyasurf: method 2 -> 0
+[71.52] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.52] goyasurf: method 3 -> 0
+[71.52] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.52] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.52] goyasurf: method 2 -> 0
+[71.52] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.52] goyasurf: method 3 -> 0
+[71.52] goyafb: method 4 in 0/0 out 1/0
+[71.52] goyafb: method 4 -> 0
+[71.52] goyafb: method 5 in 0/216 out 0/0 st=4a,2,0,0,0,0,400,258,
+[71.52] goyafb: method 5 -> 0
+[71.54] goyafb: method 6 in 3/0 out 0/0 s0=49 s1=80000000 s2=3e8
+[71.54] goyafb: method 6 -> 0
+[71.54] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.54] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.54] goyasurf: method 2 -> 0
+[71.54] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.54] goyasurf: method 3 -> 0
+[71.54] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.54] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.54] goyasurf: method 2 -> 0
+[71.54] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.54] goyasurf: method 3 -> 0
+[71.54] goyafb: method 4 in 0/0 out 1/0
+[71.54] goyafb: method 4 -> 0
+[71.54] goyafb: method 5 in 0/216 out 0/0 st=4b,1,0,0,0,0,400,258,
+[71.54] goyafb: method 5 -> 0
+[71.56] goyafb: method 6 in 3/0 out 0/0 s0=4a s1=80000000 s2=3e8
+[71.56] goyafb: method 6 -> 0
+[71.56] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.56] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.56] goyasurf: method 2 -> 0
+[71.56] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.56] goyasurf: method 3 -> 0
+[71.56] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.56] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.56] goyasurf: method 2 -> 0
+[71.56] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.56] goyasurf: method 3 -> 0
+[71.56] goyafb: method 4 in 0/0 out 1/0
+[71.56] goyafb: method 4 -> 0
+[71.56] goyafb: method 5 in 0/216 out 0/0 st=4c,1,0,0,0,0,400,258,
+[71.56] goyafb: method 5 -> 0
+[71.58] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.58] goyafb: method 9 -> 0
+[71.58] goyafb: method 6 in 3/0 out 0/0 s0=4b s1=80000000 s2=3e8
+[71.58] goyafb: method 6 -> 0
+[71.58] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.58] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.58] goyasurf: method 2 -> 0
+[71.58] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.58] goyasurf: method 3 -> 0
+[71.58] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.58] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.58] goyasurf: method 2 -> 0
+[71.58] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.58] goyasurf: method 3 -> 0
+[71.58] goyafb: method 4 in 0/0 out 1/0
+[71.58] goyafb: method 4 -> 0
+[71.58] goyafb: method 5 in 0/216 out 0/0 st=4d,1,0,0,0,0,400,258,
+[71.58] goyafb: method 5 -> 0
+[71.60] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.60] goyafb: method 9 -> 0
+[71.62] goyafb: method 6 in 3/0 out 0/0 s0=4c s1=80000000 s2=3e8
+[71.62] goyafb: method 6 -> 0
+[71.62] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.62] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.62] goyasurf: method 2 -> 0
+[71.62] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.62] goyasurf: method 3 -> 0
+[71.62] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.62] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.62] goyasurf: method 2 -> 0
+[71.62] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.62] goyasurf: method 3 -> 0
+[71.62] goyafb: method 4 in 0/0 out 1/0
+[71.62] goyafb: method 4 -> 0
+[71.62] goyafb: method 5 in 0/216 out 0/0 st=4e,2,0,0,0,0,400,258,
+[71.62] goyafb: method 5 -> 0
+[71.64] goyafb: method 6 in 3/0 out 0/0 s0=4d s1=80000000 s2=3e8
+[71.64] goyafb: method 6 -> 0
+[71.64] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.64] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.64] goyasurf: method 2 -> 0
+[71.64] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.64] goyasurf: method 3 -> 0
+[71.64] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.64] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.64] goyasurf: method 2 -> 0
+[71.64] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.64] goyasurf: method 3 -> 0
+[71.64] goyafb: method 4 in 0/0 out 1/0
+[71.64] goyafb: method 4 -> 0
+[71.64] goyafb: method 5 in 0/216 out 0/0 st=4f,2,0,0,0,0,400,258,
+[71.64] goyafb: method 5 -> 0
+[71.66] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.66] goyafb: method 9 -> 0
+[71.66] goyafb: method 6 in 3/0 out 0/0 s0=4e s1=80000000 s2=3e8
+[71.66] goyafb: method 6 -> 0
+[71.66] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.66] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.66] goyasurf: method 2 -> 0
+[71.66] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.66] goyasurf: method 3 -> 0
+[71.66] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.66] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.66] goyasurf: method 2 -> 0
+[71.66] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.66] goyasurf: method 3 -> 0
+[71.66] goyafb: method 4 in 0/0 out 1/0
+[71.66] goyafb: method 4 -> 0
+[71.66] goyafb: method 5 in 0/216 out 0/0 st=50,2,0,0,0,0,400,258,
+[71.66] goyafb: method 5 -> 0
+[71.67] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.67] goyafb: method 9 -> 0
+[71.69] goyafb: method 6 in 3/0 out 0/0 s0=4f s1=80000000 s2=3e8
+[71.69] goyafb: method 6 -> 0
+[71.69] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.69] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.69] goyasurf: method 2 -> 0
+[71.69] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.69] goyasurf: method 3 -> 0
+[71.69] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.69] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.69] goyasurf: method 2 -> 0
+[71.69] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.69] goyasurf: method 3 -> 0
+[71.69] goyafb: method 4 in 0/0 out 1/0
+[71.69] goyafb: method 4 -> 0
+[71.69] goyafb: method 5 in 0/216 out 0/0 st=51,1,0,0,0,0,400,258,
+[71.69] goyafb: method 5 -> 0
+[71.71] goyafb: method 6 in 3/0 out 0/0 s0=50 s1=80000000 s2=3e8
+[71.71] goyafb: method 6 -> 0
+[71.71] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.71] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.71] goyasurf: method 2 -> 0
+[71.71] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.71] goyasurf: method 3 -> 0
+[71.71] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.71] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.71] goyasurf: method 2 -> 0
+[71.71] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.71] goyasurf: method 3 -> 0
+[71.71] goyafb: method 4 in 0/0 out 1/0
+[71.71] goyafb: method 4 -> 0
+[71.71] goyafb: method 5 in 0/216 out 0/0 st=52,1,0,0,0,0,400,258,
+[71.71] goyafb: method 5 -> 0
+[71.73] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.73] goyafb: method 9 -> 0
+[71.73] goyafb: method 6 in 3/0 out 0/0 s0=51 s1=80000000 s2=3e8
+[71.73] goyafb: method 6 -> 0
+[71.73] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.73] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.73] goyasurf: method 2 -> 0
+[71.73] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.73] goyasurf: method 3 -> 0
+[71.73] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.73] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.73] goyasurf: method 2 -> 0
+[71.73] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.73] goyasurf: method 3 -> 0
+[71.73] goyafb: method 4 in 0/0 out 1/0
+[71.73] goyafb: method 4 -> 0
+[71.73] goyafb: method 5 in 0/216 out 0/0 st=53,1,0,0,0,0,400,258,
+[71.73] goyafb: method 5 -> 0
+[71.73] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.73] goyafb: method 9 -> 0
+[71.76] goyafb: method 6 in 3/0 out 0/0 s0=52 s1=80000000 s2=3e8
+[71.76] goyafb: method 6 -> 0
+[71.76] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.76] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.76] goyasurf: method 2 -> 0
+[71.76] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.76] goyasurf: method 3 -> 0
+[71.76] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.76] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.76] goyasurf: method 2 -> 0
+[71.76] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.76] goyasurf: method 3 -> 0
+[71.76] goyafb: method 4 in 0/0 out 1/0
+[71.76] goyafb: method 4 -> 0
+[71.76] goyafb: method 5 in 0/216 out 0/0 st=54,2,0,0,0,0,400,258,
+[71.76] goyafb: method 5 -> 0
+[71.78] goyafb: method 6 in 3/0 out 0/0 s0=53 s1=80000000 s2=3e8
+[71.78] goyafb: method 6 -> 0
+[71.78] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.78] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.78] goyasurf: method 2 -> 0
+[71.78] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.78] goyasurf: method 3 -> 0
+[71.78] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.78] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.78] goyasurf: method 2 -> 0
+[71.78] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.78] goyasurf: method 3 -> 0
+[71.78] goyafb: method 4 in 0/0 out 1/0
+[71.78] goyafb: method 4 -> 0
+[71.78] goyafb: method 5 in 0/216 out 0/0 st=55,2,0,0,0,0,400,258,
+[71.78] goyafb: method 5 -> 0
+[71.80] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.80] goyafb: method 9 -> 0
+[71.80] goyafb: method 6 in 3/0 out 0/0 s0=54 s1=80000000 s2=3e8
+[71.80] goyafb: method 6 -> 0
+[71.80] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.80] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.80] goyasurf: method 2 -> 0
+[71.80] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.80] goyasurf: method 3 -> 0
+[71.80] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.80] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.80] goyasurf: method 2 -> 0
+[71.80] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.80] goyasurf: method 3 -> 0
+[71.80] goyafb: method 4 in 0/0 out 1/0
+[71.80] goyafb: method 4 -> 0
+[71.80] goyafb: method 5 in 0/216 out 0/0 st=56,2,0,0,0,0,400,258,
+[71.80] goyafb: method 5 -> 0
+[71.80] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.80] goyafb: method 9 -> 0
+[71.83] goyafb: method 6 in 3/0 out 0/0 s0=55 s1=80000000 s2=3e8
+[71.83] goyafb: method 6 -> 0
+[71.83] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.83] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.83] goyasurf: method 2 -> 0
+[71.83] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.83] goyasurf: method 3 -> 0
+[71.83] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.83] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.83] goyasurf: method 2 -> 0
+[71.83] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.83] goyasurf: method 3 -> 0
+[71.83] goyafb: method 4 in 0/0 out 1/0
+[71.83] goyafb: method 4 -> 0
+[71.83] goyafb: method 5 in 0/216 out 0/0 st=57,1,0,0,0,0,400,258,
+[71.83] goyafb: method 5 -> 0
+[71.85] goyafb: method 6 in 3/0 out 0/0 s0=56 s1=80000000 s2=3e8
+[71.85] goyafb: method 6 -> 0
+[71.85] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.85] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.85] goyasurf: method 2 -> 0
+[71.85] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.85] goyasurf: method 3 -> 0
+[71.85] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.85] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.85] goyasurf: method 2 -> 0
+[71.85] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.85] goyasurf: method 3 -> 0
+[71.85] goyafb: method 4 in 0/0 out 1/0
+[71.85] goyafb: method 4 -> 0
+[71.85] goyafb: method 5 in 0/216 out 0/0 st=58,1,0,0,0,0,400,258,
+[71.85] goyafb: method 5 -> 0
+[71.87] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.87] goyafb: method 9 -> 0
+[71.87] goyafb: method 6 in 3/0 out 0/0 s0=57 s1=80000000 s2=3e8
+[71.87] goyafb: method 6 -> 0
+[71.87] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.87] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.87] goyasurf: method 2 -> 0
+[71.87] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.87] goyasurf: method 3 -> 0
+[71.87] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.87] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.87] goyasurf: method 2 -> 0
+[71.87] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.87] goyasurf: method 3 -> 0
+[71.87] goyafb: method 4 in 0/0 out 1/0
+[71.87] goyafb: method 4 -> 0
+[71.87] goyafb: method 5 in 0/216 out 0/0 st=59,1,0,0,0,0,400,258,
+[71.87] goyafb: method 5 -> 0
+[71.87] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[71.87] goyafb: method 9 -> 0
+[71.90] goyafb: method 6 in 3/0 out 0/0 s0=58 s1=80000000 s2=3e8
+[71.90] goyafb: method 6 -> 0
+[71.90] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.90] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.90] goyasurf: method 2 -> 0
+[71.90] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.90] goyasurf: method 3 -> 0
+[71.90] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.90] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.90] goyasurf: method 2 -> 0
+[71.90] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.90] goyasurf: method 3 -> 0
+[71.90] goyafb: method 4 in 0/0 out 1/0
+[71.90] goyafb: method 4 -> 0
+[71.90] goyafb: method 5 in 0/216 out 0/0 st=5a,2,0,0,0,0,400,258,
+[71.90] goyafb: method 5 -> 0
+[71.92] goyafb: method 6 in 3/0 out 0/0 s0=59 s1=80000000 s2=3e8
+[71.92] goyafb: method 6 -> 0
+[71.92] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[71.92] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.92] goyasurf: method 2 -> 0
+[71.92] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[71.92] goyasurf: method 3 -> 0
+[71.92] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[71.92] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[71.92] goyasurf: method 2 -> 0
+[71.92] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[71.92] goyasurf: method 3 -> 0
+[71.92] goyafb: method 4 in 0/0 out 1/0
+[71.92] goyafb: method 4 -> 0
+[71.92] goyafb: method 5 in 0/216 out 0/0 st=5b,2,0,0,0,0,400,258,
+[71.92] goyafb: method 5 -> 0
+[71.94] goyafb: method 6 in 3/0 out 0/0 s0=5a s1=80000000 s2=3e8
+[71.94] goyafb: method 6 -> 0
+[71.94] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.94] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.94] goyasurf: method 2 -> 0
+[71.94] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.94] goyasurf: method 3 -> 0
+[71.94] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.94] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.94] goyasurf: method 2 -> 0
+[71.94] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.94] goyasurf: method 3 -> 0
+[71.94] goyafb: method 4 in 0/0 out 1/0
+[71.94] goyafb: method 4 -> 0
+[71.94] goyafb: method 5 in 0/216 out 0/0 st=5c,1,0,0,0,0,400,258,
+[71.94] goyafb: method 5 -> 0
+[71.96] goyafb: method 6 in 3/0 out 0/0 s0=5b s1=80000000 s2=3e8
+[71.96] goyafb: method 6 -> 0
+[71.96] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.96] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.96] goyasurf: method 2 -> 0
+[71.96] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.96] goyasurf: method 3 -> 0
+[71.96] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.96] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.96] goyasurf: method 2 -> 0
+[71.96] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.96] goyasurf: method 3 -> 0
+[71.96] goyafb: method 4 in 0/0 out 1/0
+[71.96] goyafb: method 4 -> 0
+[71.96] goyafb: method 5 in 0/216 out 0/0 st=5d,1,0,0,0,0,400,258,
+[71.96] goyafb: method 5 -> 0
+[71.98] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[71.98] goyafb: method 9 -> 0
+[71.98] goyafb: method 6 in 3/0 out 0/0 s0=5c s1=80000000 s2=3e8
+[71.98] goyafb: method 6 -> 0
+[71.98] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[71.98] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.98] goyasurf: method 2 -> 0
+[71.98] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[71.98] goyasurf: method 3 -> 0
+[71.98] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[71.98] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[71.98] goyasurf: method 2 -> 0
+[71.98] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[71.98] goyasurf: method 3 -> 0
+[71.98] goyafb: method 4 in 0/0 out 1/0
+[71.98] goyafb: method 4 -> 0
+[71.98] goyafb: method 5 in 0/216 out 0/0 st=5e,1,0,0,0,0,400,258,
+[71.98] goyafb: method 5 -> 0
+[72.00] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[72.00] goyafb: method 9 -> 0
+[72.02] goyafb: method 6 in 3/0 out 0/0 s0=5d s1=80000000 s2=3e8
+[72.02] goyafb: method 6 -> 0
+[72.02] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.02] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.02] goyasurf: method 2 -> 0
+[72.02] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.02] goyasurf: method 3 -> 0
+[72.02] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.02] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.02] goyasurf: method 2 -> 0
+[72.02] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.02] goyasurf: method 3 -> 0
+[72.02] goyafb: method 4 in 0/0 out 1/0
+[72.02] goyafb: method 4 -> 0
+[72.02] goyafb: method 5 in 0/216 out 0/0 st=5f,2,0,0,0,0,400,258,
+[72.02] goyafb: method 5 -> 0
+[72.04] goyafb: method 6 in 3/0 out 0/0 s0=5e s1=80000000 s2=3e8
+[72.04] goyafb: method 6 -> 0
+[72.04] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.04] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.04] goyasurf: method 2 -> 0
+[72.04] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.04] goyasurf: method 3 -> 0
+[72.04] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.04] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.04] goyasurf: method 2 -> 0
+[72.04] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.04] goyasurf: method 3 -> 0
+[72.04] goyafb: method 4 in 0/0 out 1/0
+[72.04] goyafb: method 4 -> 0
+[72.04] goyafb: method 5 in 0/216 out 0/0 st=60,2,0,0,0,0,400,258,
+[72.04] goyafb: method 5 -> 0
+[72.06] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[72.06] goyafb: method 9 -> 0
+[72.06] goyafb: method 6 in 3/0 out 0/0 s0=5f s1=80000000 s2=3e8
+[72.06] goyafb: method 6 -> 0
+[72.06] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.06] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.06] goyasurf: method 2 -> 0
+[72.06] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.06] goyasurf: method 3 -> 0
+[72.06] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.06] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.06] goyasurf: method 2 -> 0
+[72.06] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.06] goyasurf: method 3 -> 0
+[72.06] goyafb: method 4 in 0/0 out 1/0
+[72.06] goyafb: method 4 -> 0
+[72.06] goyafb: method 5 in 0/216 out 0/0 st=61,2,0,0,0,0,400,258,
+[72.06] goyafb: method 5 -> 0
+[72.07] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[72.07] goyafb: method 9 -> 0
+[72.09] goyafb: method 6 in 3/0 out 0/0 s0=60 s1=80000000 s2=3e8
+[72.09] goyafb: method 6 -> 0
+[72.09] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.09] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.09] goyasurf: method 2 -> 0
+[72.09] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.09] goyasurf: method 3 -> 0
+[72.09] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.09] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.09] goyasurf: method 2 -> 0
+[72.09] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.09] goyasurf: method 3 -> 0
+[72.09] goyafb: method 4 in 0/0 out 1/0
+[72.09] goyafb: method 4 -> 0
+[72.09] goyafb: method 5 in 0/216 out 0/0 st=62,1,0,0,0,0,400,258,
+[72.09] goyafb: method 5 -> 0
+[72.11] goyafb: method 6 in 3/0 out 0/0 s0=61 s1=80000000 s2=3e8
+[72.11] goyafb: method 6 -> 0
+[72.11] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.11] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.11] goyasurf: method 2 -> 0
+[72.11] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.11] goyasurf: method 3 -> 0
+[72.11] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.11] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.11] goyasurf: method 2 -> 0
+[72.11] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.11] goyasurf: method 3 -> 0
+[72.11] goyafb: method 4 in 0/0 out 1/0
+[72.11] goyafb: method 4 -> 0
+[72.11] goyafb: method 5 in 0/216 out 0/0 st=63,1,0,0,0,0,400,258,
+[72.11] goyafb: method 5 -> 0
+[72.13] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[72.13] goyafb: method 9 -> 0
+[72.13] goyafb: method 6 in 3/0 out 0/0 s0=62 s1=80000000 s2=3e8
+[72.13] goyafb: method 6 -> 0
+[72.13] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.13] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.13] goyasurf: method 2 -> 0
+[72.13] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.13] goyasurf: method 3 -> 0
+[72.13] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.13] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.13] goyasurf: method 2 -> 0
+[72.13] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.13] goyasurf: method 3 -> 0
+[72.13] goyafb: method 4 in 0/0 out 1/0
+[72.13] goyafb: method 4 -> 0
+[72.13] goyafb: method 5 in 0/216 out 0/0 st=64,1,0,0,0,0,400,258,
+[72.13] goyafb: method 5 -> 0
+[72.13] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[72.13] goyafb: method 9 -> 0
+[72.16] goyafb: method 6 in 3/0 out 0/0 s0=63 s1=80000000 s2=3e8
+[72.16] goyafb: method 6 -> 0
+[72.16] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.16] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.16] goyasurf: method 2 -> 0
+[72.16] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.16] goyasurf: method 3 -> 0
+[72.16] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.16] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.16] goyasurf: method 2 -> 0
+[72.16] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.16] goyasurf: method 3 -> 0
+[72.16] goyafb: method 4 in 0/0 out 1/0
+[72.16] goyafb: method 4 -> 0
+[72.16] goyafb: method 5 in 0/216 out 0/0 st=65,2,0,0,0,0,400,258,
+[72.16] goyafb: method 5 -> 0
+[72.18] goyafb: method 6 in 3/0 out 0/0 s0=64 s1=80000000 s2=3e8
+[72.18] goyafb: method 6 -> 0
+[72.18] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.18] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.18] goyasurf: method 2 -> 0
+[72.18] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.18] goyasurf: method 3 -> 0
+[72.18] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.18] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.18] goyasurf: method 2 -> 0
+[72.18] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.18] goyasurf: method 3 -> 0
+[72.18] goyafb: method 4 in 0/0 out 1/0
+[72.18] goyafb: method 4 -> 0
+[72.18] goyafb: method 5 in 0/216 out 0/0 st=66,2,0,0,0,0,400,258,
+[72.18] goyafb: method 5 -> 0
+[72.20] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[72.20] goyafb: method 9 -> 0
+[72.20] goyafb: method 6 in 3/0 out 0/0 s0=65 s1=80000000 s2=3e8
+[72.20] goyafb: method 6 -> 0
+[72.20] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.20] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.20] goyasurf: method 2 -> 0
+[72.20] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.20] goyasurf: method 3 -> 0
+[72.20] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.20] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.20] goyasurf: method 2 -> 0
+[72.20] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.20] goyasurf: method 3 -> 0
+[72.20] goyafb: method 4 in 0/0 out 1/0
+[72.20] goyafb: method 4 -> 0
+[72.20] goyafb: method 5 in 0/216 out 0/0 st=67,2,0,0,0,0,400,258,
+[72.20] goyafb: method 5 -> 0
+[72.20] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[72.20] goyafb: method 9 -> 0
+[72.23] goyafb: method 6 in 3/0 out 0/0 s0=66 s1=80000000 s2=3e8
+[72.23] goyafb: method 6 -> 0
+[72.23] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.23] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.23] goyasurf: method 2 -> 0
+[72.23] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.23] goyasurf: method 3 -> 0
+[72.23] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.23] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.23] goyasurf: method 2 -> 0
+[72.23] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.23] goyasurf: method 3 -> 0
+[72.23] goyafb: method 4 in 0/0 out 1/0
+[72.23] goyafb: method 4 -> 0
+[72.23] goyafb: method 5 in 0/216 out 0/0 st=68,1,0,0,0,0,400,258,
+[72.23] goyafb: method 5 -> 0
+[72.25] goyafb: method 6 in 3/0 out 0/0 s0=67 s1=80000000 s2=3e8
+[72.25] goyafb: method 6 -> 0
+[72.25] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.25] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.25] goyasurf: method 2 -> 0
+[72.25] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.25] goyasurf: method 3 -> 0
+[72.25] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.25] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.25] goyasurf: method 2 -> 0
+[72.25] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.25] goyasurf: method 3 -> 0
+[72.25] goyafb: method 4 in 0/0 out 1/0
+[72.25] goyafb: method 4 -> 0
+[72.25] goyafb: method 5 in 0/216 out 0/0 st=69,1,0,0,0,0,400,258,
+[72.25] goyafb: method 5 -> 0
+[72.27] goyafb: method 9 in 2/0 out 0/0 s0=0 s1=0
+[72.27] goyafb: method 9 -> 0
+[72.27] goyafb: method 6 in 3/0 out 0/0 s0=68 s1=80000000 s2=3e8
+[72.27] goyafb: method 6 -> 0
+[72.27] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.27] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.27] goyasurf: method 2 -> 0
+[72.27] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.27] goyasurf: method 3 -> 0
+[72.27] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.27] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.27] goyasurf: method 2 -> 0
+[72.27] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.27] goyasurf: method 3 -> 0
+[72.27] goyafb: method 4 in 0/0 out 1/0
+[72.27] goyafb: method 4 -> 0
+[72.27] goyafb: method 5 in 0/216 out 0/0 st=6a,1,0,0,0,0,400,258,
+[72.27] goyafb: method 5 -> 0
+[72.27] goyafb: method 9 in 2/0 out 0/0 s0=36fc9f3d s1=1e386400
+[72.27] goyafb: method 9 -> 0
+[72.30] goyafb: method 6 in 3/0 out 0/0 s0=69 s1=80000000 s2=3e8
+[72.30] goyafb: method 6 -> 0
+[72.30] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.30] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.30] goyasurf: method 2 -> 0
+[72.30] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.30] goyasurf: method 3 -> 0
+[72.30] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.30] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.30] goyasurf: method 2 -> 0
+[72.30] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.30] goyasurf: method 3 -> 0
+[72.30] goyafb: method 4 in 0/0 out 1/0
+[72.30] goyafb: method 4 -> 0
+[72.30] goyafb: method 5 in 0/216 out 0/0 st=6b,2,0,0,0,0,400,258,
+[72.30] goyafb: method 5 -> 0
+[72.32] goyafb: method 6 in 3/0 out 0/0 s0=6a s1=80000000 s2=3e8
+[72.32] goyafb: method 6 -> 0
+[72.32] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.32] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.32] goyasurf: method 2 -> 0
+[72.32] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.32] goyasurf: method 3 -> 0
+[72.32] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.32] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.32] goyasurf: method 2 -> 0
+[72.32] goyasurf: method 3 in 0/12 out 0/4 st=2,1,0,
+[72.32] goyasurf: method 3 -> 0
+[72.32] goyafb: method 4 in 0/0 out 1/0
+[72.32] goyafb: method 4 -> 0
+[72.32] goyafb: method 5 in 0/216 out 0/0 st=6c,2,0,0,0,0,400,258,
+[72.32] goyafb: method 5 -> 0
+[72.34] goyafb: method 6 in 3/0 out 0/0 s0=6b s1=80000000 s2=3e8
+[72.34] goyafb: method 6 -> 0
+[72.34] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.34] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.34] goyasurf: method 2 -> 0
+[72.34] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.34] goyasurf: method 3 -> 0
+[72.34] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.34] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.34] goyasurf: method 2 -> 0
+[72.34] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.34] goyasurf: method 3 -> 0
+[72.36] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.36] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.36] goyasurf: method 2 -> 0
+[72.36] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.36] goyasurf: method 3 -> 0
+[72.36] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.36] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.36] goyasurf: method 2 -> 0
+[72.36] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.36] goyasurf: method 3 -> 0
+[72.38] goyasurf: method 2 in 0/12 out 0/1352 st=1,0,20194d84,
+[72.38] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.38] goyasurf: method 2 -> 0
+[72.38] goyasurf: method 3 in 0/12 out 0/4 st=1,0,0,
+[72.38] goyasurf: method 3 -> 0
+[72.38] goyasurf: method 2 in 0/12 out 0/1352 st=1,1,0,
+[72.38] goyasurf: describe 1 1024x600 row 4096 fmt 42475241 -> pixels 00180000 control 0013a000
+[72.38] goyasurf: method 2 -> 0
+[72.38] goyasurf: method 3 in 0/12 out 0/4 st=1,1,0,
+[72.38] goyasurf: method 3 -> 0
+[72.42] goyasurf: method 2 in 0/12 out 0/1352 st=2,0,20194d84,
+[72.42] goyasurf: describe 2 1024x600 row 4096 fmt 42475241 -> pixels 0209b000 control 01ff1000
+[72.42] goyasurf: method 2 -> 0
+[72.42] goyasurf: method 3 in 0/12 out 0/4 st=2,0,0,
+[72.42] goyasurf: method 3 -> 0
+[72.42] goyasurf: method 2 in 0/12 out 0/1352 st=2,1,0,
+[72.42] goyasurf: method 2 -> 0
+[73.60] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.61] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.61] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.61] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.62] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.62] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.63] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.64] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[73.80] procexit: pid 84 (sleep) status 0x0
+[73.82] exectrace: exec_activate_image
+[73.82] exectrace: execargs_alloc
+[73.82] exectrace: namei
+[73.82] exectrace: check_permissions
+[73.82] exectrace: read header
+[73.82] exectrace: imgact
+[73.82] exectrace: load_machfile
+[73.82] dyld_slide: 0x00098000
+[73.82] dyld_slide: 0x00098000
+[73.84] exec_mach_imgact: mach_header = 1000, sp 2fdffedc
+[73.91] procexit: pid 91 (sync) status 0x0
+[73.93] exectrace: exec_activate_image
+[73.93] exectrace: execargs_alloc
+[73.93] exectrace: namei
+[73.93] exectrace: check_permissions
+[73.93] exectrace: read header
+[73.93] exectrace: imgact
+[73.93] exectrace: load_machfile
+[73.93] dyld_slide: 0x0008b000
+[73.93] dyld_slide: 0x0008b000
+[73.94] exec_mach_imgact: mach_header = 1000, sp 2fdffed4
+[81.75] goyatouch: status: 2500 polls, INT low in 52, now high, 0 reports, 0 queued, 52 status reads
+[86.61] goyaamfi: pid 85 selector 1: blob 3908 bytes, error 0 -> reply 3622 bytes, 0
+[90.00] 
+[90.00] PE_PXA988: pxa_save_after reached, saving the log and resetting

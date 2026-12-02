@@ -1,0 +1,211 @@
+goyalog: Windows boot 1, crash after 6 s, stop code 0x44415257
+boot log 10724 bytes, stop text 1090 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+panic(cpu 0 caller 0x803f4175): "Process 1 exec of /sbin/launchd failed, errno 45"@/mnt/j/edk2-goyawifi/ios-port/src/xnu-hd2/xnu/bsd/kern/kern_exec.c:3798
+Debugger called: <panic>
+Debugger called: <panic>
+Backtrace (CPU 0), Frame : Return Address
+0xd656bed4 : 0x8002f971 mach_kernel : _panic + 0xfb
+0xd656bef0 : 0x803f4175 mach_kernel : _load_init_program + 0x1db
+0xd656bf38 : 0x803d442b mach_kernel : _bsdinit_task + 0xa9
+0xd656bf54 : 0x8040ac4f mach_kernel : _bsd_ast + 0x27d
+0xd656bf90 : 0x8002cd91 mach_kernel : _ast_taken + 0x12b
+0xd656bfb4 : 0x801190e4 mach_kernel : thread_return_join + 0x20
+         can't perform kext scan: no kext summary
+BSD process name corresponding to current thread: init
+Boot args: -v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_autotype=90 pxa_save_after=150
+
+Mac OS version:
+Not yet set
+
+Kernel version:
+Darwin Kernel Version 13.0.0: Tue Dec  1 18:20:19 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+Kernel UUID: 8E7481FA-4062-3B03-AC0D-167F3EFDA8FF
+System model name: Samsung Galaxy Tab 3 7.0 WiFi (SM-T110)
+
+System uptime in nanoseconds: 7429129230
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8190540 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B1BA4C (entry 0x1741C8E0), ramdisk 0x17B1C000, devicetree 0x1931C000, boot_args 0x1931DC00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_autotype=90 pxa_save_after=150"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x8201dc00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011a000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Tue Dec  1 18:20:19 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80655000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32890
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.03] Initializing serial KDP
+[0.03] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_autotype=90 pxa_save_after=150'
+[0.05] iBoot version: 
+[0.05] PE_init_iokit: starting IOKit now!
+[0.05] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.05] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.95] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[0.99] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[1.01] 	The Regents of the University of California. All rights reserved.
+[1.04] 
+[1.05] MAC Framework successfully initialized
+[1.32] using 3343 buffer headers and 3343 cluster IO buffer headers
+[1.35] pcsample: pc 0x8011ece5 lr 0x80047ae1 sp 0xcd2c3f58 cpsr 0x60000153 r0 0x00000000 r7 0xcd2c3f70 r12 0xc1225d70
+[1.36] AppleARMPE::start: Welcome to the NeXT generation.
+[1.46] IOMemoryMap::getVirtualAddress(0x10cd293000) called on 64b map; use ::getAddress()
+[1.50] Backtrace 0x8057dba7 0x8057f1c9 0x80562aff 0x804e6565 0x804e6037 0x804e71b9 0x804e6e1b
+[1.54]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd294000) called on 64b map; use ::getAddress()
+[1.60] Backtrace 0x8057dbb7 0x8057f1c9 0x80562aff 0x804e6565 0x804e6037 0x804e71b9 0x804e6e1b
+[1.64]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[1.69] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[1.78] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[1.81] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[1.84] AppleARMCPU::start: registered processor with Mach subsystem.
+[1.87] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[2.00] pcsample: pc 0x804844e1 lr 0x804844e1 sp 0xd65dbf14 cpsr 0x20000173 r0 0x00000001 r7 0xd65dbf28 r12 0xc126ed70
+[3.00] pcsample: pc 0x8011ec45 lr 0x80048a7d sp 0xd65dbe68 cpsr 0x20000113 r0 0x00000001 r7 0xd65dbec8 r12 0x00000000
+[3.38] MAC Framework enabling singlelabel support:  ->  ()
+[3.40] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[3.44] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[3.47] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[3.51] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[3.54] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[3.58] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[3.62] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[3.98] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[4.01] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[4.05] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[4.09] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[4.14] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[4.70] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[4.74] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[4.77] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.81] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.85] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[4.88] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.92] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.96] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[5.00] mbinit: done [40 MB total pool size, (27/13) split]
+[5.04] Pthread support ABORTS when sync kernel primitives misused
+[5.18] bsd_autoconf: calling kminit
+[5.22] lo0: attached
+[5.23] lo0: attached v2 protocol 30
+[5.26] gif0: attached
+[5.60] stf0: attached
+[5.61] Added memory device md0/rmd0 (02000000/0D000000) at 000000008081C000 for 0000000001800000
+[5.65] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[5.72] pcsample: pc 0x8011ece5 lr 0x80047ae1 sp 0xd32d3f58 cpsr 0x60000153 r0 0x00000000 r7 0xd32d3f70 r12 0xc126031c
+[5.76] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[5.83] BSD root: disk0s2, major 14, minor 2
+[5.86] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[5.97] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[6.00] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[6.07] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[6.11] pcsample: pc 0x8011ece5 lr 0x8002cd75 sp 0xd658bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd658bf94 r12 0xc126fe74
+[6.17] ml_static_mfree: Released 0x13a pages at VA 0x806e2000, size:0x139a4c, last ppn: 0x17b1b
+[6.17] abort #1 data pc 0x8011815c far 0x806e2000 fsr 0x807 cpsr 0x600001d3
+[6.17] abort #2 data pc 0x8011815c far 0x806e3000 fsr 0x807 cpsr 0x200001d3
+[6.17] abort #3 data pc 0x8011815c far 0x806e4000 fsr 0x807 cpsr 0x200001d3
+[6.17] abort #4 data pc 0x8011815c far 0x806e5000 fsr 0x807 cpsr 0x200001d3
+[6.17] abort #5 data pc 0x8011815c far 0x806e6000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #6 data pc 0x8011815c far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #7 data pc 0x8011815c far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #8 data pc 0x8011815c far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #9 data pc 0x8011815c far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #10 data pc 0x8011815c far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #11 data pc 0x8011815c far 0x806ec000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #12 data pc 0x8011815c far 0x806ed000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #13 data pc 0x8011815c far 0x806ee000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #14 data pc 0x8011815c far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #15 data pc 0x8011815c far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[6.18] abort #16 data pc 0x8011815c far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[6.29] Serial keyboard started
+[6.30] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[6.31] attempting to start init of /sbin/launchd
+[6.31] exectrace: copyout name
+[6.31] exectrace: copyout argv
+[6.31] exectrace: execve
+[6.31] exectrace: exec_activate_image
+[6.31] exectrace: execargs_alloc
+[6.31] exectrace: namei
+[6.33] exectrace: check_permissions
+[6.36] decmpfs.c:251:_decmp_get_func: tried to access a compressed file of unregistered type 4
+[6.40] exectrace: read header
+[6.41] decmpfs.c:251:_decmp_get_func: tried to access a compressed file of unregistered type 4
+[6.45] decmpfs.c:1407:decmpfs_read_compressed: err 45

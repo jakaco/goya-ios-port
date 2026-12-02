@@ -1,0 +1,2176 @@
+goyalog: Windows boot 1, crash after 60 s, stop code 0x54494D45
+boot log 136293 bytes, stop text 0 bytes
+
+driver slots (last callback site, calls, first caught exception):
+  1 goyasdhc   site 00  calls 0
+  2 goyapinmux site 00  calls 0
+  3 goyagpio   site 00  calls 0
+  4 goyai2c    site 00  calls 0
+  5 goyatouch  site 00  calls 0
+  6 goyakeys   site 00  calls 0
+  7 goyabug    site 00  calls 0
+
+---- stop screen ----
+
+---- boot log ----
+GoyaDarwinBoot 0.1 (PXA988 / goyawifi)
+  mach_kernel 8203648 bytes, DeviceTree.bin 6836, ramdisk.dmg 25165824
+  kernel 0x17301000-0x17B1ED80 (entry 0x1741D8E0), ramdisk 0x17B1F000, devicetree 0x1931F000, boot_args 0x19320C00
+  memory 0x17300000+0x28D00000, top of kernel data 0x19400000, video 0x17000000 1024x600 rowbytes 4096
+  boot-args "-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=60 pxa_systrace=1 pxa_systrace_max=1500 ios7lab_vmabi=1"
+GoyaDarwinBoot: ExitBootServices, entering the kernel
+--- xnu (PXA988) ---
+arm_init: starting up
+arm_init: calling cpu_bootstrap
+arm_init: calling thread_bootstrap
+arm_init: calling cpu_init
+arm_init: calling processor_bootstrap
+arm_init: calling PE_init_platform
+PE_init_platform: My name is Macintosh.
+PE_init_platform: Initializing for the first time.
+PE_init_platform: Initializing device tree
+PE_init_platform: Calling pe_identify_machine
+pe_identify_machine: Dummying out gPEClockFrequencyInfo (for now)
+	boot_args:               0x82020c00
+	boot_args->virtBase:     0x80000000
+	boot_args->physBase:     0x17300000
+	boot_args->topOfKernel:  0x19400000
+	boot_args->memSize:      0x28d00000
+arm_vm_init: L2 address for identity mappings...
+	mapping VA: 0x80000000
+	mapping PA: 0x19408000
+arm_vm_init: L2 address for kernel managed mappings...
+	mapping VA: 0xc0000000
+	mapping PA: 0x194ab400
+arm_vm_init: configuring tables for identity mapping...
+arm_vm_init: creating main identity mapping (section offset is 0x0).
+arm_vm_init: exception vectors are at 0x8011b000.
+arm_vm_init: zeroing free RAM 0x195af400-0x40000000
+arm_vm_init: switching translation-tables now...
+arm_vm_init: setting up segment information...
+npvhash=4095
+pmap_static_init: Bootstrapping pmap
+kprintf initialized!
+lowGlo verification string: Scolecit
+PE_init_platform: It sure is great to get out of that bag.
+PE_init_SocSupport: initializing SoC dispatch
+PE_init_SocSupport: Initializing for Marvell PXA988 (goyawifi)
+PE_PXA988: watchdog not armed by the firmware; armed it (WVR 0x0)
+PE_PXA988: framebuffer 0x17000000 1024x600 rowbytes 4096
+initialize_screen: b=17000000, w=00000400, h=00000258, r=00001000, d=00000000
+io_map: 0xc0088000 (2400 KB at phys 0x17000000) write-combined
+PE_PXA988: GIC distributor 0xd1dff000, cpu interface 0xd1dfe100, 160 lines
+cache: initializing i+dcache ... done
+Serial mode specified: 00000002
+CPU: Cortex A9-r3 rev 0 (Cortex-A core)
+ Supported features: ARM_ISA THUMB2 JAZELLE THUMBEE ARMv4 Security_Ext
+ WB enabled LABT branch prediction enabled
+LoUU:2 LoC:1 LoUIS:2 
+Cache level 1: 
+ 32KB/32B 4-way data cache WB Read-Alloc Write-Alloc
+ 32KB/32B 4-way instruction cache Read-Alloc
+Darwin Kernel Version 13.0.0: Tue Dec  1 19:43:41 CET 2026; jakaco:obj/DEBUG_ARM_PXA988
+pmap_steal_memory: C02E0000 - C02E2000; size=00002000
+pmap_steal_memory: C02E2000 - C02E3000; size=00001000
+pmap_steal_memory: C02E3000 - C02E9000; size=00006000
+pmap_steal_memory: C02E9000 - C03E9000; size=00100000
+pmap_steal_memory: C03E9000 - C0489000; size=000A0000
+pmap_steal_memory: C0489000 - C0B16C4C; size=0068DC4C
+Filling vm_pages with pattern: 0xdeb8f177
+vm_page_bootstrap: 156185 free pages and 10983 wired pages
+[ASID configuration start]
+PMAP: enabled ASID support
+All ASID/asids enabled: real_ncpus: 1, pmap_asid_ncpus: 1
+kext submap [0x80000000 - 0xfffeffff], kernel text [0x80001000 - 0x80658000]
+zone leak detection disabled
+Scheduler: Default of traditional
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 74
+PE_PXA988: MMP timer 3250000 Hz, tick every 32500 counts
+[0.01] PE_PXA988: timer interrupt seen, timebase 32889
+[0.01] rtclock_bus_configure: Configuring RTCLOCK...
+[0.01] [RTCLOCK] Frequency =      3.250000MHz, cvtt2n = 00000133.B13B13B1, cvtn2t = 00000000.00D4FDF3
+[0.03] Initializing serial KDP
+[0.03] Kernel boot args: '-v debug=0x14e rd=disk0s2 cpus=1 serial=2 goya_sd_rw=1 pxa_save_after=60 pxa_systrace=1 pxa_systrace_max=1500 ios7lab_vmabi=1'
+[0.05] iBoot version: 
+[0.05] PE_init_iokit: starting IOKit now!
+[0.06] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.06] [31mC[32mO[33mL[34mO[35mR[0m video console at 0xc0088000 (1024x600x32)
+[0.98] IOS7LAB commpage cpus: configured=1 active=1 physical=1 logical=1
+[1.01] Copyright (c) 1982, 1986, 1989, 1991, 1993
+[1.03] 	The Regents of the University of California. All rights reserved.
+[1.07] 
+[1.08] MAC Framework successfully initialized
+[1.37] using 3343 buffer headers and 3343 cluster IO buffer headers
+[1.40] pcsample: pc 0x8011fce5 lr 0x80047be5 sp 0xcd2c3f58 cpsr 0x60000153 r0 0x00000000 r7 0xcd2c3f70 r12 0xc1225d70
+[1.41] AppleARMPE::start: Welcome to the NeXT generation.
+[1.51] IOMemoryMap::getVirtualAddress(0x10cd293000) called on 64b map; use ::getAddress()
+[1.55] Backtrace 0x80580397 0x805819b9 0x805652ef 0x804e8d55 0x804e8827 0x804e99a9 0x804e960b
+[1.59]          can't perform kext scan: no kext summaryIOMemoryMap::getVirtualAddress(0xcd294000) called on 64b map; use ::getAddress()
+[1.65] Backtrace 0x805803a7 0x805819b9 0x805652ef 0x804e8d55 0x804e8827 0x804e99a9 0x804e960b
+[1.69]          can't perform kext scan: no kext summarygoyasdhc: card ready, SDHC/XC, 30436 MB, 4-bit, 26000 kHz HS
+[1.74] GoyaSDHC: microSD on SDH1: 62333952 blocks (30436 MB), SDHC/XC, 4-bit, 26000 kHz HS, CID 00035344 53433332 47806394 a753015c, read-write
+[1.83] AppleARMCPU::start: Starting ARM CPU IOKit provider...
+[1.86] AppleARMCPU::initCPU(0xc121bac0): we are here to serve!
+[1.89] AppleARMCPU::start: registered processor with Mach subsystem.
+[1.93] AppleARMIO::start: Publishing device tree entries to IOService plane...
+[2.04] pcsample: pc 0x8011fce5 lr 0x8002ce79 sp 0xd656bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf94 r12 0xc125fd70
+[3.00] pcsample: pc 0x8011fc45 lr 0x80048b81 sp 0xd65dbe68 cpsr 0x20000113 r0 0x00000001 r7 0xd65dbec8 r12 0x00000001
+[3.43] MAC Framework enabling singlelabel support:  ->  ()
+[3.46] mcache_create: bkt_1 (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[3.50] mcache_create: bkt_3 (i) arg 0 bufsize 16 align 8 chunksize 32 bktsize 47
+[3.53] mcache_create: bkt_7 (i) arg 0 bufsize 32 align 8 chunksize 48 bktsize 47
+[3.57] mcache_create: bkt_15 (i) arg 0 bufsize 64 align 8 chunksize 80 bktsize 31
+[3.61] mcache_create: bkt_31 (i) arg 0 bufsize 128 align 8 chunksize 144 bktsize 31
+[3.64] mcache_create: bkt_47 (i) arg 0 bufsize 192 align 8 chunksize 208 bktsize 31
+[3.68] mcache_create: bkt_63 (i) arg 0 bufsize 256 align 8 chunksize 272 bktsize 15
+[4.05] mcache_create: bkt_95 (i) arg 0 bufsize 384 align 8 chunksize 400 bktsize 15
+[4.08] mcache_create: bkt_143 (i) arg 0 bufsize 576 align 8 chunksize 592 bktsize 15
+[4.12] mcache_create: bkt_165 (i) arg 0 bufsize 664 align 8 chunksize 680 bktsize 15
+[4.16] mcache_create: audit (i) arg 0 bufsize 168 align 8 chunksize 184 bktsize 31
+[4.22] mcache_create: mcl_audit_contents (i) arg 0 bufsize 120 align 8 chunksize 136 bktsize 31
+[4.80] mcache_create: mext_ref (i) arg 0 bufsize 8 align 8 chunksize 24 bktsize 47
+[4.83] mcache_create: mbuf (e) arg 0 bufsize 256 align 1 chunksize 256 bktsize 31
+[4.87] mcache_create: cl (e) arg 0x1 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[4.91] mcache_create: bigcl (e) arg 0x2 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[4.94] mcache_create: 16kcl (e) arg 0x3 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[4.98] mcache_create: mbuf_cl (e) arg 0x4 bufsize 2048 align 1 chunksize 2048 bktsize 7
+[5.02] mcache_create: mbuf_bigcl (e) arg 0x5 bufsize 4096 align 1 chunksize 4096 bktsize 3
+[5.06] mcache_create: mbuf_16kcl (e) arg 0x6 bufsize 16384 align 1 chunksize 16384 bktsize 1
+[5.10] mbinit: done [40 MB total pool size, (27/13) split]
+[5.14] Pthread support ABORTS when sync kernel primitives misused
+[5.29] bsd_autoconf: calling kminit
+[5.34] lo0: attached
+[5.35] lo0: attached v2 protocol 30
+[5.37] gif0: attached
+[5.71] stf0: attached
+[5.73] Added memory device md0/rmd0 (02000000/0D000000) at 000000008081F000 for 0000000001800000
+[5.77] Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOService</string><key>BSD Name</key><string ID="2">disk0s2</string></dict>
+[5.84] pcsample: pc 0x8011fce5 lr 0x80047be5 sp 0xd32d3f58 cpsr 0x60000153 r0 0x00000000 r7 0xd32d3f70 r12 0xc126031c
+[5.89] Got boot device = IOService:/AppleARMPE/IOS7GoyaSDHC/IOBlockStorageDriver/Samsung SM-T110 microSD Media/IOFDiskPartitionScheme/Untitled 2@2
+[5.95] BSD root: disk0s2, major 14, minor 2
+[5.98] MAC Framework enabling multilabel support: root_device -> / (hfs)
+[6.10] disk0s2: ioctl(_IOW,'d',198,256) is unsupported.
+[6.13] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[6.20] MAC Framework enabling multilabel support:  -> /dev (devfs)
+[6.24] pcsample: pc 0x8011fce5 lr 0x8002ce79 sp 0xd658bf78 cpsr 0x60000153 r0 0x00000000 r7 0xd658bf94 r12 0xc126fe74
+[6.30] ml_static_mfree: Released 0x13a pages at VA 0x806e5000, size:0x139d80, last ppn: 0x17b1e
+[6.31] abort #1 data pc 0x8011923c far 0x806e5000 fsr 0x807 cpsr 0x600001d3
+[6.31] abort #2 data pc 0x8011923c far 0x806e6000 fsr 0x807 cpsr 0x200001d3
+[6.31] abort #3 data pc 0x8011923c far 0x806e7000 fsr 0x807 cpsr 0x200001d3
+[6.31] abort #4 data pc 0x8011923c far 0x806e8000 fsr 0x807 cpsr 0x200001d3
+[6.31] abort #5 data pc 0x8011923c far 0x806e9000 fsr 0x807 cpsr 0x200001d3
+[6.31] abort #6 data pc 0x8011923c far 0x806ea000 fsr 0x807 cpsr 0x200001d3
+[6.31] abort #7 data pc 0x8011923c far 0x806eb000 fsr 0x807 cpsr 0x200001d3
+[6.31] abort #8 data pc 0x8011923c far 0x806ec000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #9 data pc 0x8011923c far 0x806ed000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #10 data pc 0x8011923c far 0x806ee000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #11 data pc 0x8011923c far 0x806ef000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #12 data pc 0x8011923c far 0x806f0000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #13 data pc 0x8011923c far 0x806f1000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #14 data pc 0x8011923c far 0x806f2000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #15 data pc 0x8011923c far 0x806f3000 fsr 0x807 cpsr 0x200001d3
+[6.32] abort #16 data pc 0x8011923c far 0x806f4000 fsr 0x807 cpsr 0x200001d3
+[6.44] Serial keyboard started
+[6.44] PE_PXA988: keys: Vol Up/Down pick a command, Home = Enter
+[6.45] attempting to start init of /sbin/launchd
+[6.45] exectrace: copyout name
+[6.45] exectrace: copyout argv
+[6.45] exectrace: execve
+[6.45] exectrace: exec_activate_image
+[6.45] exectrace: execargs_alloc
+[6.45] exectrace: namei
+[6.48] exectrace: check_permissions
+[6.50] exectrace: read header
+[6.69] exectrace: imgact
+[6.70] exectrace: load_machfile
+[6.70] dyld_slide: 0x000a7000
+[6.96] dyld_slide: 0x000a7000
+[7.15] exec_mach_imgact: mach_header = a8000, sp 2fd58f54
+[7.31] PE_PXA988: watchdog runs at 256 ticks/s (1350 ticks in 5268 ms)
+[7.31] pcsample: pc 0x8011fce5 lr 0x8005ce3f sp 0xd656bf84 cpsr 0x60000153 r0 0x00000000 r7 0xd656bf90 r12 0xc126f8c8
+[7.46] machtrace: 1 task_self_trap(-28) = 103
+[7.46] machtrace: 1 mach_reply_port(-26) = 203
+[7.47] systrace: 1 issetugid(327) [0 0 0 0] = 0 (0)
+[7.47] systrace: 1 geteuid(25) [0 0 0 0] = 0 (0)
+[7.62] systrace: 1 shared_region_check_np(294) [2fd569c0 2fec80ec 0 0] = 12 (0)
+[7.62] systrace: 1 open path /System/Library/Caches/com.apple.dyld//dyld_shared_cache_armv7
+[7.66] systrace: 1 open(5) [2fd56434 0 70000000 5f646c79] = 0 (0)
+[7.67] systrace: 1 read(3) [0 2fd569cc 2000 5f646c79] = 0 (2000)
+[7.67] systrace: 1 fstat64(339) [0 2fd56954 0 5f646c79] = 0 (0)
+[7.67] systrace: 1 open path /dev/random
+[7.67] systrace: 1 open(5) [2fec6be4 0 0 0] = 0 (1)
+[7.68] systrace: 1 read(3) [1 2feef8fc 80 0] = 0 (80)
+[7.68] systrace: 1 close(6) [1 0 80 0] = 0 (0)
+[7.68] systrace: 1 open path /dev/random
+[7.68] systrace: 1 open(5) [2fec6be4 0 0 2fef16ec] = 0 (1)
+[7.68] systrace: 1 read(3) [1 2feef8fc 80 2fef16ec] = 0 (80)
+[7.68] systrace: 1 close(6) [1 0 80 2fef16ec] = 0 (0)
+[8.16] systrace: 1 fcntl(92) [0 3d 2fd5678c 2fd56774] = 0 (0)
+[8.16] pcsample: pc 0x2fec2ecc lr 0x2fec2bb3 sp 0x2fd56764 cpsr 0x00000010 r0 0x00000000 r7 0x2fd56768 r12 0x0000005c
+[8.17] IOS7LAB cache mapping 0 va=31a18000 size=09518000 offset=00000000 max=5 init=5
+[8.20] IOS7LAB cache mapping 1 va=3af30000 size=01aa6000 offset=09518000 max=23 init=23
+[8.24] IOS7LAB cache mapping 2 va=3c9d6000 size=01b48000 offset=0afbe000 max=1 init=1
+[8.28] IOS7LAB cache mapping 3 va=3e51e000 size=00125000 offset=0ea37000 max=1 init=1
+[8.97] Succesfully init slide_info with start_address: 0x9518000 region_size: 27942912 slide_header_size: 405504
+[9.02] systrace: 1 shared_region_map_and_slide_np(438) [0 4 2fd567c8 1a18000] = 0 (0)
+[9.02] pcsample: pc 0x8011fce5 lr 0x80047be5 sp 0xd32d3f58 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3f70 r12 0xc126f31c
+[9.03] systrace: 1 close(6) [0 2fec8bf0 2fd567c8 1a18000] = 0 (0)
+[9.03] systrace: 1 stat64 path /System/Library/Caches/com.apple.dyld/enable-dylibs-to-override-cache
+[9.03] systrace: 1 stat64(338) [2fec4296 2fd5687c 2fec81a0 1a18000] = 2 (0)
+[9.03] machtrace: 1 kern_invalid(-3) = 1a7459d8
+[10.11] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[11.07] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[12.02] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[13.02] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[14.04] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[15.00] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[16.02] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[17.00] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[18.02] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[19.02] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[20.01] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[21.01] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[22.01] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[23.01] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[23.45] machtrace: 1 kern_invalid(-3) = 75fa3fc4
+[23.45] machtrace: 1 kern_invalid(-3) = 7600c53d
+[23.60] machtrace: 1 kern_invalid(-3) = 7eb5ef1b
+[23.79] machtrace: 1 kern_invalid(-3) = 8a27b858
+[23.79] machtrace: 1 kern_invalid(-3) = 8a4ece5b
+[23.79] machtrace: 1 kern_invalid(-3) = 8a5659d8
+[23.79] systrace: 1 open path /dev/dtracehelper
+[23.79] systrace: 1 open(5) [2fec44ec 2 2fd588b0 2feb4609] = 2 (0)
+[23.79] machtrace: 1 kern_invalid(-3) = 8a6f2d9d
+[23.79] machtrace: 1 kern_invalid(-3) = 8a741cd6
+[23.79] machtrace: 1 thread_self_trap(-27) = 303
+[23.79] machtrace: 1 kern_invalid(-3) = 8a7e0149
+[23.79] machtrace: 1 kern_invalid(-3) = 8a8316f8
+[23.79] machtrace: 1 kern_invalid(-3) = 8a8a8469
+[23.79] machtrace: 1 kern_invalid(-3) = 8a8f820e
+[23.79] machtrace: 1 kern_invalid(-3) = 8a94727b
+[23.80] machtrace: 1 kern_invalid(-3) = 8a996c84
+[23.80] machtrace: 1 kern_invalid(-3) = 8a9e7293
+[23.80] machtrace: 1 kern_invalid(-3) = 8aa38d11
+[23.97] machtrace: 1 kern_invalid(-3) = 954ea3b8
+[23.98] machtrace: 1 kern_invalid(-3) = 9553ac2e
+[23.98] machtrace: 1 kern_invalid(-3) = 9558c444
+[23.98] machtrace: 1 kern_invalid(-3) = 955dbab3
+[23.98] machtrace: 1 kern_invalid(-3) = 9562b724
+[23.98] machtrace: 1 kern_invalid(-3) = 9567bc00
+[23.98] machtrace: 1 kern_invalid(-3) = 956caed3
+[23.98] machtrace: 1 kern_invalid(-3) = 9571a676
+[23.98] machtrace: 1 kern_invalid(-3) = 95769347
+[23.98] machtrace: 1 kern_invalid(-3) = 957b9487
+[23.98] machtrace: 1 kern_invalid(-3) = 95808627
+[23.98] machtrace: 1 kern_invalid(-3) = 95858164
+[23.98] machtrace: 1 kern_invalid(-3) = 958a8171
+[23.98] machtrace: 1 kern_invalid(-3) = 958f94b8
+[23.98] machtrace: 1 kern_invalid(-3) = 959577ee
+[23.98] machtrace: 1 kern_invalid(-3) = 959a9138
+[23.98] machtrace: 1 kern_invalid(-3) = 959f8a0e
+[23.98] machtrace: 1 kern_invalid(-3) = 95a50982
+[23.98] machtrace: 1 kern_invalid(-3) = 95aa0258
+[23.98] machtrace: 1 kern_invalid(-3) = 95b1809d
+[24.02] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[24.03] machtrace: 1 task_self_trap(-28) = 103
+[24.07] machtrace: 1 mach_reply_port(-26) = 403
+[24.07] machmsg: 1 send id 3409 to 103 reply 403 size 36 option 3 rcv 403: 0
+[24.07] machmsg: 1 received id 3509 size 44 bits 80000012 retcode 0
+[24.07] machtrace: 1 task_self_trap(-28) = 103
+[24.07] machtrace: 1 mach_reply_port(-26) = 503
+[24.08] machtrace: 1 host_self_trap(-29) = 603
+[24.08] machtrace: 1 mach_reply_port(-26) = 703
+[24.08] machmsg: 1 send id 200 to 603 reply 703 size 40 option 3 rcv 703: 0
+[24.08] machmsg: 1 received id 300 size 72 bits 12 retcode 0
+[24.11] systrace: 1 __sysctl(202) [2fd58464 2 2fd5845c 2fd58460] = 0 (0)
+[24.11] machtrace: 1 thread_self_trap(-27) = 303
+[24.11] machtrace: 1 mach_reply_port(-26) = 803
+[24.11] machmsg: 1 send id 3616 to 303 reply 803 size 48 option 3 rcv 803: 0
+[24.11] machmsg: 1 received id 3716 size 36 bits 12 retcode 0
+[24.12] machtrace: 1 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[24.12] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[24.12] systrace: 1 bsdthread_register(366) [3ae361d0 3ae2b89c 1000 3ae361dd] = 0 (0)
+[24.12] systrace: 1 thread_selfid(372) [3ae361d0 3ae2b89c 1000 3ae361dd] = 0 (39)
+[24.12] machtrace: 1 host_self_trap(-29) = 903
+[24.12] machmsg: 1 send id 206 to 903 reply 803 size 36 option 3 rcv 803: 0
+[24.12] machmsg: 1 received id 306 size 44 bits 80000012 retcode 0
+[24.12] machmsg: 1 send id 3418 to 103 reply 803 size 40 option 3 rcv 803: 0
+[24.12] machmsg: 1 received id 3518 size 44 bits 80000012 retcode 0
+[24.12] machtrace: 1 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[24.13] systrace: 1 mmap(197) [0 2000 3 1002] = 0 (ce000)
+[24.13] systrace: 1 mprotect(74) [ce000 44 1 3ae447a9] = 0 (0)
+[24.13] systrace: 1 mmap(197) [0 c000 3 1002] = 0 (d0000)
+[24.14] systrace: 1 mprotect(74) [d0000 1000 0 1] = 0 (0)
+[24.14] systrace: 1 mprotect(74) [db000 1000 0 1] = 0 (0)
+[24.14] systrace: 1 mmap(197) [0 c000 3 1002] = 0 (dc000)
+[24.14] systrace: 1 mprotect(74) [dc000 1000 0 1] = 0 (0)
+[24.14] systrace: 1 mprotect(74) [e7000 1000 0 1] = 0 (0)
+[24.14] systrace: 1 mmap(197) [0 1000 3 1002] = 0 (e8000)
+[24.14] systrace: 1 mprotect(74) [e8000 1000 1 1002] = 0 (0)
+[24.14] systrace: 1 mprotect(74) [ce000 44 3 1002] = 0 (0)
+[24.14] systrace: 1 mmap(197) [1fd00000 200000 3 1002] = 0 (1fd00000)
+[24.15] systrace: 1 munmap(73) [1fe00000 100000 3 1002] = 0 (0)
+[24.15] systrace: 1 mprotect(74) [ce000 44 1 0] = 0 (0)
+[24.15] systrace: 1 mmap(197) [0 1000 3 1002] = 0 (e9000)
+[24.80] systrace: 1 mmap(197) [1fd00000 1000000 3 1002] = 0 (1fe00000)
+[24.81] systrace: 1 munmap(73) [1fe00000 200000 3 1002] = 0 (0)
+[24.82] systrace: 1 munmap(73) [20800000 600000 3 1002] = 0 (0)
+[24.89] machmsg: 1 send id 3404 to 103 reply 803 size 24 option 3 rcv 803: 0
+[24.89] machmsg: 1 received id 3504 size 56 bits 80000012 retcode 0
+[24.89] machtrace: 1 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[24.89] machtrace: 1 _kernelrpc_mach_vm_deallocate_trap(-12) = 0
+[24.89] machmsg: 1 send id 3409 to 103 reply 803 size 36 option 3 rcv 803: 0
+[24.89] machmsg: 1 received id 3509 size 44 bits 80000012 retcode 0
+[24.89] machtrace: 1 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[24.89] machtrace: 1 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[24.89] systrace: 1 getpid(20) [20800000 600000 3 1002] = 0 (1)
+[24.89] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd58350 0] = 103 (0)
+[24.89] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[24.89] machmsg: 1 send id 3218 to 103 reply 803 size 60 option 3 rcv 803: 0
+[24.90] machmsg: 1 received id 3318 size 36 bits 12 retcode 0
+[24.90] machtrace: 1 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[24.90] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[24.90] machmsg: 1 send id 3218 to 103 reply 803 size 60 option 3 rcv 803: 0
+[24.90] machmsg: 1 received id 3318 size 36 bits 12 retcode 0
+[24.90] machtrace: 1 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[24.90] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[24.90] machmsg: 1 send id 3218 to 103 reply 803 size 60 option 3 rcv 803: 0
+[24.90] machmsg: 1 received id 3318 size 36 bits 12 retcode 0
+[24.90] machmsg: 1 send id 3229 to 103 reply 803 size 44 option 3 rcv 803: 0
+[24.90] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[24.93] machmsg: 1 received id 3329 size 36 bits 12 retcode 0
+[24.93] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[24.93] machmsg: 1 send id 3218 to 103 reply 803 size 60 option 3 rcv 803: 0
+[24.93] machmsg: 1 received id 3318 size 36 bits 12 retcode 0
+[24.93] machmsg: 1 send id 3229 to 103 reply 803 size 44 option 3 rcv 803: 0
+[24.93] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[25.31] machmsg: 1 received id 3329 size 36 bits 12 retcode 0
+[25.31] pcsample: pc 0x3aecceb4 lr 0x3aecd04d sp 0x2fd58300 cpsr 0x20000010 r0 0x00000000 r7 0x2fd58340 r12 0xffffffe1
+[25.31] machtrace: 1 _kernelrpc_mach_port_mod_refs_trap(-19) = 0
+[25.31] machmsg: 1 send id 3414 to 103 reply 803 size 36 option 3 rcv 803: 0
+[25.31] machmsg: 1 received id 3514 size 564 bits 80000012 retcode 0
+[25.31] systrace: 1 audit_session_self(428) [3af18ef8 2 2fd58350 0] = 22 (0)
+[25.31] systrace: 1 geteuid(25) [3af18ef8 2 2fd58350 0] = 0 (0)
+[25.31] systrace: 1 getegid(43) [3af18ef8 2 2fd58350 0] = 0 (0)
+[25.31] systrace: 1 getaudit_addr(357) [2fd58348 30 54485244 0] = 0 (0)
+[25.32] machtrace: 1 kern_invalid(-3) = e532c14e
+[25.32] machtrace: 1 kern_invalid(-3) = e537b2ee
+[25.32] machtrace: 1 kern_invalid(-3) = e53d1b8c
+[25.58] machtrace: 1 mach_timebase_info_trap(-89) = 0
+[25.58] systrace: 1 gettimeofday(116) [2fd58204 0 ffff1040 0] = 0 (16)
+[25.59] systrace: 1 stat64 path /AppleInternal
+[25.59] systrace: 1 stat64(338) [c12a9 2fd5821c 0 0] = 2 (0)
+[25.59] systrace: 1 stat64 path /.launchd_use_gmalloc
+[25.59] systrace: 1 stat64(338) [c12d5 2fd5821c 54485244 0] = 2 (0)
+[25.59] systrace: 1 stat64 path /.launchd_log_shutdown
+[25.59] systrace: 1 stat64(338) [c12eb 2fd5821c 54485244 0] = 2 (0)
+[25.59] systrace: 1 stat64 path /.launchd_log_debug
+[25.59] systrace: 1 stat64(338) [c1302 2fd5821c 54485244 0] = 2 (0)
+[25.59] systrace: 1 stat64 path /.launchd_log_perf
+[25.59] systrace: 1 stat64(338) [c1316 2fd5821c 54485244 0] = 2 (0)
+[25.60] systrace: 1 stat64 path //etc/rc.cdrom
+[25.62] systrace: 1 stat64(338) [c1329 2fd5821c 54485244 0] = 2 (0)
+[25.62] systrace: 1 __sysctl(202) [2fd581ec 2 2fd581b4 2fd581b0] = 0 (0)
+[25.62] systrace: 1 __sysctl(202) [2fd581b4 2 2fd58288 2fd58218] = 0 (0)
+[25.62] systrace: 1 __sysctl(202) [2fd581ec 2 2fd581b4 2fd581b0] = 0 (0)
+[25.62] systrace: 1 __sysctl(202) [2fd581b4 2 2fd58288 2fd58218] = 0 (0)
+[25.63] systrace: 1 stat64 path /.launchd_shutdown_debugging
+[25.63] systrace: 1 stat64(338) [c13b7 2fd5821c 17 2fd58218] = 2 (0)
+[25.63] machtrace: 1 kern_invalid(-3) = f7cb506e
+[25.63] machtrace: 1 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[25.63] machtrace: 1 kern_invalid(-3) = f7d90adb
+[25.63] systrace: 1 dup(41) [0 0 17 2fd58218] = 9 (0)
+[25.63] systrace: 1 open path /dev/null
+[25.63] systrace: 1 open(5) [c02d4 20000 1b6 54485244] = 0 (0)
+[25.63] systrace: 1 dup(41) [1 1 1b6 54485244] = 9 (0)
+[25.63] systrace: 1 open path /dev/null
+[25.63] systrace: 1 open(5) [c02d4 20001 1b6 54485244] = 0 (1)
+[25.63] systrace: 1 dup(41) [2 1 1b6 54485244] = 9 (0)
+[25.63] systrace: 1 open path /dev/null
+[25.63] systrace: 1 open(5) [c02d4 20001 1b6 54485244] = 0 (2)
+[25.64] systrace: 1 kqueue(362) [c02d4 20001 1b6 54485244] = 0 (3)
+[25.64] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.64] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.64] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[25.64] machtrace: 1 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[25.64] machtrace: 1 _kernelrpc_mach_port_move_member_trap(-20) = 0
+[25.65] systrace: 1 bsdthread_create(360) [ac141 0 80000 0] = 0 (20881000)
+[25.65] systrace: 1 thread_selfid(372) [0 0 0 0] = 0 (40)
+[25.65] systrace: 1 __sysctl(202) [2fd58e78 2 2fd58e40 2fd58e3c] = 0 (0)
+[25.65] systrace: 1 __sysctl(202) [2fd58e40 3 0 0] = 0 (0)
+[25.68] systrace: 1 setsid(147) [2fd58e40 3 0 0] = 0 (1)
+[25.68] systrace: 1 chdir path /
+[25.68] systrace: 1 chdir(12) [c0716 0 0 0] = 0 (0)
+[25.68] systrace: 1 setlogin(50) [c0718 0 0 0] = 0 (0)
+[25.68] systrace: 1 open path /dev/console
+[25.68] systrace: 1 open(5) [c03ae 20001 2fd58e94 1] = 0 (4)
+[25.68] systrace: 1 fcntl(92) [4 2 1 2fd58eb0] = 0 (0)
+[25.72] systrace: 1 fcntl_nocancel(406) [4 3 0 2fd58ea0] = 0 (1)
+[25.72] systrace: 1 getrlimit(194) [8 2fd58e4c 0 2fd58ea0] = 0 (0)
+[25.72] systrace: 1 fstat64(339) [4 2fd578a8 2fd57928 2fd58ea0] = 0 (0)
+[25.72] systrace: 1 ioctl(54) [4 4004667a 2fd57918 2fd58214] = 0 (0)
+[25.73] com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+[25.80] systrace: 1 write_nocancel(397) [4 203b9200 98 3ae843e1] = 0 (98)
+[25.80] machtrace: 1 kern_invalid(-3) = 233318e
+[25.80] systrace: 1 gettimeofday(116) [2fd5820c 0 1749a87e 3ae843e1] = 0 (16)
+[25.80] com.apple.launchd                1        com.apple.launchd                                                1         *** Verbose boot, will log to /dev/console. ***
+[25.89] systrace: 1 write_nocancel(397) [4 203b9200 a5 3ae843e1] = 0 (a5)
+[25.89] machtrace: 1 kern_invalid(-3) = 73307c7
+[25.89] systrace: 1 gettimeofday(116) [2fd5820c 0 1c497eb7 3ae843e1] = 0 (16)
+[25.89] systrace: 1 sigaction(46) [4 2fd58ea8 0 2fd58ea8] = 0 (0)
+[25.89] systrace: 1 sigaction(46) [8 2fd58ea8 0 2fd58ea8] = 0 (0)
+[25.89] systrace: 1 sigaction(46) [a 2fd58ea8 0 2fd58ea8] = 0 (0)
+[25.89] systrace: 1 sigaction(46) [5 2fd58ea8 0 2fd58ea8] = 0 (0)
+[25.89] systrace: 1 sigaction(46) [6 2fd58ea8 0 2fd58ea8] = 0 (0)
+[25.89] systrace: 1 sigaction(46) [b 2fd58ea8 0 2fd58ea8] = 0 (0)
+[25.89] systrace: 1 bsdthread_create(360) [ab725 0 80000 0] = 0 (20903000)
+[25.89] systrace: 1 thread_selfid(372) [0 0 0 0] = 0 (41)
+[25.89] systrace: 1 iopolicysys(322) [2 20902fa4 3 0] = 0 (0)
+[25.89] systrace: 1 sync(36) [2 20902fa4 3 0] = 0 (0)
+[25.89] machtrace: 1 mach_reply_port(-26) = 1403
+[25.90] machmsg: 1 send id 1000 to a03 reply 1403 size 24 option 3 rcv 1403: 0
+[25.90] machmsg: 1 received id 1100 size 44 bits 12 retcode 0
+[25.90] systrace: 1 socket(97) [20 3 1 1] = 0 (5)
+[25.90] systrace: 1 fcntl(92) [5 2 1 2fd58eb0] = 0 (0)
+[25.90] systrace: 1 __sysctl(202) [2fd58e70 6 0 2fd58e6c] = 0 (0)
+[25.90] systrace: 1 __sysctl(202) [2fd58e70 6 203ba200 2fd58e6c] = 0 (0)
+[25.90] systrace: 1 ioctl(54) [5 800c6502 2fd58f14 203bb200] = 0 (0)
+[26.03] pcsample: pc 0x8011fce5 lr 0x80117a33 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc126f8c8
+[26.04] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[26.04] systrace: 1 getuid(24) [3 2fd58db4 1 2fd58db4] = 0 (0)
+[26.04] machtrace: 1 _kernelrpc_mach_port_move_member_trap(-20) = 0
+[26.04] systrace: 1 getuid(24) [3 2fd58924 1 2fd58924] = 0 (0)
+[26.04] systrace: 1 getuid(24) [3 2fd58924 1 2fd58924] = 0 (0)
+[26.04] systrace: 1 getuid(24) [3 2fd58924 1 2fd58924] = 0 (0)
+[26.05] systrace: 1 socketpair(135) [1 1 0 2fd58d70] = 0 (0)
+[26.05] machtrace: 1 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[26.05] machmsg: 1 send id 3410 to 103 reply 803 size 52 option 3 rcv 803: 0
+[26.05] machmsg: 1 received id 3510 size 36 bits 12 retcode 0
+[26.05] machtrace: 1 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[26.05] systrace: 1 sigprocmask(48) [1 c7c48 2fd58d04 54485244] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [1 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [2 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [d 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [e 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [f 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [10 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.05] systrace: 1 sigaction(46) [12 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [12 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [13 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [15 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [16 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [17 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [18 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [19 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [1a 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [1b 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [1c 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [1d 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [1e 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] systrace: 1 sigaction(46) [1f 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.06] machmsg: 1 send id 3403 to 103 reply 803 size 52 option 3 rcv 803: 0
+[26.06] machmsg: 1 received id 3503 size 36 bits 12 retcode 0
+[26.07] systrace: 1 fork(2) [1f 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (a)
+[26.09] systrace: 1 sigaction(46) [1 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [2 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [d 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [e 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [f 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [10 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [12 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [12 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [13 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [15 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [16 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [17 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [18 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [19 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [1a 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.09] systrace: 1 sigaction(46) [1b 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 sigaction(46) [1c 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 sigaction(46) [1d 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 sigaction(46) [1e 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 sigaction(46) [1f 2fd58cc4 2fd58cdc 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 sigprocmask(48) [3 2fd58d04 0 2fd58cc4] = 0 (0)
+[26.12] machmsg: 1 send id 3410 to 103 reply 803 size 52 option 3 rcv 803: 0
+[26.12] machmsg: 1 received id 3510 size 36 bits 12 retcode 0
+[26.12] machtrace: 1 kern_invalid(-3) = 152e5a44
+[26.12] systrace: 1 getuid(24) [3 2fd58d04 0 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 getuid(24) [3 2fd58d04 0 2fd58cc4] = 0 (0)
+[26.12] systrace: 1 fcntl(92) [6 2 1 2fd58d18] = 0 (0)
+[26.12] systrace: 1 close(6) [7 0 1 2fd58d18] = 0 (0)
+[26.12] systrace: 1 getuid(24) [3 2fd58cf4 1 2fd58cf4] = 0 (0)
+[26.12] systrace: 1 write(4) [6 2fd58d80 4 2fd57c90] = 0 (4)
+[26.13] systrace: 1 close(6) [6 0 4 2fd57c90] = 0 (0)
+[26.13] machtrace: 1 _kernelrpc_mach_port_insert_right_trap(-21) = 0
+[26.13] machmsg: 1 send id 3213 to 103 reply 803 size 60 option 3 rcv 803: 0
+[26.13] machmsg: 1 received id 3313 size 44 bits 80000012 retcode 0
+[26.13] machtrace: 1 _kernelrpc_mach_port_allocate_trap(-16) = 0
+[26.13] machtrace: 1 _kernelrpc_mach_port_move_member_trap(-20) = 0
+[26.13] systrace: 1 getuid(24) [6 0 4 2fd57c90] = 0 (0)
+[26.13] systrace: 1 open path /dev/autofs_nowait
+[26.13] systrace: 1 open(5) [c291b 8004 0 3aea4967] = 2 (0)
+[26.13] systrace: 1 open path /dev
+[26.13] systrace: 1 open(5) [c292e 8004 54485244 54485244] = 0 (6)
+[26.13] systrace: 1 fcntl(92) [6 2 1 2fd58e90] = 0 (0)
+[26.13] systrace: 1 sigaction(46) [1 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.13] systrace: 1 sigaction(46) [2 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.13] systrace: 1 sigaction(46) [d 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.13] systrace: 1 sigaction(46) [e 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [f 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [10 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [12 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [12 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [13 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [15 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [16 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [17 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [18 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [19 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.14] systrace: 1 sigaction(46) [1a 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] systrace: 1 sigaction(46) [1b 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] systrace: 1 sigaction(46) [1c 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] systrace: 1 sigaction(46) [1d 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] systrace: 1 sigaction(46) [1e 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] systrace: 1 sigaction(46) [1f 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] machmsg: 1 received id 407 size 44 bits 80001211 retcode 0
+[26.15] machtrace: 1 kern_invalid(-3) = 16fba202
+[26.15] systrace: 1 getuid(24) [1f 2fd58e70 2fd58e88 2fd58e70] = 0 (0)
+[26.15] machtrace: 1 _kernelrpc_mach_port_deallocate_trap(-18) = 0
+[26.15] machtrace: 1 kern_invalid(-3) = 173a7c27
+[26.16] systrace: 1 gettimeofday(116) [2fd5858c 0 2c50f317 2fd58e70] = 0 (16)
+[26.16] machmsg: 1 send id 507 to 1703 reply 0 size 40 option 1 rcv 0: 0
+[26.17] machmsg: 1 received id 438 size 24 bits 1211 retcode 0
+[26.17] machtrace: 1 kern_invalid(-3) = 183b006c
+[26.17] machtrace: 1 kern_invalid(-3) = 18407d78
+[26.17] systrace: 1 gettimeofday(116) [2fd5858c 0 2d56f468 2fd58e70] = 0 (16)
+[26.17] machmsg: 1 send id 538 to 1707 reply 0 size 36 option 1 rcv 0: 0
+[26.17] exectrace: execargs_alloc
+[26.18] exectrace: namei
+[26.19] exectrace: check_permissions
+[26.19] exectrace: read header
+[26.33] exectrace: imgact
+[26.33] exectrace: load_machfile
+[26.33] dyld_slide: 0x00054000
+[26.33] dyld_slide: 0x00054000
+[26.69] exec_mach_imgact: mach_header = 55000, sp 2fdabf0c
+[26.70] machtrace: 1 mach_reply_port(-26) = 170b
+[26.70] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[26.70] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[26.70] machtrace: 1 kern_invalid(-3) = 37c89c36
+[26.70] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[26.70] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[26.70] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[26.70] machmsg: 1 send id 137100 to 1807 reply 0 size 36 option 1 rcv 0: 0
+[26.70] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[27.00] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd32d3e4c cpsr 0x60000153 r0 0x00000000 r7 0xd32d3fb4 r12 0xc1270420
+[27.07] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[27.10] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[27.75] machmsg: 1 received id 416 size 48 bits 1211 retcode 0
+[27.75] machtrace: 1 kern_invalid(-3) = 7611860c
+[27.75] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[27.75] machtrace: 1 kern_invalid(-3) = 761ddf1b
+[27.75] systrace: 1 gettimeofday(116) [2fd58584 0 8b34560b 2fd57dc8] = 0 (18)
+[27.75] machmsg: 1 send id 516 to 180b reply 0 size 44 option 1 rcv 0: 0
+[27.83] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[27.84] lo0: attached v2 protocol 2
+[27.85] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[27.85] machtrace: 1 kern_invalid(-3) = 7c6f12b6
+[27.85] systrace: 1 read(3) [5 2fd579a8 400 ffffffff] = 0 (30)
+[27.85] systrace: 1 __sysctl(202) [2fd57958 6 0 2fd57954] = 0 (0)
+[27.86] systrace: 1 __sysctl(202) [2fd57958 6 203bb600 2fd57954] = 0 (0)
+[27.86] machmsg: 1 send id 137100 to 180f reply 0 size 36 option 1 rcv 0: 0
+[27.86] lo0: attached v2 protocol 30
+[27.88] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[27.88] systrace: 1 select(93) [4 20880f10 0 0] = 0 (1)
+[27.88] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[27.88] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[27.88] machtrace: 1 kern_invalid(-3) = 7e4225a0
+[27.88] systrace: 1 read(3) [5 2fd579a8 400 ffffffff] = 0 (38)
+[27.88] systrace: 1 __sysctl(202) [2fd57958 6 0 2fd57954] = 0 (0)
+[27.89] systrace: 1 __sysctl(202) [2fd57958 6 203bb600 2fd57954] = 0 (0)
+[27.89] machmsg: 1 send id 137100 to 1813 reply 0 size 36 option 1 rcv 0: 0
+[27.89] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[27.89] systrace: 1 select(93) [4 20880f10 0 0] = 0 (1)
+[27.89] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[27.89] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[27.89] machtrace: 1 kern_invalid(-3) = 7ea574b3
+[27.89] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[27.89] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[27.89] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[27.89] machtrace: 1 kern_invalid(-3) = 7ed3e9bb
+[27.89] systrace: 1 gettimeofday(116) [2fd58578 0 1cb4ccab 0] = 0 (18)
+[27.89] machmsg: 1 send id 504 to 1817 reply 0 size 36 option 1 rcv 0: 0
+[27.90] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[27.90] machtrace: 1 kern_invalid(-3) = 7f143611
+[27.90] systrace: 1 read(3) [5 2fd579a8 400 ffffffff] = 0 (4c)
+[27.90] systrace: 1 __sysctl(202) [2fd57958 6 0 2fd57954] = 0 (0)
+[27.90] systrace: 1 __sysctl(202) [2fd57958 6 203bb600 2fd57954] = 0 (0)
+[27.90] machmsg: 1 send id 137100 to 181b reply 0 size 36 option 1 rcv 0: 0
+[27.90] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[27.90] systrace: 1 select(93) [4 20880f10 0 0] = 0 (1)
+[27.90] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[27.90] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[27.90] machtrace: 1 kern_invalid(-3) = 7f8563a0
+[27.90] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[27.91] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[27.91] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[27.91] machtrace: 1 kern_invalid(-3) = 7fa0ebb3
+[27.91] systrace: 1 gettimeofday(116) [2fd58578 0 1d81cea3 0] = 0 (18)
+[27.91] machmsg: 1 send id 504 to 181f reply 0 size 36 option 1 rcv 0: 0
+[27.91] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[27.91] machtrace: 1 kern_invalid(-3) = 8003144e
+[27.91] systrace: 1 read(3) [5 2fd579a8 400 ffffffff] = 0 (30)
+[27.91] systrace: 1 __sysctl(202) [2fd57958 6 0 2fd57954] = 0 (0)
+[27.92] systrace: 1 __sysctl(202) [2fd57958 6 203bb600 2fd57954] = 0 (0)
+[27.92] machmsg: 1 send id 137100 to 1823 reply 0 size 36 option 1 rcv 0: 0
+[27.92] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[27.92] systrace: 1 select(93) [4 20880f10 0 0] = 0 (1)
+[27.92] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[27.92] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[27.92] machtrace: 1 kern_invalid(-3) = 806635b6
+[27.92] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[27.92] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[27.92] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[27.92] machtrace: 1 kern_invalid(-3) = 8081b560
+[27.92] systrace: 1 gettimeofday(116) [2fd58578 0 1e629850 0] = 0 (18)
+[27.92] machmsg: 1 send id 504 to 1827 reply 0 size 36 option 1 rcv 0: 0
+[27.93] exectrace: exec_activate_image
+[27.93] exectrace: execargs_alloc
+[27.93] exectrace: namei
+[27.94] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[27.94] machtrace: 1 kern_invalid(-3) = 818ea989
+[27.94] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[27.94] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[27.94] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[27.94] systrace: 1 __sysctl(202) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[27.94] machmsg: 1 send id 137100 to 182b reply 0 size 36 option 1 rcv 0: 0
+[27.94] exectrace: exec_activate_image
+[27.94] exectrace: execargs_alloc
+[27.94] exectrace: namei
+[27.95] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[27.95] exectrace: exec_activate_image
+[27.95] exectrace: execargs_alloc
+[27.95] exectrace: namei
+[27.96] exectrace: exec_activate_image
+[27.96] exectrace: execargs_alloc
+[27.96] exectrace: namei
+[27.97] exectrace: check_permissions
+[27.97] exectrace: read header
+[28.02] exectrace: imgact
+[28.02] exectrace: load_machfile
+[28.02] dyld_slide: 0x0008c000
+[28.03] dyld_slide: 0x0008c000
+[28.03] exec_mach_imgact: mach_header = 8d000, sp 2fd73f14
+[28.04] pcsample: pc 0x8011fce5 lr 0x8002ce79 sp 0xd32d3e48 cpsr 0x60000053 r0 0x00000000 r7 0xd32d3e64 r12 0xc1270420
+[28.18] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[28.21] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[28.31] exectrace: exec_activate_image
+[28.31] exectrace: execargs_alloc
+[28.31] exectrace: namei
+[28.31] exectrace: check_permissions
+[28.31] exectrace: read header
+[28.48] exectrace: imgact
+[28.48] exectrace: load_machfile
+[28.48] dyld_slide: 0x0005a000
+[28.61] dyld_slide: 0x0005a000
+[28.96] exec_mach_imgact: mach_header = 5b000, sp 2fda5ef8
+[29.00] pcsample: pc 0x8011fce5 lr 0x80117c13 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc125d010
+[29.12] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[29.15] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[29.47] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[29.47] machtrace: 1 kern_invalid(-3) = dc9a719b
+[29.47] systrace: 1 proc_info(336) [2 c d 1] = 0 (40)
+[29.47] systrace: 1 getuid(24) [2 c d 1] = 0 (0)
+[29.47] systrace: 1 getuid(24) [3 2fd58488 1 2fd58488] = 0 (0)
+[29.47] systrace: 1 proc_info(336) [2 b d 1] = 0 (40)
+[29.47] systrace: 1 getuid(24) [2 b d 1] = 0 (0)
+[29.47] systrace: 1 getuid(24) [3 2fd58408 1 2fd58408] = 0 (0)
+[29.47] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[29.47] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[29.47] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[29.47] machtrace: 1 kern_invalid(-3) = dce8fb60
+[29.47] systrace: 1 gettimeofday(116) [2fd58578 0 3f2f1450 0] = 0 (1a)
+[29.47] machmsg: 1 send id 504 to 182f reply 0 size 36 option 1 rcv 0: 0
+[29.49] ** /dev/rdisk0s2 (NO WRITE)
+[29.51] disk0s2: ioctl(_IOR,'d',80,8) is unsupported.
+[29.81] ** Root file system
+[29.82]    Executing fsck_hfs (version diskdev_cmds-558.1~378).
+[30.01] pcsample: pc 0x8011fce5 lr 0x80117a33 sp 0xd656be4c cpsr 0x60000153 r0 0x00000000 r7 0xd656bfb4 r12 0xc125d010
+[30.09] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[30.11] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[30.11] machtrace: 1 kern_invalid(-3) = 3053184
+[30.11] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.11] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.11] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.11] systrace: 1 __sysctl(202) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[30.11] machmsg: 1 send id 137100 to 1833 reply 0 size 36 option 1 rcv 0: 0
+[30.12] procexit: pid 12 (fsck_hfs) status 0x0
+[30.13] abort #4096 data pc 0x2fe6be28 far 0x3d05241e fsr 0x7 cpsr 0x20000030
+[30.13] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[30.56] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[30.56] procexit: pid 11 (fsck) status 0x0
+[30.56] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[30.56] machtrace: 1 kern_invalid(-3) = 1dec7624
+[30.56] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.56] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.56] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.56] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[30.57] machmsg: 1 send id 137100 to 1837 reply 0 size 36 option 1 rcv 0: 0
+[30.57] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[30.93] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[30.94] exectrace: exec_activate_image
+[30.94] exectrace: execargs_alloc
+[30.94] exectrace: namei
+[30.94] exectrace: exec_activate_image
+[30.94] exectrace: execargs_alloc
+[30.94] exectrace: namei
+[30.94] exectrace: exec_activate_image
+[30.94] exectrace: execargs_alloc
+[30.94] exectrace: namei
+[30.94] exectrace: exec_activate_image
+[30.94] exectrace: execargs_alloc
+[30.94] exectrace: namei
+[30.94] exectrace: check_permissions
+[30.94] exectrace: read header
+[30.99] exectrace: imgact
+[30.99] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[30.99] machtrace: 1 kern_invalid(-3) = 379ceb76
+[30.99] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.99] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[30.99] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[31.00] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[31.00] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[31.00] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[31.00] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[31.00] systrace: 1 __sysctl(202) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[31.00] machmsg: 1 send id 137100 to 183b reply 0 size 36 option 1 rcv 0: 0
+[31.00] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[31.00] exectrace: load_machfile
+[31.00] dyld_slide: 0x00060000
+[31.00] dyld_slide: 0x00060000
+[31.01] exec_mach_imgact: mach_header = 61000, sp 2fd9ff08
+[31.16] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[31.19] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[31.53] exectrace: exec_activate_image
+[31.53] exectrace: execargs_alloc
+[31.53] exectrace: namei
+[31.54] exectrace: check_permissions
+[31.54] exectrace: read header
+[31.58] exectrace: imgact
+[31.59] exectrace: load_machfile
+[31.59] dyld_slide: 0x00021000
+[31.59] dyld_slide: 0x00021000
+[31.94] exec_mach_imgact: mach_header = 22000, sp 2fddeed4
+[32.10] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[32.13] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[32.23] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[32.23] machtrace: 1 kern_invalid(-3) = 819ed682
+[32.23] systrace: 1 proc_info(336) [2 f d 1] = 0 (40)
+[32.24] systrace: 1 getuid(24) [2 f d 1] = 0 (0)
+[32.24] systrace: 1 getuid(24) [3 2fd58488 1 2fd58488] = 0 (0)
+[32.24] systrace: 1 proc_info(336) [2 e d 1] = 0 (40)
+[32.24] systrace: 1 getuid(24) [2 e d 1] = 0 (0)
+[32.24] systrace: 1 getuid(24) [3 2fd58408 1 2fd58408] = 0 (0)
+[32.24] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[32.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[32.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[32.24] machtrace: 1 kern_invalid(-3) = 81e7857b
+[32.24] systrace: 1 gettimeofday(116) [2fd58578 0 315d406b 0] = 0 (1c)
+[32.24] machmsg: 1 send id 504 to 183f reply 0 size 36 option 1 rcv 0: 0
+[32.26] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[32.26] procexit: pid 15 (mount_hfs) status 0x0
+[32.26] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[32.26] machtrace: 1 kern_invalid(-3) = 831d8140
+[32.26] machmsg: 1 send id 137100 to 1843 reply 0 size 36 option 1 rcv 0: 0
+[32.26] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[32.63] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[32.63] /dev/disk0s2 on / (hfmachmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[32.64] machtrace: 1 kern_invalid(-3) = 99e9a153
+[32.64] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[32.64] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[32.64] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[32.64] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[32.64] machmsg: 1 send id 137100 to 1847 reply 0 size 36 option 1 rcv 0: 0
+[32.65] s, local, journaled, noatime)
+[32.66] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[32.66] procexit: pid 14 (mount) status 0x0
+[33.03] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[33.08] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[33.08] machtrace: 1 kern_invalid(-3) = b3eef367
+[33.08] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[33.08] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[33.08] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[33.08] systrace: 1 getuid(24) [3 2fd5781c 1 2fd5781c] = 0 (0)
+[33.08] machmsg: 1 send id 137100 to 184b reply 0 size 36 option 1 rcv 0: 0
+[33.08] exectrace: exec_activate_image
+[33.08] exectrace: execargs_alloc
+[33.08] exectrace: namei
+[33.08] exectrace: check_permissions
+[33.08] exectrace: read header
+[33.11] exectrace: imgact
+[33.11] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[33.11] systrace: 1 select(93) [4 20880f10 0 0] = 0 (1)
+[33.11] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[33.11] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[33.11] machtrace: 1 kern_invalid(-3) = b610b558
+[33.11] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[33.12] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[33.12] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[33.12] systrace: 1 __sysctl(202) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[33.12] machmsg: 1 send id 137100 to 184f reply 0 size 36 option 1 rcv 0: 0
+[33.12] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[33.12] exectrace: load_machfile
+[33.12] dyld_slide: 0x000f8000
+[33.15] dyld_slide: 0x000f8000
+[33.16] exec_mach_imgact: mach_header = f9000, sp 2fd07ee0
+[33.21] goyasdhc: CMD23 accepted (card status 00000900): multi-block writes announce their length
+[33.25] procexit: pid 13 (fsck_hfs) status 0x0
+[33.81] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[33.84] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[33.91] procexit: pid 16 (FinishRestoreFro) status 0x0
+[34.28] machmsg: 1 send id 137000 to 1103 reply 170b size 36 option 3 rcv 170b: 0
+[34.28] exectrace: exec_activate_image
+[34.28] exectrace: execargs_alloc
+[34.28] exectrace: namei
+[34.28] exectrace: check_permissions
+[34.28] exectrace: read header
+[34.30] exectrace: imgact
+[34.30] machmsg: 1 received id 137000 size 36 bits 1211 retcode 3
+[34.30] machtrace: 1 kern_invalid(-3) = fcce6f7d
+[34.30] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[34.30] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[34.30] systrace: 1 getuid(24) [3 0 0 2fd57dc8] = 0 (0)
+[34.30] systrace: 1 __sysctl(202) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[34.30] machmsg: 1 send id 137100 to 1853 reply 0 size 36 option 1 rcv 0: 0
+[34.30] machmsg: 1 received id 137100 size 36 bits 12 retcode 0
+[34.31] exectrace: load_machfile
+[34.31] dyld_slide: 0x00020000
+[34.33] dyld_slide: 0x00020000
+[34.33] exec_mach_imgact: mach_header = 21000, sp 2fddfef0
+[34.49] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.52] IOS7LAB port_context64 operation=set result=0 reply_bytes=36
+[34.83] FIPS User Space Integrity Check Success
+[54.26] FIPS USER Space POST Success!
+[54.28] procexit: pid 17 (cc_fips_test) status 0x0
+[54.68] machmsg: 1 received id 416 size 48 bits 1211 retcode 2
+[54.69] machtrace: 1 kern_invalid(-3) = bbc745bd
+[54.69] systrace: 1 getuid(24) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[54.69] systrace: 1 getuid(24) [2fd5785c 2 2fd57858 2fd57854] = 0 (0)
+[54.69] machtrace: 1 kern_invalid(-3) = bbdcf6a0
+[54.69] systrace: 1 gettimeofday(116) [2fd58584 0 6b52b190 2fd57854] = 0 (33)
+[54.69] machmsg: 1 send id 516 to 1857 reply 0 size 36 option 1 rcv 0: 0
+[54.69] machmsg: 1 received id 420 size 64 bits 80001211 retcode 0
+[54.69] machtrace: 1 kern_invalid(-3) = bc0ba424
+[54.69] systrace: 1 getuid(24) [2fd58584 0 6b52b190 2fd57854] = 0 (0)
+[54.69] machtrace: 1 _kernelrpc_mach_vm_allocate_trap(-10) = 1
+[54.69] systrace: 1 __sysctl(202) [2fd582ac 2 2fd583b8 2fd582b4] = 0 (0)
+[54.70] systrace: 1 getuid(24) [2fd582ac 2 2fd583b8 2fd582b4] = 0 (0)
+[54.70] machtrace: 1 kern_invalid(-3) = bc6bdc5b
+[54.70] systrace: 1 gettimeofday(116) [2fd574d0 0 10f9714b 2fd582b4] = 0 (33)
+[54.70] machtrace: 1 kern_invalid(-3) = bc7e658c
+[54.70] systrace: 1 gettimeofday(116) [2fd58580 0 110bfa7c 2fd582b4] = 0 (33)
+[54.70] machmsg: 1 send id 520 to 185b reply 0 size 36 option 1 rcv 0: 0
+[54.70] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[54.70] machtrace: 1 kern_invalid(-3) = bcc19778
+[54.70] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[54.70] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[54.70] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[54.70] machtrace: 1 kern_invalid(-3) = bcdd1bf1
+[54.70] systrace: 1 gettimeofday(116) [2fd58578 0 116ab0e1 0] = 0 (33)
+[54.70] machmsg: 1 send id 504 to 185f reply 0 size 36 option 1 rcv 0: 0
+[55.18] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.18] machtrace: 1 kern_invalid(-3) = d9392e11
+[55.18] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.18] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.18] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.18] machtrace: 1 kern_invalid(-3) = d954adbb
+[55.18] systrace: 1 gettimeofday(116) [2fd58578 0 2de242ab 0] = 0 (33)
+[55.18] machmsg: 1 send id 504 to 1863 reply 0 size 36 option 1 rcv 0: 0
+[55.18] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.19] machtrace: 1 kern_invalid(-3) = d9998cbd
+[55.19] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.19] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.19] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.19] machtrace: 1 kern_invalid(-3) = d9ce585d
+[55.19] systrace: 1 gettimeofday(116) [2fd58578 0 2e5bed4d 0] = 0 (33)
+[55.19] machmsg: 1 send id 504 to 1867 reply 0 size 36 option 1 rcv 0: 0
+[55.19] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.19] machtrace: 1 kern_invalid(-3) = da1315b8
+[55.19] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.19] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.19] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.20] machtrace: 1 kern_invalid(-3) = da2e4742
+[55.20] systrace: 1 gettimeofday(116) [2fd58578 0 2ebbdc32 0] = 0 (33)
+[55.20] machmsg: 1 send id 504 to 186b reply 0 size 36 option 1 rcv 0: 0
+[55.20] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.20] machtrace: 1 kern_invalid(-3) = da77639b
+[55.20] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.20] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.20] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.20] machtrace: 1 kern_invalid(-3) = da92ca07
+[55.20] systrace: 1 gettimeofday(116) [2fd58578 0 2f205ef7 0] = 0 (33)
+[55.20] machmsg: 1 send id 504 to 186f reply 0 size 36 option 1 rcv 0: 0
+[55.21] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.21] machtrace: 1 kern_invalid(-3) = dad76f58
+[55.21] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.21] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.21] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.21] machtrace: 1 kern_invalid(-3) = daffbf0e
+[55.21] systrace: 1 gettimeofday(116) [2fd58578 0 2f8d53fe 0] = 0 (33)
+[55.21] machmsg: 1 send id 504 to 1873 reply 0 size 36 option 1 rcv 0: 0
+[55.21] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.21] machtrace: 1 kern_invalid(-3) = db434c53
+[55.21] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.21] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.21] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.22] machtrace: 1 kern_invalid(-3) = db5ecbfd
+[55.22] systrace: 1 gettimeofday(116) [2fd58578 0 2fec60ed 0] = 0 (33)
+[55.22] machmsg: 1 send id 504 to 1877 reply 0 size 36 option 1 rcv 0: 0
+[55.22] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.22] machtrace: 1 kern_invalid(-3) = dba580f3
+[55.22] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.22] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.22] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.22] machtrace: 1 kern_invalid(-3) = dbc0e62c
+[55.22] systrace: 1 gettimeofday(116) [2fd58578 0 304e7b1c 0] = 0 (33)
+[55.22] machmsg: 1 send id 504 to 187b reply 0 size 36 option 1 rcv 0: 0
+[55.23] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.23] machtrace: 1 kern_invalid(-3) = dc04d4cc
+[55.23] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.23] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.23] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.23] machtrace: 1 kern_invalid(-3) = dc2d07a9
+[55.23] systrace: 1 gettimeofday(116) [2fd58578 0 30ba9c99 0] = 0 (33)
+[55.23] machmsg: 1 send id 504 to 187f reply 0 size 36 option 1 rcv 0: 0
+[55.23] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.23] machtrace: 1 kern_invalid(-3) = dc70df73
+[55.23] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.23] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.23] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.23] machtrace: 1 kern_invalid(-3) = dc8c5a4e
+[55.24] systrace: 1 gettimeofday(116) [2fd58578 0 3119ef3e 0] = 0 (33)
+[55.24] machmsg: 1 send id 504 to 1883 reply 0 size 36 option 1 rcv 0: 0
+[55.24] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.24] machtrace: 1 kern_invalid(-3) = dcd52c22
+[55.24] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.24] machtrace: 1 kern_invalid(-3) = dcf0b7d1
+[55.24] systrace: 1 gettimeofday(116) [2fd58578 0 317e4cc1 0] = 0 (33)
+[55.24] machmsg: 1 send id 504 to 1887 reply 0 size 36 option 1 rcv 0: 0
+[55.25] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.25] machtrace: 1 kern_invalid(-3) = dd35176c
+[55.25] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.25] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.25] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.25] machtrace: 1 kern_invalid(-3) = dd5db2db
+[55.25] systrace: 1 gettimeofday(116) [2fd58578 0 31eb47cb 0] = 0 (33)
+[55.25] machmsg: 1 send id 504 to 188b reply 0 size 36 option 1 rcv 0: 0
+[55.25] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.25] machtrace: 1 kern_invalid(-3) = dda438f1
+[55.25] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.25] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.25] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.25] machtrace: 1 kern_invalid(-3) = ddbf90f1
+[55.26] systrace: 1 gettimeofday(116) [2fd58578 0 324d25e1 0] = 0 (33)
+[55.26] machmsg: 1 send id 504 to 188f reply 0 size 36 option 1 rcv 0: 0
+[55.26] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.26] machtrace: 1 kern_invalid(-3) = de068e04
+[55.26] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.26] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.26] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.26] machtrace: 1 kern_invalid(-3) = de21b256
+[55.26] systrace: 1 gettimeofday(116) [2fd58578 0 32af4746 0] = 0 (33)
+[55.26] machmsg: 1 send id 504 to 1893 reply 0 size 36 option 1 rcv 0: 0
+[55.27] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.27] machtrace: 1 kern_invalid(-3) = de683e6e
+[55.27] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.27] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.27] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.27] machtrace: 1 kern_invalid(-3) = de90b5ce
+[55.27] systrace: 1 gettimeofday(116) [2fd58578 0 331e4abe 0] = 0 (33)
+[55.27] machmsg: 1 send id 504 to 1897 reply 0 size 36 option 1 rcv 0: 0
+[55.27] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.27] machtrace: 1 kern_invalid(-3) = ded4d34e
+[55.27] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.27] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.27] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.27] machtrace: 1 kern_invalid(-3) = def04bc2
+[55.28] systrace: 1 gettimeofday(116) [2fd58578 0 337de0b2 0] = 0 (33)
+[55.28] machmsg: 1 send id 504 to 189b reply 0 size 36 option 1 rcv 0: 0
+[55.28] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.28] machtrace: 1 kern_invalid(-3) = df470ce4
+[55.28] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.28] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.28] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.28] machtrace: 1 kern_invalid(-3) = df628558
+[55.28] systrace: 1 gettimeofday(116) [2fd58578 0 33f01a48 0] = 0 (33)
+[55.28] machmsg: 1 send id 504 to 189f reply 0 size 36 option 1 rcv 0: 0
+[55.29] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.29] machtrace: 1 kern_invalid(-3) = dfb553a9
+[55.29] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.29] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.29] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.29] machtrace: 1 kern_invalid(-3) = dfd0fe98
+[55.29] systrace: 1 gettimeofday(116) [2fd58578 0 345e9388 0] = 0 (33)
+[55.29] machmsg: 1 send id 504 to 18a3 reply 0 size 36 option 1 rcv 0: 0
+[55.29] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.29] machtrace: 1 kern_invalid(-3) = e016174c
+[55.29] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.30] machtrace: 1 kern_invalid(-3) = e031ab64
+[55.30] systrace: 1 gettimeofday(116) [2fd58578 0 34bf4054 0] = 0 (33)
+[55.30] machmsg: 1 send id 504 to 18a7 reply 0 size 36 option 1 rcv 0: 0
+[55.30] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.30] machtrace: 1 kern_invalid(-3) = e079a613
+[55.30] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.30] machtrace: 1 kern_invalid(-3) = e0953b60
+[55.30] systrace: 1 gettimeofday(116) [2fd58578 0 3522d050 0] = 0 (33)
+[55.30] machmsg: 1 send id 504 to 18ab reply 0 size 36 option 1 rcv 0: 0
+[55.31] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.31] machtrace: 1 kern_invalid(-3) = e0dad5e2
+[55.31] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.31] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.31] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.31] machtrace: 1 kern_invalid(-3) = e103366c
+[55.31] systrace: 1 gettimeofday(116) [2fd58578 0 3590cb5c 0] = 0 (33)
+[55.31] machmsg: 1 send id 504 to 18af reply 0 size 36 option 1 rcv 0: 0
+[55.31] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.31] machtrace: 1 kern_invalid(-3) = e1488669
+[55.31] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.32] machtrace: 1 kern_invalid(-3) = e1641bb6
+[55.32] systrace: 1 gettimeofday(116) [2fd58578 0 35f1b0a6 0] = 0 (33)
+[55.32] machmsg: 1 send id 504 to 18b3 reply 0 size 36 option 1 rcv 0: 0
+[55.32] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.32] machtrace: 1 kern_invalid(-3) = e1ab83c2
+[55.32] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.32] machtrace: 1 kern_invalid(-3) = e1c711d8
+[55.32] systrace: 1 gettimeofday(116) [2fd58578 0 3654a6c8 0] = 0 (33)
+[55.32] machmsg: 1 send id 504 to 18b7 reply 0 size 36 option 1 rcv 0: 0
+[55.33] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.33] machtrace: 1 kern_invalid(-3) = e20bd19b
+[55.33] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.33] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.33] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.33] machtrace: 1 kern_invalid(-3) = e2342887
+[55.33] systrace: 1 gettimeofday(116) [2fd58578 0 36c1bd77 0] = 0 (33)
+[55.33] machmsg: 1 send id 504 to 18bb reply 0 size 36 option 1 rcv 0: 0
+[55.33] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.33] machtrace: 1 kern_invalid(-3) = e278deac
+[55.33] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.34] machtrace: 1 kern_invalid(-3) = e294a071
+[55.34] systrace: 1 gettimeofday(116) [2fd58578 0 37223561 0] = 0 (33)
+[55.34] machmsg: 1 send id 504 to 18bf reply 0 size 36 option 1 rcv 0: 0
+[55.34] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.34] machtrace: 1 kern_invalid(-3) = e2db62a0
+[55.34] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.34] machtrace: 1 kern_invalid(-3) = e2f71ac7
+[55.34] systrace: 1 gettimeofday(116) [2fd58578 0 3784afb7 0] = 0 (33)
+[55.34] machmsg: 1 send id 504 to 18c3 reply 0 size 36 option 1 rcv 0: 0
+[55.35] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.35] machtrace: 1 kern_invalid(-3) = e33cd222
+[55.35] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.35] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.35] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.35] machtrace: 1 kern_invalid(-3) = e365966e
+[55.35] systrace: 1 gettimeofday(116) [2fd58578 0 37f32b5e 0] = 0 (33)
+[55.35] machmsg: 1 send id 504 to 18c7 reply 0 size 36 option 1 rcv 0: 0
+[55.35] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.35] machtrace: 1 kern_invalid(-3) = e3aa6102
+[55.35] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.36] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.36] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.36] machtrace: 1 kern_invalid(-3) = e3c62060
+[55.36] systrace: 1 gettimeofday(116) [2fd58578 0 3853b550 0] = 0 (33)
+[55.36] machmsg: 1 send id 504 to 18cb reply 0 size 36 option 1 rcv 0: 0
+[55.36] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.36] machtrace: 1 kern_invalid(-3) = e40e66c7
+[55.36] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.36] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.36] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.36] machtrace: 1 kern_invalid(-3) = e42a1c87
+[55.36] systrace: 1 gettimeofday(116) [2fd58578 0 38b7b177 0] = 0 (33)
+[55.36] machmsg: 1 send id 504 to 18cf reply 0 size 36 option 1 rcv 0: 0
+[55.37] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.37] machtrace: 1 kern_invalid(-3) = e46ef922
+[55.37] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.37] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.37] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.37] machtrace: 1 kern_invalid(-3) = e497adce
+[55.37] systrace: 1 gettimeofday(116) [2fd58578 0 392542be 0] = 0 (33)
+[55.37] machmsg: 1 send id 504 to 18d3 reply 0 size 36 option 1 rcv 0: 0
+[55.37] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.37] machtrace: 1 kern_invalid(-3) = e4dc906c
+[55.37] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.38] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.38] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.38] machtrace: 1 kern_invalid(-3) = e4f84e96
+[55.38] systrace: 1 gettimeofday(116) [2fd58578 0 3985e386 0] = 0 (33)
+[55.38] machmsg: 1 send id 504 to 18d7 reply 0 size 36 option 1 rcv 0: 0
+[55.38] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.38] machtrace: 1 kern_invalid(-3) = e53fdd18
+[55.38] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.38] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.38] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.38] machtrace: 1 kern_invalid(-3) = e55baae2
+[55.38] systrace: 1 gettimeofday(116) [2fd58578 0 39e93fd2 0] = 0 (33)
+[55.38] machmsg: 1 send id 504 to 18db reply 0 size 36 option 1 rcv 0: 0
+[55.39] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.39] machtrace: 1 kern_invalid(-3) = e5a035c2
+[55.39] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.39] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.39] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.39] machtrace: 1 kern_invalid(-3) = e5c8ba5b
+[55.39] systrace: 1 gettimeofday(116) [2fd58578 0 3a564f4b 0] = 0 (33)
+[55.39] machmsg: 1 send id 504 to 18df reply 0 size 36 option 1 rcv 0: 0
+[55.39] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.39] machtrace: 1 kern_invalid(-3) = e60eeb1b
+[55.39] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.40] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.40] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.40] machtrace: 1 kern_invalid(-3) = e62a8669
+[55.40] systrace: 1 gettimeofday(116) [2fd58578 0 3ab81b59 0] = 0 (33)
+[55.40] machmsg: 1 send id 504 to 18e3 reply 0 size 36 option 1 rcv 0: 0
+[55.40] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.40] machtrace: 1 kern_invalid(-3) = e67cce1d
+[55.40] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.40] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.40] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.40] machtrace: 1 kern_invalid(-3) = e69847c4
+[55.40] systrace: 1 gettimeofday(116) [2fd58578 0 3b25dcb4 0] = 0 (33)
+[55.40] machmsg: 1 send id 504 to 18e7 reply 0 size 36 option 1 rcv 0: 0
+[55.41] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.41] machtrace: 1 kern_invalid(-3) = e6e99578
+[55.41] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.41] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.41] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.41] machtrace: 1 kern_invalid(-3) = e704eeac
+[55.41] systrace: 1 gettimeofday(116) [2fd58578 0 3b92839c 0] = 0 (33)
+[55.41] machmsg: 1 send id 504 to 18eb reply 0 size 36 option 1 rcv 0: 0
+[55.41] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.42] machtrace: 1 kern_invalid(-3) = e74b9067
+[55.42] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.42] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.42] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.42] machtrace: 1 kern_invalid(-3) = e7671011
+[55.42] systrace: 1 gettimeofday(116) [2fd58578 0 59db01 0] = 0 (34)
+[55.42] machmsg: 1 send id 504 to 18ef reply 0 size 36 option 1 rcv 0: 0
+[55.42] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.42] machtrace: 1 kern_invalid(-3) = e7aee449
+[55.42] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.42] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.42] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.42] machtrace: 1 kern_invalid(-3) = e7ca6c5d
+[55.42] systrace: 1 gettimeofday(116) [2fd58578 0 bd374d 0] = 0 (34)
+[55.42] machmsg: 1 send id 504 to 18f3 reply 0 size 36 option 1 rcv 0: 0
+[55.43] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.43] machtrace: 1 kern_invalid(-3) = e81b82c7
+[55.43] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.43] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.43] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.43] machtrace: 1 kern_invalid(-3) = e83715ac
+[55.43] systrace: 1 gettimeofday(116) [2fd58578 0 129e09c 0] = 0 (34)
+[55.43] machmsg: 1 send id 504 to 18f7 reply 0 size 36 option 1 rcv 0: 0
+[55.43] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.44] machtrace: 1 kern_invalid(-3) = e87dd573
+[55.44] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.44] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.44] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.44] machtrace: 1 kern_invalid(-3) = e8996bf3
+[55.44] systrace: 1 gettimeofday(116) [2fd58578 0 18c36e3 0] = 0 (34)
+[55.44] machmsg: 1 send id 504 to 18fb reply 0 size 36 option 1 rcv 0: 0
+[55.44] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.44] machtrace: 1 kern_invalid(-3) = e8e0a787
+[55.44] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.44] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.44] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.44] machtrace: 1 kern_invalid(-3) = e8fc2396
+[55.44] systrace: 1 gettimeofday(116) [2fd58578 0 1eeee86 0] = 0 (34)
+[55.44] machmsg: 1 send id 504 to 18ff reply 0 size 36 option 1 rcv 0: 0
+[55.45] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.45] machtrace: 1 kern_invalid(-3) = e94d3d9b
+[55.45] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.45] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.45] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.45] machtrace: 1 kern_invalid(-3) = e968db51
+[55.45] systrace: 1 gettimeofday(116) [2fd58578 0 25ba641 0] = 0 (34)
+[55.45] machmsg: 1 send id 504 to 1803 reply 0 size 36 option 1 rcv 0: 0
+[55.45] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.46] machtrace: 1 kern_invalid(-3) = e9ad6e9b
+[55.46] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.46] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.46] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.46] machtrace: 1 kern_invalid(-3) = e9c9004c
+[55.46] systrace: 1 gettimeofday(116) [2fd58578 0 2bbcb3c 0] = 0 (34)
+[55.46] machmsg: 1 send id 504 to 1807 reply 0 size 36 option 1 rcv 0: 0
+[55.46] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.46] machtrace: 1 kern_invalid(-3) = ea115184
+[55.46] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.46] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.46] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.46] machtrace: 1 kern_invalid(-3) = ea2d0611
+[55.46] systrace: 1 gettimeofday(116) [2fd58578 0 31fd101 0] = 0 (34)
+[55.46] machmsg: 1 send id 504 to 180b reply 0 size 36 option 1 rcv 0: 0
+[55.47] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.47] machtrace: 1 kern_invalid(-3) = ea7e4424
+[55.47] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.47] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.47] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.47] machtrace: 1 kern_invalid(-3) = ea99ffe7
+[55.47] systrace: 1 gettimeofday(116) [2fd58578 0 38ccad7 0] = 0 (34)
+[55.47] machmsg: 1 send id 504 to 180f reply 0 size 36 option 1 rcv 0: 0
+[55.48] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.48] machtrace: 1 kern_invalid(-3) = eae8bfc2
+[55.48] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.48] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.48] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.48] machtrace: 1 kern_invalid(-3) = eb0418f6
+[55.48] systrace: 1 gettimeofday(116) [2fd58578 0 3f6e3e6 0] = 0 (34)
+[55.48] machmsg: 1 send id 504 to 1813 reply 0 size 36 option 1 rcv 0: 0
+[55.48] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.48] machtrace: 1 kern_invalid(-3) = eb4ca2ac
+[55.48] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.48] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.48] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.48] machtrace: 1 kern_invalid(-3) = eb684196
+[55.48] systrace: 1 gettimeofday(116) [2fd58578 0 45b0c86 0] = 0 (34)
+[55.48] machmsg: 1 send id 504 to 1817 reply 0 size 36 option 1 rcv 0: 0
+[55.49] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.49] machtrace: 1 kern_invalid(-3) = ebb95a67
+[55.49] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.49] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.49] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.49] machtrace: 1 kern_invalid(-3) = ebd4ff53
+[55.49] systrace: 1 gettimeofday(116) [2fd58578 0 4c7ca43 0] = 0 (34)
+[55.49] machmsg: 1 send id 504 to 181b reply 0 size 36 option 1 rcv 0: 0
+[55.50] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.50] machtrace: 1 kern_invalid(-3) = ec19d4b8
+[55.50] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.50] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.50] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.50] machtrace: 1 kern_invalid(-3) = ec3562ce
+[55.50] systrace: 1 gettimeofday(116) [2fd58578 0 5282dbe 0] = 0 (34)
+[55.50] machmsg: 1 send id 504 to 181f reply 0 size 36 option 1 rcv 0: 0
+[55.50] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.50] machtrace: 1 kern_invalid(-3) = ec7d6d1d
+[55.50] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.50] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.50] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.50] machtrace: 1 kern_invalid(-3) = ec98f2c9
+[55.50] systrace: 1 gettimeofday(116) [2fd58578 0 58bbdb9 0] = 0 (34)
+[55.50] machmsg: 1 send id 504 to 1823 reply 0 size 36 option 1 rcv 0: 0
+[55.51] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.51] machtrace: 1 kern_invalid(-3) = ecec441d
+[55.51] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.51] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.51] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.51] machtrace: 1 kern_invalid(-3) = ed079c1d
+[55.51] systrace: 1 gettimeofday(116) [2fd58578 0 5fa670d 0] = 0 (34)
+[55.51] machmsg: 1 send id 504 to 1827 reply 0 size 36 option 1 rcv 0: 0
+[55.52] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.52] machtrace: 1 kern_invalid(-3) = ed4dd67b
+[55.52] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.52] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.52] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.52] machtrace: 1 kern_invalid(-3) = ed696229
+[55.52] systrace: 1 gettimeofday(116) [2fd58578 0 65c2d19 0] = 0 (34)
+[55.52] machmsg: 1 send id 504 to 182b reply 0 size 36 option 1 rcv 0: 0
+[55.52] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.52] machtrace: 1 kern_invalid(-3) = edbdaeb1
+[55.52] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.52] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.52] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.53] machtrace: 1 kern_invalid(-3) = edd936c4
+[55.53] systrace: 1 gettimeofday(116) [2fd58578 0 6cc01b4 0] = 0 (34)
+[55.53] machmsg: 1 send id 504 to 182f reply 0 size 36 option 1 rcv 0: 0
+[55.53] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.53] machtrace: 1 kern_invalid(-3) = ee2d352c
+[55.53] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.53] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.53] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.53] machtrace: 1 kern_invalid(-3) = ee48c476
+[55.53] systrace: 1 gettimeofday(116) [2fd58578 0 73b8f66 0] = 0 (34)
+[55.53] machmsg: 1 send id 504 to 1833 reply 0 size 36 option 1 rcv 0: 0
+[55.54] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.54] machtrace: 1 kern_invalid(-3) = ee8d4a87
+[55.54] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.54] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.54] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.54] machtrace: 1 kern_invalid(-3) = eeab593d
+[55.54] systrace: 1 gettimeofday(116) [2fd58578 0 79e242d 0] = 0 (34)
+[55.54] machmsg: 1 send id 504 to 1837 reply 0 size 36 option 1 rcv 0: 0
+[55.54] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.54] machtrace: 1 kern_invalid(-3) = eef07cc2
+[55.54] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.54] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.54] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.55] machtrace: 1 kern_invalid(-3) = ef0bd729
+[55.55] systrace: 1 gettimeofday(116) [2fd58578 0 7fea219 0] = 0 (34)
+[55.55] machmsg: 1 send id 504 to 183b reply 0 size 36 option 1 rcv 0: 0
+[55.55] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.55] machtrace: 1 kern_invalid(-3) = ef5f321b
+[55.55] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.55] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.55] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.55] machtrace: 1 kern_invalid(-3) = ef7ac3cc
+[55.55] systrace: 1 gettimeofday(116) [2fd58578 0 86d8ebc 0] = 0 (34)
+[55.55] machmsg: 1 send id 504 to 183f reply 0 size 36 option 1 rcv 0: 0
+[55.56] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.56] machtrace: 1 kern_invalid(-3) = efbf4173
+[55.56] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.56] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.56] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.56] machtrace: 1 kern_invalid(-3) = efdd7dd6
+[55.56] systrace: 1 gettimeofday(116) [2fd58578 0 8d048c6 0] = 0 (34)
+[55.56] machmsg: 1 send id 504 to 1843 reply 0 size 36 option 1 rcv 0: 0
+[55.56] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.56] machtrace: 1 kern_invalid(-3) = f0222df8
+[55.56] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.56] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.56] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.57] machtrace: 1 kern_invalid(-3) = f03dbfa9
+[55.57] systrace: 1 gettimeofday(116) [2fd58578 0 9308a99 0] = 0 (34)
+[55.57] machmsg: 1 send id 504 to 1847 reply 0 size 36 option 1 rcv 0: 0
+[55.57] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.57] machtrace: 1 kern_invalid(-3) = f0913ea9
+[55.57] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.57] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.57] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.57] machtrace: 1 kern_invalid(-3) = f0ace396
+[55.57] systrace: 1 gettimeofday(116) [2fd58578 0 99fae86 0] = 0 (34)
+[55.57] machmsg: 1 send id 504 to 184b reply 0 size 36 option 1 rcv 0: 0
+[55.58] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.58] machtrace: 1 kern_invalid(-3) = f0f0ae27
+[55.58] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.58] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.58] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.58] machtrace: 1 kern_invalid(-3) = f10ee956
+[55.58] systrace: 1 gettimeofday(116) [2fd58578 0 a01b446 0] = 0 (34)
+[55.58] machmsg: 1 send id 504 to 184f reply 0 size 36 option 1 rcv 0: 0
+[55.58] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.58] machtrace: 1 kern_invalid(-3) = f152cf8c
+[55.58] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.58] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.58] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.59] machtrace: 1 kern_invalid(-3) = f16e7344
+[55.59] systrace: 1 gettimeofday(116) [2fd58578 0 a613e34 0] = 0 (34)
+[55.59] machmsg: 1 send id 504 to 1853 reply 0 size 36 option 1 rcv 0: 0
+[55.59] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.59] machtrace: 1 kern_invalid(-3) = f1c1efdd
+[55.59] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.59] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.59] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.59] machtrace: 1 kern_invalid(-3) = f1dd912e
+[55.59] systrace: 1 gettimeofday(116) [2fd58578 0 ad05c1e 0] = 0 (34)
+[55.59] machmsg: 1 send id 504 to 1857 reply 0 size 36 option 1 rcv 0: 0
+[55.60] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.60] machtrace: 1 kern_invalid(-3) = f222ab16
+[55.60] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.60] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.60] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.60] machtrace: 1 kern_invalid(-3) = f240e042
+[55.60] systrace: 1 gettimeofday(116) [2fd58578 0 b33ab32 0] = 0 (34)
+[55.60] machmsg: 1 send id 504 to 185b reply 0 size 36 option 1 rcv 0: 0
+[55.60] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.60] machtrace: 1 kern_invalid(-3) = f2858b96
+[55.60] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.60] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.60] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.61] machtrace: 1 kern_invalid(-3) = f2a120e2
+[55.61] systrace: 1 gettimeofday(116) [2fd58578 0 b93ebd2 0] = 0 (34)
+[55.61] machmsg: 1 send id 504 to 185f reply 0 size 36 option 1 rcv 0: 0
+[55.61] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.61] machtrace: 1 kern_invalid(-3) = f2f4ea67
+[55.61] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.61] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.61] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.61] machtrace: 1 kern_invalid(-3) = f310640e
+[55.61] systrace: 1 gettimeofday(116) [2fd58578 0 c032efe 0] = 0 (34)
+[55.61] machmsg: 1 send id 504 to 1863 reply 0 size 36 option 1 rcv 0: 0
+[55.62] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.62] machtrace: 1 kern_invalid(-3) = f354c00e
+[55.62] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.62] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.62] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.62] machtrace: 1 kern_invalid(-3) = f372dac9
+[55.62] systrace: 1 gettimeofday(116) [2fd58578 0 c65a5b9 0] = 0 (34)
+[55.62] machmsg: 1 send id 504 to 1867 reply 0 size 36 option 1 rcv 0: 0
+[55.62] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.62] machtrace: 1 kern_invalid(-3) = f3b6fbe4
+[55.62] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.62] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.62] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.63] machtrace: 1 kern_invalid(-3) = f3d2805d
+[55.63] systrace: 1 gettimeofday(116) [2fd58578 0 cc54b4d 0] = 0 (34)
+[55.63] machmsg: 1 send id 504 to 186b reply 0 size 36 option 1 rcv 0: 0
+[55.63] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.63] machtrace: 1 kern_invalid(-3) = f426c0e0
+[55.63] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.63] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.63] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.63] machtrace: 1 kern_invalid(-3) = f4423cee
+[55.63] systrace: 1 gettimeofday(116) [2fd58578 0 d3507de 0] = 0 (34)
+[55.63] machmsg: 1 send id 504 to 186f reply 0 size 36 option 1 rcv 0: 0
+[55.64] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.64] machtrace: 1 kern_invalid(-3) = f487a28e
+[55.64] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.64] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.64] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.64] machtrace: 1 kern_invalid(-3) = f4a5cbb6
+[55.64] systrace: 1 gettimeofday(116) [2fd58578 0 d9896a6 0] = 0 (34)
+[55.64] machmsg: 1 send id 504 to 1873 reply 0 size 36 option 1 rcv 0: 0
+[55.64] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.64] machtrace: 1 kern_invalid(-3) = f4eb3289
+[55.64] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.64] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.65] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.65] machtrace: 1 kern_invalid(-3) = f506a896
+[55.65] systrace: 1 gettimeofday(116) [2fd58578 0 df97386 0] = 0 (34)
+[55.65] machmsg: 1 send id 504 to 1877 reply 0 size 36 option 1 rcv 0: 0
+[55.65] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.65] machtrace: 1 kern_invalid(-3) = f573d14c
+[55.65] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.65] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.65] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.65] machtrace: 1 kern_invalid(-3) = f58f4af3
+[55.65] systrace: 1 gettimeofday(116) [2fd58578 0 e8215e3 0] = 0 (34)
+[55.66] machmsg: 1 send id 504 to 187b reply 0 size 36 option 1 rcv 0: 0
+[55.66] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.66] machtrace: 1 kern_invalid(-3) = f5d67a82
+[55.66] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.66] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.66] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.66] machtrace: 1 kern_invalid(-3) = f5f1bce0
+[55.66] systrace: 1 gettimeofday(116) [2fd58578 0 ee487d0 0] = 0 (34)
+[55.66] machmsg: 1 send id 504 to 187f reply 0 size 36 option 1 rcv 0: 0
+[55.66] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.67] machtrace: 1 kern_invalid(-3) = f6370a76
+[55.67] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.67] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.67] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.67] machtrace: 1 kern_invalid(-3) = f6529d5b
+[55.67] systrace: 1 gettimeofday(116) [2fd58578 0 f45684b 0] = 0 (34)
+[55.67] machmsg: 1 send id 504 to 1883 reply 0 size 36 option 1 rcv 0: 0
+[55.67] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.67] machtrace: 1 kern_invalid(-3) = f6a131f1
+[55.67] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.67] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.67] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.67] machtrace: 1 kern_invalid(-3) = f6bcb536
+[55.67] systrace: 1 gettimeofday(116) [2fd58578 0 faf8026 0] = 0 (34)
+[55.68] machmsg: 1 send id 504 to 1887 reply 0 size 36 option 1 rcv 0: 0
+[55.68] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.68] machtrace: 1 kern_invalid(-3) = f70455c0
+[55.68] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.68] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.68] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.68] machtrace: 1 kern_invalid(-3) = f71fe2a2
+[55.68] systrace: 1 gettimeofday(116) [2fd58578 0 1012ad92 0] = 0 (34)
+[55.68] machmsg: 1 send id 504 to 188b reply 0 size 36 option 1 rcv 0: 0
+[55.68] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.69] machtrace: 1 kern_invalid(-3) = f764fc89
+[55.69] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.69] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.69] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.69] machtrace: 1 kern_invalid(-3) = f7809309
+[55.69] systrace: 1 gettimeofday(116) [2fd58578 0 10735df9 0] = 0 (34)
+[55.69] machmsg: 1 send id 504 to 188f reply 0 size 36 option 1 rcv 0: 0
+[55.69] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.69] machtrace: 1 kern_invalid(-3) = f7e04e40
+[55.69] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.69] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.69] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.70] machtrace: 1 kern_invalid(-3) = f7fbc318
+[55.70] systrace: 1 gettimeofday(116) [2fd58578 0 10ee8e08 0] = 0 (34)
+[55.70] machmsg: 1 send id 504 to 1893 reply 0 size 36 option 1 rcv 0: 0
+[55.70] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.70] machtrace: 1 kern_invalid(-3) = f8440e4e
+[55.70] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.70] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.70] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.70] machtrace: 1 kern_invalid(-3) = f85fa869
+[55.70] systrace: 1 gettimeofday(116) [2fd58578 0 11527359 0] = 0 (34)
+[55.70] machmsg: 1 send id 504 to 1897 reply 0 size 36 option 1 rcv 0: 0
+[55.71] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.71] machtrace: 1 kern_invalid(-3) = f8a67ca0
+[55.71] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.71] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.71] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.71] machtrace: 1 kern_invalid(-3) = f8c2084e
+[55.71] systrace: 1 gettimeofday(116) [2fd58578 0 11b4d33e 0] = 0 (34)
+[55.71] machmsg: 1 send id 504 to 189b reply 0 size 36 option 1 rcv 0: 0
+[55.71] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.71] machtrace: 1 kern_invalid(-3) = f90f9478
+[55.71] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.71] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.71] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.72] machtrace: 1 kern_invalid(-3) = f92b1b58
+[55.72] systrace: 1 gettimeofday(116) [2fd58578 0 121de648 0] = 0 (34)
+[55.72] machmsg: 1 send id 504 to 189f reply 0 size 36 option 1 rcv 0: 0
+[55.72] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.72] machtrace: 1 kern_invalid(-3) = f972ccb6
+[55.72] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.72] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.72] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.72] machtrace: 1 kern_invalid(-3) = f98e6804
+[55.72] systrace: 1 gettimeofday(116) [2fd58578 0 128132f4 0] = 0 (34)
+[55.72] machmsg: 1 send id 504 to 18a3 reply 0 size 36 option 1 rcv 0: 0
+[55.73] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.73] machtrace: 1 kern_invalid(-3) = f9d38453
+[55.73] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.73] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.73] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.73] machtrace: 1 kern_invalid(-3) = f9eedb20
+[55.73] systrace: 1 gettimeofday(116) [2fd58578 0 12e1a610 0] = 0 (34)
+[55.73] machmsg: 1 send id 504 to 18a7 reply 0 size 36 option 1 rcv 0: 0
+[55.73] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.73] machtrace: 1 kern_invalid(-3) = fa41bcac
+[55.73] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.73] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.73] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.74] machtrace: 1 kern_invalid(-3) = fa5d50c4
+[55.74] systrace: 1 gettimeofday(116) [2fd58578 0 13501bb4 0] = 0 (34)
+[55.74] machmsg: 1 send id 504 to 18ab reply 0 size 36 option 1 rcv 0: 0
+[55.74] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.74] machtrace: 1 kern_invalid(-3) = faa55b13
+[55.74] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.74] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.74] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.74] machtrace: 1 kern_invalid(-3) = fac0e45b
+[55.74] systrace: 1 gettimeofday(116) [2fd58578 0 13b3af4b 0] = 0 (34)
+[55.74] machmsg: 1 send id 504 to 18af reply 0 size 36 option 1 rcv 0: 0
+[55.75] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.75] machtrace: 1 kern_invalid(-3) = fb06ddd1
+[55.75] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.75] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.75] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.75] machtrace: 1 kern_invalid(-3) = fb22731d
+[55.75] systrace: 1 gettimeofday(116) [2fd58578 0 14153e0d 0] = 0 (34)
+[55.75] machmsg: 1 send id 504 to 18b3 reply 0 size 36 option 1 rcv 0: 0
+[55.75] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.75] machtrace: 1 kern_invalid(-3) = fb74b736
+[55.75] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.75] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.75] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.76] machtrace: 1 kern_invalid(-3) = fb9048e7
+[55.76] systrace: 1 gettimeofday(116) [2fd58578 0 148313d7 0] = 0 (34)
+[55.76] machmsg: 1 send id 504 to 18b7 reply 0 size 36 option 1 rcv 0: 0
+[55.76] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.76] machtrace: 1 kern_invalid(-3) = fbd52f20
+[55.76] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.76] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.76] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.76] machtrace: 1 kern_invalid(-3) = fbf32f69
+[55.76] systrace: 1 gettimeofday(116) [2fd58578 0 14e5fa59 0] = 0 (34)
+[55.76] machmsg: 1 send id 504 to 18bb reply 0 size 36 option 1 rcv 0: 0
+[55.77] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.77] machtrace: 1 kern_invalid(-3) = fc387362
+[55.77] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.77] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.77] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.77] machtrace: 1 kern_invalid(-3) = fc543527
+[55.77] systrace: 1 gettimeofday(116) [2fd58578 0 15470017 0] = 0 (34)
+[55.77] machmsg: 1 send id 504 to 18bf reply 0 size 36 option 1 rcv 0: 0
+[55.77] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.77] machtrace: 1 kern_invalid(-3) = fcb033a2
+[55.77] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.77] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.78] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.78] machtrace: 1 kern_invalid(-3) = fccc076e
+[55.78] systrace: 1 gettimeofday(116) [2fd58578 0 15bed25e 0] = 0 (34)
+[55.78] machmsg: 1 send id 504 to 18c3 reply 0 size 36 option 1 rcv 0: 0
+[55.78] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.78] machtrace: 1 kern_invalid(-3) = fd13bc67
+[55.78] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.78] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.78] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.78] machtrace: 1 kern_invalid(-3) = fd2f8562
+[55.78] systrace: 1 gettimeofday(116) [2fd58578 0 16225052 0] = 0 (34)
+[55.78] machmsg: 1 send id 504 to 18c7 reply 0 size 36 option 1 rcv 0: 0
+[55.79] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.79] machtrace: 1 kern_invalid(-3) = fd75090e
+[55.79] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.79] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.79] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.79] machtrace: 1 kern_invalid(-3) = fd90c86c
+[55.79] systrace: 1 gettimeofday(116) [2fd58578 0 1683935c 0] = 0 (34)
+[55.79] machmsg: 1 send id 504 to 18cb reply 0 size 36 option 1 rcv 0: 0
+[55.79] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.79] machtrace: 1 kern_invalid(-3) = fde1dc6e
+[55.79] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.79] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.80] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.80] machtrace: 1 kern_invalid(-3) = fdfd9bcc
+[55.80] systrace: 1 gettimeofday(116) [2fd58578 0 16f066bc 0] = 0 (34)
+[55.80] machmsg: 1 send id 504 to 18cf reply 0 size 36 option 1 rcv 0: 0
+[55.80] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.80] machtrace: 1 kern_invalid(-3) = fe45c2f3
+[55.80] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.80] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.80] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.80] machtrace: 1 kern_invalid(-3) = fe6185ec
+[55.80] systrace: 1 gettimeofday(116) [2fd58578 0 175450dc 0] = 0 (34)
+[55.80] machmsg: 1 send id 504 to 18d3 reply 0 size 36 option 1 rcv 0: 0
+[55.81] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.81] machtrace: 1 kern_invalid(-3) = fea6bb78
+[55.81] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.81] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.81] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.81] machtrace: 1 kern_invalid(-3) = fec27138
+[55.81] systrace: 1 gettimeofday(116) [2fd58578 0 17b53c28 0] = 0 (34)
+[55.81] machmsg: 1 send id 504 to 18d7 reply 0 size 36 option 1 rcv 0: 0
+[55.81] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.81] machtrace: 1 kern_invalid(-3) = ff143bec
+[55.81] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.82] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.82] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.82] machtrace: 1 kern_invalid(-3) = ff2fd607
+[55.82] systrace: 1 gettimeofday(116) [2fd58578 0 1822a0f7 0] = 0 (34)
+[55.82] machmsg: 1 send id 504 to 18db reply 0 size 36 option 1 rcv 0: 0
+[55.82] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.82] machtrace: 1 kern_invalid(-3) = ff780b9b
+[55.82] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.82] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.82] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.82] machtrace: 1 kern_invalid(-3) = ff938ee0
+[55.82] systrace: 1 gettimeofday(116) [2fd58578 0 188659d0 0] = 0 (34)
+[55.82] machmsg: 1 send id 504 to 18df reply 0 size 36 option 1 rcv 0: 0
+[55.83] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.83] machtrace: 1 kern_invalid(-3) = ffd85aa7
+[55.83] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.83] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.83] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.83] machtrace: 1 kern_invalid(-3) = fff3ddec
+[55.83] systrace: 1 gettimeofday(116) [2fd58578 0 18e6a8dc 0] = 0 (34)
+[55.83] machmsg: 1 send id 504 to 18e3 reply 0 size 36 option 1 rcv 0: 0
+[55.83] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.83] machtrace: 1 kern_invalid(-3) = 466dbd
+[55.83] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.84] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.84] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.84] machtrace: 1 kern_invalid(-3) = 61c958
+[55.84] systrace: 1 gettimeofday(116) [2fd58578 0 19549448 0] = 0 (34)
+[55.84] machmsg: 1 send id 504 to 18e7 reply 0 size 36 option 1 rcv 0: 0
+[55.84] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.84] machtrace: 1 kern_invalid(-3) = a6d86e
+[55.84] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.84] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.84] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.84] machtrace: 1 kern_invalid(-3) = c4a8a4
+[55.84] systrace: 1 gettimeofday(116) [2fd58578 0 19b77394 0] = 0 (34)
+[55.84] machmsg: 1 send id 504 to 18eb reply 0 size 36 option 1 rcv 0: 0
+[55.85] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.85] machtrace: 1 kern_invalid(-3) = 108ec9b
+[55.85] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.85] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.85] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.85] machtrace: 1 kern_invalid(-3) = 1244702
+[55.85] systrace: 1 gettimeofday(116) [2fd58578 0 1a1711f2 0] = 0 (34)
+[55.85] machmsg: 1 send id 504 to 18ef reply 0 size 36 option 1 rcv 0: 0
+[55.85] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.85] machtrace: 1 kern_invalid(-3) = 1768780
+[55.85] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.86] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.86] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.86] machtrace: 1 kern_invalid(-3) = 191de4c
+[55.86] systrace: 1 gettimeofday(116) [2fd58578 0 1a84a93c 0] = 0 (34)
+[55.86] machmsg: 1 send id 504 to 18f3 reply 0 size 36 option 1 rcv 0: 0
+[55.86] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.86] machtrace: 1 kern_invalid(-3) = 1d74c56
+[55.86] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.86] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.86] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.86] machtrace: 1 kern_invalid(-3) = 1f54dd3
+[55.86] systrace: 1 gettimeofday(116) [2fd58578 0 1ae818c3 0] = 0 (34)
+[55.86] machmsg: 1 send id 504 to 18f7 reply 0 size 36 option 1 rcv 0: 0
+[55.87] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.87] machtrace: 1 kern_invalid(-3) = 23abaa9
+[55.87] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.87] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.87] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.87] machtrace: 1 kern_invalid(-3) = 25612a9
+[55.87] systrace: 1 gettimeofday(116) [2fd58578 0 1b48dd99 0] = 0 (34)
+[55.87] machmsg: 1 send id 504 to 18fb reply 0 size 36 option 1 rcv 0: 0
+[55.87] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.87] machtrace: 1 kern_invalid(-3) = 2a84e58
+[55.87] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.88] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.88] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.88] machtrace: 1 kern_invalid(-3) = 2c3b25d
+[55.88] systrace: 1 gettimeofday(116) [2fd58578 0 1bb67d4d 0] = 0 (34)
+[55.88] machmsg: 1 send id 504 to 18ff reply 0 size 36 option 1 rcv 0: 0
+[55.88] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.88] machtrace: 1 kern_invalid(-3) = 308a100
+[55.88] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.88] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.88] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.88] machtrace: 1 kern_invalid(-3) = 326b6ec
+[55.88] systrace: 1 gettimeofday(116) [2fd58578 0 1c1981dc 0] = 0 (34)
+[55.88] machmsg: 1 send id 504 to 1803 reply 0 size 36 option 1 rcv 0: 0
+[55.89] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.89] machtrace: 1 kern_invalid(-3) = 36d4f09
+[55.89] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.89] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.89] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.89] machtrace: 1 kern_invalid(-3) = 388bde0
+[55.89] systrace: 1 gettimeofday(116) [2fd58578 0 1c7b88d0 0] = 0 (34)
+[55.89] machmsg: 1 send id 504 to 1807 reply 0 size 36 option 1 rcv 0: 0
+[55.89] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[55.89] machtrace: 1 kern_invalid(-3) = 3da9bce
+[55.89] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[55.90] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.90] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[55.90] machtrace: 1 kern_invalid(-3) = 3f628b1
+[55.90] systrace: 1 gettimeofday(116) [2fd58578 0 1ce8f3a1 0] = 0 (34)
+[55.90] machmsg: 1 send id 504 to 180b reply 0 size 36 option 1 rcv 0: 0
+[55.90] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.00] systrace: 1 sync(36) [b03 0 1 1] = 0 (0)
+[56.01] machmsg: 1 send id 1000 to a03 reply 1403 size 24 option 3 rcv 1403: 0
+[56.01] machmsg: 1 received id 1100 size 44 bits 12 retcode 0
+[55.90] machtrace: 1 kern_invalid(-3) = 43b49ce
+[56.01] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.01] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.01] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.01] machtrace: 1 kern_invalid(-3) = abcf4dd
+[56.01] systrace: 1 gettimeofday(116) [2fd58578 0 23afbfcd 0] = 0 (34)
+[56.01] machmsg: 1 send id 504 to 180f reply 0 size 36 option 1 rcv 0: 0
+[56.01] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.01] machtrace: 1 kern_invalid(-3) = b0356e4
+[56.01] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.02] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.02] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.02] machtrace: 1 kern_invalid(-3) = b217da4
+[56.02] systrace: 1 gettimeofday(116) [2fd58578 0 24144894 0] = 0 (34)
+[56.02] machmsg: 1 send id 504 to 1813 reply 0 size 36 option 1 rcv 0: 0
+[56.02] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.02] machtrace: 1 kern_invalid(-3) = b67436c
+[56.02] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.02] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.02] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.02] machtrace: 1 kern_invalid(-3) = b82ccb3
+[56.02] systrace: 1 gettimeofday(116) [2fd58578 0 247597a3 0] = 0 (34)
+[56.02] machmsg: 1 send id 504 to 1817 reply 0 size 36 option 1 rcv 0: 0
+[56.03] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.03] machtrace: 1 kern_invalid(-3) = bded131
+[56.03] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.03] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.03] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.03] machtrace: 1 kern_invalid(-3) = bfa426e
+[56.03] systrace: 1 gettimeofday(116) [2fd58578 0 24ed0d5e 0] = 0 (34)
+[56.03] machmsg: 1 send id 504 to 181b reply 0 size 36 option 1 rcv 0: 0
+[56.03] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.04] machtrace: 1 kern_invalid(-3) = c3fd6ee
+[56.04] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.04] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.04] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.04] machtrace: 1 kern_invalid(-3) = c5dad27
+[56.04] systrace: 1 gettimeofday(116) [2fd58578 0 25507817 0] = 0 (34)
+[56.04] machmsg: 1 send id 504 to 181f reply 0 size 36 option 1 rcv 0: 0
+[56.04] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.04] machtrace: 1 kern_invalid(-3) = ca22e69
+[56.04] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.04] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.04] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.04] machtrace: 1 kern_invalid(-3) = cbd2fe0
+[56.04] systrace: 1 gettimeofday(116) [2fd58578 0 25affad0 0] = 0 (34)
+[56.04] machmsg: 1 send id 504 to 1823 reply 0 size 36 option 1 rcv 0: 0
+[56.05] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.05] machtrace: 1 kern_invalid(-3) = d0fd687
+[56.05] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.05] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.05] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.05] machtrace: 1 kern_invalid(-3) = d2b42f6
+[56.05] systrace: 1 gettimeofday(116) [2fd58578 0 261e0de6 0] = 0 (34)
+[56.05] machmsg: 1 send id 504 to 1827 reply 0 size 36 option 1 rcv 0: 0
+[56.05] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.06] machtrace: 1 kern_invalid(-3) = d711f93
+[56.06] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.06] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.06] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.06] machtrace: 1 kern_invalid(-3) = d8ef700
+[56.06] systrace: 1 gettimeofday(116) [2fd58578 0 2681c1f0 0] = 0 (34)
+[56.06] machmsg: 1 send id 504 to 182b reply 0 size 36 option 1 rcv 0: 0
+[56.06] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.06] machtrace: 1 kern_invalid(-3) = dd33e91
+[56.06] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.06] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.06] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.06] machtrace: 1 kern_invalid(-3) = dee9efb
+[56.06] systrace: 1 gettimeofday(116) [2fd58578 0 26e169eb 0] = 0 (34)
+[56.06] machmsg: 1 send id 504 to 182f reply 0 size 36 option 1 rcv 0: 0
+[56.07] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.07] machtrace: 1 kern_invalid(-3) = e4164e2
+[56.07] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.07] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.07] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.07] machtrace: 1 kern_invalid(-3) = e5ca3a4
+[56.07] systrace: 1 gettimeofday(116) [2fd58578 0 274f6e94 0] = 0 (34)
+[56.07] machmsg: 1 send id 504 to 1833 reply 0 size 36 option 1 rcv 0: 0
+[56.07] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.08] machtrace: 1 kern_invalid(-3) = ea22c20
+[56.08] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.08] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.08] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.08] machtrace: 1 kern_invalid(-3) = ebfb7d3
+[56.08] systrace: 1 gettimeofday(116) [2fd58578 0 27b282c3 0] = 0 (34)
+[56.08] machmsg: 1 send id 504 to 1837 reply 0 size 36 option 1 rcv 0: 0
+[56.08] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.08] machtrace: 1 kern_invalid(-3) = f04bc18
+[56.08] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.08] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.08] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.08] machtrace: 1 kern_invalid(-3) = f202e89
+[56.08] systrace: 1 gettimeofday(116) [2fd58578 0 2812f979 0] = 0 (34)
+[56.08] machmsg: 1 send id 504 to 183b reply 0 size 36 option 1 rcv 0: 0
+[56.09] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.09] machtrace: 1 kern_invalid(-3) = f71aeb8
+[56.09] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.09] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.09] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.09] machtrace: 1 kern_invalid(-3) = f8d25f8
+[56.09] systrace: 1 gettimeofday(116) [2fd58578 0 287ff0e8 0] = 0 (34)
+[56.09] machmsg: 1 send id 504 to 183f reply 0 size 36 option 1 rcv 0: 0
+[56.09] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.10] machtrace: 1 kern_invalid(-3) = fd26522
+[56.10] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.10] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.10] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.10] machtrace: 1 kern_invalid(-3) = ff0750c
+[56.10] systrace: 1 gettimeofday(116) [2fd58578 0 28e33ffc 0] = 0 (34)
+[56.10] machmsg: 1 send id 504 to 1843 reply 0 size 36 option 1 rcv 0: 0
+[56.10] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.10] machtrace: 1 kern_invalid(-3) = 1035e316
+[56.10] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.10] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.10] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.10] machtrace: 1 kern_invalid(-3) = 10517996
+[56.10] systrace: 1 gettimeofday(116) [2fd58578 0 29444486 0] = 0 (34)
+[56.10] machmsg: 1 send id 504 to 1847 reply 0 size 36 option 1 rcv 0: 0
+[56.11] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.11] machtrace: 1 kern_invalid(-3) = 10a45ff1
+[56.11] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.11] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.11] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.11] machtrace: 1 kern_invalid(-3) = 10bfb589
+[56.11] systrace: 1 gettimeofday(116) [2fd58578 0 29b28079 0] = 0 (34)
+[56.11] machmsg: 1 send id 504 to 184b reply 0 size 36 option 1 rcv 0: 0
+[56.11] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.12] machtrace: 1 kern_invalid(-3) = 110466e0
+[56.12] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.12] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.12] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.12] machtrace: 1 kern_invalid(-3) = 11226e60
+[56.12] systrace: 1 gettimeofday(116) [2fd58578 0 2a153950 0] = 0 (34)
+[56.12] machmsg: 1 send id 504 to 184f reply 0 size 36 option 1 rcv 0: 0
+[56.12] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.12] machtrace: 1 kern_invalid(-3) = 11679de9
+[56.12] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.12] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.12] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.12] machtrace: 1 kern_invalid(-3) = 11833a6c
+[56.12] systrace: 1 gettimeofday(116) [2fd58578 0 2a76055c 0] = 0 (34)
+[56.12] machmsg: 1 send id 504 to 1853 reply 0 size 36 option 1 rcv 0: 0
+[56.13] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.13] machtrace: 1 kern_invalid(-3) = 11d4d3d8
+[56.13] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.13] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.13] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.13] machtrace: 1 kern_invalid(-3) = 11f060bb
+[56.13] systrace: 1 gettimeofday(116) [2fd58578 0 2ae32bab 0] = 0 (34)
+[56.13] machmsg: 1 send id 504 to 1857 reply 0 size 36 option 1 rcv 0: 0
+[56.13] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.14] machtrace: 1 kern_invalid(-3) = 123657c9
+[56.14] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.14] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.14] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.14] machtrace: 1 kern_invalid(-3) = 12546418
+[56.14] systrace: 1 gettimeofday(116) [2fd58578 0 2b472f08 0] = 0 (34)
+[56.14] machmsg: 1 send id 504 to 185b reply 0 size 36 option 1 rcv 0: 0
+[56.14] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.14] machtrace: 1 kern_invalid(-3) = 1298c4e7
+[56.14] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.14] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.14] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.14] machtrace: 1 kern_invalid(-3) = 12b3e469
+[56.14] systrace: 1 gettimeofday(116) [2fd58578 0 2ba6af59 0] = 0 (34)
+[56.14] machmsg: 1 send id 504 to 185f reply 0 size 36 option 1 rcv 0: 0
+[56.15] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.15] machtrace: 1 kern_invalid(-3) = 131095fb
+[56.15] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.15] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.15] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.15] machtrace: 1 kern_invalid(-3) = 132c0c07
+[56.15] systrace: 1 gettimeofday(116) [2fd58578 0 2c1ed6f7 0] = 0 (34)
+[56.15] machmsg: 1 send id 504 to 1863 reply 0 size 36 option 1 rcv 0: 0
+[56.16] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.16] machtrace: 1 kern_invalid(-3) = 13742e60
+[56.16] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.16] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.16] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.16] machtrace: 1 kern_invalid(-3) = 138fa338
+[56.16] systrace: 1 gettimeofday(116) [2fd58578 0 2c826e28 0] = 0 (34)
+[56.16] machmsg: 1 send id 504 to 1867 reply 0 size 36 option 1 rcv 0: 0
+[56.16] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.16] machtrace: 1 kern_invalid(-3) = 13d4341b
+[56.16] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.16] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.16] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.16] machtrace: 1 kern_invalid(-3) = 13efb760
+[56.16] systrace: 1 gettimeofday(116) [2fd58578 0 2ce28250 0] = 0 (34)
+[56.16] machmsg: 1 send id 504 to 186b reply 0 size 36 option 1 rcv 0: 0
+[56.17] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.17] machtrace: 1 kern_invalid(-3) = 143e003d
+[56.17] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.17] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.17] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.17] machtrace: 1 kern_invalid(-3) = 14597649
+[56.17] systrace: 1 gettimeofday(116) [2fd58578 0 2d4c4139 0] = 0 (34)
+[56.17] machmsg: 1 send id 504 to 186f reply 0 size 36 option 1 rcv 0: 0
+[56.18] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.18] machtrace: 1 kern_invalid(-3) = 149e69bb
+[56.18] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.18] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.18] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.18] machtrace: 1 kern_invalid(-3) = 14bc5f33
+[56.18] systrace: 1 gettimeofday(116) [2fd58578 0 2daf2a23 0] = 0 (34)
+[56.18] machmsg: 1 send id 504 to 1873 reply 0 size 36 option 1 rcv 0: 0
+[56.18] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.18] machtrace: 1 kern_invalid(-3) = 1501c138
+[56.18] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.18] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.18] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.18] machtrace: 1 kern_invalid(-3) = 151d3878
+[56.18] systrace: 1 gettimeofday(116) [2fd58578 0 2e100368 0] = 0 (34)
+[56.18] machmsg: 1 send id 504 to 1877 reply 0 size 36 option 1 rcv 0: 0
+[56.19] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.19] machtrace: 1 kern_invalid(-3) = 156fd31b
+[56.19] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.19] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.19] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.19] machtrace: 1 kern_invalid(-3) = 158b4f29
+[56.19] systrace: 1 gettimeofday(116) [2fd58578 0 2e7e1a19 0] = 0 (34)
+[56.19] machmsg: 1 send id 504 to 187b reply 0 size 36 option 1 rcv 0: 0
+[56.20] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.20] machtrace: 1 kern_invalid(-3) = 15cfce04
+[56.20] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.20] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.20] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.20] machtrace: 1 kern_invalid(-3) = 15fde1b1
+[56.20] systrace: 1 gettimeofday(116) [2fd58578 0 2ef0aca1 0] = 0 (34)
+[56.20] machmsg: 1 send id 504 to 187f reply 0 size 36 option 1 rcv 0: 0
+[56.20] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.20] machtrace: 1 kern_invalid(-3) = 1642a2a7
+[56.20] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.20] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.20] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.20] machtrace: 1 kern_invalid(-3) = 165e3a5b
+[56.21] systrace: 1 gettimeofday(116) [2fd58578 0 2f51054b 0] = 0 (34)
+[56.21] machmsg: 1 send id 504 to 1883 reply 0 size 36 option 1 rcv 0: 0
+[56.21] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.21] machtrace: 1 kern_invalid(-3) = 16afca29
+[56.21] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.21] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.21] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.21] machtrace: 1 kern_invalid(-3) = 16cb60a9
+[56.21] systrace: 1 gettimeofday(116) [2fd58578 0 2fbe2b99 0] = 0 (34)
+[56.21] machmsg: 1 send id 504 to 1887 reply 0 size 36 option 1 rcv 0: 0
+[56.22] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.22] machtrace: 1 kern_invalid(-3) = 1712f8c9
+[56.22] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.22] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.22] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.22] machtrace: 1 kern_invalid(-3) = 172e7adb
+[56.22] systrace: 1 gettimeofday(116) [2fd58578 0 302145cb 0] = 0 (34)
+[56.22] machmsg: 1 send id 504 to 188b reply 0 size 36 option 1 rcv 0: 0
+[56.22] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.22] machtrace: 1 kern_invalid(-3) = 1774349d
+[56.22] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.22] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.22] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.22] machtrace: 1 kern_invalid(-3) = 178fc04c
+[56.23] systrace: 1 gettimeofday(116) [2fd58578 0 30828b3c 0] = 0 (34)
+[56.23] machmsg: 1 send id 504 to 188f reply 0 size 36 option 1 rcv 0: 0
+[56.23] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.23] machtrace: 1 kern_invalid(-3) = 17e19102
+[56.23] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.23] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.23] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.23] machtrace: 1 kern_invalid(-3) = 17fd3abd
+[56.23] systrace: 1 gettimeofday(116) [2fd58578 0 30f005ad 0] = 0 (34)
+[56.23] machmsg: 1 send id 504 to 1893 reply 0 size 36 option 1 rcv 0: 0
+[56.24] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.24] machtrace: 1 kern_invalid(-3) = 18448d27
+[56.24] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.24] machtrace: 1 kern_invalid(-3) = 18602742
+[56.24] systrace: 1 gettimeofday(116) [2fd58578 0 3152f232 0] = 0 (34)
+[56.24] machmsg: 1 send id 504 to 1897 reply 0 size 36 option 1 rcv 0: 0
+[56.24] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.24] machtrace: 1 kern_invalid(-3) = 18a55a67
+[56.24] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.24] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.24] machtrace: 1 kern_invalid(-3) = 18c0fcec
+[56.25] systrace: 1 gettimeofday(116) [2fd58578 0 31b3c7dc 0] = 0 (34)
+[56.25] machmsg: 1 send id 504 to 189b reply 0 size 36 option 1 rcv 0: 0
+[56.25] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.25] machtrace: 1 kern_invalid(-3) = 19132dc9
+[56.25] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.25] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.25] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.25] machtrace: 1 kern_invalid(-3) = 192eb978
+[56.25] systrace: 1 gettimeofday(116) [2fd58578 0 32218468 0] = 0 (34)
+[56.25] machmsg: 1 send id 504 to 189f reply 0 size 36 option 1 rcv 0: 0
+[56.26] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.26] machtrace: 1 kern_invalid(-3) = 1976579b
+[56.26] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.26] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.26] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.26] machtrace: 1 kern_invalid(-3) = 1991d744
+[56.26] systrace: 1 gettimeofday(116) [2fd58578 0 3284a234 0] = 0 (34)
+[56.26] machmsg: 1 send id 504 to 18a3 reply 0 size 36 option 1 rcv 0: 0
+[56.26] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.26] machtrace: 1 kern_invalid(-3) = 19d6b8ae
+[56.26] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.26] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.26] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.26] machtrace: 1 kern_invalid(-3) = 19f23bf3
+[56.27] systrace: 1 gettimeofday(116) [2fd58578 0 32e506e3 0] = 0 (34)
+[56.27] machmsg: 1 send id 504 to 18a7 reply 0 size 36 option 1 rcv 0: 0
+[56.27] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.27] machtrace: 1 kern_invalid(-3) = 1a43fbd6
+[56.27] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.27] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.27] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.27] machtrace: 1 kern_invalid(-3) = 1a5f89ec
+[56.27] systrace: 1 gettimeofday(116) [2fd58578 0 335254dc 0] = 0 (34)
+[56.27] machmsg: 1 send id 504 to 18ab reply 0 size 36 option 1 rcv 0: 0
+[56.28] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.28] machtrace: 1 kern_invalid(-3) = 1ab0ad8e
+[56.28] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.28] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.28] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.28] machtrace: 1 kern_invalid(-3) = 1acc3809
+[56.28] systrace: 1 gettimeofday(116) [2fd58578 0 33bf02f9 0] = 0 (34)
+[56.28] machmsg: 1 send id 504 to 18af reply 0 size 36 option 1 rcv 0: 0
+[56.28] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.28] machtrace: 1 kern_invalid(-3) = 1b11d3c0
+[56.28] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.28] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.29] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.29] machtrace: 1 kern_invalid(-3) = 1b2d4764
+[56.29] systrace: 1 gettimeofday(116) [2fd58578 0 34201254 0] = 0 (34)
+[56.29] machmsg: 1 send id 504 to 18b3 reply 0 size 36 option 1 rcv 0: 0
+[56.29] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.29] machtrace: 1 kern_invalid(-3) = 1b8016e9
+[56.29] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.29] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.29] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.29] machtrace: 1 kern_invalid(-3) = 1b9b49a7
+[56.29] systrace: 1 gettimeofday(116) [2fd58578 0 348e1497 0] = 0 (34)
+[56.29] machmsg: 1 send id 504 to 18b7 reply 0 size 36 option 1 rcv 0: 0
+[56.30] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.30] machtrace: 1 kern_invalid(-3) = 1be458c7
+[56.30] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.30] machtrace: 1 kern_invalid(-3) = 1bfff549
+[56.30] systrace: 1 gettimeofday(116) [2fd58578 0 34f2c039 0] = 0 (34)
+[56.30] machmsg: 1 send id 504 to 18bb reply 0 size 36 option 1 rcv 0: 0
+[56.30] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.30] machtrace: 1 kern_invalid(-3) = 1c45f729
+[56.30] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.30] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.31] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.31] machtrace: 1 kern_invalid(-3) = 1c61b553
+[56.31] systrace: 1 gettimeofday(116) [2fd58578 0 35548043 0] = 0 (34)
+[56.31] machmsg: 1 send id 504 to 18bf reply 0 size 36 option 1 rcv 0: 0
+[56.31] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.31] machtrace: 1 kern_invalid(-3) = 1cb39a78
+[56.31] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.31] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.31] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.31] machtrace: 1 kern_invalid(-3) = 1ccf382e
+[56.31] systrace: 1 gettimeofday(116) [2fd58578 0 35c2031e 0] = 0 (34)
+[56.31] machmsg: 1 send id 504 to 18c3 reply 0 size 36 option 1 rcv 0: 0
+[56.32] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.32] machtrace: 1 kern_invalid(-3) = 1d169dd3
+[56.32] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.32] machtrace: 1 kern_invalid(-3) = 1d3242c0
+[56.32] systrace: 1 gettimeofday(116) [2fd58578 0 36250db0 0] = 0 (34)
+[56.32] machmsg: 1 send id 504 to 18c7 reply 0 size 36 option 1 rcv 0: 0
+[56.32] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.32] machtrace: 1 kern_invalid(-3) = 1d76e342
+[56.32] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.32] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.33] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.33] machtrace: 1 kern_invalid(-3) = 1d9249ae
+[56.33] systrace: 1 gettimeofday(116) [2fd58578 0 3685149e 0] = 0 (34)
+[56.33] machmsg: 1 send id 504 to 18cb reply 0 size 36 option 1 rcv 0: 0
+[56.33] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.33] machtrace: 1 kern_invalid(-3) = 1de54344
+[56.33] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.33] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.33] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.33] machtrace: 1 kern_invalid(-3) = 1e00f09b
+[56.33] systrace: 1 gettimeofday(116) [2fd58578 0 36f3bb8b 0] = 0 (34)
+[56.33] machmsg: 1 send id 504 to 18cf reply 0 size 36 option 1 rcv 0: 0
+[56.34] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.34] machtrace: 1 kern_invalid(-3) = 1e4a6ab3
+[56.34] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.34] machtrace: 1 kern_invalid(-3) = 1e661f40
+[56.34] systrace: 1 gettimeofday(116) [2fd58578 0 3758ea30 0] = 0 (34)
+[56.34] machmsg: 1 send id 504 to 18d3 reply 0 size 36 option 1 rcv 0: 0
+[56.34] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.34] machtrace: 1 kern_invalid(-3) = 1eaaa2e9
+[56.34] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.34] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.35] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.35] machtrace: 1 kern_invalid(-3) = 1ed35b31
+[56.35] systrace: 1 gettimeofday(116) [2fd58578 0 37c62621 0] = 0 (34)
+[56.35] machmsg: 1 send id 504 to 18d7 reply 0 size 36 option 1 rcv 0: 0
+[56.35] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.35] machtrace: 1 kern_invalid(-3) = 1f18f94e
+[56.35] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.35] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.35] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.35] machtrace: 1 kern_invalid(-3) = 1f349704
+[56.35] systrace: 1 gettimeofday(116) [2fd58578 0 382761f4 0] = 0 (34)
+[56.35] machmsg: 1 send id 504 to 18db reply 0 size 36 option 1 rcv 0: 0
+[56.36] machmsg: 1 received id 404 size 188 bits 1211 retcode 2e6d6f63
+[56.36] machtrace: 1 kern_invalid(-3) = 1f7cd89d
+[56.36] systrace: 1 __mac_syscall(381) [3af18ef8 2 2fd584a0 0] = 103 (0)
+[56.36] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.36] systrace: 1 getuid(24) [3af18ef8 2 2fd584a0 0] = 0 (0)
+[56.36] machtrace: 1 kern_invalid(-3) = 1f9801bd
+[56.36] systrace: 1 gettimeofday(116) [2fd58578 0 388accad 0] = 0 (34)
+[56.36] machmsg: 1 send id 504 to 18df reply 0 size 36 option 1 rcv 0: 0
+[56.46] machmsg: 1 received id 416 size 48 bits 1211 retcode 2
+[56.46] machtrace: 1 kern_invalid(-3) = 25ab579b
+[56.46] systrace: 1 getuid(24) [2fd58578 0 388accad 0] = 0 (0)
+[56.46] systrace: 1 getuid(24) [2fd58578 0 388accad 0] = 0 (0)
+[56.46] systrace: 1 getuid(24) [2fd58578 0 388accad 0] = 0 (0)
+[56.46] machtrace: 1 kern_invalid(-3) = 25c932a2
+[56.46] systrace: 1 gettimeofday(116) [2fd58584 0 3ebbfd92 0] = 0 (35)
+[56.46] machmsg: 1 send id 516 to 18e3 reply 0 size 36 option 1 rcv 0: 0
+[60.00] 
+[60.00] PE_PXA988: pxa_save_after reached, saving the log and resetting
